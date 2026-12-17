@@ -1,16 +1,16 @@
 # =============================================================================
-# DC Electric Bell + Sliding Rheostat Teaching Apparatus V5 (直流电铃 + 滑线变阻器)
+# DC Electric Bell Teaching Apparatus V6 (直流电铃演示仪 · 课堂终版 CAD 源文件)
 # Authoritative parametric Sculta-Pipe source (Z-up, units in millimeters).
-# Synchronized 1:1 with src/physics/CircuitTopology.ts.
 #
-# V5 Upgrades:
-#   1. ZERO red-wire clipping around battery holder & switch base (8.7mm outer clearance!)
-#   2. Fixed 3D Schematic Battery: crisp red long (+) bottom & blue short (-) top +
-#      3D +/- symbols + internal series link + non-shorting return wire to top (-) plate!
-#   3. Replaced bulky yellow "品" brass block with sleek, slim dark-steel U-core mounting strap!
-#   4. Removed incorrect "J2415" model number; added authentic ceramic-tube wire-wound
-#      Sliding Rheostat (0-20 Ohm, "一上一下": Upper-Right D -> Slider P -> Lower-Left A)
-#      with independent movable `rheostat_slider` & `schem_rheostat_wiper` nodes!
+# V6 Classroom Refinements:
+#   - Clean compact 250 x 160 x 13 mm LIGHT birch/oak wooden baseboard for maximum
+#     visual clarity against red/black leads, bakelite, copper coils & aged brass.
+#   - Removed sliding rheostat -> clean direct black negative return wire.
+#   - ZERO red-wire clipping around battery pack & switch base (8.7mm clearance!).
+#   - Knife Switch S hinge aligned cleanly for VERTICAL-PLANE up/down rotation (around X).
+#   - Contact spring tab & silver rivet SOLIDLY fastened to moving_armature (zero flapping!).
+#   - Fixed 3D Schematic Battery: crisp red long (+) bottom & blue short (-) top + 3D +/- signs.
+#   - Sleek dark-steel U-core mounting strap (no bulky yellow block) & no J2415 text.
 # =============================================================================
 
 units("mm")
@@ -35,29 +35,23 @@ x_mag_c =  -4.0
 y_pole  =  10.2
 y_bend  = -34.0
 
-x_rheo_c = -14.0
-y_rheo   = -74.0
-z_rheo_c =  24.5
-z_rheo_r =  34.8
-x_rheo_0 = -44.0
-
 x_screw =  14.0
 x_bell  =  79.0
 y_bell  = -14.1
 r_bell  =  29.0
 
 # -----------------------------------------------------------------------------
-# 1. SOLID AGED WALNUT BASEBOARD (264 x 176 x 13 mm), RUBBER FEET & NAMEPLATE
+# 1. LIGHT BIRCH/OAK BASEBOARD (256 x 164 x 13 mm), RUBBER FEET & NAMEPLATE
 # -----------------------------------------------------------------------------
-_foot_pts   = [(-116, -77), (116, -77), (-116, 69), (116, 69)]
-_corner_pts = [(-121, -81), (121, -81), (-121, 73), (121, 73)]
+_foot_pts   = [(-112, -68), (112, -68), (-112, 68), (112, 68)]
+_corner_pts = [(-117, -71), (117, -71), (-117, 71), (117, 71)]
 
-base_board = box(264, 176, z_board, at=(0, -4, z_board / 2))
+base_board = box(256, 164, z_board, at=(0, 0, z_board / 2))
   | bevel(vertical, 6.5, segs=4)
   | bevel(top_rim, 2.0, segs=3)
   | bevel(bottom_rim, 0.8, segs=1)
   | cut(cyl(3.8, 2.8, segs=24), at=[(x, y, z_board - 0.8) for (x, y) in _corner_pts])
-  | mat("walnut_wood", color=(0.20, 0.12, 0.06), metallic=0.0, roughness=0.45)
+  | mat("walnut_wood", color=(0.78, 0.66, 0.50), metallic=0.0, roughness=0.45)
   | group("realistic_baseboard")
 
 _foot_prof = [(0.0, -3.5), (6.2, -3.5), (7.6, -2.5), (8.0, 0.0), (0.0, 0.0)]
@@ -78,7 +72,7 @@ base_corner_washers = union([
   | mat("machined_brass", color=(0.74, 0.54, 0.20), metallic=0.90, roughness=0.32)
   | group("realistic_baseboard")
 
-_corner_screw_defs = [(-121, -81, 22), (121, -81, 39), (-121, 73, -15), (121, 73, 54)]
+_corner_screw_defs = [(-117, -71, 22), (117, -71, 39), (-117, 71, -15), (117, 71, 54)]
 base_corner_screws = union([
     slotted_screw(2.5, 1.9, x, y, z_board - 0.05, ang)
     for (x, y, ang) in _corner_screw_defs
@@ -86,9 +80,9 @@ base_corner_screws = union([
   | mat("machined_brass", color=(0.74, 0.54, 0.20), metallic=0.90, roughness=0.30)
   | group("realistic_baseboard")
 
-# Aged etched brass Chinese nameplate (NO J2415! Clean "直流电铃演示仪")
-_np_x = 84.0
-_np_y = -74.0
+# Aged etched brass Chinese nameplate ("直流电铃演示仪")
+_np_x = 76.0
+_np_y = -62.0
 nameplate = box(54.0, 15.5, 1.2, at=(_np_x, _np_y, z_board + 0.6))
   | bevel(top_rim, 0.35, segs=2)
   | mat("engraved_brass", color=(0.74, 0.56, 0.22), metallic=0.84, roughness=0.34)
@@ -103,8 +97,7 @@ nameplate_rivets = union([
   | group("realistic_baseboard")
 
 # -----------------------------------------------------------------------------
-# 2. U-SHAPED SOFT-IRON ELECTROMAGNET CORE, SLEEK LOW-PROFILE STEEL STRAP & COILS
-#    (Removed bulky yellow "品" brass block -> slim authentic steel mounting saddle!)
+# 2. U-SHAPED SOFT-IRON ELECTROMAGNET CORE, SLIM STEEL STRAP & 34-TURN COILS
 # -----------------------------------------------------------------------------
 _u_pts = [
   (x_mag_l, y_pole - 1.4, z_mid),
@@ -128,20 +121,11 @@ u_core = _u_tube
   | mat("silicon_steel", color=(0.26, 0.29, 0.34), metallic=0.86, roughness=0.40)
   | group("shared_electromagnet")
 
-# Sleek low-profile dark stamped-steel mounting strap cradling the U-core bend (leaves iron core visible!)
+# Sleek low-profile dark stamped-steel mounting strap cradling the U-core bend
 _strap_poly = [
-  (-28.0, z_board),
-  (-18.0, z_board),
-  (-18.0, z_mid + 5.8),
-  ( 10.0, z_mid + 5.8),
-  ( 10.0, z_board),
-  ( 20.0, z_board),
-  ( 20.0, z_board + 2.4),
-  ( 12.2, z_board + 2.4),
-  ( 12.2, z_mid + 7.8),
-  (-20.2, z_mid + 7.8),
-  (-20.2, z_board + 2.4),
-  (-28.0, z_board + 2.4)
+  (-28.0, z_board), (-18.0, z_board), (-18.0, z_mid + 5.8), (10.0, z_mid + 5.8),
+  ( 10.0, z_board), ( 20.0, z_board), ( 20.0, z_board + 2.4), (12.2, z_board + 2.4),
+  ( 12.2, z_mid + 7.8), (-20.2, z_mid + 7.8), (-20.2, z_board + 2.4), (-28.0, z_board + 2.4)
 ]
 core_strap = extrude2d(_strap_poly, -3.5, 3.5)
   | rot(90, 0, 0)
@@ -186,7 +170,6 @@ coil_bobbin_right = make_wound_coil(x_mag_r)
   | mat("enameled_copper", color=(0.68, 0.30, 0.12), metallic=0.88, roughness=0.28)
   | group("realistic_electromagnet")
 
-# Profiled phenolic spool flanges with molded lead-exit notches
 _flange_prof = [
   (5.55, -1.3), (12.2, -1.3), (13.0, -0.7), (13.0, 0.7), (12.2, 1.3), (5.55, 1.3), (5.55, -1.3)
 ]
@@ -229,7 +212,7 @@ coil_real_jumper = tube(bezier([
   | mat("real_coil_jumper", color=(0.76, 0.36, 0.14), metallic=0.90, roughness=0.26)
   | group("realistic_electromagnet")
 
-# 3D Helical Copper Coils for Schematic Mode (6.5 turns, Biot-Savart verified: Left=N, Right=S!)
+# 3D Helical Copper Coils for Schematic Mode (6.5 turns: Left=N, Right=S!)
 def helix_pts(xc, y0, y1, rad, turns, sign) = [
   (
     xc + rad * cos(pi + sign * 2 * pi * turns * i / (turns * 16)),
@@ -257,117 +240,7 @@ coil_bridge = tube(bezier([
   | group("schematic_coils")
 
 # -----------------------------------------------------------------------------
-# 2B. AUTHENTIC LABORATORY SLIDING RHEOSTAT (滑线变阻器, 0-20 Ohm, "一上一下")
-#     Centered at (-14.0, -74.0): ceramic cylinder + 46-turn resistance wire coil
-#     + upper polished steel slide rod + 4 binding posts (A/B lower, C/D upper)
-#     + independent movable `rheostat_slider` node (pivot at x=-44.0)!
-# -----------------------------------------------------------------------------
-# Cast-bakelite end frames with arched feet & mounting screws
-_rheo_frame_l = union([
-    box(6.0, 20.0, 3.2, at=(-54.0, y_rheo, z_board + 1.6)) | bevel(top_rim, 0.5, segs=1),
-    box(5.2, 14.0, 23.5, at=(-51.0, y_rheo, z_board + 13.5)) | bevel(all, 0.7, segs=2),
-    slotted_screw(1.5, 1.4, -55.2, y_rheo - 6.8, z_board + 3.6, 20),
-    slotted_screw(1.5, 1.4, -55.2, y_rheo + 6.8, z_board + 3.6, -35)
-  ])
-_rheo_frame_r = union([
-    box(6.0, 20.0, 3.2, at=(26.0, y_rheo, z_board + 1.6)) | bevel(top_rim, 0.5, segs=1),
-    box(5.2, 14.0, 23.5, at=(23.0, y_rheo, z_board + 13.5)) | bevel(all, 0.7, segs=2),
-    slotted_screw(1.5, 1.4, 27.2, y_rheo - 6.8, z_board + 3.6, 40),
-    slotted_screw(1.5, 1.4, 27.2, y_rheo + 6.8, z_board + 3.6, -15)
-  ])
-
-rheostat_frames = union([_rheo_frame_l, _rheo_frame_r])
-  | mat("bakelite_black", color=(0.08, 0.08, 0.09), metallic=0.0, roughness=0.42)
-  | group("realistic_rheostat")
-
-# Off-white glazed porcelain insulating core visible at cylinder ends
-rheostat_ceramic_tube = cyl(5.7, 72.0, segs=32, axis=x, at=(x_rheo_c, y_rheo, z_rheo_c))
-  | mat("porcelain_ceramic", color=(0.82, 0.79, 0.72), metallic=0.0, roughness=0.34)
-  | group("realistic_rheostat")
-
-# 46-turn corrugated oxidized constantan/nichrome resistance wire winding along X in [-47, +19]
-_rn_turns = 46
-_rx0 = -47.0
-_rx1 =  19.0
-_rn_s = _rn_turns * 3
-_rheo_coil_prof = [(5.7, _rx0)] + [
-  (
-    6.15 + 0.26 * sin(2 * pi * (i / 3.0) - pi / 2),
-    _rx0 + (_rx1 - _rx0) * (i / _rn_s)
-  )
-  for i in range(_rn_s + 1)
-] + [(5.7, _rx1)]
-
-rheostat_winding = revolve(_rheo_coil_prof, segs=32)
-  | rot(0, 90, 0)
-  | move(0.0, y_rheo, z_rheo_c)
-  | mat("resistance_wire", color=(0.36, 0.34, 0.32), metallic=0.84, roughness=0.42)
-  | group("realistic_rheostat")
-
-# Upper polished steel guide rod + end clamping brackets
-rheostat_guide_rod = cyl(1.55, 79.0, segs=22, axis=x, at=(x_rheo_c, y_rheo, z_rheo_r))
-  | mat("machined_steel", color=(0.56, 0.59, 0.64), metallic=0.90, roughness=0.26)
-  | group("realistic_rheostat")
-
-# 4 Rheostat Binding Posts (A=-54,-67 lower-left ACTIVE; B=26,-67 lower-right; C=-54,-81 upper-left; D=26,-81 upper-right ACTIVE)
-_rp_pts = [(-54.0, -67.0), (26.0, -67.0), (-54.0, -81.0), (26.0, -81.0)]
-rheostat_posts_brass = union([
-    union([
-      cyl(2.0, 9.5, segs=18, at=(x, y, z_board + 7.5)),
-      cyl(3.4, 0.8, segs=18, at=(x, y, z_board + 11.2))
-    ])
-    for (x, y) in _rp_pts
-  ] + [
-    # Conductive brass straps from lower posts A/B to coil ends and upper posts C/D to guide rod
-    box(2.8, 7.5, 1.2, at=(-51.0, -70.5, z_board + 11.5)),
-    box(2.8, 7.5, 1.2, at=( 23.0, -70.5, z_board + 11.5)),
-    box(2.8, 7.5, 1.2, at=(-51.0, -77.5, z_rheo_r - 2.0)),
-    box(2.8, 7.5, 1.2, at=( 23.0, -77.5, z_rheo_r - 2.0))
-  ])
-  | mat("machined_brass", color=(0.76, 0.56, 0.20), metallic=0.90, roughness=0.30)
-  | group("realistic_rheostat")
-
-rheostat_posts_caps = union([
-    cyl(3.2, 4.0, segs=16, at=(x, y, z_board + 13.6)) | bevel(top_rim, 0.4, segs=1)
-    for (x, y) in _rp_pts
-  ])
-  | mat("bakelite_black", color=(0.09, 0.09, 0.10), metallic=0.0, roughness=0.38)
-  | group("realistic_rheostat")
-
-# Independent Movable Sliding Wiper P (`rheostat_slider`, slides +0..+60mm along +X!)
-rheostat_slider_knob = (
-    box(11.0, 12.0, 6.2, at=(x_rheo_0, y_rheo, z_rheo_r + 5.6))
-    | bevel(all, 1.2, segs=2)
-  )
-  | mat("crimson_bakelite", color=(0.44, 0.06, 0.06), metallic=0.0, roughness=0.34)
-  | group("rheostat_slider", pivot=(x_rheo_0, y_rheo, z_rheo_r))
-
-rheostat_slider_carriage = union([
-    # Brass sleeve gliding on steel guide rod
-    box(9.0, 6.8, 6.4, at=(x_rheo_0, y_rheo, z_rheo_r)) | bevel(all, 0.5, segs=1),
-    # Curved phosphor-bronze wiper brush pressing down onto top of resistance coil!
-    box(6.0, 2.2, 5.2, at=(x_rheo_0, y_rheo, z_rheo_r - 3.6)) | bevel(all, 0.3, segs=1),
-    box(7.2, 5.0, 1.4, at=(x_rheo_0, y_rheo, z_rheo_c + 6.5)) | bevel(all, 0.25, segs=1)
-  ])
-  | mat("phosphor_bronze", color=(0.74, 0.48, 0.18), metallic=0.90, roughness=0.28)
-  | group("rheostat_slider")
-
-# 3D Schematic Sliding Rheostat Symbol (Resistor Box + Independent Movable Wiper Arrow!)
-schem_rheostat_box = box(56.0, 8.6, 5.6, at=(x_rheo_c, y_rheo, z_mid))
-  | bevel(all, 0.5, segs=1)
-  | mat("machined_steel", color=(0.46, 0.50, 0.56), metallic=0.40, roughness=0.38)
-  | group("schematic_only")
-
-schem_rheostat_wiper = union([
-    # Vertical shaft + downward arrowhead touching top of resistor box (slides +0..+60mm along +X!)
-    cyl(0.95, 7.5, segs=12, axis=y, at=(x_rheo_0, y_rheo + 7.5, z_mid)),
-    cone(2.4, 0.2, 4.2, segs=16) | rot(90, 0, 0) | move(x_rheo_0, y_rheo + 5.8, z_mid)
-  ])
-  | mat("pole_red", color=(0.82, 0.18, 0.16), metallic=0.15, roughness=0.35)
-  | group("schem_rheostat_wiper", pivot=(x_rheo_0, y_rheo + 6.0, z_mid))
-
-# -----------------------------------------------------------------------------
-# 3. SPRING MOUNTING TERMINAL POST (Insulated Plinth + Clamp Block)
+# 3. SPRING MOUNTING TERMINAL POST
 # -----------------------------------------------------------------------------
 spring_mount_metal = box(15.0, 10.5, 11.5, at=(x_mount + 3.5, 21.5, z_mid))
   | bevel(all, 0.8, segs=2)
@@ -394,7 +267,8 @@ spring_clamp_hardware = union([
   | group("realistic_spring_mount")
 
 # -----------------------------------------------------------------------------
-# 4. MOVING ASSEMBLY (Pivot at (-63.0, 21.5, 27.0)) + ELASTIC CONTACT LEAF
+# 4. MOVING ASSEMBLY (Pivot at (-63.0, 21.5, 27.0))
+#    Contact leaf & silver rivet SOLIDLY riveted to armature/spring (ZERO flapping!)
 # -----------------------------------------------------------------------------
 spring_strip = box(85.0, 1.0, 9.6, at=(-20.5, 21.5, z_mid))
   | bevel(vertical, 0.25, segs=1)
@@ -406,11 +280,30 @@ armature_bar = box(52.0, 6.5, 13.0, at=(x_mag_c, 17.75, z_mid))
   | mat("soft_iron", color=(0.38, 0.41, 0.46), metallic=0.86, roughness=0.34)
   | group("moving_armature")
 
+# Solidly riveted contact bracket bolted flush onto spring_strip & armature_bar (NO independent flapping!)
+_leaf_poly = [
+  (-6.0, 22.0), ( 4.0, 22.0), (10.5, 29.8), (20.5, 29.8),
+  (20.5, 30.55), (10.0, 30.55), ( 3.4, 22.75), (-6.0, 22.75)
+]
+contact_leaf_strip = extrude2d(_leaf_poly, z_mid - 3.6, z_mid + 3.6)
+  | mat("phosphor_bronze", color=(0.72, 0.46, 0.18), metallic=0.89, roughness=0.30)
+  | group("moving_armature")
+
+_pad_prof = [(0.0, -0.4), (1.4, -0.4), (1.4, 0.0), (2.25, 0.0), (2.25, 0.65), (1.85, 1.2), (1.0, 1.45), (0.0, 1.5)]
+contact_pad = revolve(_pad_prof, segs=24)
+  | rot(-90, 0, 0)
+  | move(x_screw, 30.5, z_mid)
+  | mat("silver_contact", color=(0.88, 0.89, 0.90), metallic=0.92, roughness=0.22)
+  | group("moving_armature")
+
+# Three domed brass rivets clamping spring_strip + contact_leaf_strip + armature_bar solidly together!
 armature_rivets = union([
     cyl(2.3, 0.45, segs=18, axis=y, at=(-18.0, 22.22, z_mid)),
-    cyl(2.3, 0.45, segs=18, axis=y, at=(  8.0, 22.22, z_mid)),
+    cyl(2.3, 0.45, segs=18, axis=y, at=( -1.5, 22.95, z_mid)),
+    cyl(2.3, 0.45, segs=18, axis=y, at=( 14.0, 22.22, z_mid)),
     sphere(1.65, segs=16, rings=10, at=(-18.0, 22.45, z_mid)),
-    sphere(1.65, segs=16, rings=10, at=(  8.0, 22.45, z_mid)),
+    sphere(1.65, segs=16, rings=10, at=( -1.5, 23.18, z_mid)),
+    sphere(1.65, segs=16, rings=10, at=( 14.0, 22.45, z_mid)),
     cyl(1.15, 0.7, segs=16, axis=y, at=(x_mag_r, 14.3, z_mid))
   ])
   | mat("machined_brass", color=(0.76, 0.56, 0.20), metallic=0.90, roughness=0.28)
@@ -434,22 +327,6 @@ hammer_ferrules = union([
 hammer_ball = sphere(4.25, segs=32, rings=18, at=(78.0, 25.35, z_mid))
   | mat("polished_chrome", color=(0.84, 0.86, 0.88), metallic=0.93, roughness=0.20)
   | group("moving_armature")
-
-# Auxiliary Elastic Phosphor-Bronze Contact Leaf + Silver Rivet (re-parented under moving_armature!)
-_leaf_poly = [
-  ( 1.2, 22.0), ( 3.2, 22.0), (10.5, 29.8), (20.5, 29.8),
-  (20.5, 30.55), (10.0, 30.55), ( 2.2, 22.75), ( 1.2, 22.75)
-]
-contact_leaf_strip = extrude2d(_leaf_poly, z_mid - 3.6, z_mid + 3.6)
-  | mat("phosphor_bronze", color=(0.72, 0.46, 0.18), metallic=0.89, roughness=0.30)
-  | group("contact_leaf", pivot=(2.0, 22.0, z_mid))
-
-_pad_prof = [(0.0, -0.4), (1.4, -0.4), (1.4, 0.0), (2.25, 0.0), (2.25, 0.65), (1.85, 1.2), (1.0, 1.45), (0.0, 1.5)]
-contact_pad = revolve(_pad_prof, segs=24)
-  | rot(-90, 0, 0)
-  | move(x_screw, 30.5, z_mid)
-  | mat("silver_contact", color=(0.88, 0.89, 0.90), metallic=0.92, roughness=0.22)
-  | group("contact_leaf")
 
 # -----------------------------------------------------------------------------
 # 5. PRECISION ADJUSTING CONTACT SCREW, LOCKNUT & PILLAR
@@ -635,14 +512,10 @@ battery_series_contacts = union([
   | mat("machined_brass", color=(0.76, 0.56, 0.20), metallic=0.90, roughness=0.30)
   | group("realistic_battery")
 
-# FIXED 3D Schematic Dual-Cell Series Battery Symbol!
-#   Top (y=-26.0):    Short Thick BLUE (-) plate + 3D "-" sign -> receives return wire cleanly from TOP!
-#   Middle:           Cell 2 (+) at y=-31.5 connected by series link bar to Cell 1 (-) at y=-36.5!
-#   Bottom (y=-42.0): Long Thin RED (+) plate + 3D "+" sign -> sends positive wire cleanly DOWNWARD!
+# Fixed 3D Schematic Dual-Cell Series Battery Symbol (Top Blue - / Bottom Red +)
 schem_battery_neg = union([
     box(12.0, 2.6, 5.4, at=(x_bat_c, -26.0, z_mid)) | bevel(all, 0.3, segs=1),
     box(12.0, 2.6, 5.4, at=(x_bat_c, -36.5, z_mid)) | bevel(all, 0.3, segs=1),
-    # Crisp 3D "-" sign right beside top negative terminal!
     box(4.6, 1.2, 2.0, at=(x_bat_c - 12.0, -25.0, z_mid + 1.5))
   ])
   | mat("pole_blue", color=(0.14, 0.42, 0.90), metallic=0.14, roughness=0.36)
@@ -651,20 +524,18 @@ schem_battery_neg = union([
 schem_battery_pos = union([
     box(24.0, 1.4, 5.4, at=(x_bat_c, -31.5, z_mid)) | bevel(all, 0.25, segs=1),
     box(24.0, 1.4, 5.4, at=(x_bat_c, -42.0, z_mid)) | bevel(all, 0.25, segs=1),
-    # Crisp 3D "+" sign right beside bottom positive terminal!
     box(4.6, 1.2, 2.0, at=(x_bat_c - 15.5, -43.5, z_mid + 1.5)),
     box(1.2, 4.6, 2.0, at=(x_bat_c - 15.5, -43.5, z_mid + 1.5))
   ])
   | mat("pole_red", color=(0.86, 0.20, 0.19), metallic=0.14, roughness=0.36)
   | group("schematic_only")
 
-# Internal series jumper connecting middle Cell 1 (-) at y=-36.5 to Cell 2 (+) at y=-31.5
 schem_battery_series_link = tube([(x_bat_c, -36.5, z_mid), (x_bat_c, -31.5, z_mid)], r=0.95)
   | mat("schematic_wire", color=(0.18, 0.22, 0.28), metallic=0.16, roughness=0.40)
   | group("schematic_only")
 
 # -----------------------------------------------------------------------------
-# 8. LABORATORY KNIFE SWITCH S
+# 8. LABORATORY KNIFE SWITCH S (VERTICAL-PLANE UP/DOWN HINGE AROUND X AXIS!)
 # -----------------------------------------------------------------------------
 switch_base = box(20.0, 30.0, 5.0, at=(x_sw, 14.0, z_board + 2.5))
   | bevel(top_rim, 0.9, segs=2)
@@ -673,9 +544,11 @@ switch_base = box(20.0, 30.0, 5.0, at=(x_sw, 14.0, z_board + 2.5))
   | group("realistic_switch")
 
 switch_contacts = union([
+    # Bottom hinge fork (horizontal X pivot pin!)
     box(1.4, 5.0, 11.5, at=(x_sw - 1.6, 6.0, z_board + 10.5)) | bevel(top_rim, 0.3, segs=1),
     box(1.4, 5.0, 11.5, at=(x_sw + 1.6, 6.0, z_board + 10.5)) | bevel(top_rim, 0.3, segs=1),
     cyl(1.1, 5.6, segs=14, axis=x, at=(x_sw, 6.0, z_mid)),
+    # Top split brass contact jaw (blade lifts VERTICALLY UP out of this jaw!)
     box(1.2, 5.2, 11.8, at=(x_sw - 1.5, 22.0, z_board + 10.8)) | bevel(top_rim, 0.3, segs=1),
     box(1.2, 5.2, 11.8, at=(x_sw + 1.5, 22.0, z_board + 10.8)) | bevel(top_rim, 0.3, segs=1),
     box(4.8, 5.2, 2.0,  at=(x_sw,       22.0, z_board + 5.8)),
@@ -695,6 +568,8 @@ schem_switch_nodes = union([
   | mat("machined_steel", color=(0.50, 0.54, 0.60), metallic=0.84, roughness=0.30)
   | group("schematic_only")
 
+# Knife blade + insulated handle pivoted at horizontal hinge pin (x_sw, 6.0, z_mid)
+# Rotates VERTICALLY UPWARD (+rotation.x in Three.js Y-up!) like a real knife switch!
 switch_blade = (
     box(1.5, 19.0, 3.4, at=(x_sw, 14.8, z_mid))
     | bevel(all, 0.25, segs=1)
@@ -715,7 +590,7 @@ switch_handle = revolve(_handle_prof, segs=24)
 # 9. LABORATORY BINDING POSTS (3 Red Positive + 2 Black Return)
 # -----------------------------------------------------------------------------
 _bp_red   = [(x_cell1, -60.5), (x_sw, 44.0), (x_mount, 8.5)]
-_bp_black = [(x_cell2, -60.5), (40.0, -74.0)]
+_bp_black = [(x_cell2, -60.5), (36.0, -60.5)]
 _bp_all   = _bp_red + _bp_black
 
 def knurled_post_cap(x, y) = (
@@ -759,7 +634,6 @@ binding_posts_caps_black = union([knurled_post_cap(x, y) for (x, y) in _bp_black
 
 # -----------------------------------------------------------------------------
 # 10. COMPLETE ZERO-CLIPPING COLOR-CODED 3D WIRES + CRIMP TERMINAL LUGS
-#     1:1 synchronized with getCircuitSegments() in CircuitTopology.ts!
 # -----------------------------------------------------------------------------
 _w_pos_1 = tube(bezier([
   (x_cell1, -51.5, z_board + 9.5),
@@ -767,7 +641,7 @@ _w_pos_1 = tube(bezier([
   (x_cell1, -60.5, z_mid - 1.2)
 ], segs=12), r=1.05)
 
-# ZERO-CLIPPING outer-left red wire from Battery(+) post to Switch S hinge (8.7mm clear of battery box!)
+# ZERO-CLIPPING outer-left red wire from Battery(+) post to Switch S hinge!
 _w_pos_2a = tube(bezier([(x_cell1, -60.5, z_mid - 1.2), (-114.5, -60.5, z_board + 6.5), (-118.5, -50.0, z_board + 3.2)], segs=14), r=1.05)
 _w_pos_2b = tube(bezier([(-118.5, -50.0, z_board + 3.2), (-119.5, -28.0, z_board + 2.4), (-118.5, -6.0, z_board + 3.2)], segs=16), r=1.05)
 _w_pos_2c = tube(bezier([(-118.5, -6.0, z_board + 3.2), (-115.5, 6.0, z_board + 7.5), (x_sw - 1.8, 6.0, z_mid - 1.2)], segs=14), r=1.05)
@@ -803,40 +677,35 @@ realistic_wires_pos = union([_w_pos_1, _w_pos_2, _w_pos_3, _w_pos_4, _w_pos_5, _
   | mat("wire_insulation_red", color=(0.56, 0.08, 0.08), metallic=0.0, roughness=0.54)
   | group("realistic_wiring")
 
-# BLACK NEGATIVE-RETURN WIRES: Right Coil -> Post (40,-74) -> Rheostat D (26,-81) | Rheostat A (-54,-67) -> Battery(-) Post -> Battery(-)
+# Clean direct BLACK NEGATIVE-RETURN WIRES: Right Coil -> Post (36,-60.5) -> Battery(-) Post -> Battery(-)
 _w_neg_1 = tube(bezier([
   (x_mag_r + 10.6, 3.0, z_mid),
   (38.5,  -4.0, z_mid - 2.5),
-  (42.5, -38.0, z_board + 5.0),
-  (40.0, -74.0, z_mid - 1.2)
+  (40.5, -34.0, z_board + 5.2),
+  (36.0, -60.5, z_mid - 1.2)
 ], segs=26), r=1.05)
 
 _w_neg_2 = tube(bezier([
-  (40.0, -74.0, z_mid - 1.2),
-  (35.0, -81.0, z_board + 7.5),
-  (26.0, -81.0, z_mid - 2.0)
-], segs=14), r=1.05)
+  (36.0, -60.5, z_mid - 1.2),
+  (  2.0, -66.5, z_board + 4.4),
+  (-48.0, -66.5, z_board + 4.4),
+  (x_cell2, -60.5, z_mid - 1.2)
+], segs=28), r=1.05)
 
 _w_neg_3 = tube(bezier([
-  (-54.0, -67.0, z_mid - 2.0),
-  (-70.0, -67.5, z_board + 5.5),
-  (x_cell2, -60.5, z_mid - 1.2)
-], segs=16), r=1.05)
-
-_w_neg_4 = tube(bezier([
   (x_cell2, -60.5, z_mid - 1.2),
   (x_cell2, -56.0, z_board + 10.6),
   (x_cell2, -51.5, z_board + 9.5)
 ], segs=12), r=1.05)
 
-realistic_wires_neg = union([_w_neg_1, _w_neg_2, _w_neg_3, _w_neg_4])
+realistic_wires_neg = union([_w_neg_1, _w_neg_2, _w_neg_3])
   | mat("wire_insulation_black", color=(0.07, 0.08, 0.09), metallic=0.0, roughness=0.56)
   | group("realistic_wiring")
 
 _lug_pts = [
   (x_cell1, -60.5, z_mid - 1.2),
   (x_cell2, -60.5, z_mid - 1.2),
-  (40.0,    -74.0, z_mid - 1.2),
+  (36.0,    -60.5, z_mid - 1.2),
   (x_sw,     44.0, z_mid - 1.2),
   (x_mount,   8.5, z_mid - 1.2),
 ]
@@ -852,9 +721,8 @@ wire_terminal_lugs = union([
   | group("realistic_wiring")
 
 # -----------------------------------------------------------------------------
-# 11. FIXED 3D SCHEMATIC CONDUCTORS (ZERO SHORT-CIRCUIT AT BATTERY + RHEOSTAT!)
+# 11. CLEAN 3D SCHEMATIC CONDUCTORS (ZERO SHORT-CIRCUIT AT BATTERY!)
 # -----------------------------------------------------------------------------
-# Positive wire exits BOTTOM RED (+) plate at y=-42.0 -> Switch S!
 _swire_1 = tube([
   (x_bat_c, -42.0, z_mid), (x_bat_c, -60.5, z_mid), (-116.0, -60.5, z_mid), (-116.0, 6.0, z_mid), (x_sw, 6.0, z_mid)
 ], r=0.95)
@@ -867,21 +735,15 @@ _swire_3 = tube([
   (x_mount, 17.0, z_mid), (x_mount, 3.0, z_mid), (x_mag_l - 9.2, 3.0, z_mid)
 ], r=0.95)
 
-# Right coil -> horizontal upper wiper busbar above schematic rheostat (y=-64.0)
+# Right coil -> bottom return -> up right side of battery -> cleanly into TOP BLUE (-) plate at y=-26.0!
 _swire_4 = tube([
-  (x_mag_r + 9.2, 3.0, z_mid), (38.0, 3.0, z_mid), (38.0, -64.0, z_mid), (x_rheo_0, -64.0, z_mid)
+  (x_mag_r + 9.2, 3.0, z_mid), (36.0, 3.0, z_mid), (36.0, -64.0, z_mid), (-74.0, -64.0, z_mid), (-74.0, -19.0, z_mid), (x_bat_c, -19.0, z_mid), (x_bat_c, -26.0, z_mid)
 ], r=0.95)
 
-# Rheostat left end -> routes cleanly up right side of battery -> enters TOP BLUE (-) plate at y=-26.0!
-_swire_5 = tube([
-  (-42.0, y_rheo, z_mid), (-74.0, y_rheo, z_mid), (-74.0, -19.0, z_mid), (x_bat_c, -19.0, z_mid), (x_bat_c, -26.0, z_mid)
-], r=0.95)
-
-schematic_wires = union([_swire_1, _swire_2, _swire_3, _swire_4, _swire_5])
+schematic_wires = union([_swire_1, _swire_2, _swire_3, _swire_4])
   | mat("schematic_wire", color=(0.18, 0.22, 0.28), metallic=0.14, roughness=0.40)
   | group("schematic_only")
 
-# Exact mechanical & wiring clearance checks!
 clearance(hammer_ball, bell_dome)
 clearance(armature_bar, u_core)
 clearance(contact_screw, contact_pad)

@@ -25,18 +25,14 @@ fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 
 const PRESERVED_GROUPS = new Set([
   'moving_armature',
-  'contact_leaf',
   'switch_lever',
   'bell_gong',
   'contact_screw',
   'contact_locknut',
-  'rheostat_slider',
-  'schem_rheostat_wiper',
   'realistic_baseboard',
   'realistic_battery',
   'realistic_switch',
   'realistic_electromagnet',
-  'realistic_rheostat',
   'realistic_spring_mount',
   'realistic_contact_post',
   'realistic_bell_mount',

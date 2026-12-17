@@ -16,11 +16,10 @@ import type { LabelProjector } from './LabelProjector';
 import type { SchematicPanel } from './SchematicPanel';
 
 /**
- * V4 UI & Application State Coordinator.
+ * V6 UI & Application State Coordinator.
+ * - Streamlined classroom interface (removed rheostat and unnecessary tuning sliders).
  * - Strictly separates switch / mechanical contact / circuit loop / magnetism telemetry.
- * - Zero state conflicts across Play/Pause/Step/Reset/Slow-Mo/Keyboard shortcuts.
  * - Coordinates bidirectional 3D <-> 2D Schematic highlighting & camera focus.
- * - Drives Screw/Air-Gap micro-adjustment & Fault Inquiry experiments.
  */
 export class AppController {
   public showCurrent = true;
@@ -59,14 +58,6 @@ export class AppController {
   private elSliderSpeed = document.getElementById('slider-speed') as HTMLInputElement;
   private elValSpeed = document.getElementById('val-speed')!;
   private elPitchReadout = document.getElementById('pitch-readout')!;
-  private elSliderMorph = document.getElementById('slider-morph') as HTMLInputElement;
-  private elValMorph = document.getElementById('val-morph')!;
-  private elSliderScrew = document.getElementById('slider-screw') as HTMLInputElement;
-  private elValScrew = document.getElementById('val-screw')!;
-  private elSliderRheostat = document.getElementById('slider-rheostat') as HTMLInputElement;
-  private elValRheostat = document.getElementById('val-rheostat')!;
-  private elSliderAirGap = document.getElementById('slider-airgap') as HTMLInputElement;
-  private elValAirGap = document.getElementById('val-airgap')!;
   private elSelectFault = document.getElementById('select-fault') as HTMLSelectElement;
   private elFaultNote = document.getElementById('fault-note')!;
   private elTray = document.getElementById('secondary-tray')!;
@@ -101,7 +92,7 @@ export class AppController {
     this.syncSpeedUI(this.physics.simSpeed);
     this.syncPlayUI();
     this.syncSwitchUI();
-    this.syncExperimentUI();
+    this.syncFaultUI();
   }
 
   private bindEvents(): void {
@@ -116,41 +107,11 @@ export class AppController {
     this.elBtnSchemPanel.addEventListener('click', () => this.toggleSchematicCard());
     document.getElementById('btn-close-schem')?.addEventListener('click', () => this.toggleSchematicCard(false));
 
-    // Continuous Morph Slider
-    this.elSliderMorph.addEventListener('input', () => {
-      this.morphAnimating = false;
-      const v = parseFloat(this.elSliderMorph.value);
-      this.engine.setMorph(v);
-      this.syncMorphUI(v);
-    });
-
-    // Sliding Rheostat P Slider (0..20 Ohm -> Ohm's law current & magnetism control!)
-    this.elSliderRheostat.addEventListener('input', () => {
-      const norm = parseFloat(this.elSliderRheostat.value);
-      this.physics.setRheostatNorm(norm);
-      this.syncExperimentUI();
-      this.engine.requestRender(8);
-    });
-
-    // P2.6 Screw Position & Air-Gap Interactive Sliders
-    this.elSliderScrew.addEventListener('input', () => {
-      const mm = parseFloat(this.elSliderScrew.value);
-      this.physics.setScrewOffsetMm(mm);
-      this.syncExperimentUI();
-      this.engine.requestRender(6);
-    });
-    this.elSliderAirGap.addEventListener('input', () => {
-      const mm = parseFloat(this.elSliderAirGap.value);
-      this.physics.setAirGapOffsetMm(mm);
-      this.syncExperimentUI();
-      this.engine.requestRender(6);
-    });
-
-    // P2.7 Fault Inquiry Selector
+    // Fault Inquiry Selector
     this.elSelectFault.addEventListener('change', () => {
       const mode = this.elSelectFault.value as FaultModeId;
       this.physics.setFaultMode(mode);
-      this.syncExperimentUI();
+      this.syncFaultUI();
       this.syncPlayUI();
       this.engine.requestRender(8);
     });
@@ -237,7 +198,7 @@ export class AppController {
       });
     });
 
-    // Unified Keyboard Shortcuts (always invoke exact same handlers -> zero UI/state drift!)
+    // Unified Keyboard Shortcuts
     window.addEventListener('keydown', e => {
       if (
         e.target instanceof HTMLInputElement ||
@@ -262,12 +223,10 @@ export class AppController {
       } else if (e.key === '2') {
         this.director.flyTo('battery'); this.setActiveCameraBtn('battery');
       } else if (e.key === '3') {
-        this.director.flyTo('rheostat'); this.setActiveCameraBtn('rheostat');
-      } else if (e.key === '4') {
         this.director.flyTo('contact'); this.setActiveCameraBtn('contact');
-      } else if (e.key === '5') {
+      } else if (e.key === '4') {
         this.director.flyTo('magnet'); this.setActiveCameraBtn('magnet');
-      } else if (e.key === '6') {
+      } else if (e.key === '5') {
         this.director.flyTo('hammer'); this.setActiveCameraBtn('hammer');
       }
     });
@@ -290,14 +249,11 @@ export class AppController {
 
   public triggerFullReset(): void {
     this.physics.setFaultMode('none');
-    this.physics.setRheostatNorm(0);
-    this.physics.setScrewOffsetMm(0);
-    this.physics.setAirGapOffsetMm(0);
     this.physics.setSwitch(true);
     this.physics.reset();
     this.stepNotice = null;
     this.selectComponent(null);
-    this.syncExperimentUI();
+    this.syncFaultUI();
     this.syncSwitchUI();
     this.syncPlayUI();
     this.director.flyTo('overview');
@@ -418,20 +374,7 @@ export class AppController {
     });
   }
 
-  private syncExperimentUI(): void {
-    const rheoNorm = this.physics.rheostatNorm;
-    this.elSliderRheostat.value = rheoNorm.toFixed(2);
-    this.elValRheostat.textContent = `${this.physics.getRheostatOhm().toFixed(1)} Ω`;
-
-    const screw = this.physics.getEffectiveScrewOffsetMm();
-    const clampedScrew = Math.max(-1.6, Math.min(1.8, screw));
-    this.elSliderScrew.value = clampedScrew.toFixed(2);
-    this.elValScrew.textContent = `${screw >= 0 ? '+' : ''}${screw.toFixed(2)} mm`;
-
-    const gapOff = this.physics.airGapOffsetMm;
-    this.elSliderAirGap.value = gapOff.toFixed(2);
-    this.elValAirGap.textContent = `${(4.3 + gapOff).toFixed(2)} mm`;
-
+  private syncFaultUI(): void {
     this.elSelectFault.value = this.physics.faultMode;
     const fDef = FAULT_DEFINITIONS.find(f => f.id === this.physics.faultMode);
     if (fDef && fDef.id !== 'none') {
@@ -444,9 +387,6 @@ export class AppController {
   }
 
   private syncMorphUI(m: number): void {
-    this.elSliderMorph.value = m.toFixed(3);
-    this.elValMorph.textContent = `${Math.round(m * 100)}%`;
-
     const realActive = m < 0.22;
     const cutActive = m >= 0.22 && m <= 0.78;
     const schemActive = m > 0.78;
@@ -462,7 +402,6 @@ export class AppController {
     if (nowMs - this.lastUiSyncMs < 65 && snap.stage === this.lastStage) return;
     this.lastUiSyncMs = nowMs;
 
-    // 1. Mechanical contact state (strictly separated from switch S!)
     const contactText = snap.mechanicalContactClosed ? '触点闭合' : '触点分离';
     if (contactText !== this.lastContactText) {
       this.lastContactText = contactText;
@@ -470,15 +409,13 @@ export class AppController {
       this.elDotContact.classList.toggle('on-contact', snap.mechanicalContactClosed);
     }
 
-    // 2. Electrical loop state (strictly from unified CircuitTopology, with live Ohm's Law current!)
-    const curText = snap.circuitClosed ? `通路 ${snap.topology.currentAmp.toFixed(2)}A` : '断路';
+    const curText = snap.circuitClosed ? '通路' : '断路';
     if (curText !== this.lastCurText) {
       this.lastCurText = curText;
       this.elTextCur.textContent = curText;
       this.elDotCur.classList.toggle('on-current', snap.circuitClosed);
     }
 
-    // 3. Magnetism state (including inductive decay tail!)
     const hasMag = snap.magnetism > 0.14;
     const magText = hasMag ? '左N右S' : '无磁性';
     if (magText !== this.lastMagText) {
@@ -487,7 +424,6 @@ export class AppController {
       this.elDotMag.classList.toggle('on-magnet', hasMag);
     }
 
-    // 4. 5-Stage track & live causal caption
     if (snap.stage !== this.lastStage) {
       this.lastStage = snap.stage;
       for (let i = 0; i < 5; i++) {
@@ -506,7 +442,7 @@ export class AppController {
       const fDef = FAULT_DEFINITIONS.find(f => f.id === snap.faultMode);
       cap = fDef ? `【故障探究 · ${fDef.label}】${fDef.symptom}` : snap.topology.statusSummary;
     } else if (snap.stage === -1) {
-      cap = '开关 S 已断开：机械触点保持闭合，但总回路断路、无电流与磁性，小锤静止。';
+      cap = '开关 S 已断开：闸刀向上抬起，总回路断路、无电流与磁性，小锤静止。';
     } else if (snap.mechanicalState === 'latched') {
       cap = '接触螺钉旋入过紧：衔铁到达铃碗时触点仍未分离，电磁铁持续吸合导致无法连续打铃。';
     } else if (!snap.mechanicalContactClosed && snap.theta <= 0.001) {

@@ -1,14 +1,14 @@
 """
-Blender 5.x Headless V5 — AAA Weathered PBR Realism, Sliding Rheostat Baking & 6-View Verification
-==================================================================================================
-Upgrades over V4:
-  - Authentic AAA classroom-apparatus weathering (aged oiled walnut, patinated antique brass,
-    oil-darkened steel & soft iron, slightly scuffed vintage bakelite, oxidized constantan
-    resistance wire, realistic dusty-matte PVC leads, subtle bell rim striker wear patina)
-  - Cycles crevice AO baking on BOTH electromagnet copper coils AND 46-turn rheostat winding
-  - Re-parents `contact_leaf` under `moving_armature` preserving exact flex pivot
-  - Preserves `rheostat_slider` & `schem_rheostat_wiper` movable nodes (hidden during Static AO bake!)
-  - Renders 6 dramatic AAA product-photography Cycles verification shots
+Blender 5.x Headless V6 — Light Natural Beech/Birch Baseboard, AAA Weathered PBR & 6-View Verification
+======================================================================================================
+Upgrades over V5:
+  - Light natural classroom beech/birch wood baseboard for crisp contrast of red/black wires,
+    dark bakelite holders, coils, and aged brass components
+  - Solidly riveted contact leaf inside `moving_armature` (zero independent flapping)
+  - Sliding rheostat removed for clean, authentic DC electric bell teaching layout
+  - Preserves all AAA weathered PBR materials (patinated brass, oil-darkened iron/steel,
+    vintage bakelite, lacquered copper coils, aged Chinese brass nameplate)
+  - Renders 6 studio Cycles verification shots
 """
 
 import math
@@ -54,18 +54,7 @@ def import_sculta_glb():
     if not os.path.exists(SCULTA_GLB):
         raise FileNotFoundError(f"Missing Sculta GLB: {SCULTA_GLB}")
     bpy.ops.import_scene.gltf(filepath=SCULTA_GLB)
-    print(f"[Blender V5] Imported {SCULTA_GLB} ({len(bpy.data.objects)} objects)")
-
-
-def reparent_contact_leaf():
-    arm = bpy.data.objects.get("moving_armature")
-    leaf = bpy.data.objects.get("contact_leaf")
-    if arm and leaf:
-        world_mat = leaf.matrix_world.copy()
-        leaf.parent = arm
-        leaf.matrix_parent_inverse = arm.matrix_world.inverted()
-        leaf.matrix_world = world_mat
-        print(f"[Blender V5] Re-parented contact_leaf under moving_armature")
+    print(f"[Blender V6] Imported {SCULTA_GLB} ({len(bpy.data.objects)} objects)")
 
 
 def load_pbr_image(rel_path, colorspace="sRGB"):
@@ -320,16 +309,16 @@ def make_weathered_orm(name: str, smudge: np.ndarray, fine: np.ndarray, r_min: f
     return img
 
 
-def bake_aged_walnut_baseboard(board_obj, hidden_dynamic_objs):
-    """Bake rich aged, hand-oiled vintage walnut baseboard with patina variation & deep Static-Only AO."""
-    print("[Blender V5] Baking aged oiled walnut baseboard + deep static-only AO (1024x1024)...")
+def bake_light_wood_baseboard(board_obj, hidden_dynamic_objs):
+    """Bake light natural classroom beech/birch wooden baseboard with subtle patina & crisp Static-Only AO."""
+    print("[Blender V6] Baking light natural beech/birch baseboard + static-only AO (1024x1024)...")
     smart_unwrap_mesh(board_obj, angle_deg=52.0, margin=0.018)
 
     wal_diff = load_pbr_image("walnut/Diffuse.png", "sRGB")
     wal_rough = load_pbr_image("walnut/Rough.png", "Non-Color")
     wal_nrm = load_pbr_image("walnut/nor_gl.png", "Non-Color")
 
-    proc = bpy.data.materials.new("proc_aged_walnut_v5")
+    proc = bpy.data.materials.new("proc_light_wood_v6")
     proc.use_nodes = True
     nt = proc.node_tree
     nt.nodes.clear()
@@ -339,7 +328,7 @@ def bake_aged_walnut_baseboard(board_obj, hidden_dynamic_objs):
 
     coord = nt.nodes.new("ShaderNodeTexCoord")
     mapping = nt.nodes.new("ShaderNodeMapping")
-    mapping.inputs["Scale"].default_value = (3.8, 3.8, 3.8)
+    mapping.inputs["Scale"].default_value = (3.4, 3.4, 3.4)
     nt.links.new(coord.outputs["Object"], mapping.inputs["Vector"])
 
     t_diff = nt.nodes.new("ShaderNodeTexImage")
@@ -348,35 +337,44 @@ def bake_aged_walnut_baseboard(board_obj, hidden_dynamic_objs):
     t_diff.projection_blend = 0.25
     nt.links.new(mapping.outputs["Vector"], t_diff.inputs["Vector"])
 
-    # Subtle macro aging/patina noise across wood surface (oil wear & slight darkening)
+    # Subtle macro aging/patina noise across wood surface (gentle lab wear without darkening)
     noise_pat = nt.nodes.new("ShaderNodeTexNoise")
-    noise_pat.inputs["Scale"].default_value = 9.5
+    noise_pat.inputs["Scale"].default_value = 9.0
     noise_pat.inputs["Detail"].default_value = 6.0
-    noise_pat.inputs["Roughness"].default_value = 0.65
+    noise_pat.inputs["Roughness"].default_value = 0.62
     nt.links.new(coord.outputs["Object"], noise_pat.inputs["Vector"])
 
-    # Deep aged antique walnut varnish stain
-    stain = nt.nodes.new("ShaderNodeMix")
-    stain.data_type = "RGBA"
-    stain.blend_type = "MULTIPLY"
-    stain.inputs["Factor"].default_value = 0.90
-    stain.inputs["B"].default_value = (0.27, 0.135, 0.055, 1.0)
-    nt.links.new(t_diff.outputs["Color"], stain.inputs["A"])
+    # Natural light beech/oak wood tone: preserves 100% of crisp wood grain while staying bright & warm!
+    hue = nt.nodes.new("ShaderNodeHueSaturation")
+    hue.inputs["Hue"].default_value = 0.506
+    hue.inputs["Saturation"].default_value = 0.78
+    hue.inputs["Value"].default_value = 1.42
+    nt.links.new(t_diff.outputs["Color"], hue.inputs["Color"])
+
+    # Warm natural birch/maple MULTIPLY tint (keeps rich grain fibers, zero washed-out ivory!)
+    birch_tint = nt.nodes.new("ShaderNodeMix")
+    birch_tint.data_type = "RGBA"
+    birch_tint.blend_type = "MULTIPLY"
+    birch_tint.inputs["Factor"].default_value = 0.85
+    birch_tint.inputs["B"].default_value = (0.86, 0.64, 0.36, 1.0)
+    nt.links.new(hue.outputs["Color"], birch_tint.inputs["A"])
+
+    pat_range = nt.nodes.new("ShaderNodeMapRange")
+    pat_range.inputs["From Min"].default_value = 0.20
+    pat_range.inputs["From Max"].default_value = 0.80
+    pat_range.inputs["To Min"].default_value = 0.86
+    pat_range.inputs["To Max"].default_value = 1.04
+    nt.links.new(noise_pat.outputs["Fac"], pat_range.inputs["Value"])
 
     patina_mix = nt.nodes.new("ShaderNodeMix")
     patina_mix.data_type = "RGBA"
     patina_mix.blend_type = "MULTIPLY"
-    patina_mix.inputs["Factor"].default_value = 0.26
-    nt.links.new(stain.outputs["Result"], patina_mix.inputs["A"])
-    nt.links.new(noise_pat.outputs["Fac"], patina_mix.inputs["B"])
+    patina_mix.inputs["Factor"].default_value = 0.80
+    nt.links.new(birch_tint.outputs["Result"], patina_mix.inputs["A"])
+    nt.links.new(pat_range.outputs["Result"], patina_mix.inputs["B"])
+    nt.links.new(patina_mix.outputs["Result"], bsdf.inputs["Base Color"])
 
-    hue = nt.nodes.new("ShaderNodeHueSaturation")
-    hue.inputs["Saturation"].default_value = 1.08
-    hue.inputs["Value"].default_value = 0.86
-    nt.links.new(patina_mix.outputs["Result"], hue.inputs["Color"])
-    nt.links.new(hue.outputs["Color"], bsdf.inputs["Base Color"])
-
-    # Aged varnish roughness: rubbed glossy spots (0.28) to dry matte pores/scuffs (0.62)!
+    # Satin waxed light wood roughness (0.32..0.60)
     t_rgh = nt.nodes.new("ShaderNodeTexImage")
     t_rgh.image = wal_rough
     t_rgh.projection = "BOX"
@@ -385,15 +383,15 @@ def bake_aged_walnut_baseboard(board_obj, hidden_dynamic_objs):
 
     r_mix = nt.nodes.new("ShaderNodeMix")
     r_mix.data_type = "FLOAT"
-    r_mix.inputs["Factor"].default_value = 0.32
+    r_mix.inputs["Factor"].default_value = 0.28
     nt.links.new(t_rgh.outputs["Color"], r_mix.inputs["A"])
     nt.links.new(noise_pat.outputs["Fac"], r_mix.inputs["B"])
 
     r_map = nt.nodes.new("ShaderNodeMapRange")
     r_map.inputs["From Min"].default_value = 0.18
     r_map.inputs["From Max"].default_value = 0.82
-    r_map.inputs["To Min"].default_value = 0.28
-    r_map.inputs["To Max"].default_value = 0.62
+    r_map.inputs["To Min"].default_value = 0.32
+    r_map.inputs["To Max"].default_value = 0.60
     nt.links.new(r_mix.outputs["Result"], r_map.inputs["Value"])
     nt.links.new(r_map.outputs["Result"], bsdf.inputs["Roughness"])
 
@@ -403,7 +401,7 @@ def bake_aged_walnut_baseboard(board_obj, hidden_dynamic_objs):
     t_nrm.projection_blend = 0.25
     nt.links.new(mapping.outputs["Vector"], t_nrm.inputs["Vector"])
     nmap = nt.nodes.new("ShaderNodeNormalMap")
-    nmap.inputs["Strength"].default_value = 0.72
+    nmap.inputs["Strength"].default_value = 0.58
     nt.links.new(t_nrm.outputs["Color"], nmap.inputs["Color"])
     nt.links.new(nmap.outputs["Normal"], bsdf.inputs["Normal"])
 
@@ -413,16 +411,16 @@ def bake_aged_walnut_baseboard(board_obj, hidden_dynamic_objs):
     for o in hidden_dynamic_objs:
         o.hide_render = True
 
-    col_img = create_image("v5_walnut_basecolor", 1024, "sRGB")
-    nrm_img = create_image("v5_walnut_normal", 1024, "Non-Color")
-    rgh_img = create_image("v5_walnut_rough", 1024, "Non-Color")
-    ao_img = create_image("v5_walnut_ao", 1024, "Non-Color")
+    col_img = create_image("v6_lightwood_basecolor", 1024, "sRGB")
+    nrm_img = create_image("v6_lightwood_normal", 1024, "Non-Color")
+    rgh_img = create_image("v6_lightwood_rough", 1024, "Non-Color")
+    ao_img = create_image("v6_lightwood_ao", 1024, "Non-Color")
 
     bake_pass_on_material(board_obj, proc, "DIFFUSE", col_img)
     bake_pass_on_material(board_obj, proc, "NORMAL", nrm_img)
     bake_pass_on_material(board_obj, proc, "ROUGHNESS", rgh_img)
 
-    ao_world = bpy.data.worlds.new("V5_AO_World")
+    ao_world = bpy.data.worlds.new("V6_AO_World")
     ao_world.use_nodes = True
     ao_world.node_tree.nodes["Background"].inputs[0].default_value = (1, 1, 1, 1)
     bpy.context.scene.world = ao_world
@@ -433,15 +431,15 @@ def bake_aged_walnut_baseboard(board_obj, hidden_dynamic_objs):
     for o in hidden_dynamic_objs:
         o.hide_render = False
 
-    # Richer grounding contact AO (ao_floor=0.28)
-    orm_img = pack_orm_image("v5_walnut_orm", ao_img, rgh_img, 0.0, 1024, ao_floor=0.28)
-    save_image(col_img, "v5_walnut_basecolor.png")
-    save_image(nrm_img, "v5_walnut_normal.png")
-    save_image(orm_img, "v5_walnut_orm.png")
+    # Clean, natural contact AO on light wood (ao_floor=0.40)
+    orm_img = pack_orm_image("v6_lightwood_orm", ao_img, rgh_img, 0.0, 1024, ao_floor=0.40)
+    save_image(col_img, "v6_lightwood_basecolor.png")
+    save_image(nrm_img, "v6_lightwood_normal.png")
+    save_image(orm_img, "v6_lightwood_orm.png")
     col_img.pack(); nrm_img.pack(); orm_img.pack()
 
     final_mat = make_gltf_pbr_material(
-        "walnut_wood", base_img=col_img, orm_img=orm_img, normal_img=nrm_img, normal_strength=0.75
+        "walnut_wood", base_img=col_img, orm_img=orm_img, normal_img=nrm_img, normal_strength=0.62
     )
     board_obj.data.materials.clear()
     board_obj.data.materials.append(final_mat)
@@ -798,20 +796,19 @@ def assign_aaa_weathered_pbr_library():
     return patina_cloud, nrm_brushed
 
 
-def render_v5_verification_shots():
+def render_v6_verification_shots():
     """Render 6 AAA dramatic studio Cycles verification shots."""
-    print("[Blender V5] Rendering 6 AAA Cycles verification shots...")
+    print("[Blender V6] Rendering 6 AAA Cycles verification shots...")
     scene = bpy.context.scene
 
     schem_objs = (
         get_objects_under_ancestor("schematic_only")
         + get_objects_under_ancestor("schematic_coils")
-        + get_objects_under_ancestor("schem_rheostat_wiper")
     )
     for o in schem_objs:
         o.hide_render = True
 
-    world = bpy.data.worlds.new("V5_AAA_Studio")
+    world = bpy.data.worlds.new("V6_AAA_Studio")
     world.use_nodes = True
     wnt = world.node_tree
     wnt.nodes.clear()
@@ -863,12 +860,12 @@ def render_v5_verification_shots():
     scene.cycles.use_denoising = True
 
     shots = [
-        ("01-hero-product.png",       (0.036, -0.285, 0.238), ( 0.000, -0.008, 0.018), 50),
+        ("01-hero-product.png",       (0.032, -0.252, 0.218), ( 0.000,  0.002, 0.018), 50),
         ("02-macro-battery.png",      (-0.056, -0.132, 0.098), (-0.096, -0.034, 0.024), 54),
         ("03-macro-coils-jumper.png", (0.032, -0.112, 0.096), (-0.004, -0.018, 0.026), 56),
         ("04-macro-contact.png",      (0.056,  0.002, 0.068), ( 0.014,  0.038, 0.027), 62),
-        ("05-macro-rheostat.png",     (-0.014, -0.175, 0.096), (-0.014, -0.072, 0.025), 54),
-        ("06-macro-bell-plate.png",   (0.122, -0.155, 0.104), ( 0.080, -0.044, 0.025), 54),
+        ("05-macro-switch-wire.png",  (-0.052, -0.068, 0.082), (-0.094,  0.022, 0.025), 54),
+        ("06-macro-bell-plate.png",   (0.118, -0.145, 0.100), ( 0.078, -0.038, 0.025), 54),
     ]
 
     for fname, loc, tgt, lens in shots:
@@ -888,7 +885,7 @@ def render_v5_verification_shots():
 
 def export_outputs():
     bpy.ops.wm.save_as_mainfile(filepath=OUT_BLEND)
-    print(f"[Blender V5] Saved {OUT_BLEND}")
+    print(f"[Blender V6] Saved {OUT_BLEND}")
     bpy.ops.export_scene.gltf(
         filepath=OUT_GLB,
         export_format="GLB",
@@ -902,7 +899,7 @@ def export_outputs():
         export_image_format="AUTO",
     )
     size_kb = os.path.getsize(OUT_GLB) / 1024.0
-    print(f"[Blender V5] Exported {OUT_GLB} ({size_kb:.1f} KB)")
+    print(f"[Blender V6] Exported {OUT_GLB} ({size_kb:.1f} KB)")
 
 
 def main():
@@ -911,12 +908,10 @@ def main():
 
     reset_scene()
     import_sculta_glb()
-    reparent_contact_leaf()
 
     board_obj = find_mesh_by_prefix("base_board")
     bobbin_l = find_mesh_by_prefix("coil_bobbin_left")
     bobbin_r = find_mesh_by_prefix("coil_bobbin_right")
-    rheo_wind = find_mesh_by_prefix("rheostat_winding")
     bell_obj = find_mesh_by_prefix("bell_dome")
     plate_obj = find_mesh_by_prefix("nameplate")
     cell1_obj = find_mesh_by_prefix("battery_cell_left_body")
@@ -924,13 +919,10 @@ def main():
 
     dynamic_objs = (
         get_objects_under_ancestor("moving_armature")
-        + get_objects_under_ancestor("contact_leaf")
         + get_objects_under_ancestor("switch_lever")
         + get_objects_under_ancestor("bell_gong")
         + get_objects_under_ancestor("contact_screw")
         + get_objects_under_ancestor("contact_locknut")
-        + get_objects_under_ancestor("rheostat_slider")
-        + get_objects_under_ancestor("schem_rheostat_wiper")
         + get_objects_under_ancestor("schematic_only")
         + get_objects_under_ancestor("schematic_coils")
     )
@@ -938,11 +930,9 @@ def main():
     patina_cloud, nrm_brushed = assign_aaa_weathered_pbr_library()
 
     if board_obj:
-        bake_aged_walnut_baseboard(board_obj, dynamic_objs)
+        bake_light_wood_baseboard(board_obj, dynamic_objs)
     if bobbin_l:
         bake_aged_copper_coils(bobbin_l, bobbin_r, patina_cloud, nrm_brushed)
-    if rheo_wind:
-        bake_rheostat_resistance_coil(rheo_wind, patina_cloud, nrm_brushed)
     if bell_obj:
         apply_aged_spun_brass_bell(bell_obj)
     if plate_obj:
@@ -950,9 +940,9 @@ def main():
     if cell1_obj or cell2_obj:
         apply_reversed_battery_sleeves(cell1_obj, cell2_obj)
 
-    render_v5_verification_shots()
+    render_v6_verification_shots()
     export_outputs()
-    print("[Blender V5] Pipeline complete.")
+    print("[Blender V6] Pipeline complete.")
 
 
 if __name__ == "__main__":

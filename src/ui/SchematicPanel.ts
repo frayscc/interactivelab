@@ -5,7 +5,9 @@ import {
 import type { BellPhysicsSnapshot } from '../physics/BellPhysics';
 
 /**
- * V5 Interactive Linked 2D Circuit Schematic Panel (with Live Sliding Rheostat P!).
+ * V6 Interactive Linked 2D Circuit Schematic Panel.
+ * - Clean direct 3.0 V DC loop (no rheostat clutter).
+ * - Contact tab rigidly moves with the armature (zero detached flapping).
  */
 export class SchematicPanel {
   private rootEl: HTMLElement;
@@ -17,10 +19,7 @@ export class SchematicPanel {
   private elWireLoop!: SVGPathElement;
   private elCurrentFlow!: SVGPathElement;
   private elSwitchBlade!: SVGLineElement;
-  private elContactLeaf!: SVGLineElement;
   private elArmatureGroup!: SVGGElement;
-  private elRheoWiper!: SVGGElement;
-  private elRheoText!: SVGTextElement;
   private elPoleN!: SVGGElement;
   private elPoleS!: SVGGElement;
   private elFluxArc!: SVGPathElement;
@@ -31,11 +30,9 @@ export class SchematicPanel {
 
   private compGroups = new Map<ComponentId, SVGGElement>();
   private lastSwitch = true;
-  private lastContact = true;
   private lastCircuit = false;
   private lastMag = -1;
   private lastTheta = -1;
-  private lastRheo = -1;
   private lastFault = '';
 
   constructor(
@@ -58,34 +55,30 @@ export class SchematicPanel {
         <button class="schem-close-btn" id="btn-close-schem" aria-label="收起原理图">×</button>
       </div>
       <div class="schem-svg-wrap">
-        <svg id="schem-svg" viewBox="0 0 340 232" role="img" aria-label="直流电铃与滑线变阻器电路原理图">
+        <svg id="schem-svg" viewBox="0 0 340 212" role="img" aria-label="直流电铃电路原理图">
           <!-- Static base circuit wires -->
           <g class="schem-comp" data-comp="wiring">
             <path id="sc-wire-loop" class="sc-wire"
-              d="M 42 152 L 42 204 L 18 204 L 18 106 L 42 106
+              d="M 42 152 L 42 192 L 18 192 L 18 106 L 42 106
                  M 42 70 L 42 24 L 194 24 L 194 48
                  M 102 84 L 102 116 L 138 116
                  M 164 160 L 196 160
-                 M 222 116 L 246 116 L 246 184 L 154 184
-                 M 142 204 L 66 204 L 66 122 L 42 122" />
+                 M 222 116 L 246 116 L 246 192 L 66 192 L 66 122 L 42 122" />
             <!-- Animated conventional current flow overlay -->
             <path id="sc-current-flow" class="sc-current-flow"
-              d="M 42 152 L 42 204 L 18 204 L 18 106 L 42 106 L 42 70 L 42 24 L 194 24 L 194 60 L 180 82 L 102 84 L 102 116 L 138 116 L 138 160 L 222 160 L 222 116 L 246 116 L 246 184 L 154 184 L 154 204 L 66 204 L 66 122 L 42 122" />
+              d="M 42 152 L 42 192 L 18 192 L 18 106 L 42 106 L 42 70 L 42 24 L 194 24 L 194 66 L 176 82 L 102 84 L 102 116 L 138 116 L 138 160 L 222 160 L 222 116 L 246 116 L 246 192 L 66 192 L 66 122 L 42 122" />
             <g id="sc-fault-wire-x" class="hidden">
-              <circle cx="98" cy="204" r="9" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6" />
-              <path d="M 94 200 L 102 208 M 102 200 L 94 208" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" />
+              <circle cx="156" cy="192" r="9" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6" />
+              <path d="M 152 188 L 160 196 M 160 188 L 152 196" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" />
             </g>
           </g>
 
           <!-- 1. Reversed 2 x 1.5V = 3V Series Battery Pack (Top -, Bottom + clearly distinct!) -->
           <g class="schem-comp" data-comp="battery_pack">
             <rect x="24" y="118" width="54" height="44" rx="5" class="sc-hitbox" />
-            <!-- Top cell: short thick BLUE (-) at y=126, long thin RED (+) at y=134 -->
             <line x1="36" y1="126" x2="48" y2="126" stroke="#2563eb" stroke-width="3.6" />
             <line x1="31" y1="134" x2="53" y2="134" stroke="#dc2626" stroke-width="2.2" />
-            <!-- Internal series link -->
             <line x1="42" y1="134" x2="42" y2="142" stroke="#334155" stroke-width="1.6" />
-            <!-- Bottom cell: short thick BLUE (-) at y=142, long thin RED (+) at y=150 -->
             <line x1="36" y1="142" x2="48" y2="142" stroke="#2563eb" stroke-width="3.6" />
             <line x1="31" y1="150" x2="53" y2="150" stroke="#dc2626" stroke-width="2.2" />
             <text x="22" y="129" class="sc-sign-neg">−</text>
@@ -113,17 +106,17 @@ export class SchematicPanel {
             <text x="210" y="50" class="sc-label">接触螺钉</text>
           </g>
 
-          <!-- 4. Spring & Elastic Contact Leaf -->
+          <!-- 4. Spring Mount (Fixed) -->
           <g class="schem-comp" data-comp="spring_contact">
-            <rect x="94" y="68" width="112" height="24" rx="5" class="sc-hitbox" />
+            <rect x="94" y="68" width="40" height="24" rx="5" class="sc-hitbox" />
             <rect x="96" y="79" width="12" height="10" rx="1.5" fill="#475569" />
-            <line id="sc-contact-leaf" x1="176" y1="82" x2="194" y2="67" stroke="#b45309" stroke-width="2.2" stroke-linecap="round" />
             <text x="122" y="73" class="sc-label">弹性片</text>
           </g>
 
-          <!-- 5. Moving Armature + Hammer -->
+          <!-- 5. Moving Armature + Solidly Riveted Contact Tab + Hammer (moves as one rigid piece!) -->
           <g id="sc-armature-group" class="schem-comp" data-comp="armature">
             <line x1="108" y1="84" x2="210" y2="84" stroke="#1e3a5f" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M 164 84 L 182 84 L 194 67" fill="none" stroke="#b45309" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
             <rect x="132" y="86" width="96" height="9" rx="2" fill="#94a3b8" stroke="#475569" stroke-width="1.2" />
             <line x1="228" y1="90" x2="274" y2="90" stroke="#64748b" stroke-width="2" />
             <circle cx="277" cy="90" r="5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2" />
@@ -150,21 +143,7 @@ export class SchematicPanel {
             </g>
           </g>
 
-          <!-- 7. NEW! Sliding Rheostat (滑线变阻器, 0-20 Ohm, "一上一下") -->
-          <g class="schem-comp" data-comp="rheostat">
-            <rect x="134" y="178" width="90" height="44" rx="5" class="sc-hitbox" />
-            <!-- Standard rectangle resistor symbol -->
-            <rect x="142" y="197" width="74" height="14" rx="2" fill="#f1f5f9" stroke="#334155" stroke-width="1.8" />
-            <!-- Movable Wiper Arrow P -->
-            <g id="sc-rheo-wiper" transform="translate(0, 0)">
-              <line x1="150" y1="184" x2="150" y2="195" stroke="#dc2626" stroke-width="2" />
-              <polygon points="146,192 154,192 150,197" fill="#dc2626" />
-              <text x="150" y="181" text-anchor="middle" fill="#dc2626" font-size="9" font-weight="700">P</text>
-            </g>
-            <text x="179" y="224" text-anchor="middle" class="sc-label" id="sc-rheo-val">滑线变阻器 0.0 Ω</text>
-          </g>
-
-          <!-- 8. Brass Bell Dome -->
+          <!-- 7. Brass Bell Dome -->
           <g class="schem-comp" data-comp="hammer_bell">
             <rect x="268" y="80" width="60" height="84" rx="6" class="sc-hitbox" />
             <path d="M 272 134 A 28 28 0 0 1 328 134 Z" fill="#d9aa43" stroke="#855e14" stroke-width="1.6" />
@@ -187,10 +166,7 @@ export class SchematicPanel {
     this.elWireLoop = this.svgEl.querySelector('#sc-wire-loop') as SVGPathElement;
     this.elCurrentFlow = this.svgEl.querySelector('#sc-current-flow') as SVGPathElement;
     this.elSwitchBlade = this.svgEl.querySelector('#sc-switch-blade') as SVGLineElement;
-    this.elContactLeaf = this.svgEl.querySelector('#sc-contact-leaf') as SVGLineElement;
     this.elArmatureGroup = this.svgEl.querySelector('#sc-armature-group') as SVGGElement;
-    this.elRheoWiper = this.svgEl.querySelector('#sc-rheo-wiper') as SVGGElement;
-    this.elRheoText = this.svgEl.querySelector('#sc-rheo-val') as SVGTextElement;
     this.elPoleN = this.svgEl.querySelector('#sc-pole-n') as SVGGElement;
     this.elPoleS = this.svgEl.querySelector('#sc-pole-s') as SVGGElement;
     this.elFluxArc = this.svgEl.querySelector('#sc-flux-arc') as SVGPathElement;
@@ -242,41 +218,14 @@ export class SchematicPanel {
       this.elSwitchBlade.setAttribute('y2', snap.switchClosed ? '70' : '78');
     }
 
-    if (Math.abs(snap.thetaNormalized - this.lastTheta) > 0.015 || snap.mechanicalContactClosed !== this.lastContact) {
+    if (Math.abs(snap.thetaNormalized - this.lastTheta) > 0.015) {
       this.lastTheta = snap.thetaNormalized;
-      this.lastContact = snap.mechanicalContactClosed;
       const dy = snap.thetaNormalized * 10.0;
       this.elArmatureGroup.setAttribute('transform', `translate(0, ${dy.toFixed(2)})`);
-      const leafEndY = snap.mechanicalContactClosed ? 67 : 67 + Math.max(4.5, dy * 1.05);
-      this.elContactLeaf.setAttribute('y1', (82 + dy * 0.85).toFixed(2));
-      this.elContactLeaf.setAttribute('y2', leafEndY.toFixed(2));
-    }
-
-    // Live Sliding Rheostat wiper P movement!
-    if (Math.abs(snap.rheostatNorm - this.lastRheo) > 0.008) {
-      this.lastRheo = snap.rheostatNorm;
-      const dx = snap.rheostatNorm * 58.0;
-      this.elRheoWiper.setAttribute('transform', `translate(${dx.toFixed(1)}, 0)`);
-      this.elRheoText.textContent = `滑线变阻器 ${snap.rheostatOhm.toFixed(1)} Ω`;
-      // Update top wire connection to wiper P dynamically
-      const wx = (150 + dx).toFixed(1);
-      this.elWireLoop.setAttribute(
-        'd',
-        `M 42 152 L 42 204 L 18 204 L 18 106 L 42 106 ` +
-        `M 42 70 L 42 24 L 194 24 L 194 48 ` +
-        `M 102 84 L 102 116 L 138 116 ` +
-        `M 164 160 L 196 160 ` +
-        `M 222 116 L 246 116 L 246 184 L ${wx} 184 ` +
-        `M 142 204 L 66 204 L 66 122 L 42 122`
-      );
-      this.elCurrentFlow.setAttribute(
-        'd',
-        `M 42 152 L 42 204 L 18 204 L 18 106 L 42 106 L 42 70 L 42 24 L 194 24 L 194 60 L 180 82 L 102 84 L 102 116 L 138 116 L 138 160 L 222 160 L 222 116 L 246 116 L 246 184 L ${wx} 184 L ${wx} 204 L 66 204 L 66 122 L 42 122`
-      );
     }
 
     const hasCurrent = snap.currentLevel > 0.05;
-    if (hasCurrent !== this.lastCircuit || snap.faultMode !== this.lastFault || Math.abs(snap.rheostatNorm - this.lastRheo) <= 0.008) {
+    if (hasCurrent !== this.lastCircuit || snap.faultMode !== this.lastFault) {
       this.lastCircuit = hasCurrent;
       this.lastFault = snap.faultMode;
       this.elCurrentFlow.classList.toggle('flowing', hasCurrent);

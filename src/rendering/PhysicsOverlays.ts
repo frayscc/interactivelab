@@ -6,14 +6,13 @@ import {
 } from '../physics/CircuitTopology';
 
 /**
- * V5 AAA Streamlined Dynamic Physics Overlays (ZERO bulky cones!).
+ * V6 AAA Streamlined Dynamic Physics Overlays (ZERO bulky cones!).
  *
  * Visual Upgrades:
- *  - Replaces awkward cones with sleek, sculpted luminous directional chevrons (`>`)
- *    paired with smooth golden-amber energy pulse beads gliding cleanly along the
- *    exact active conductive loop (including the live Sliding Rheostat path D -> P -> A!).
- *  - Replaces bulky flux cones with refined sapphire-blue streamlined chevron darts
- *    strictly obeying Ampère's Right-Hand Rule: Left Pole (N) -> Armature -> Right Pole (S).
+ *  - Sleek, sculpted luminous directional chevrons (`>`) gliding cleanly along the
+ *    exact active conductive loop (Physical & 3D Schematic).
+ *  - Refined sapphire-blue streamlined flux chevron darts strictly obeying
+ *    Ampère's Right-Hand Rule: Left Pole (N) -> Armature -> Right Pole (S).
  *  - Zero per-frame GC allocations; 2 InstancedMesh Draw Calls total.
  */
 
@@ -103,11 +102,10 @@ function createSparkTexture(): THREE.CanvasTexture {
 export class PhysicsOverlays {
   public readonly group = new THREE.Group();
 
-  // Streamlined current chevron pulses (1 InstancedMesh + glowing core streak!)
+  // Streamlined current chevron pulses (1 InstancedMesh)
   private currentGroup = new THREE.Group();
   private realisticCurrentCurve: THREE.CurvePath<THREE.Vector3>;
   private schematicCurrentCurve: THREE.CurvePath<THREE.Vector3>;
-  private lastCurveRheoNorm = 0;
   private currentInstanced: THREE.InstancedMesh;
   private currentMat: THREE.MeshBasicMaterial;
   private readonly currentCount = 28;
@@ -135,8 +133,8 @@ export class PhysicsOverlays {
     this.group.name = 'physics_overlays';
 
     // 1. SLEEK LUMINOUS CURRENT CHEVRON DARTS
-    this.realisticCurrentCurve = buildCircuitCurvePath('realistic', 0);
-    this.schematicCurrentCurve = buildCircuitCurvePath('schematic', 0);
+    this.realisticCurrentCurve = buildCircuitCurvePath('realistic');
+    this.schematicCurrentCurve = buildCircuitCurvePath('schematic');
 
     const chevronGeo = createSleekChevronGeometry(0.0048, 0.0019, 0.00065);
     this.currentMat = new THREE.MeshBasicMaterial({
@@ -267,20 +265,12 @@ export class PhysicsOverlays {
     magnetism: number,
     sparkIntensity: number,
     screwOffsetMm: number,
-    rheostatNorm: number,
     showCurrent: boolean,
     showMagnet: boolean
   ): void {
     const simDt = isPlaying ? dt : 0;
 
-    // Rebuild current curves only when sliding rheostat wiper moves noticeably
-    if (Math.abs(rheostatNorm - this.lastCurveRheoNorm) > 0.015) {
-      this.lastCurveRheoNorm = rheostatNorm;
-      this.realisticCurrentCurve = buildCircuitCurvePath('realistic', rheostatNorm);
-      this.schematicCurrentCurve = buildCircuitCurvePath('schematic', rheostatNorm);
-    }
-
-    // 1. Sleek Current Chevrons (speed & brightness scale proportionally with actual Ohm's Law current!)
+    // 1. Sleek Current Chevrons (speed & brightness scale proportionally with actual current!)
     const curVis = showCurrent && currentLevel > 0.05;
     this.currentGroup.visible = curVis;
     if (curVis) {

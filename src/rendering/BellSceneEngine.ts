@@ -5,13 +5,12 @@ import { MeshoptDecoder } from 'meshoptimizer';
 import { createFallbackStudioEnvironment, loadStudioHdriEnvironment } from './StudioEnvironment';
 import { PhysicsOverlays } from './PhysicsOverlays';
 import {
-  BELL_DIMENSIONS,
   COMPONENT_SPECS,
   type ComponentId,
 } from '../physics/CircuitTopology';
 import type { BellPhysicsSnapshot } from '../physics/BellPhysics';
 
-export type PipTargetKey = 'contact' | 'hammer' | 'magnet' | 'battery' | 'rheostat';
+export type PipTargetKey = 'contact' | 'hammer' | 'magnet' | 'battery';
 
 interface FadeMaterialEntry {
   mat: THREE.MeshStandardMaterial;
@@ -43,12 +42,6 @@ const PIP_TARGETS: Record<PipTargetKey, { pos: THREE.Vector3; target: THREE.Vect
     target: new THREE.Vector3(-0.094, 0.025, 0.032),
     name: '串联电池',
     zoom: '2.8×',
-  },
-  rheostat: {
-    pos: new THREE.Vector3(-0.014, 0.088, 0.145),
-    target: new THREE.Vector3(-0.014, 0.028, 0.074),
-    name: '滑线变阻器',
-    zoom: '2.6×',
   },
 };
 
@@ -108,17 +101,12 @@ export class BellSceneEngine {
 
   // Named kinematic nodes
   public movingArmatureNode: THREE.Object3D | null = null;
-  public contactLeafNode: THREE.Object3D | null = null;
   public switchLeverNode: THREE.Object3D | null = null;
   public bellGongNode: THREE.Object3D | null = null;
   public contactScrewNode: THREE.Object3D | null = null;
-  public rheostatSliderNode: THREE.Object3D | null = null;
-  public schemRheostatWiperNode: THREE.Object3D | null = null;
   public switchHitbox: THREE.Mesh;
 
   private contactScrewBasePos = new THREE.Vector3();
-  private rheostatSliderBaseX = 0;
-  private schemWiperBaseX = 0;
 
   private realisticGroups: THREE.Object3D[] = [];
   private realisticGroupBaseY = new Map<THREE.Object3D, number>();
@@ -149,7 +137,6 @@ export class BellSceneEngine {
   private lastShadowTheta = -999;
   private lastShadowSwitch = -999;
   private lastShadowScrew = -999;
-  private lastShadowRheo = -999;
   private lastMorph = -1;
   private lastCamPos = new THREE.Vector3(99, 99, 99);
   private lastCamTarget = new THREE.Vector3(99, 99, 99);
@@ -200,7 +187,7 @@ export class BellSceneEngine {
       });
 
     this.camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.005, 4.0);
-    this.camera.position.set(0.036, 0.292, 0.282);
+    this.camera.position.set(0.036, 0.278, 0.258);
 
     this.controls = new OrbitControls(this.camera, canvas);
     this.controls.enableDamping = true;
@@ -208,7 +195,7 @@ export class BellSceneEngine {
     this.controls.minDistance = 0.052;
     this.controls.maxDistance = 0.78;
     this.controls.maxPolarAngle = Math.PI * 0.485;
-    this.controls.target.set(0.0, 0.018, 0.010);
+    this.controls.target.set(0.0, 0.018, 0.004);
     this.controls.update();
 
     this.controls.addEventListener('start', () => {
@@ -298,7 +285,6 @@ export class BellSceneEngine {
       if (name === 'realistic_baseboard' || name.startsWith('base_')) return null;
       if (name.startsWith('realistic_battery') || name.startsWith('battery_') || name.startsWith('schem_battery')) return 'battery_pack';
       if (name.startsWith('switch_') || name.startsWith('realistic_switch') || name.startsWith('schem_switch')) return 'switch_s';
-      if (name.startsWith('realistic_rheostat') || name.startsWith('rheostat_') || name.startsWith('schem_rheostat')) return 'rheostat';
       if (name.startsWith('contact_screw') || name.startsWith('contact_locknut') || name.startsWith('shared_contact_post') || name.startsWith('realistic_contact_post') || name.startsWith('contact_bridge') || name.startsWith('contact_pillar')) return 'contact_screw';
       if (name.startsWith('contact_leaf') || name.startsWith('contact_pad') || name.startsWith('spring_') || name.startsWith('shared_spring_mount') || name.startsWith('realistic_spring_mount')) return 'spring_contact';
       if (name.startsWith('realistic_electromagnet') || name.startsWith('shared_electromagnet') || name.startsWith('schematic_coils') || name.startsWith('u_core') || name.startsWith('coil_') || name.startsWith('core_strap')) return 'electromagnet';
@@ -332,17 +318,10 @@ export class BellSceneEngine {
     model.traverse(obj => {
       const n = obj.name;
       if (n.startsWith('moving_armature')) this.movingArmatureNode = obj;
-      else if (n.startsWith('contact_leaf')) this.contactLeafNode = obj;
       else if (n.startsWith('switch_lever')) this.switchLeverNode = obj;
       else if (n.startsWith('bell_gong')) this.bellGongNode = obj;
       else if (n === 'contact_screw' || (n.startsWith('contact_screw') && !this.contactScrewNode)) {
         this.contactScrewNode = obj;
-      } else if (n === 'rheostat_slider' || (n.startsWith('rheostat_slider') && !this.rheostatSliderNode && obj.parent === model)) {
-        this.rheostatSliderNode = obj;
-        this.realisticGroups.push(obj);
-        this.realisticGroupBaseY.set(obj, obj.position.y);
-      } else if (n.startsWith('schem_rheostat_wiper') && obj.parent === model) {
-        this.schemRheostatWiperNode = obj;
       } else if (n.startsWith('realistic_') && obj.parent === model) {
         this.realisticGroups.push(obj);
         this.realisticGroupBaseY.set(obj, obj.position.y);
@@ -371,12 +350,6 @@ export class BellSceneEngine {
 
     if (this.contactScrewNode) {
       this.contactScrewBasePos.copy(this.contactScrewNode.position);
-    }
-    if (this.rheostatSliderNode) {
-      this.rheostatSliderBaseX = this.rheostatSliderNode.position.x;
-    }
-    if (this.schemRheostatWiperNode) {
-      this.schemWiperBaseX = this.schemRheostatWiperNode.position.x;
     }
 
     this.scene.add(model);
@@ -423,7 +396,7 @@ export class BellSceneEngine {
     this.schematicFadeMats = [];
     cloneBucketMaterials(this.realisticGroups, this.realisticFadeMats);
     cloneBucketMaterials(
-      [this.schematicOnlyGroup, this.schematicCoilsGroup, this.schemRheostatWiperNode],
+      [this.schematicOnlyGroup, this.schematicCoilsGroup],
       this.schematicFadeMats
     );
 
@@ -494,7 +467,6 @@ export class BellSceneEngine {
     const schemVis = schemAlpha > 0.015;
     if (this.schematicOnlyGroup) this.schematicOnlyGroup.visible = schemVis;
     if (this.schematicCoilsGroup) this.schematicCoilsGroup.visible = schemVis;
-    if (this.schemRheostatWiperNode) this.schemRheostatWiperNode.visible = schemVis;
     this.schematicGridGroup.visible = m > 0.35;
     this.studioTableMesh.visible = realAlpha > 0.2;
 
@@ -593,8 +565,7 @@ export class BellSceneEngine {
       overlaysActive ||
       Math.abs(snap.theta - this.lastShadowTheta) > 0.0002 ||
       Math.abs(snap.switchAngle - this.lastShadowSwitch) > 0.0005 ||
-      Math.abs(snap.screwOffsetMm - this.lastShadowScrew) > 0.01 ||
-      Math.abs(snap.rheostatNorm - this.lastShadowRheo) > 0.005;
+      Math.abs(snap.screwOffsetMm - this.lastShadowScrew) > 0.01;
 
     if (!needsFrame) {
       this.isIdle = true;
@@ -604,26 +575,17 @@ export class BellSceneEngine {
     this.isIdle = false;
     if (this.dirtyFrames > 0) this.dirtyFrames--;
 
-    // 1. Exact V5 Kinematics (including live Sliding Rheostat slider & 3D schematic wiper!)
+    // 1. Exact V6 Kinematics: solid riveted contact tab + VERTICAL-PLANE knife switch!
     if (this.movingArmatureNode) {
       this.movingArmatureNode.rotation.y = -snap.theta;
-    }
-    if (this.contactLeafNode) {
-      this.contactLeafNode.rotation.y = snap.contactLeafFlexRad;
     }
     if (this.contactScrewNode) {
       this.contactScrewNode.position.z = this.contactScrewBasePos.z - snap.screwOffsetMm * 0.001;
       this.contactScrewNode.rotation.z = -(snap.screwOffsetMm / 1.5) * Math.PI * 2;
     }
-    const rheoOffsetM = snap.rheostatNorm * BELL_DIMENSIONS.rheoTravelMm * 0.001;
-    if (this.rheostatSliderNode) {
-      this.rheostatSliderNode.position.x = this.rheostatSliderBaseX + rheoOffsetM;
-    }
-    if (this.schemRheostatWiperNode) {
-      this.schemRheostatWiperNode.position.x = this.schemWiperBaseX + rheoOffsetM;
-    }
     if (this.switchLeverNode) {
-      this.switchLeverNode.rotation.y = snap.switchAngle;
+      // Positive X rotation in Three.js Y-up lifts the -Z blade tip VERTICALLY UPWARD in the YZ plane!
+      this.switchLeverNode.rotation.x = snap.switchAngle;
     }
     if (this.bellGongNode) {
       if (snap.bellVib > 0.002) {
@@ -644,7 +606,6 @@ export class BellSceneEngine {
       snap.magnetism,
       snap.sparkIntensity,
       snap.screwOffsetMm,
-      snap.rheostatNorm,
       showCurrent,
       showMagnet
     );
@@ -653,14 +614,12 @@ export class BellSceneEngine {
     if (
       Math.abs(snap.theta - this.lastShadowTheta) > 0.0004 ||
       Math.abs(snap.switchAngle - this.lastShadowSwitch) > 0.001 ||
-      Math.abs(snap.screwOffsetMm - this.lastShadowScrew) > 0.02 ||
-      Math.abs(snap.rheostatNorm - this.lastShadowRheo) > 0.008
+      Math.abs(snap.screwOffsetMm - this.lastShadowScrew) > 0.02
     ) {
       this.renderer.shadowMap.needsUpdate = true;
       this.lastShadowTheta = snap.theta;
       this.lastShadowSwitch = snap.switchAngle;
       this.lastShadowScrew = snap.screwOffsetMm;
-      this.lastShadowRheo = snap.rheostatNorm;
     }
 
     // 4. Main Viewport Render

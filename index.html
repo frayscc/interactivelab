@@ -48,7 +48,6 @@
       <div class="cam-group" role="group" aria-label="观察视角">
         <button class="ghost-btn active" data-cam="overview">全景</button>
         <button class="ghost-btn" data-cam="battery">电池</button>
-        <button class="ghost-btn" data-cam="rheostat">变阻器</button>
         <button class="ghost-btn" data-cam="contact">触点</button>
         <button class="ghost-btn" data-cam="magnet">电磁铁</button>
         <button class="ghost-btn" data-cam="hammer">敲击</button>
@@ -80,14 +79,13 @@
       <button class="pip-tab" data-pip="hammer">敲击</button>
       <button class="pip-tab" data-pip="magnet">磁极</button>
       <button class="pip-tab" data-pip="battery">电池</button>
-      <button class="pip-tab" data-pip="rheostat">变阻</button>
     </div>
   </aside>
 
-  <!-- Secondary Inspector Popover (Display, Screw/Air-Gap Tuning, Fault Inquiry) -->
-  <section id="secondary-tray" class="surface-popover hidden" aria-label="实验参数与辅助显示">
+  <!-- Secondary Inspector Popover (Display & Fault Inquiry) -->
+  <section id="secondary-tray" class="surface-popover hidden" aria-label="辅助显示与故障探究">
     <div class="tray-header">
-      <span class="tray-title">辅助显示与交互实验</span>
+      <span class="tray-title">辅助显示与故障探究</span>
       <span class="tray-meta" id="pitch-readout">音调 0.35×</span>
     </div>
     <div class="tray-toggles">
@@ -115,32 +113,7 @@
 
     <div class="tray-divider"></div>
 
-    <!-- P2.6 Mechanical & Electrical Micro-Adjustment Experiment -->
-    <div class="tray-section-title">电路与机械微调实验</div>
-    <div class="tray-slider-row">
-      <label for="slider-rheostat">滑线变阻器 (P)</label>
-      <input type="range" id="slider-rheostat" min="0" max="1" step="0.01" value="0" />
-      <span class="tabular-val" id="val-rheostat">0.0 Ω</span>
-    </div>
-    <div class="tray-slider-row">
-      <label for="slider-screw">接触螺钉位置</label>
-      <input type="range" id="slider-screw" min="-1.6" max="1.8" step="0.05" value="0" />
-      <span class="tabular-val" id="val-screw">0.00 mm</span>
-    </div>
-    <div class="tray-slider-row">
-      <label for="slider-airgap">衔铁初始气隙</label>
-      <input type="range" id="slider-airgap" min="-1.0" max="2.0" step="0.05" value="0" />
-      <span class="tabular-val" id="val-airgap">4.30 mm</span>
-    </div>
-    <div class="tray-slider-row">
-      <label for="slider-morph">实物 / 原理过渡</label>
-      <input type="range" id="slider-morph" min="0" max="1" step="0.005" value="0" />
-      <span class="tabular-val" id="val-morph">0%</span>
-    </div>
-
-    <div class="tray-divider"></div>
-
-    <!-- P2.7 Fault Inquiry Mode -->
+    <!-- Fault Inquiry Mode -->
     <div class="tray-fault-row">
       <label for="select-fault" class="tray-section-title">故障探究模式</label>
       <select id="select-fault" class="apple-select" aria-label="故障探究模式">
@@ -213,7 +186,7 @@
       <!-- Secondary Inspector Toggle -->
       <button class="secondary-btn" id="btn-tray" aria-expanded="false" aria-controls="secondary-tray">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
-        <span>实验与显示</span>
+        <span>显示与故障</span>
       </button>
     </div>
   </footer>
