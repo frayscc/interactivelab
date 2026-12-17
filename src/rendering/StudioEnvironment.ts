@@ -2,33 +2,41 @@ import * as THREE from 'three';
 import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js';
 
 /**
- * Lightweight Studio Environment Loader.
+ * AAA High-Dynamic-Range Studio Environment Loader (V5).
  *
- * 1. Synchronously provides a soft neutral studio PMREM fallback for instant first-paint.
- * 2. Asynchronously loads the real Poly Haven CC0 Studio HDRI (`./env/studio.hdr` —
- *    `studio_small_09_1k.hdr`) via RGBELoader + PMREMGenerator, ensuring 1:1 photographic
- *    IBL reflection parity with Blender Cycles renders across brass, chrome, copper, and wood.
+ * Preserves authentic dark-to-bright HDR contrast in Poly Haven's `studio.hdr`
+ * (eliminating V3/V4's flat +0.48 dark-lift washout!) so aged brass, weathered
+ * steel, oiled walnut, and lacquered copper exhibit genuine AAA metallic contrast
+ * and deep specular reflections.
  */
 export function createFallbackStudioEnvironment(renderer: THREE.WebGLRenderer): THREE.Texture {
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envScene = new THREE.Scene();
-  envScene.background = new THREE.Color(0xe5e9ef);
+  envScene.background = new THREE.Color(0x3a3f48);
 
   const overhead = new THREE.Mesh(
-    new THREE.PlaneGeometry(16, 10),
-    new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })
+    new THREE.PlaneGeometry(14, 9),
+    new THREE.MeshBasicMaterial({ color: 0xfff8ee, side: THREE.DoubleSide })
   );
-  overhead.position.set(1.0, 7.5, 1.0);
+  overhead.position.set(1.5, 7.0, 1.0);
   overhead.rotation.x = Math.PI / 2;
   envScene.add(overhead);
 
   const warmKey = new THREE.Mesh(
-    new THREE.PlaneGeometry(10, 8),
-    new THREE.MeshBasicMaterial({ color: 0xfff4df, side: THREE.DoubleSide })
+    new THREE.PlaneGeometry(8, 7),
+    new THREE.MeshBasicMaterial({ color: 0xffebd0, side: THREE.DoubleSide })
   );
-  warmKey.position.set(9.0, 4.0, 7.0);
+  warmKey.position.set(9.0, 3.8, 6.5);
   warmKey.lookAt(0, 0, 0);
   envScene.add(warmKey);
+
+  const coolRim = new THREE.Mesh(
+    new THREE.PlaneGeometry(7, 6),
+    new THREE.MeshBasicMaterial({ color: 0xc2d8ff, side: THREE.DoubleSide })
+  );
+  coolRim.position.set(-8.5, 3.2, -6.0);
+  coolRim.lookAt(0, 0, 0);
+  envScene.add(coolRim);
 
   const rt = pmrem.fromScene(envScene, 0.04);
   pmrem.dispose();
@@ -50,8 +58,8 @@ export async function loadStudioHdriEnvironment(
   loader.setDataType(THREE.FloatType);
   const equirect = await loader.loadAsync(hdrUrl);
 
-  // Lift dark studio room walls into a bright warm-white Apple cyclorama floor/surround
-  // while preserving 100% of Poly Haven's real HDR softbox highlights!
+  // Preserve deep HDR shadow contrast for realistic AAA metallic reflections!
+  // Only a tiny 0.06 shadow floor lift + gentle 1.15x HDR softbox specular emphasis.
   const data = equirect.image?.data as unknown as Float32Array | undefined;
   if (data) {
     for (let i = 0; i < data.length; i += 4) {
@@ -59,10 +67,11 @@ export async function loadStudioHdriEnvironment(
       const g = data[i + 1];
       const b = data[i + 2];
       const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-      const lift = 0.48 * Math.exp(-lum * 2.2);
-      data[i] = r + lift * 1.02;
-      data[i + 1] = g + lift * 0.99;
-      data[i + 2] = b + lift * 0.95;
+      const lift = 0.06 * Math.exp(-lum * 3.0);
+      const specBoost = lum > 1.2 ? 1.18 : 1.0;
+      data[i] = r * specBoost + lift * 1.03;
+      data[i + 1] = g * specBoost + lift * 1.00;
+      data[i + 2] = b * specBoost + lift * 0.96;
     }
     equirect.needsUpdate = true;
   }

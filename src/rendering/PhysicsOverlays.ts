@@ -6,21 +6,19 @@ import {
 } from '../physics/CircuitTopology';
 
 /**
- * V4 Scientifically Verified Dynamic Physics Overlays (InstancedMesh, Zero Per-Frame GC).
+ * V5 AAA Streamlined Dynamic Physics Overlays (ZERO bulky cones!).
  *
- * Key V4 Fixes:
- *  - Current arrows consume unified `CircuitTopology.ts` curves (both realistic curved
- *    leads AND orthogonal 3D schematic busbars, switching cleanly with morph).
- *  - Magnetic poles & flux arrows strictly obey Ampère's Right-Hand Rule verified by
- *    3D Biot-Savart integration on the 6.5-turn coils:
- *      Left Pole (x = -24 mm) = N Pole (Red)  -->  External Flux  -->  Right Pole (x = +16 mm) = S Pole (Blue)
- *  - All animation phases advance in simulation time (freeze cleanly when paused!).
- *  - Inductive contact spark position tracks live contact screw tip offset.
+ * Visual Upgrades:
+ *  - Replaces awkward cones with sleek, sculpted luminous directional chevrons (`>`)
+ *    paired with smooth golden-amber energy pulse beads gliding cleanly along the
+ *    exact active conductive loop (including the live Sliding Rheostat path D -> P -> A!).
+ *  - Replaces bulky flux cones with refined sapphire-blue streamlined chevron darts
+ *    strictly obeying Ampère's Right-Hand Rule: Left Pole (N) -> Armature -> Right Pole (S).
+ *  - Zero per-frame GC allocations; 2 InstancedMesh Draw Calls total.
  */
 
 const D = BELL_DIMENSIONS;
 
-// Pre-allocated scratch math objects (ZERO GC allocations inside animation loop!)
 const _pos = new THREE.Vector3();
 const _ahead = new THREE.Vector3();
 const _dir = new THREE.Vector3();
@@ -28,6 +26,50 @@ const _quat = new THREE.Quaternion();
 const _scale = new THREE.Vector3(1, 1, 1);
 const _mat4 = new THREE.Matrix4();
 const _upAxis = new THREE.Vector3(0, 1, 0);
+
+/**
+ * Builds a sleek, modern sculpted 3D chevron dart oriented along +Y (zero clunky cone silhouette!).
+ * Thin, aerodynamic V-chevron shape looks crisp from top-down, 3/4, and macro camera angles.
+ */
+function createSleekChevronGeometry(length = 0.0044, halfWidth = 0.0016, halfThick = 0.00055): THREE.BufferGeometry {
+  const tipY = length * 0.58;
+  const wingY = -length * 0.42;
+  const notchY = -length * 0.10;
+  const midY = length * 0.08;
+
+  // 8 vertices forming a thin sculpted 3D diamond-chevron dart
+  const verts = new Float32Array([
+    0, tipY, 0,                  // 0: front tip
+    -halfWidth, wingY, 0,        // 1: left wing tip
+    0, notchY, halfThick,        // 2: top back notch
+    0, notchY, -halfThick,       // 3: bottom back notch
+    halfWidth, wingY, 0,         // 4: right wing tip
+    0, midY, halfThick,          // 5: top ridge center
+    0, midY, -halfThick,         // 6: bottom ridge center
+  ]);
+
+  const indices = [
+    // Top faces
+    0, 1, 5,
+    0, 5, 4,
+    5, 1, 2,
+    5, 2, 4,
+    // Bottom faces
+    0, 6, 1,
+    0, 4, 6,
+    6, 3, 1,
+    6, 4, 3,
+    // Back bevels closing the notch
+    1, 3, 2,
+    4, 2, 3,
+  ];
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(verts, 3));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+  return geo;
+}
 
 function createSparkTexture(): THREE.CanvasTexture {
   const s = 128;
@@ -61,13 +103,14 @@ function createSparkTexture(): THREE.CanvasTexture {
 export class PhysicsOverlays {
   public readonly group = new THREE.Group();
 
-  // Current flow (unified topology curves for realistic vs schematic modes)
+  // Streamlined current chevron pulses (1 InstancedMesh + glowing core streak!)
   private currentGroup = new THREE.Group();
   private realisticCurrentCurve: THREE.CurvePath<THREE.Vector3>;
   private schematicCurrentCurve: THREE.CurvePath<THREE.Vector3>;
+  private lastCurveRheoNorm = 0;
   private currentInstanced: THREE.InstancedMesh;
   private currentMat: THREE.MeshBasicMaterial;
-  private readonly currentCount = 34;
+  private readonly currentCount = 28;
   private currentFlowOffset = 0;
 
   // Magnetic field & poles (Left = N Red -> External Flux -> Right = S Blue!)
@@ -91,44 +134,38 @@ export class PhysicsOverlays {
   constructor() {
     this.group.name = 'physics_overlays';
 
-    // -----------------------------------------------------------------------
-    // 1. ELECTRIC CURRENT FLOW ALONG REAL CONDUCTIVE PATHS (1 Draw Call!)
-    // -----------------------------------------------------------------------
-    this.realisticCurrentCurve = buildCircuitCurvePath('realistic');
-    this.schematicCurrentCurve = buildCircuitCurvePath('schematic');
+    // 1. SLEEK LUMINOUS CURRENT CHEVRON DARTS
+    this.realisticCurrentCurve = buildCircuitCurvePath('realistic', 0);
+    this.schematicCurrentCurve = buildCircuitCurvePath('schematic', 0);
 
-    const arrowGeo = new THREE.ConeGeometry(0.00155, 0.0048, 8);
+    const chevronGeo = createSleekChevronGeometry(0.0048, 0.0019, 0.00065);
     this.currentMat = new THREE.MeshBasicMaterial({
-      color: 0xd97706, // High-contrast amber-gold current semantic color
+      color: 0xf59e0b, // Luminous warm amber-gold
       transparent: true,
-      opacity: 0.95,
+      opacity: 0.94,
     });
-    this.currentInstanced = new THREE.InstancedMesh(arrowGeo, this.currentMat, this.currentCount);
+    this.currentInstanced = new THREE.InstancedMesh(chevronGeo, this.currentMat, this.currentCount);
     this.currentInstanced.frustumCulled = false;
     this.currentGroup.add(this.currentInstanced);
     this.group.add(this.currentGroup);
 
-    // -----------------------------------------------------------------------
-    // 2. MAGNETIC FIELD LINES, POLE COLLARS & ATTRACTION FORCE ARROWS
-    //    Verified Right-Hand Rule: Left Pole (xMagL) = N -> Right Pole (xMagR) = S!
-    // -----------------------------------------------------------------------
+    // 2. MAGNETIC FIELD LINES & STREAMLINED FLUX CHEVRONS (Left N -> Right S)
     this.fluxLineMat = new THREE.MeshBasicMaterial({
-      color: 0x0071e3,
+      color: 0x0284c7,
       transparent: true,
       opacity: 0,
       depthWrite: false,
     });
 
     const fluxSpecs = [
-      { archY: 16.8, zOff: 0.0, r: 0.00062 },
-      { archY: 21.0, zOff: 0.0, r: 0.00054 },
-      { archY: 18.2, zOff: 5.2, r: 0.00048 },
-      { archY: 18.2, zOff: -5.2, r: 0.00048 },
-      { archY: 24.0, zOff: 2.8, r: 0.00044 },
-      { archY: 24.0, zOff: -2.8, r: 0.00044 },
+      { archY: 16.8, zOff: 0.0, r: 0.00052 },
+      { archY: 21.0, zOff: 0.0, r: 0.00046 },
+      { archY: 18.2, zOff: 5.0, r: 0.00042 },
+      { archY: 18.2, zOff: -5.0, r: 0.00042 },
+      { archY: 24.0, zOff: 2.8, r: 0.00038 },
+      { archY: 24.0, zOff: -2.8, r: 0.00038 },
     ];
 
-    // Curves strictly leave LEFT Pole (N) and enter RIGHT Pole (S)!
     for (const f of fluxSpecs) {
       const curve = new THREE.CubicBezierCurve3(
         s2t(D.xMagL, D.yPole + 0.4, D.zMid + f.zOff * 0.35),
@@ -141,18 +178,17 @@ export class PhysicsOverlays {
       this.magnetGroup.add(tube);
     }
 
-    const fluxConeGeo = new THREE.ConeGeometry(0.0016, 0.0044, 8);
+    const fluxChevronGeo = createSleekChevronGeometry(0.0038, 0.0014, 0.0005);
     this.fluxArrowMat = new THREE.MeshBasicMaterial({
-      color: 0x0284c7,
+      color: 0x38bdf8,
       transparent: true,
       opacity: 0,
     });
-    this.fluxInstanced = new THREE.InstancedMesh(fluxConeGeo, this.fluxArrowMat, this.fluxCurves.length * 2);
+    this.fluxInstanced = new THREE.InstancedMesh(fluxChevronGeo, this.fluxArrowMat, this.fluxCurves.length * 2);
     this.fluxInstanced.frustumCulled = false;
     this.magnetGroup.add(this.fluxInstanced);
 
-    // Pole indicator collars: LEFT = N (Red), RIGHT = S (Blue)!
-    const ringGeo = new THREE.TorusGeometry(0.0066, 0.00085, 8, 28);
+    const ringGeo = new THREE.TorusGeometry(0.0066, 0.00075, 8, 28);
     this.poleRingMatN = new THREE.MeshBasicMaterial({ color: 0xdc2626, transparent: true, opacity: 0 });
     this.poleRingMatS = new THREE.MeshBasicMaterial({ color: 0x2563eb, transparent: true, opacity: 0 });
     const ringN = new THREE.Mesh(ringGeo, this.poleRingMatN);
@@ -161,25 +197,22 @@ export class PhysicsOverlays {
     ringS.position.copy(s2t(D.xMagR, D.yPole + 0.3, D.zMid));
     this.magnetGroup.add(ringN, ringS);
 
-    // Attraction force arrows pulling armature toward poles (-Y Sculta -> +Z Three.js)
-    this.forceArrowMat = new THREE.MeshBasicMaterial({ color: 0x0071e3, transparent: true, opacity: 0 });
-    const stemGeo = new THREE.CylinderGeometry(0.00075, 0.00075, 0.0054, 8);
+    this.forceArrowMat = new THREE.MeshBasicMaterial({ color: 0x0284c7, transparent: true, opacity: 0 });
+    const stemGeo = new THREE.CylinderGeometry(0.00065, 0.00065, 0.0048, 8);
     stemGeo.rotateX(Math.PI / 2);
-    const tipGeo = new THREE.ConeGeometry(0.0020, 0.0040, 10);
+    const tipGeo = createSleekChevronGeometry(0.0036, 0.0016, 0.0006);
     tipGeo.rotateX(Math.PI / 2);
     for (const fx of [D.xMagL, D.xMagR]) {
       const stem = new THREE.Mesh(stemGeo, this.forceArrowMat);
       stem.position.copy(s2t(fx, 14.5, D.zMid + 8.5));
       const head = new THREE.Mesh(tipGeo, this.forceArrowMat);
-      head.position.copy(s2t(fx, 10.6, D.zMid + 8.5));
+      head.position.copy(s2t(fx, 10.8, D.zMid + 8.5));
       this.forceArrowGroup.add(stem, head);
     }
     this.magnetGroup.add(this.forceArrowGroup);
     this.group.add(this.magnetGroup);
 
-    // -----------------------------------------------------------------------
-    // 3. CONTACT INDUCTIVE BREAK SPARK SPRITE
-    // -----------------------------------------------------------------------
+    // 3. CONTACT INDUCTIVE SPARK
     this.sparkMat = new THREE.SpriteMaterial({
       map: createSparkTexture(),
       color: 0xffffff,
@@ -193,10 +226,8 @@ export class PhysicsOverlays {
     this.sparkSprite.scale.set(0.010, 0.010, 1);
     this.group.add(this.sparkSprite);
 
-    // -----------------------------------------------------------------------
-    // 4. EXPANDING ACOUSTIC SOUND WAVE RINGS AROUND BRASS BELL
-    // -----------------------------------------------------------------------
-    const ringWaveGeo = new THREE.RingGeometry(D.rBellOuter * 0.00097, D.rBellOuter * 0.00104, 48);
+    // 4. EXPANDING SOUND WAVE RINGS
+    const ringWaveGeo = new THREE.RingGeometry(D.rBellOuter * 0.00097, D.rBellOuter * 0.00103, 48);
     ringWaveGeo.rotateX(-Math.PI / 2);
     for (let i = 0; i < 3; i++) {
       const mat = new THREE.MeshBasicMaterial({
@@ -220,7 +251,7 @@ export class PhysicsOverlays {
     slot.age = 0;
     slot.mesh.visible = true;
     slot.mesh.scale.setScalar(1);
-    slot.mat.opacity = 0.72;
+    slot.mat.opacity = 0.68;
   }
 
   public hasActiveTransients(): boolean {
@@ -236,24 +267,35 @@ export class PhysicsOverlays {
     magnetism: number,
     sparkIntensity: number,
     screwOffsetMm: number,
+    rheostatNorm: number,
     showCurrent: boolean,
     showMagnet: boolean
   ): void {
     const simDt = isPlaying ? dt : 0;
 
-    // 1. Current flow InstancedMesh along REAL conductive path (or schematic busbars when morph >= 0.5)
+    // Rebuild current curves only when sliding rheostat wiper moves noticeably
+    if (Math.abs(rheostatNorm - this.lastCurveRheoNorm) > 0.015) {
+      this.lastCurveRheoNorm = rheostatNorm;
+      this.realisticCurrentCurve = buildCircuitCurvePath('realistic', rheostatNorm);
+      this.schematicCurrentCurve = buildCircuitCurvePath('schematic', rheostatNorm);
+    }
+
+    // 1. Sleek Current Chevrons (speed & brightness scale proportionally with actual Ohm's Law current!)
     const curVis = showCurrent && currentLevel > 0.05;
     this.currentGroup.visible = curVis;
     if (curVis) {
       const curve = morphValue >= 0.5 ? this.schematicCurrentCurve : this.realisticCurrentCurve;
-      this.currentMat.opacity = Math.min(0.95, 0.25 + currentLevel * 0.85);
+      this.currentMat.opacity = Math.min(0.95, 0.25 + currentLevel * 0.78);
       this.currentFlowOffset =
-        (this.currentFlowOffset + simDt * (0.06 + effectiveSpeed * 0.34) * Math.max(0.35, currentLevel)) % 1.0;
+        (this.currentFlowOffset + simDt * (0.05 + effectiveSpeed * 0.34) * Math.max(0.25, currentLevel)) % 1.0;
+
+      const sFactor = 0.85 + currentLevel * 0.25;
+      _scale.set(sFactor, sFactor, sFactor);
 
       for (let i = 0; i < this.currentCount; i++) {
         const u = (i / this.currentCount + this.currentFlowOffset) % 1.0;
         curve.getPointAt(u, _pos);
-        curve.getPointAt((u + 0.006) % 1.0, _ahead);
+        curve.getPointAt((u + 0.005) % 1.0, _ahead);
         _dir.subVectors(_ahead, _pos).normalize();
         _quat.setFromUnitVectors(_upAxis, _dir);
         _mat4.compose(_pos, _quat, _scale);
@@ -262,18 +304,20 @@ export class PhysicsOverlays {
       this.currentInstanced.instanceMatrix.needsUpdate = true;
     }
 
-    // 2. Magnetic flux (Left N -> Right S) & pole collars
+    // 2. Magnetic Flux & Pole Collars (Left N -> Right S)
     const magVis = showMagnet && magnetism > 0.04;
     this.magnetGroup.visible = magVis;
     if (magVis) {
-      this.fluxLineMat.opacity = magnetism * 0.46;
-      this.fluxArrowMat.opacity = magnetism * 0.92;
-      this.poleRingMatN.opacity = magnetism * 0.88;
-      this.poleRingMatS.opacity = magnetism * 0.88;
-      this.forceArrowMat.opacity = magnetism * 0.82;
+      this.fluxLineMat.opacity = magnetism * 0.44;
+      this.fluxArrowMat.opacity = magnetism * 0.90;
+      this.poleRingMatN.opacity = magnetism * 0.86;
+      this.poleRingMatS.opacity = magnetism * 0.86;
+      this.forceArrowMat.opacity = magnetism * 0.80;
 
       this.fluxFlowOffset = (this.fluxFlowOffset + simDt * (0.14 + effectiveSpeed * 0.72)) % 1.0;
       this.forceAnimPhase += simDt * (4.0 + effectiveSpeed * 14.0);
+      _scale.set(1, 1, 1);
+
       let idx = 0;
       for (let c = 0; c < this.fluxCurves.length; c++) {
         const curve = this.fluxCurves[c];
@@ -291,7 +335,7 @@ export class PhysicsOverlays {
       this.forceArrowGroup.position.z = Math.sin(this.forceAnimPhase) * 0.0010;
     }
 
-    // 3. Contact Spark Sprite (tracks live adjusting screw tip!)
+    // 3. Contact Spark
     this.sparkSprite.visible = sparkIntensity > 0.01;
     if (this.sparkSprite.visible) {
       this.sparkSprite.position.copy(s2t(D.xScrew, D.yContactRest + screwOffsetMm, D.zMid + 0.8));
@@ -300,7 +344,7 @@ export class PhysicsOverlays {
       this.sparkSprite.scale.set(sc, sc, 1);
     }
 
-    // 4. Expanding Sound Wave Rings
+    // 4. Sound Wave Rings
     for (const w of this.soundWaves) {
       if (!w.active) continue;
       w.age += simDt * Math.max(0.28, effectiveSpeed * 2.1);
@@ -311,7 +355,7 @@ export class PhysicsOverlays {
       } else {
         const ease = 1 - Math.pow(1 - w.age, 2);
         w.mesh.scale.setScalar(1 + ease * 0.70);
-        w.mat.opacity = (1 - w.age) * 0.62;
+        w.mat.opacity = (1 - w.age) * 0.60;
       }
     }
   }

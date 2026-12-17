@@ -1,0 +1,56 @@
+# InteractiveLab — 中学物理 3D 虚拟演示实验室
+
+面向物理课堂教学的工业写实级 3D 虚拟实验平台，当前首个完整落地实验为 **直流电铃与滑线变阻器（V5）**。
+
+## 核心亮点
+
+- **科学严谨的统一电路拓扑**：两节 1.5 V 干电池反向串联（3.0 V DC）、“一上一下”串联接入 0–10 Ω 滑线变阻器、严格遵循安培右手螺旋定则的 U 形电磁铁（左极 N / 右极 S，磁动势叠加）、含线圈自感衰减与真实弹性副触点片机制的物理状态机。
+- **AAA 做旧工业材质与电影级布光**：基于 **Sculta 参数化 CAD → Blender Cycles 烘焙 → glTF Transform（Meshopt + WebP）** 管线，呈现做旧核桃木底板、氧化拉丝黄铜、机加工钢材与 34 匝/46 匝实体起伏绕组；内置流线型电流方向脉冲、按需渲染零空转与动态 DPR 稳帧。
+- **极简 Apple 工业风教学交互**：实物 / 透视 / 3D 原理平滑切换、双向联动 2D 电路原理图（快捷键 `D`）、点击任意 3D 零件自动聚焦、滑线变阻器/接触螺钉/气隙实时微调、6 种典型故障探究模式与 16:9 课堂投影演示模式（`P`）。
+
+---
+
+## 学校服务器 Docker 一键部署
+
+本仓库已配置 GitHub Actions（`.github/workflows/docker-publish.yml`），每次推送至 `main` 会自动构建多架构镜像（`linux/amd64` + `linux/arm64`）并推送到 Docker Hub：**`frayscc/interactivelab:latest`**。
+
+### 方式一：单条 `docker run` 命令（最快）
+
+```bash
+docker pull frayscc/interactivelab:latest
+docker run -d --name interactivelab -p 8080:80 --restart unless-stopped frayscc/interactivelab:latest
+```
+
+部署完成后，教室电脑或局域网设备访问 `http://<学校服务器IP>:8080/` 即可使用。
+
+### 方式二：使用 `docker compose`
+
+```bash
+docker compose pull
+PORT=8080 docker compose up -d
+```
+
+### 本地源码构建镜像
+
+```bash
+docker build -t frayscc/interactivelab:local .
+docker run -d --name interactivelab -p 8080:80 frayscc/interactivelab:local
+```
+
+---
+
+## 本地开发与资产构建
+
+```bash
+npm install
+npm run dev          # 本地开发（加 -- --host 0.0.0.0 可供局域网手机访问）
+npm run build        # TypeScript 类型检查 + Vite 生产打包
+npm run assets:all   # 完整重建 3D 资产：Sculta -> Blender Cycles -> glTF Transform
+```
+
+## 文档与扩展规划
+
+- 多实验平台扩展架构与接口开发计划书：[docs/multi-experiment-roadmap.md](docs/multi-experiment-roadmap.md)
+- 科学准确性与验收报告：[docs/v4-verification-report.md](docs/v4-verification-report.md)
+- 三维资产生产管线规范：[docs/asset-pipeline.md](docs/asset-pipeline.md)
+- UI/UX 设计规范：[docs/design-spec.md](docs/design-spec.md)

@@ -1,0 +1,12 @@
+node_modules
+dist
+.git
+.gitignore
+.DS_Store
+.impeccable
+*.blend1
+*.log
+assets/source
+electric-bell-3d.html
+电铃.svg
+docs

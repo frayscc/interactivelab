@@ -5,12 +5,13 @@ import { MeshoptDecoder } from 'meshoptimizer';
 import { createFallbackStudioEnvironment, loadStudioHdriEnvironment } from './StudioEnvironment';
 import { PhysicsOverlays } from './PhysicsOverlays';
 import {
+  BELL_DIMENSIONS,
   COMPONENT_SPECS,
   type ComponentId,
 } from '../physics/CircuitTopology';
 import type { BellPhysicsSnapshot } from '../physics/BellPhysics';
 
-export type PipTargetKey = 'contact' | 'hammer' | 'magnet' | 'battery';
+export type PipTargetKey = 'contact' | 'hammer' | 'magnet' | 'battery' | 'rheostat';
 
 interface FadeMaterialEntry {
   mat: THREE.MeshStandardMaterial;
@@ -38,10 +39,16 @@ const PIP_TARGETS: Record<PipTargetKey, { pos: THREE.Vector3; target: THREE.Vect
     zoom: '2.6×',
   },
   battery: {
-    pos: new THREE.Vector3(-0.052, 0.088, 0.092),
-    target: new THREE.Vector3(-0.092, 0.025, 0.032),
+    pos: new THREE.Vector3(-0.056, 0.090, 0.096),
+    target: new THREE.Vector3(-0.094, 0.025, 0.032),
     name: '串联电池',
     zoom: '2.8×',
+  },
+  rheostat: {
+    pos: new THREE.Vector3(-0.014, 0.088, 0.145),
+    target: new THREE.Vector3(-0.014, 0.028, 0.074),
+    name: '滑线变阻器',
+    zoom: '2.6×',
   },
 };
 
@@ -56,6 +63,37 @@ export interface RenderDiagnostics {
   wireMeshesVisible: number;
 }
 
+/** Procedural grounded studio-workbench matte surface texture (subtle architectural grain + vignette). */
+function createWorkbenchTableTexture(): THREE.CanvasTexture {
+  const s = 512;
+  const c = document.createElement('canvas');
+  c.width = s;
+  c.height = s;
+  const ctx = c.getContext('2d')!;
+  const grad = ctx.createRadialGradient(s / 2, s / 2, 24, s / 2, s / 2, s * 0.52);
+  grad.addColorStop(0.0, '#f0efec');
+  grad.addColorStop(0.55, '#e7e6e3');
+  grad.addColorStop(1.0, '#dcdbe0');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, s, s);
+
+  // Ultra-fine natural matte stone/desk speckle
+  const imgData = ctx.getImageData(0, 0, s, s);
+  const d = imgData.data;
+  let seed = 1337;
+  for (let i = 0; i < d.length; i += 4) {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    const n = ((seed >>> 24) / 255 - 0.5) * 6;
+    d[i] = Math.min(255, Math.max(0, d[i] + n));
+    d[i + 1] = Math.min(255, Math.max(0, d[i + 1] + n));
+    d[i + 2] = Math.min(255, Math.max(0, d[i + 2] + n));
+  }
+  ctx.putImageData(imgData, 0, 0);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
 export class BellSceneEngine {
   public readonly renderer: THREE.WebGLRenderer;
   public readonly scene: THREE.Scene;
@@ -68,30 +106,33 @@ export class BellSceneEngine {
   private pipEnabled = false;
   private pipTarget: PipTargetKey = 'contact';
 
-  // Named kinematic nodes from Sculta V4 -> Blender V4 -> glTF Transform
+  // Named kinematic nodes
   public movingArmatureNode: THREE.Object3D | null = null;
   public contactLeafNode: THREE.Object3D | null = null;
   public switchLeverNode: THREE.Object3D | null = null;
   public bellGongNode: THREE.Object3D | null = null;
   public contactScrewNode: THREE.Object3D | null = null;
+  public rheostatSliderNode: THREE.Object3D | null = null;
+  public schemRheostatWiperNode: THREE.Object3D | null = null;
   public switchHitbox: THREE.Mesh;
 
   private contactScrewBasePos = new THREE.Vector3();
+  private rheostatSliderBaseX = 0;
+  private schemWiperBaseX = 0;
+
   private realisticGroups: THREE.Object3D[] = [];
   private realisticGroupBaseY = new Map<THREE.Object3D, number>();
   private schematicOnlyGroup: THREE.Object3D | null = null;
   private schematicCoilsGroup: THREE.Object3D | null = null;
   private schematicGridGroup: THREE.Group;
-  private shadowFloor: THREE.Mesh;
+  private studioTableMesh: THREE.Mesh;
 
-  // Semantic component registry for P2 raycast focus & bidirectional schematic highlighting
+  // Semantic component registry
   private pickableMeshes: THREE.Mesh[] = [];
   private meshToComponent = new Map<THREE.Mesh, ComponentId>();
   private componentMeshes = new Map<ComponentId, THREE.Mesh[]>();
   private highlightedComponent: ComponentId | null = null;
   private selectedComponent: ComponentId | null = null;
-
-  // Wire visibility diagnostic tracking
   private wireMeshes: THREE.Mesh[] = [];
 
   private realisticFadeMats: FadeMaterialEntry[] = [];
@@ -104,10 +145,11 @@ export class BellSceneEngine {
   private emaFrameMs = 16.6;
   private dprCooldown = 0;
 
-  // Shadow & on-demand rendering state
+  // On-demand shadow & render state
   private lastShadowTheta = -999;
   private lastShadowSwitch = -999;
   private lastShadowScrew = -999;
+  private lastShadowRheo = -999;
   private lastMorph = -1;
   private lastCamPos = new THREE.Vector3(99, 99, 99);
   private lastCamTarget = new THREE.Vector3(99, 99, 99);
@@ -115,8 +157,8 @@ export class BellSceneEngine {
   private cameraMoving = false;
   public isIdle = false;
 
-  private readonly bgReal = new THREE.Color('#F5F5F7');
-  private readonly bgSchem = new THREE.Color('#EEF3F9');
+  private readonly bgReal = new THREE.Color('#E6E6EA');
+  private readonly bgSchem = new THREE.Color('#EDF2F8');
   private readonly highlightEmissive = new THREE.Color('#0071E3');
   private readonly zeroEmissive = new THREE.Color('#000000');
 
@@ -133,7 +175,7 @@ export class BellSceneEngine {
     this.renderer.setSize(window.innerWidth, window.innerHeight, false);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.02; // Balanced industrial exposure (no harsh metal glare!)
+    this.renderer.toneMappingExposure = 1.04;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.shadowMap.autoUpdate = false;
@@ -141,9 +183,10 @@ export class BellSceneEngine {
 
     this.scene = new THREE.Scene();
     this.scene.background = this.bgReal.clone();
+    this.scene.fog = new THREE.Fog(this.bgReal.getHex(), 0.58, 1.35);
     this.scene.environment = createFallbackStudioEnvironment(this.renderer);
-    this.scene.environmentIntensity = 0.96;
-    this.scene.environmentRotation.y = Math.PI * 0.22;
+    this.scene.environmentIntensity = 1.05;
+    this.scene.environmentRotation.y = Math.PI * 0.28;
 
     loadStudioHdriEnvironment(this.renderer, './env/studio.hdr')
       .then(envTex => {
@@ -157,15 +200,15 @@ export class BellSceneEngine {
       });
 
     this.camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.005, 4.0);
-    this.camera.position.set(0.036, 0.278, 0.258);
+    this.camera.position.set(0.036, 0.292, 0.282);
 
     this.controls = new OrbitControls(this.camera, canvas);
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.08;
     this.controls.minDistance = 0.052;
-    this.controls.maxDistance = 0.72;
+    this.controls.maxDistance = 0.78;
     this.controls.maxPolarAngle = Math.PI * 0.485;
-    this.controls.target.set(0.0, 0.018, 0.004);
+    this.controls.target.set(0.0, 0.018, 0.010);
     this.controls.update();
 
     this.controls.addEventListener('start', () => {
@@ -183,56 +226,64 @@ export class BellSceneEngine {
     this.pipCamera = new THREE.PerspectiveCamera(26, 4 / 3, 0.004, 2.0);
 
     // -----------------------------------------------------------------------
-    // Soft High-End Industrial Product Photography Lighting Rig
+    // AAA Cinematic 3-Point Product Photography Lighting Rig
+    // (Raking warm key + cool sky fill + warm silhouette rim + 2K soft shadow!)
     // -----------------------------------------------------------------------
-    const hemi = new THREE.HemisphereLight(0xffffff, 0xdce2ea, 0.78);
+    const hemi = new THREE.HemisphereLight(0xf6f8fc, 0xbdb9b2, 0.52);
     this.scene.add(hemi);
 
-    const keyLight = new THREE.DirectionalLight(0xfffbf2, 1.42);
-    keyLight.position.set(0.20, 0.46, 0.26);
+    const keyLight = new THREE.DirectionalLight(0xfff2dc, 2.15);
+    keyLight.position.set(0.27, 0.34, 0.25); // Raking 3/4 angle carves micro-relief across wood & metal!
     keyLight.castShadow = true;
-    keyLight.shadow.mapSize.set(1024, 1024);
-    keyLight.shadow.camera.near = 0.1;
-    keyLight.shadow.camera.far = 1.1;
-    keyLight.shadow.camera.left = -0.18;
-    keyLight.shadow.camera.right = 0.18;
-    keyLight.shadow.camera.top = 0.14;
-    keyLight.shadow.camera.bottom = -0.14;
-    keyLight.shadow.bias = -0.00045;
-    keyLight.shadow.normalBias = 0.0014;
-    keyLight.shadow.radius = 2.6;
+    keyLight.shadow.mapSize.set(2048, 2048); // Crisp AAA shadows (on-demand only -> 0 GPU idle!)
+    keyLight.shadow.camera.near = 0.08;
+    keyLight.shadow.camera.far = 1.2;
+    keyLight.shadow.camera.left = -0.20;
+    keyLight.shadow.camera.right = 0.20;
+    keyLight.shadow.camera.top = 0.16;
+    keyLight.shadow.camera.bottom = -0.16;
+    keyLight.shadow.bias = -0.00035;
+    keyLight.shadow.normalBias = 0.0012;
+    keyLight.shadow.radius = 3.2;
     this.scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0xe4efff, 0.72);
-    fillLight.position.set(-0.28, 0.26, -0.18);
+    const fillLight = new THREE.DirectionalLight(0xc8def8, 0.54);
+    fillLight.position.set(-0.30, 0.24, -0.16);
     this.scene.add(fillLight);
 
-    const rimLight = new THREE.DirectionalLight(0xfff6e5, 0.36);
-    rimLight.position.set(0.24, 0.18, -0.26);
+    const rimLight = new THREE.DirectionalLight(0xffe4b8, 0.96);
+    rimLight.position.set(0.18, 0.17, -0.32);
     this.scene.add(rimLight);
 
-    this.shadowFloor = new THREE.Mesh(
-      new THREE.PlaneGeometry(1.4, 1.4),
-      new THREE.ShadowMaterial({ opacity: 0.13, color: 0x0f172a })
+    // Grounded warm-neutral matte studio tabletop surface (replaces floating-in-white void!)
+    const deskTex = createWorkbenchTableTexture();
+    this.studioTableMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.8, 1.8),
+      new THREE.MeshStandardMaterial({
+        map: deskTex,
+        roughness: 0.88,
+        metalness: 0.0,
+        envMapIntensity: 0.45,
+      })
     );
-    this.shadowFloor.rotation.x = -Math.PI / 2;
-    this.shadowFloor.position.y = -0.0035;
-    this.shadowFloor.receiveShadow = true;
-    this.scene.add(this.shadowFloor);
+    this.studioTableMesh.rotation.x = -Math.PI / 2;
+    this.studioTableMesh.position.y = -0.0036;
+    this.studioTableMesh.receiveShadow = true;
+    this.scene.add(this.studioTableMesh);
 
     this.schematicGridGroup = new THREE.Group();
-    const grid = new THREE.GridHelper(0.36, 36, 0x94a3b8, 0xdbe3ee);
-    grid.position.set(0, 0.0125, 0);
+    const grid = new THREE.GridHelper(0.38, 38, 0x94a3b8, 0xdbe3ee);
+    grid.position.set(0, 0.0125, 0.004);
     this.schematicGridGroup.add(grid);
     this.schematicGridGroup.visible = false;
     this.scene.add(this.schematicGridGroup);
 
-    // Invisible raycast target for directly toggling Knife Switch S
+    // Invisible raycast target for toggling Knife Switch S directly
     this.switchHitbox = new THREE.Mesh(
       new THREE.BoxGeometry(0.026, 0.030, 0.034),
       new THREE.MeshBasicMaterial({ visible: false })
     );
-    this.switchHitbox.position.set(-0.092, 0.028, -0.014);
+    this.switchHitbox.position.set(-0.094, 0.028, -0.014);
     this.scene.add(this.switchHitbox);
 
     this.overlays = new PhysicsOverlays();
@@ -240,7 +291,6 @@ export class BellSceneEngine {
   }
 
   private resolveComponentId(obj: THREE.Object3D): ComponentId | null {
-    // Walk up ancestor chain checking semantic prefixes
     const ids = Object.keys(COMPONENT_SPECS) as ComponentId[];
     let cur: THREE.Object3D | null = obj;
     while (cur) {
@@ -248,9 +298,10 @@ export class BellSceneEngine {
       if (name === 'realistic_baseboard' || name.startsWith('base_')) return null;
       if (name.startsWith('realistic_battery') || name.startsWith('battery_') || name.startsWith('schem_battery')) return 'battery_pack';
       if (name.startsWith('switch_') || name.startsWith('realistic_switch') || name.startsWith('schem_switch')) return 'switch_s';
+      if (name.startsWith('realistic_rheostat') || name.startsWith('rheostat_') || name.startsWith('schem_rheostat')) return 'rheostat';
       if (name.startsWith('contact_screw') || name.startsWith('contact_locknut') || name.startsWith('shared_contact_post') || name.startsWith('realistic_contact_post') || name.startsWith('contact_bridge') || name.startsWith('contact_pillar')) return 'contact_screw';
       if (name.startsWith('contact_leaf') || name.startsWith('contact_pad') || name.startsWith('spring_') || name.startsWith('shared_spring_mount') || name.startsWith('realistic_spring_mount')) return 'spring_contact';
-      if (name.startsWith('realistic_electromagnet') || name.startsWith('shared_electromagnet') || name.startsWith('schematic_coils') || name.startsWith('u_core') || name.startsWith('coil_') || name.startsWith('core_clamp')) return 'electromagnet';
+      if (name.startsWith('realistic_electromagnet') || name.startsWith('shared_electromagnet') || name.startsWith('schematic_coils') || name.startsWith('u_core') || name.startsWith('coil_') || name.startsWith('core_strap')) return 'electromagnet';
       if (name.startsWith('armature_')) return 'armature';
       if (name.startsWith('bell_') || name.startsWith('shared_bell_mount') || name.startsWith('realistic_bell_mount') || name.startsWith('hammer_')) return 'hammer_bell';
       if (name.startsWith('realistic_wiring') || name.startsWith('realistic_wires') || name.startsWith('schematic_wires') || name.startsWith('binding_posts') || name.startsWith('wire_')) return 'wiring';
@@ -286,6 +337,12 @@ export class BellSceneEngine {
       else if (n.startsWith('bell_gong')) this.bellGongNode = obj;
       else if (n === 'contact_screw' || (n.startsWith('contact_screw') && !this.contactScrewNode)) {
         this.contactScrewNode = obj;
+      } else if (n === 'rheostat_slider' || (n.startsWith('rheostat_slider') && !this.rheostatSliderNode && obj.parent === model)) {
+        this.rheostatSliderNode = obj;
+        this.realisticGroups.push(obj);
+        this.realisticGroupBaseY.set(obj, obj.position.y);
+      } else if (n.startsWith('schem_rheostat_wiper') && obj.parent === model) {
+        this.schemRheostatWiperNode = obj;
       } else if (n.startsWith('realistic_') && obj.parent === model) {
         this.realisticGroups.push(obj);
         this.realisticGroupBaseY.set(obj, obj.position.y);
@@ -315,15 +372,16 @@ export class BellSceneEngine {
     if (this.contactScrewNode) {
       this.contactScrewBasePos.copy(this.contactScrewNode.position);
     }
+    if (this.rheostatSliderNode) {
+      this.rheostatSliderBaseX = this.rheostatSliderNode.position.x;
+    }
+    if (this.schemRheostatWiperNode) {
+      this.schemWiperBaseX = this.schemRheostatWiperNode.position.x;
+    }
 
     this.scene.add(model);
 
-    // -------------------------------------------------------------------------
-    // P0 CRITICAL FIX: Strict Per-Bucket Material Isolation!
-    // Guarantee realisticFadeMats, schematicFadeMats, and shared/kinematic
-    // meshes NEVER share a THREE.Material instance — permanently eliminating
-    // the V3 bug where schematicFadeMats overwrote realistic_wires opacity to 0!
-    // -------------------------------------------------------------------------
+    // Strict per-component & per-bucket material isolation (ZERO fade collision!)
     const cloneBucketMaterials = (roots: Array<THREE.Object3D | null>, outList: FadeMaterialEntry[]) => {
       const bucketClones = new Map<THREE.Material, THREE.MeshStandardMaterial>();
       for (const root of roots) {
@@ -348,8 +406,6 @@ export class BellSceneEngine {
       }
     };
 
-    // Clone materials per semantic component within realistic & shared groups too,
-    // so P2 component highlight emissive affects ONLY the selected component!
     for (const [, meshes] of this.componentMeshes) {
       const compClones = new Map<THREE.Material, THREE.Material>();
       for (const mesh of meshes) {
@@ -366,7 +422,10 @@ export class BellSceneEngine {
     this.realisticFadeMats = [];
     this.schematicFadeMats = [];
     cloneBucketMaterials(this.realisticGroups, this.realisticFadeMats);
-    cloneBucketMaterials([this.schematicOnlyGroup, this.schematicCoilsGroup], this.schematicFadeMats);
+    cloneBucketMaterials(
+      [this.schematicOnlyGroup, this.schematicCoilsGroup, this.schemRheostatWiperNode],
+      this.schematicFadeMats
+    );
 
     this.lastMorph = -1;
     this.setMorph(0);
@@ -394,7 +453,7 @@ export class BellSceneEngine {
         if (mat && mat.isMeshStandardMaterial) {
           if (active) {
             mat.emissive.copy(this.highlightEmissive);
-            mat.emissiveIntensity = 0.32;
+            mat.emissiveIntensity = 0.14;
           } else {
             mat.emissive.copy(this.zeroEmissive);
             mat.emissiveIntensity = 0.0;
@@ -411,7 +470,11 @@ export class BellSceneEngine {
     this.morphValue = m;
     this.lastMorph = m;
 
-    (this.scene.background as THREE.Color).lerpColors(this.bgReal, this.bgSchem, m);
+    const bg = this.scene.background as THREE.Color;
+    bg.lerpColors(this.bgReal, this.bgSchem, m);
+    if (this.scene.fog instanceof THREE.Fog) {
+      this.scene.fog.color.copy(bg);
+    }
 
     const realAlpha = 1 - THREE.MathUtils.smoothstep(m, 0.1, 0.78);
     const realVis = realAlpha > 0.015;
@@ -431,8 +494,9 @@ export class BellSceneEngine {
     const schemVis = schemAlpha > 0.015;
     if (this.schematicOnlyGroup) this.schematicOnlyGroup.visible = schemVis;
     if (this.schematicCoilsGroup) this.schematicCoilsGroup.visible = schemVis;
+    if (this.schemRheostatWiperNode) this.schemRheostatWiperNode.visible = schemVis;
     this.schematicGridGroup.visible = m > 0.35;
-    this.shadowFloor.visible = realAlpha > 0.2;
+    this.studioTableMesh.visible = realAlpha > 0.2;
 
     const schemTransparent = schemAlpha < 0.995;
     for (const entry of this.schematicFadeMats) {
@@ -529,7 +593,8 @@ export class BellSceneEngine {
       overlaysActive ||
       Math.abs(snap.theta - this.lastShadowTheta) > 0.0002 ||
       Math.abs(snap.switchAngle - this.lastShadowSwitch) > 0.0005 ||
-      Math.abs(snap.screwOffsetMm - this.lastShadowScrew) > 0.01;
+      Math.abs(snap.screwOffsetMm - this.lastShadowScrew) > 0.01 ||
+      Math.abs(snap.rheostatNorm - this.lastShadowRheo) > 0.005;
 
     if (!needsFrame) {
       this.isIdle = true;
@@ -539,25 +604,29 @@ export class BellSceneEngine {
     this.isIdle = false;
     if (this.dirtyFrames > 0) this.dirtyFrames--;
 
-    // 1. Exact V4 Kinematics
+    // 1. Exact V5 Kinematics (including live Sliding Rheostat slider & 3D schematic wiper!)
     if (this.movingArmatureNode) {
       this.movingArmatureNode.rotation.y = -snap.theta;
     }
     if (this.contactLeafNode) {
-      // Elastic counter-rotation keeps silver contact rivet flush on screw tip while closed!
       this.contactLeafNode.rotation.y = snap.contactLeafFlexRad;
     }
     if (this.contactScrewNode) {
-      // Screw moves along Sculta +Y (= glTF -Z) and rotates with 1.5 mm thread pitch!
       this.contactScrewNode.position.z = this.contactScrewBasePos.z - snap.screwOffsetMm * 0.001;
       this.contactScrewNode.rotation.z = -(snap.screwOffsetMm / 1.5) * Math.PI * 2;
+    }
+    const rheoOffsetM = snap.rheostatNorm * BELL_DIMENSIONS.rheoTravelMm * 0.001;
+    if (this.rheostatSliderNode) {
+      this.rheostatSliderNode.position.x = this.rheostatSliderBaseX + rheoOffsetM;
+    }
+    if (this.schemRheostatWiperNode) {
+      this.schemRheostatWiperNode.position.x = this.schemWiperBaseX + rheoOffsetM;
     }
     if (this.switchLeverNode) {
       this.switchLeverNode.rotation.y = snap.switchAngle;
     }
     if (this.bellGongNode) {
       if (snap.bellVib > 0.002) {
-        // Subtle radial acoustic ringing of thin-walled brass dome only (cap nut is separate!)
         const s = 1 + Math.sin(snap.bellVibPhase) * 0.007 * snap.bellVib;
         this.bellGongNode.scale.set(s, 1, 1 / Math.sqrt(s));
       } else {
@@ -565,7 +634,7 @@ export class BellSceneEngine {
       }
     }
 
-    // 2. Update InstancedMesh overlays (0 per-frame allocations)
+    // 2. Update Sleek InstancedMesh Overlays
     this.overlays.update(
       dt,
       snap.effectiveSpeed,
@@ -575,6 +644,7 @@ export class BellSceneEngine {
       snap.magnetism,
       snap.sparkIntensity,
       snap.screwOffsetMm,
+      snap.rheostatNorm,
       showCurrent,
       showMagnet
     );
@@ -583,12 +653,14 @@ export class BellSceneEngine {
     if (
       Math.abs(snap.theta - this.lastShadowTheta) > 0.0004 ||
       Math.abs(snap.switchAngle - this.lastShadowSwitch) > 0.001 ||
-      Math.abs(snap.screwOffsetMm - this.lastShadowScrew) > 0.02
+      Math.abs(snap.screwOffsetMm - this.lastShadowScrew) > 0.02 ||
+      Math.abs(snap.rheostatNorm - this.lastShadowRheo) > 0.008
     ) {
       this.renderer.shadowMap.needsUpdate = true;
       this.lastShadowTheta = snap.theta;
       this.lastShadowSwitch = snap.switchAngle;
       this.lastShadowScrew = snap.screwOffsetMm;
+      this.lastShadowRheo = snap.rheostatNorm;
     }
 
     // 4. Main Viewport Render
@@ -599,7 +671,7 @@ export class BellSceneEngine {
     this.renderer.clear();
     this.renderer.render(this.scene, this.camera);
 
-    // 5. Optional Independent PIP Optical Magnifier (default OFF; never re-renders shadow map!)
+    // 5. Optional Independent PIP Optical Magnifier
     if (this.pipEnabled && this.pipFrameEl) {
       const rect = this.pipFrameEl.getBoundingClientRect();
       if (rect.width > 16 && rect.height > 16) {

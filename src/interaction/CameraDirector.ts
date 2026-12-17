@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type { BellSceneEngine } from '../rendering/BellSceneEngine';
 import { COMPONENT_SPECS, type ComponentId } from '../physics/CircuitTopology';
 
-export type CameraPresetKey = 'overview' | 'battery' | 'contact' | 'magnet' | 'hammer' | 'schematic';
+export type CameraPresetKey = 'overview' | 'battery' | 'rheostat' | 'contact' | 'magnet' | 'hammer' | 'schematic';
 
 interface CameraPreset {
   pos: THREE.Vector3;
@@ -11,12 +11,16 @@ interface CameraPreset {
 
 const CAMERA_PRESETS: Record<CameraPresetKey, CameraPreset> = {
   overview: {
-    pos: new THREE.Vector3(0.036, 0.278, 0.258),
-    target: new THREE.Vector3(0.0, 0.018, 0.004),
+    pos: new THREE.Vector3(0.036, 0.292, 0.282),
+    target: new THREE.Vector3(0.0, 0.018, 0.010),
   },
   battery: {
-    pos: new THREE.Vector3(-0.042, 0.115, 0.118),
-    target: new THREE.Vector3(-0.092, 0.025, 0.032),
+    pos: new THREE.Vector3(-0.044, 0.118, 0.124),
+    target: new THREE.Vector3(-0.094, 0.025, 0.032),
+  },
+  rheostat: {
+    pos: new THREE.Vector3(-0.012, 0.118, 0.178),
+    target: new THREE.Vector3(-0.014, 0.026, 0.074),
   },
   contact: {
     pos: new THREE.Vector3(0.052, 0.082, 0.008),

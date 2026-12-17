@@ -48,6 +48,7 @@
       <div class="cam-group" role="group" aria-label="观察视角">
         <button class="ghost-btn active" data-cam="overview">全景</button>
         <button class="ghost-btn" data-cam="battery">电池</button>
+        <button class="ghost-btn" data-cam="rheostat">变阻器</button>
         <button class="ghost-btn" data-cam="contact">触点</button>
         <button class="ghost-btn" data-cam="magnet">电磁铁</button>
         <button class="ghost-btn" data-cam="hammer">敲击</button>
@@ -79,6 +80,7 @@
       <button class="pip-tab" data-pip="hammer">敲击</button>
       <button class="pip-tab" data-pip="magnet">磁极</button>
       <button class="pip-tab" data-pip="battery">电池</button>
+      <button class="pip-tab" data-pip="rheostat">变阻</button>
     </div>
   </aside>
 
@@ -113,8 +115,13 @@
 
     <div class="tray-divider"></div>
 
-    <!-- P2.6 Mechanical Micro-Adjustment Experiment -->
-    <div class="tray-section-title">机械结构微调实验</div>
+    <!-- P2.6 Mechanical & Electrical Micro-Adjustment Experiment -->
+    <div class="tray-section-title">电路与机械微调实验</div>
+    <div class="tray-slider-row">
+      <label for="slider-rheostat">滑线变阻器 (P)</label>
+      <input type="range" id="slider-rheostat" min="0" max="1" step="0.01" value="0" />
+      <span class="tabular-val" id="val-rheostat">0.0 Ω</span>
+    </div>
     <div class="tray-slider-row">
       <label for="slider-screw">接触螺钉位置</label>
       <input type="range" id="slider-screw" min="-1.6" max="1.8" step="0.05" value="0" />

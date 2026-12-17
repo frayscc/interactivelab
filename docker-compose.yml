@@ -1,0 +1,10 @@
+services:
+  interactivelab:
+    image: frayscc/interactivelab:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: interactivelab
+    ports:
+      - "${PORT:-8080}:80"
+    restart: unless-stopped

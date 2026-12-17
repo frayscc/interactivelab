@@ -6,19 +6,12 @@ import {
 } from './CircuitTopology';
 
 /**
- * V4 Scientifically Audited Fixed-Timestep Electromechanical Physics Solver.
+ * V5 Scientifically Audited Fixed-Timestep Electromechanical Physics Solver.
  *
- * Strictly separates:
- *   1. switchClosed             (Power Knife Switch S)
- *   2. mechanicalContactClosed  (Geometric contact between elastic contact leaf & screw tip)
- *   3. circuitClosed            (Complete series loop evaluated via unified CircuitTopology)
- *   4. currentLevel (0..1)      (RL coil current: smooth build-up, crisp drop after arc extinction)
- *   5. magnetism    (0..1)      (Soft-iron flux: genuine inductive + eddy-current decay tail)
- *   6. mechanicalState          ('rest' | 'attracting' | 'striking' | 'rebounding' | 'latched')
- *
- * Also computes exact elastic deflection (`contactLeafFlexRad`) of the phosphor-bronze
- * auxiliary contact leaf so the silver contact rivet remains physically flush against
- * the adjusting screw tip until the exact break threshold — zero visual air-gap contradiction!
+ * Incorporates real Ohm's Law with the series Sliding Rheostat (0..20 Ohm):
+ *   I_steady = U / (R_coil + R_rheostat)
+ *   - Moving slider P right increases R_rheostat -> decreases coil current -> weakens
+ *     electromagnet -> slows bell frequency and eventually drops pull below spring preload!
  */
 
 export type PhysicsStageIndex = -1 | 0 | 1 | 2 | 3 | 4;
@@ -39,23 +32,25 @@ export interface BellPhysicsSnapshot {
   playing: boolean;
   simSpeed: number;
   effectiveSpeed: number;
-  theta: number;              // radians: 0 = rest, thetaStrike = hitting bell rim
+  theta: number;
   thetaStrike: number;
   thetaContactBreak: number;
-  thetaNormalized: number;    // 0..1
+  thetaNormalized: number;
   omega: number;
-  contactLeafFlexRad: number; // Counter-rotation of elastic contact leaf to stay flush on screw
-  screwOffsetMm: number;      // -1.2 (tighter/inward) .. +1.8 (looser/outward)
-  airGapMm: number;           // Actual rest air gap (nominal 4.3 mm + offset)
+  contactLeafFlexRad: number;
+  screwOffsetMm: number;
+  airGapMm: number;
   airGapOffsetMm: number;
+  rheostatNorm: number; // 0 = left (0 Ohm, max current) .. 1 = right (20 Ohm, min current)
+  rheostatOhm: number;
   faultMode: FaultModeId;
   topology: CircuitEvaluationResult;
-  currentLevel: number;       // 0..1 normalized coil current
-  magnetism: number;          // 0..1 normalized magnetic flux
-  sparkIntensity: number;     // 0..1 inductive break spark
-  bellVib: number;            // 0..1 brass dome acoustic ring
+  currentLevel: number;
+  magnetism: number;
+  sparkIntensity: number;
+  bellVib: number;
   bellVibPhase: number;
-  switchAngle: number;        // 0 = closed, 0.74 rad = open
+  switchAngle: number;
   stage: PhysicsStageIndex;
   mechanicalState: MechanicalMotionState;
   strikeCount: number;
@@ -70,7 +65,7 @@ export const STAGE_METADATA: Record<
   0: {
     short: '通电获磁',
     title: '① 闭合通电 · 线圈获磁',
-    detail: '开关 S 与机械触点均闭合，3 V 串联电源驱动电流经双绕组流过，U 形电磁铁左极成 N、右极成 S。',
+    detail: '开关 S 与机械触点闭合，3 V 串联电源经滑线变阻器驱动电流流过双绕组，电磁铁左极成 N、右极成 S。',
   },
   1: {
     short: '吸引衔铁',
@@ -95,17 +90,11 @@ export const STAGE_METADATA: Record<
 };
 
 export const BELL_KINEMATICS = {
-  /** Nominal deflection angle (rad) where chrome striker ball kisses brass bell rim (0.01 mm exact) */
   nominalThetaStrike: 0.044,
-  /** Lever arm from spring clamp pivot (-63 mm) to contact screw (14 mm) = 77 mm */
   leverArmContactMm: BELL_DIMENSIONS.xScrew - BELL_DIMENSIONS.xPivot,
-  /** Lever arm from elastic contact leaf flex pivot (2 mm) to contact rivet (14 mm) = 12 mm */
   leafArmMm: BELL_DIMENSIONS.xScrew - BELL_DIMENSIONS.xLeafPivot,
-  /** Maximum elastic preload travel (mm) of auxiliary phosphor-bronze contact leaf before separation */
   nominalLeafPreloadMm: 0.85,
-  /** Nominal rest air gap between armature bottom (14.5 mm) and pole faces (10.2 mm) */
   nominalAirGapMm: 4.3,
-  /** Fixed electromechanical integration sub-step (seconds) */
   fixedStep: 1 / 1600,
 } as const;
 
@@ -114,9 +103,9 @@ export class BellPhysics {
   public playing = true;
   public simSpeed = 0.2;
 
-  // Interactive P2 experiment parameters
-  public screwOffsetMm = 0.0;   // + = screwed out (looser), - = screwed in (tighter)
-  public airGapOffsetMm = 0.0;  // -1.0 .. +2.0 mm adjustment to rest air gap
+  public screwOffsetMm = 0.0;
+  public airGapOffsetMm = 0.0;
+  public rheostatNorm = 0.0; // 0.0 = 0 Ohm (default crisp ringing) .. 1.0 = 20 Ohm
   public faultMode: FaultModeId = 'none';
 
   public theta = 0;
@@ -149,8 +138,13 @@ export class BellPhysics {
     this.lastTopology = evaluateCircuitTopology({
       switchClosed: this.switchClosed,
       mechanicalContactClosed: true,
+      rheostatOhm: 0,
       faultMode: this.faultMode,
     });
+  }
+
+  public getRheostatOhm(): number {
+    return this.rheostatNorm * BELL_DIMENSIONS.rheoMaxOhm;
   }
 
   public getEffectiveScrewOffsetMm(): number {
@@ -160,16 +154,9 @@ export class BellPhysics {
   }
 
   public getThetaStrike(): number {
-    // Adjusting air gap slightly scales maximum armature travel before strike
     return Math.max(0.026, Math.min(0.062, BELL_KINEMATICS.nominalThetaStrike + this.airGapOffsetMm * 0.0045));
   }
 
-  /**
-   * Computes exact geometric contact separation angle (rad) from screw position.
-   * When screwOffsetMm == 0, preload = 0.85 mm -> thetaBreak = 0.85 / 77 = 0.01104 rad.
-   * When screwOffsetMm > 0.85 mm (backed out too far), thetaBreak <= 0 -> contact NEVER closes!
-   * When screwOffsetMm < -2.6 mm (screwed in too tight), thetaBreak > thetaStrike -> latches!
-   */
   public getThetaContactBreak(): number {
     const preloadMm = BELL_KINEMATICS.nominalLeafPreloadMm - this.getEffectiveScrewOffsetMm();
     if (preloadMm <= 0.01) return -0.001;
@@ -197,6 +184,11 @@ export class BellPhysics {
     this.simSpeed = Math.min(1.0, Math.max(0.05, speed));
   }
 
+  public setRheostatNorm(norm: number): void {
+    this.rheostatNorm = Math.max(0, Math.min(1, norm));
+    this.recomputeInstantCircuitState();
+  }
+
   public setScrewOffsetMm(mm: number): void {
     this.screwOffsetMm = Math.max(-1.6, Math.min(1.8, mm));
     if (this.faultMode === 'screw_too_loose' || this.faultMode === 'screw_too_tight') {
@@ -220,7 +212,6 @@ export class BellPhysics {
     this.stepModeActive = false;
     this.stepTargetStage = null;
     this.recomputeInstantCircuitState();
-    // If paused when introducing an open/zero-volt fault, immediately extinguish frozen current & magnetism
     if (!this.playing && !this.circuitClosed) {
       this.currentLevel = 0;
       this.magnetism = 0;
@@ -235,6 +226,7 @@ export class BellPhysics {
     this.lastTopology = evaluateCircuitTopology({
       switchClosed: this.switchClosed,
       mechanicalContactClosed: this.mechanicalContactClosed,
+      rheostatOhm: this.getRheostatOhm(),
       faultMode: this.faultMode,
     });
     this.circuitClosed = this.lastTopology.circuitClosed;
@@ -243,14 +235,8 @@ export class BellPhysics {
     }
   }
 
-  /**
-   * Computes exact counter-rotation angle of the flexible phosphor-bronze contact leaf
-   * so its silver contact rivet remains physically flush on the screw tip while closed!
-   */
   private computeLeafFlexRad(theta: number, thetaBreak: number): number {
     if (thetaBreak <= 0 || theta > thetaBreak) return 0;
-    // Drop of contact pad due to main armature rotation: dy = theta * 77 mm
-    // Leaf counter-rotation lifts pad by: flex * 12 mm -> match dy smoothly!
     const screwMm = this.getEffectiveScrewOffsetMm();
     const dropMm = theta * BELL_KINEMATICS.leverArmContactMm + Math.max(0, screwMm);
     const neededFlexMm = Math.max(-0.5, Math.min(1.4, dropMm));
@@ -277,17 +263,12 @@ export class BellPhysics {
     this.stage = this.switchClosed ? 0 : -1;
   }
 
-  /**
-   * Advances physically (NO teleportation, NO mutating user's simSpeed!) to the next
-   * of the 5 educational physical event milestones and pauses cleanly upon arrival.
-   */
   public stepToNextStage(): PhysicsStageIndex {
     if (!this.switchClosed) {
       this.switchClosed = true;
     }
     this.recomputeInstantCircuitState();
 
-    // If a fault prevents normal cycling, report clearly rather than hanging
     if (!this.lastTopology.circuitClosed && this.theta <= 0.0005 && this.magnetism < 0.05) {
       this.playing = false;
       this.stepModeActive = false;
@@ -297,8 +278,6 @@ export class BellPhysics {
     }
 
     const nextStage = (this.stage < 0 ? 0 : ((this.stage + 1) % 5)) as 0 | 1 | 2 | 3 | 4;
-
-    // Fresh per-step latches (never teleport theta/omega!)
     this.stepVisitedBreak = false;
     this.stepVisitedStrike = false;
     this.stepElapsedSimSec = 0;
@@ -314,7 +293,7 @@ export class BellPhysics {
     const settling =
       this.sparkIntensity > 0.004 ||
       this.bellVib > 0.004 ||
-      (!this.switchClosed &&
+      (!this.circuitClosed &&
         (this.theta > 0.0004 || Math.abs(this.omega) > 0.002 || this.magnetism > 0.005 || this.currentLevel > 0.005));
     return this.playing || this.stepModeActive || swMoving || settling;
   }
@@ -322,7 +301,6 @@ export class BellPhysics {
   public update(dtRealSec: number): boolean {
     const dt = Math.min(0.05, Math.max(0, dtRealSec));
 
-    // Smooth knife-switch blade motion independent of simulation pause
     const targetSw = this.switchClosed ? 0 : 0.74;
     const prevSw = this.switchAngle;
     this.switchAngle += (targetSw - this.switchAngle) * Math.min(1, dt * 15);
@@ -340,7 +318,6 @@ export class BellPhysics {
       return Math.abs(this.switchAngle - prevSw) > 0.0002;
     }
 
-    // Never overwrite user's simSpeed during single-step; apply temporary gentle cap only while stepping
     const effectiveSpeed = this.stepModeActive
       ? Math.min(this.simSpeed, 0.16)
       : this.playing
@@ -371,19 +348,17 @@ export class BellPhysics {
     const prevMechContact = this.mechanicalContactClosed;
     const prevCircuitClosed = this.circuitClosed;
 
-    // 1. Mechanical contact depends ONLY on geometry (NOT conflated with switch S!)
     this.mechanicalContactClosed = thetaBreak > 0 && this.theta <= thetaBreak;
     this.contactLeafFlexRad = this.computeLeafFlexRad(this.theta, thetaBreak);
 
-    // 2. Unified circuit topology evaluation (shared with 3D overlays & 2D schematic)
     this.lastTopology = evaluateCircuitTopology({
       switchClosed: this.switchClosed,
       mechanicalContactClosed: this.mechanicalContactClosed,
+      rheostatOhm: this.getRheostatOhm(),
       faultMode: this.faultMode,
     });
     this.circuitClosed = this.lastTopology.circuitClosed;
 
-    // 3. Contact break & inductive spark detection (only when energized circuit breaks!)
     if (prevMechContact && !this.mechanicalContactClosed) {
       this.stepVisitedBreak = true;
       if (prevCircuitClosed && this.magnetism > 0.22) {
@@ -394,10 +369,6 @@ export class BellPhysics {
       }
     }
 
-    // 4. Coil RL current & soft-iron inductive magnetic flux
-    //    - On closure: smooth RL current rise (tau = 3.8 ms)
-    //    - On break: rapid arc-quench current collapse (tau = 0.7 ms) so current arrows stop promptly!
-    //    - Soft-iron magnetic flux lags current rise (tau = 7.2 ms) AND exhibits realistic inductive/eddy decay (tau = 9.5 ms)!
     const targetI = this.lastTopology.targetCurrentNorm;
     const tauCurrent = targetI > this.currentLevel ? 0.0038 : 0.00075;
     this.currentLevel += (targetI - this.currentLevel) * Math.min(1, h / tauCurrent);
@@ -407,14 +378,15 @@ export class BellPhysics {
     this.magnetism += (this.currentLevel - this.magnetism) * Math.min(1, h / tauMag);
     if (this.currentLevel === 0 && this.magnetism < 0.004) this.magnetism = 0;
 
-    // 5. Electromechanical dynamics (Maxwell inverse-square air-gap attraction vs leaf spring)
     const restGapMm = Math.max(2.0, BELL_KINEMATICS.nominalAirGapMm + this.airGapOffsetMm);
-    const armTravelMm = this.theta * (BELL_DIMENSIONS.xMagR - BELL_DIMENSIONS.xPivot); // ~79 mm arm
+    const armTravelMm = this.theta * (BELL_DIMENSIONS.xMagR - BELL_DIMENSIONS.xPivot);
     const effectiveGapMm = Math.max(0.75, restGapMm - armTravelMm);
     const gapRatio = BELL_KINEMATICS.nominalAirGapMm / effectiveGapMm;
 
-    // Calibrated so at 3.0V nominal bell rings smoothly at ~11 Hz, while 0.9V weak battery cannot pull in!
-    const magTorque = 92 * (this.magnetism * this.magnetism) * Math.pow(gapRatio, 1.55);
+    // Calibrated with Ohm's Law: at R_rheo = 0 Ohm (0.50 A) -> crisp ~12 Hz ringing;
+    // at R_rheo ~ 6-10 Ohm (0.25-0.19 A) -> visibly slower/weaker strikes;
+    // at R_rheo > 13 Ohm (< 0.16 A) -> insufficient magnetic force to pull in armature!
+    const magTorque = 138 * (this.magnetism * this.magnetism) * Math.pow(gapRatio, 1.55);
     const springTorque = -295 * (this.theta + 0.0155);
     const dampTorque = -3.4 * this.omega;
 
@@ -422,7 +394,6 @@ export class BellPhysics {
     this.omega += alpha * h;
     this.theta += this.omega * h;
 
-    // 6. Brass bell rim impact & magnetic latch detection
     if (this.theta >= thetaStrike) {
       this.theta = thetaStrike;
       if (!this.latchedOnBell && this.omega > 0.22) {
@@ -432,8 +403,6 @@ export class BellPhysics {
         this.stepVisitedStrike = true;
         this.events.onStrike?.(velNorm);
       }
-      // If strong magnetic torque keeps pressing armature against the bell (screw too tight),
-      // settle cleanly into a magnetic latch instead of micro-chattering!
       if (magTorque + springTorque > 0 && Math.abs(this.omega) < 0.35) {
         this.omega = 0;
         this.latchedOnBell = true;
@@ -444,7 +413,6 @@ export class BellPhysics {
       this.latchedOnBell = false;
     }
 
-    // 7. Rest stop (at theta = 0, tempered spring steel backstop / contact screw rest)
     if (this.theta <= 0) {
       this.theta = 0;
       if (this.omega < -0.10) {
@@ -456,16 +424,13 @@ export class BellPhysics {
       }
     }
 
-    // 8. Transient visual decay in simulation time
     this.sparkIntensity = Math.max(0, this.sparkIntensity - h * 45);
     this.bellVib = Math.max(0, this.bellVib - h * 5.2);
     this.bellVibPhase += h * 240;
 
-    // 9. Classify mechanical motion state & 5-stage educational phase
     this.mechanicalState = this.classifyMechanicalState(thetaStrike);
     this.stage = this.classifyStage(thetaBreak, thetaStrike);
 
-    // 10. Single-step milestone check with fault-safe timeout (0.35 s sim time > 3 full cycles)
     if (this.stepModeActive && this.stepTargetStage !== null) {
       this.stepElapsedSimSec += h;
       if (this.hasReachedTargetStage(this.stepTargetStage, thetaBreak, thetaStrike)) {
@@ -476,14 +441,16 @@ export class BellPhysics {
         this.events.onStagePause?.(this.stage);
         return true;
       }
-      if (this.stepElapsedSimSec > 0.32) {
+      if (this.stepElapsedSimSec > 0.36) {
         this.stepModeActive = false;
         this.stepTargetStage = null;
         this.playing = false;
         const reason =
           this.mechanicalState === 'latched'
             ? '接触螺钉过紧导致衔铁持续吸合，无法进入断路复位阶段'
-            : this.lastTopology.statusSummary;
+            : this.getRheostatOhm() > 7.5
+              ? '滑线变阻器接入电阻过大，线圈电流过小不足以吸合衔铁'
+              : this.lastTopology.statusSummary;
         this.events.onStepBlocked?.(reason);
         this.events.onStagePause?.(this.stage);
         return true;
@@ -505,12 +472,12 @@ export class BellPhysics {
 
   private classifyStage(thetaBreak: number, thetaStrike: number): PhysicsStageIndex {
     if (!this.switchClosed) return -1;
-    if (this.circuitClosed && this.theta < Math.max(0.003, thetaBreak * 0.35)) return 0; // ① 通电获磁
+    if (this.circuitClosed && this.theta < Math.max(0.003, thetaBreak * 0.35)) return 0;
     if (this.omega >= 0 && this.theta < thetaStrike * 0.85) {
-      return this.mechanicalContactClosed ? 1 : 2; // ② 吸引衔铁 -> ③ 触点分离趋近敲击
+      return this.mechanicalContactClosed ? 1 : 2;
     }
-    if (this.bellVib > 0.60 && this.theta > thetaStrike * 0.65) return 2; // ③ 敲击铃碗
-    if (!this.mechanicalContactClosed && this.magnetism > 0.06 && this.omega <= 0) return 3; // ④ 磁性衰减
+    if (this.bellVib > 0.60 && this.theta > thetaStrike * 0.65) return 2;
+    if (!this.mechanicalContactClosed && this.magnetism > 0.06 && this.omega <= 0) return 3;
     if (!this.mechanicalContactClosed && this.magnetism <= 0.20) {
       return this.omega < -0.15 ? 4 : 3;
     }
@@ -520,7 +487,7 @@ export class BellPhysics {
   private hasReachedTargetStage(target: PhysicsStageIndex, thetaBreak: number, thetaStrike: number): boolean {
     switch (target) {
       case 0:
-        return this.circuitClosed && this.theta <= 0.0035 && this.magnetism >= 0.68;
+        return this.circuitClosed && this.theta <= 0.0035 && this.magnetism >= Math.min(0.68, this.lastTopology.targetCurrentNorm * 0.78);
       case 1:
         return this.mechanicalContactClosed && this.theta >= Math.max(0.004, thetaBreak * 0.78) && this.omega > 0.12;
       case 2:
@@ -554,6 +521,8 @@ export class BellPhysics {
       screwOffsetMm: this.getEffectiveScrewOffsetMm(),
       airGapMm: Math.max(2.0, BELL_KINEMATICS.nominalAirGapMm + this.airGapOffsetMm),
       airGapOffsetMm: this.airGapOffsetMm,
+      rheostatNorm: this.rheostatNorm,
+      rheostatOhm: this.getRheostatOhm(),
       faultMode: this.faultMode,
       topology: this.lastTopology,
       currentLevel: this.currentLevel,

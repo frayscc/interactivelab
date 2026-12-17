@@ -53,6 +53,7 @@ export class LabelProjector {
       { id: 'lbl-spring', componentId: 'spring_contact', text: '弹性片', pos: s2t(...COMPONENT_SPECS.spring_contact.labelPosMm), type: 'part' },
       { id: 'lbl-screw', componentId: 'contact_screw', text: '接触螺钉', pos: s2t(...COMPONENT_SPECS.contact_screw.labelPosMm), type: 'part' },
       { id: 'lbl-magnet', componentId: 'electromagnet', text: 'U 形电磁铁', pos: s2t(...COMPONENT_SPECS.electromagnet.labelPosMm), type: 'part' },
+      { id: 'lbl-rheostat', componentId: 'rheostat', text: '滑线变阻器', pos: s2t(...COMPONENT_SPECS.rheostat.labelPosMm), type: 'part' },
       { id: 'lbl-armature', componentId: 'armature', text: '软铁衔铁', pos: s2t(...COMPONENT_SPECS.armature.labelPosMm), type: 'part' },
       { id: 'lbl-bell', componentId: 'hammer_bell', text: '黄铜铃碗 · 小锤', pos: s2t(...COMPONENT_SPECS.hammer_bell.labelPosMm), type: 'part' },
       // Verified Ampère Right-Hand Rule: Left Pole (xMagL = -24) = N, Right Pole (xMagR = +16) = S!

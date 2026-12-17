@@ -1,24 +1,24 @@
 {
   "inputFile": "assets/source/blender/electric-bell-baked.glb",
   "outputFile": "public/models/electric-bell-v2.glb",
-  "beforeSizeKB": 11306.7,
-  "afterSizeKB": 1713.4,
-  "sizeReductionPct": 84.8,
+  "beforeSizeKB": 19604.3,
+  "afterSizeKB": 2771.4,
+  "sizeReductionPct": 85.9,
   "beforeStats": {
-    "meshes": 57,
-    "primitives": 57,
-    "triangles": 55622,
-    "materials": 26,
-    "textures": 29,
-    "nodes": 78
+    "meshes": 68,
+    "primitives": 68,
+    "triangles": 68162,
+    "materials": 28,
+    "textures": 39,
+    "nodes": 92
   },
   "afterStats": {
-    "meshes": 49,
-    "primitives": 49,
-    "triangles": 64022,
-    "materials": 26,
-    "textures": 29,
-    "nodes": 69
+    "meshes": 57,
+    "primitives": 57,
+    "triangles": 76562,
+    "materials": 28,
+    "textures": 39,
+    "nodes": 80
   },
   "preservedNodesFound": [
     "moving_armature",
@@ -27,10 +27,13 @@
     "bell_gong",
     "contact_screw",
     "contact_locknut",
+    "rheostat_slider",
+    "schem_rheostat_wiper",
     "realistic_baseboard",
     "realistic_battery",
     "realistic_switch",
     "realistic_electromagnet",
+    "realistic_rheostat",
     "realistic_spring_mount",
     "realistic_contact_post",
     "realistic_bell_mount",
@@ -93,7 +96,7 @@
       "hasMesh": true,
       "triangles": 160,
       "materials": [
-        "machined_brass.006"
+        "machined_brass.004"
       ]
     },
     {
@@ -159,7 +162,7 @@
       "hasMesh": true,
       "triangles": 1132,
       "materials": [
-        "machined_brass.006"
+        "machined_brass.004"
       ]
     },
     {
@@ -185,7 +188,7 @@
       "hasMesh": true,
       "triangles": 28,
       "materials": [
-        "phosphor_bronze.001"
+        "phosphor_bronze.002"
       ]
     },
     {
@@ -227,7 +230,7 @@
       "hasMesh": true,
       "triangles": 68,
       "materials": [
-        "machined_steel.005"
+        "machined_steel.007"
       ]
     },
     {
@@ -241,7 +244,7 @@
       "hasMesh": true,
       "triangles": 28,
       "materials": [
-        "blued_spring_steel.001"
+        "blued_spring_steel.002"
       ]
     },
     {
@@ -262,10 +265,10 @@
       "translation": [
         0,
         0.0065,
-        0
+        0.004
       ],
       "hasMesh": true,
-      "triangles": 620,
+      "triangles": 624,
       "materials": [
         "walnut_wood.001"
       ]
@@ -276,12 +279,12 @@
       "translation": [
         0,
         0.01308,
-        0
+        0.004
       ],
       "hasMesh": true,
       "triangles": 2456,
       "materials": [
-        "machined_brass.006"
+        "machined_brass.004"
       ]
     },
     {
@@ -290,7 +293,7 @@
       "translation": [
         0,
         -0.00175,
-        0
+        0.004
       ],
       "hasMesh": true,
       "triangles": 576,
@@ -302,9 +305,9 @@
       "name": "nameplate",
       "parent": "realistic_baseboard",
       "translation": [
-        0.074,
+        0.084,
         0.0136,
-        0.062
+        0.074
       ],
       "hasMesh": true,
       "triangles": 28,
@@ -328,7 +331,7 @@
       "name": "battery_cell_left_body",
       "parent": "realistic_battery",
       "translation": [
-        -0.092,
+        -0.094,
         0.0248,
         0.0325
       ],
@@ -342,21 +345,21 @@
       "name": "battery_cells_neg_caps",
       "parent": "realistic_battery",
       "translation": [
-        -0.092,
+        -0.094,
         0.0248,
         0.0325
       ],
       "hasMesh": true,
       "triangles": 264,
       "materials": [
-        "machined_steel.005"
+        "machined_steel.007"
       ]
     },
     {
       "name": "battery_cells_pos_caps",
       "parent": "realistic_battery",
       "translation": [
-        -0.092,
+        -0.094,
         0.0248,
         0.0325
       ],
@@ -370,21 +373,21 @@
       "name": "battery_holder",
       "parent": "realistic_battery",
       "translation": [
-        -0.092,
+        -0.094,
         0.01995,
         0.0325
       ],
       "hasMesh": true,
       "triangles": 264,
       "materials": [
-        "bakelite_black.003"
+        "bakelite_black.004"
       ]
     },
     {
       "name": "battery_polarity_neg",
       "parent": "realistic_battery",
       "translation": [
-        -0.0812,
+        -0.0832,
         0.0261,
         0.0523
       ],
@@ -398,28 +401,28 @@
       "name": "battery_polarity_pos",
       "parent": "realistic_battery",
       "translation": [
-        -0.1028,
+        -0.1048,
         0.0261,
         0.0523
       ],
       "hasMesh": true,
       "triangles": 44,
       "materials": [
-        "pole_red.002"
+        "pole_red.003"
       ]
     },
     {
       "name": "battery_series_contacts",
       "parent": "realistic_battery",
       "translation": [
-        -0.092,
+        -0.094,
         0.0248,
         0.03375
       ],
       "hasMesh": true,
       "triangles": 1098,
       "materials": [
-        "machined_brass.006"
+        "machined_brass.004"
       ]
     },
     {
@@ -445,7 +448,7 @@
       "hasMesh": true,
       "triangles": 576,
       "materials": [
-        "machined_brass.006"
+        "machined_brass.004"
       ]
     },
     {
@@ -471,7 +474,7 @@
       "hasMesh": true,
       "triangles": 320,
       "materials": [
-        "bakelite_black.003"
+        "bakelite_black.004"
       ]
     },
     {
@@ -511,7 +514,7 @@
       "hasMesh": true,
       "triangles": 1984,
       "materials": [
-        "bakelite_black.003"
+        "bakelite_black.004"
       ]
     },
     {
@@ -543,31 +546,113 @@
       ]
     },
     {
-      "name": "core_clamp",
+      "name": "core_strap",
       "parent": "realistic_electromagnet",
       "translation": [
         -0.004,
-        0.02438,
-        0.0525
+        0.0239,
+        0.054
       ],
       "hasMesh": true,
-      "triangles": 180,
+      "triangles": 44,
       "materials": [
-        "machined_brass.006"
+        "blued_spring_steel.002"
       ]
     },
     {
-      "name": "core_clamp_fasteners",
+      "name": "core_strap_fasteners",
       "parent": "realistic_electromagnet",
       "translation": [
         -0.004,
-        0.0278,
-        0.0525
+        0.0166,
+        0.054
       ],
       "hasMesh": true,
-      "triangles": 616,
+      "triangles": 528,
       "materials": [
-        "machined_steel.005"
+        "machined_steel.007"
+      ]
+    },
+    {
+      "name": "realistic_rheostat",
+      "parent": "SCENE_ROOT",
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "hasMesh": false,
+      "triangles": 0,
+      "materials": []
+    },
+    {
+      "name": "rheostat_ceramic_tube",
+      "parent": "realistic_rheostat",
+      "translation": [
+        -0.014,
+        0.0245,
+        0.074
+      ],
+      "hasMesh": true,
+      "triangles": 124,
+      "materials": [
+        "porcelain_ceramic.001"
+      ]
+    },
+    {
+      "name": "rheostat_frames",
+      "parent": "realistic_rheostat",
+      "translation": [
+        -0.014,
+        0.02562,
+        0.074
+      ],
+      "hasMesh": true,
+      "triangles": 1416,
+      "materials": [
+        "bakelite_black.004"
+      ]
+    },
+    {
+      "name": "rheostat_guide_rod",
+      "parent": "realistic_rheostat",
+      "translation": [
+        -0.014,
+        0.0348,
+        0.074
+      ],
+      "hasMesh": true,
+      "triangles": 84,
+      "materials": [
+        "machined_steel.007"
+      ]
+    },
+    {
+      "name": "rheostat_posts_brass",
+      "parent": "realistic_rheostat",
+      "translation": [
+        -0.014,
+        0.02457,
+        0.074
+      ],
+      "hasMesh": true,
+      "triangles": 928,
+      "materials": [
+        "machined_brass.004"
+      ]
+    },
+    {
+      "name": "rheostat_winding",
+      "parent": "realistic_rheostat",
+      "translation": [
+        -0.014,
+        0.0245,
+        0.074
+      ],
+      "hasMesh": true,
+      "triangles": 9024,
+      "materials": [
+        "resistance_wire.001"
       ]
     },
     {
@@ -593,7 +678,7 @@
       "hasMesh": true,
       "triangles": 664,
       "materials": [
-        "machined_brass.006"
+        "machined_brass.004"
       ]
     },
     {
@@ -607,7 +692,7 @@
       "hasMesh": true,
       "triangles": 76,
       "materials": [
-        "bakelite_black.003"
+        "bakelite_black.004"
       ]
     },
     {
@@ -626,28 +711,28 @@
       "name": "switch_base",
       "parent": "realistic_switch",
       "translation": [
-        -0.092,
+        -0.094,
         0.0155,
         -0.014
       ],
       "hasMesh": true,
       "triangles": 100,
       "materials": [
-        "bakelite_black.003"
+        "bakelite_black.004"
       ]
     },
     {
       "name": "switch_contacts",
       "parent": "realistic_switch",
       "translation": [
-        -0.092,
+        -0.094,
         0.0234,
         -0.014
       ],
       "hasMesh": true,
       "triangles": 892,
       "materials": [
-        "machined_brass.006"
+        "machined_brass.004"
       ]
     },
     {
@@ -666,54 +751,54 @@
       "name": "binding_posts_brass",
       "parent": "realistic_wiring",
       "translation": [
-        -0.0314,
+        -0.0304,
         0.02375,
-        0.00775
+        0.015
       ],
       "hasMesh": true,
       "triangles": 4008,
       "materials": [
-        "machined_brass.006"
+        "machined_brass.004"
       ]
     },
     {
       "name": "binding_posts_caps_black",
       "parent": "realistic_wiring",
       "translation": [
-        -0.0314,
+        -0.0304,
         0.02255,
-        0.00775
+        0.015
       ],
       "hasMesh": true,
       "triangles": 1860,
       "materials": [
-        "bakelite_black.003"
+        "bakelite_black.004"
       ]
     },
     {
       "name": "binding_posts_caps_red",
       "parent": "realistic_wiring",
       "translation": [
-        -0.0864,
+        -0.0874,
         0.0294,
-        0.00775
+        0.00825
       ],
       "hasMesh": true,
       "triangles": 1740,
       "materials": [
-        "crimson_bakelite.002"
+        "crimson_bakelite.003"
       ]
     },
     {
       "name": "realistic_wires_neg",
       "parent": "realistic_wiring",
       "translation": [
-        -0.02351,
-        0.02339,
-        0.0302
+        -0.02326,
+        0.02446,
+        0.03909
       ],
       "hasMesh": true,
-      "triangles": 1668,
+      "triangles": 1746,
       "materials": [
         "wire_insulation_black.001"
       ]
@@ -722,14 +807,80 @@
       "name": "realistic_wires_pos",
       "parent": "realistic_wiring",
       "translation": [
-        -0.05078,
-        0.02363,
-        0.0027
+        -0.05574,
+        0.02139,
+        0.00327
       ],
       "hasMesh": true,
-      "triangles": 3044,
+      "triangles": 3474,
       "materials": [
         "wire_insulation_red.001"
+      ]
+    },
+    {
+      "name": "rheostat_slider",
+      "parent": "SCENE_ROOT",
+      "translation": [
+        -0.044,
+        0.0348,
+        0.074
+      ],
+      "hasMesh": false,
+      "triangles": 0,
+      "materials": []
+    },
+    {
+      "name": "rheostat_slider_carriage",
+      "parent": "rheostat_slider",
+      "translation": [
+        0,
+        -0.0015,
+        0
+      ],
+      "hasMesh": true,
+      "triangles": 140,
+      "materials": [
+        "phosphor_bronze.002"
+      ]
+    },
+    {
+      "name": "rheostat_slider_knob",
+      "parent": "rheostat_slider",
+      "translation": [
+        0,
+        0.0056,
+        0
+      ],
+      "hasMesh": true,
+      "triangles": 92,
+      "materials": [
+        "crimson_bakelite.003"
+      ]
+    },
+    {
+      "name": "schem_rheostat_wiper",
+      "parent": "SCENE_ROOT",
+      "translation": [
+        -0.044,
+        0.027,
+        0.068
+      ],
+      "hasMesh": false,
+      "triangles": 0,
+      "materials": []
+    },
+    {
+      "name": "schem_rheostat_wiper.001",
+      "parent": "schem_rheostat_wiper",
+      "translation": [
+        0,
+        0,
+        -0.00148
+      ],
+      "hasMesh": true,
+      "triangles": 212,
+      "materials": [
+        "pole_red.003"
       ]
     },
     {
@@ -774,12 +925,12 @@
       "name": "schem_battery_neg",
       "parent": "schematic_only",
       "translation": [
-        -0.092,
+        -0.09815,
         0.027,
-        0.0305
+        0.0311
       ],
       "hasMesh": true,
-      "triangles": 88,
+      "triangles": 100,
       "materials": [
         "pole_blue.002"
       ]
@@ -788,42 +939,42 @@
       "name": "schem_battery_pos",
       "parent": "schematic_only",
       "translation": [
-        -0.092,
+        -0.0969,
         0.027,
-        0.035
+        0.0383
       ],
       "hasMesh": true,
-      "triangles": 88,
+      "triangles": 144,
       "materials": [
-        "pole_red.002"
+        "pole_red.003"
       ]
     },
     {
-      "name": "schem_switch_nodes",
+      "name": "schem_battery_series_link",
       "parent": "schematic_only",
       "translation": [
-        -0.092,
+        -0.039,
         0.027,
-        -0.014
+        0.0095
       ],
       "hasMesh": true,
-      "triangles": 648,
+      "triangles": 552,
       "materials": [
-        "machined_steel.005"
+        "schematic_wire.002"
       ]
     },
     {
-      "name": "schematic_wires",
+      "name": "schem_rheostat_box",
       "parent": "schematic_only",
       "translation": [
-        -0.036,
+        -0.0409,
         0.027,
-        0.00325
+        0.02726
       ],
       "hasMesh": true,
-      "triangles": 432,
+      "triangles": 692,
       "materials": [
-        "schematic_wire.001"
+        "machined_steel.007"
       ]
     },
     {
@@ -875,7 +1026,7 @@
       "hasMesh": true,
       "triangles": 236,
       "materials": [
-        "machined_brass.006"
+        "machined_brass.004"
       ]
     },
     {
@@ -927,14 +1078,14 @@
       "hasMesh": true,
       "triangles": 92,
       "materials": [
-        "machined_steel.005"
+        "machined_steel.007"
       ]
     },
     {
       "name": "switch_lever",
       "parent": "SCENE_ROOT",
       "translation": [
-        -0.092,
+        -0.094,
         0.027,
         -0.006
       ],
@@ -953,7 +1104,7 @@
       "hasMesh": true,
       "triangles": 124,
       "materials": [
-        "machined_brass.006"
+        "machined_brass.004"
       ]
     },
     {
@@ -967,7 +1118,7 @@
       "hasMesh": true,
       "triangles": 288,
       "materials": [
-        "crimson_bakelite.002"
+        "crimson_bakelite.003"
       ]
     }
   ],

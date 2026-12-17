@@ -63,6 +63,8 @@ export class AppController {
   private elValMorph = document.getElementById('val-morph')!;
   private elSliderScrew = document.getElementById('slider-screw') as HTMLInputElement;
   private elValScrew = document.getElementById('val-screw')!;
+  private elSliderRheostat = document.getElementById('slider-rheostat') as HTMLInputElement;
+  private elValRheostat = document.getElementById('val-rheostat')!;
   private elSliderAirGap = document.getElementById('slider-airgap') as HTMLInputElement;
   private elValAirGap = document.getElementById('val-airgap')!;
   private elSelectFault = document.getElementById('select-fault') as HTMLSelectElement;
@@ -120,6 +122,14 @@ export class AppController {
       const v = parseFloat(this.elSliderMorph.value);
       this.engine.setMorph(v);
       this.syncMorphUI(v);
+    });
+
+    // Sliding Rheostat P Slider (0..20 Ohm -> Ohm's law current & magnetism control!)
+    this.elSliderRheostat.addEventListener('input', () => {
+      const norm = parseFloat(this.elSliderRheostat.value);
+      this.physics.setRheostatNorm(norm);
+      this.syncExperimentUI();
+      this.engine.requestRender(8);
     });
 
     // P2.6 Screw Position & Air-Gap Interactive Sliders
@@ -252,10 +262,12 @@ export class AppController {
       } else if (e.key === '2') {
         this.director.flyTo('battery'); this.setActiveCameraBtn('battery');
       } else if (e.key === '3') {
-        this.director.flyTo('contact'); this.setActiveCameraBtn('contact');
+        this.director.flyTo('rheostat'); this.setActiveCameraBtn('rheostat');
       } else if (e.key === '4') {
-        this.director.flyTo('magnet'); this.setActiveCameraBtn('magnet');
+        this.director.flyTo('contact'); this.setActiveCameraBtn('contact');
       } else if (e.key === '5') {
+        this.director.flyTo('magnet'); this.setActiveCameraBtn('magnet');
+      } else if (e.key === '6') {
         this.director.flyTo('hammer'); this.setActiveCameraBtn('hammer');
       }
     });
@@ -278,6 +290,7 @@ export class AppController {
 
   public triggerFullReset(): void {
     this.physics.setFaultMode('none');
+    this.physics.setRheostatNorm(0);
     this.physics.setScrewOffsetMm(0);
     this.physics.setAirGapOffsetMm(0);
     this.physics.setSwitch(true);
@@ -406,6 +419,10 @@ export class AppController {
   }
 
   private syncExperimentUI(): void {
+    const rheoNorm = this.physics.rheostatNorm;
+    this.elSliderRheostat.value = rheoNorm.toFixed(2);
+    this.elValRheostat.textContent = `${this.physics.getRheostatOhm().toFixed(1)} Ω`;
+
     const screw = this.physics.getEffectiveScrewOffsetMm();
     const clampedScrew = Math.max(-1.6, Math.min(1.8, screw));
     this.elSliderScrew.value = clampedScrew.toFixed(2);
@@ -453,8 +470,8 @@ export class AppController {
       this.elDotContact.classList.toggle('on-contact', snap.mechanicalContactClosed);
     }
 
-    // 2. Electrical loop state (strictly from unified CircuitTopology!)
-    const curText = snap.circuitClosed ? '通路' : '断路';
+    // 2. Electrical loop state (strictly from unified CircuitTopology, with live Ohm's Law current!)
+    const curText = snap.circuitClosed ? `通路 ${snap.topology.currentAmp.toFixed(2)}A` : '断路';
     if (curText !== this.lastCurText) {
       this.lastCurText = curText;
       this.elTextCur.textContent = curText;
