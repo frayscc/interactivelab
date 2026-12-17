@@ -1,0 +1,32 @@
+{
+  "name": "electric-bell-lab-v2",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "直流电铃 3D 虚拟实验室 V2 — Sculta + Blender Headless + glTF Transform + Three.js + Apple Industrial UI",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "assets:sculta": "node assets/scripts/build-sculta.mjs",
+    "assets:blender": "node assets/scripts/run-blender.mjs",
+    "assets:optimize": "node assets/scripts/optimize-glb.mjs",
+    "assets:all": "npm run assets:sculta && npm run assets:blender && npm run assets:optimize"
+  },
+  "dependencies": {
+    "meshoptimizer": "^0.22.0",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "^4.1.0",
+    "@gltf-transform/core": "^4.1.0",
+    "@gltf-transform/extensions": "^4.1.0",
+    "@gltf-transform/functions": "^4.1.0",
+    "@types/three": "^0.170.0",
+    "gltf-validator": "^2.0.0-dev.3.10",
+    "sculta-3d": "^0.4.7",
+    "sharp": "^0.33.5",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  }
+}
