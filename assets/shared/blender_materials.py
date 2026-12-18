@@ -315,10 +315,13 @@ def assign_aaa_weathered_pbr_library(tex_dir: str):
     patina_cloud = make_seamless_noise(512, seed=44, aniso_x=1.0, aniso_y=1.0, exponent=1.35)
     poly_grain = make_seamless_noise(512, seed=33, aniso_x=1.0, aniso_y=1.0, exponent=0.95)
     ceramic_grain = make_seamless_noise(512, seed=55, aniso_x=1.0, aniso_y=1.0, exponent=1.20)
+    magnet_hammer = make_seamless_noise(512, seed=77, aniso_x=1.0, aniso_y=1.0, exponent=0.82)
+    magnet_micro = make_seamless_noise(512, seed=88, aniso_x=1.0, aniso_y=1.0, exponent=0.55)
 
     nrm_brushed = make_normal_from_height("lib_brushed_metal_nrm", brush_fine * 0.7 + patina_cloud * 0.3, tex_dir, strength=0.30)
     nrm_steel = make_normal_from_height("lib_weathered_steel_nrm", brush_med * 0.65 + patina_cloud * 0.35, tex_dir, strength=0.36)
     nrm_poly = make_normal_from_height("lib_vintage_bakelite_nrm", poly_grain * 0.6 + patina_cloud * 0.4, tex_dir, strength=0.22)
+    nrm_magnet_paint = make_normal_from_height("lib_magnet_enamel_nrm", magnet_micro * 0.55 + magnet_hammer * 0.45, tex_dir, strength=0.42)
 
     col_brass = make_weathered_albedo("lib_col_aged_brass", (0.76, 0.54, 0.18), (0.48, 0.32, 0.10), patina_cloud, brush_fine, tex_dir)
     col_steel = make_weathered_albedo("lib_col_aged_steel", (0.46, 0.49, 0.54), (0.28, 0.30, 0.33), patina_cloud, brush_med, tex_dir)
@@ -327,6 +330,8 @@ def assign_aaa_weathered_pbr_library(tex_dir: str):
     col_blued = make_weathered_albedo("lib_col_blued_steel", (0.055, 0.095, 0.165), (0.030, 0.048, 0.080), patina_cloud, brush_fine, tex_dir)
     col_bakelite = make_weathered_albedo("lib_col_bakelite", (0.026, 0.025, 0.027), (0.048, 0.045, 0.044), patina_cloud, poly_grain, tex_dir)
     col_ceramic = make_weathered_albedo("lib_col_porcelain", (0.76, 0.73, 0.65), (0.58, 0.54, 0.46), patina_cloud, ceramic_grain, tex_dir)
+    col_pole_red = make_weathered_albedo("lib_col_magnet_red", (0.62, 0.072, 0.068), (0.40, 0.042, 0.042), magnet_hammer, brush_fine, tex_dir)
+    col_pole_blue = make_weathered_albedo("lib_col_magnet_blue", (0.052, 0.225, 0.680), (0.030, 0.135, 0.450), magnet_hammer, brush_fine, tex_dir)
 
     orm_silicon = make_weathered_orm("lib_orm_silicon_steel", patina_cloud, brush_med, 0.34, 0.54, 0.86, tex_dir, 0.18)
     orm_soft_iron = make_weathered_orm("lib_orm_soft_iron", patina_cloud, brush_med, 0.28, 0.48, 0.88, tex_dir, 0.16)
@@ -343,6 +348,7 @@ def assign_aaa_weathered_pbr_library(tex_dir: str):
     orm_rubber = make_weathered_orm("lib_orm_rubber", patina_cloud, poly_grain, 0.70, 0.90, 0.0, tex_dir, 0.18)
     orm_wire_pvc = make_weathered_orm("lib_orm_wire_pvc", patina_cloud, poly_grain, 0.48, 0.68, 0.0, tex_dir, 0.14)
     orm_ceramic = make_weathered_orm("lib_orm_porcelain", patina_cloud, ceramic_grain, 0.26, 0.44, 0.0, tex_dir, 0.14)
+    orm_magnet_paint = make_weathered_orm("lib_orm_magnet_enamel", magnet_hammer, magnet_micro, 0.30, 0.52, 0.22, tex_dir, 0.16)
 
     library = {
         "silicon_steel": make_gltf_pbr_material("silicon_steel", base_img=col_silicon, orm_img=orm_silicon, normal_img=nrm_steel, normal_strength=0.35, uv_scale=(2.5, 2.5)),
@@ -365,8 +371,8 @@ def assign_aaa_weathered_pbr_library(tex_dir: str):
         "wire_insulation_black": make_gltf_pbr_material("wire_insulation_black", base_color=(0.030, 0.032, 0.036), orm_img=orm_wire_pvc, normal_img=nrm_poly, normal_strength=0.18, uv_scale=(4.0, 2.0)),
         "wire_ferrule_beige": make_gltf_pbr_material("wire_ferrule_beige", base_color=(0.58, 0.49, 0.36), orm_img=orm_wire_pvc, normal_img=None),
         "schematic_wire": make_gltf_pbr_material("schematic_wire", base_color=(0.10, 0.13, 0.18), metallic=0.12, roughness=0.42),
-        "pole_blue": make_gltf_pbr_material("pole_blue", base_color=(0.06, 0.28, 0.82), metallic=0.10, roughness=0.38),
-        "pole_red": make_gltf_pbr_material("pole_red", base_color=(0.72, 0.09, 0.09), metallic=0.10, roughness=0.38),
+        "pole_blue": make_gltf_pbr_material("pole_blue", base_img=col_pole_blue, orm_img=orm_magnet_paint, normal_img=nrm_magnet_paint, normal_strength=0.34, uv_scale=(3.2, 3.2)),
+        "pole_red": make_gltf_pbr_material("pole_red", base_img=col_pole_red, orm_img=orm_magnet_paint, normal_img=nrm_magnet_paint, normal_strength=0.34, uv_scale=(3.2, 3.2)),
     }
 
     for obj in bpy.data.objects:

@@ -645,14 +645,14 @@ def make_post_brass(x, y, zb) = union([
 ])
 
 def make_post_cap(x, y, zb) = (
-  (cyl(3.9, 5.0, segs=24, at=(x, y, zb + 12.0)) | bevel(top_rim, 0.5, segs=2))
+  (cyl(3.9, 5.0, segs=28, at=(x, y, zb + 12.0)) | bevel(top_rim, 0.5, segs=2))
   | cut([
       cyl(0.40, 5.4, segs=8, at=(
-        x + 3.95 * cos(2 * pi * i / 14),
-        y + 3.95 * sin(2 * pi * i / 14),
+        x + 3.95 * cos(2 * pi * i / 16),
+        y + 3.95 * sin(2 * pi * i / 16),
         zb + 12.0
       ))
-      for i in range(14)
+      for i in range(16)
     ])
 )
 

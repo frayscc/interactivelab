@@ -107,11 +107,27 @@ nameplate_rivets = union([
   | mat("machined_brass", color=(0.74, 0.54, 0.20), metallic=0.90, roughness=0.30)
   | group("realistic_baseboard")
 
-def make_binding_post(xp, yp, zb) = union([
-  cyl(2.2, 8.5, segs=20, at=(xp, yp, zb + 4.25)),
-  cyl(4.2, 2.2, segs=22, at=(xp, yp, zb + 1.1)) | bevel(top_rim, 0.35, segs=1),
-  cyl(4.4, 4.4, segs=24, at=(xp, yp, zb + 8.6)) | bevel(top_rim, 0.5, segs=2) | bevel(bottom_rim, 0.35, segs=1)
+# Unified InteractiveLab V6 Laboratory Binding Post (matches electric-bell V6 standard)
+def make_post_insulator(xp, yp, zb) = (
+  cyl(4.6, 2.2, segs=24, at=(xp, yp, zb + 1.1)) | bevel(top_rim, 0.4, segs=1)
+)
+def make_post_brass(xp, yp, zb) = union([
+  cyl(2.2, 12.6, segs=22, at=(xp, yp, zb + 6.3)),
+  cyl(4.2, 0.8,  segs=22, at=(xp, yp, zb + 5.6)),
+  cyl(4.2, 0.8,  segs=22, at=(xp, yp, zb + 7.4)),
+  cyl(1.8, 0.8,  segs=18, at=(xp, yp, zb + 13.8))
 ])
+def make_post_cap(xp, yp, zb) = (
+  (cyl(3.9, 5.0, segs=28, at=(xp, yp, zb + 11.2)) | bevel(top_rim, 0.5, segs=2))
+  | cut([
+      cyl(0.40, 5.4, segs=8, at=(
+        xp + 3.95 * cos(2 * pi * i / 16),
+        yp + 3.95 * sin(2 * pi * i / 16),
+        zb + 11.2
+      ))
+      for i in range(16)
+    ])
+)
 
 # -----------------------------------------------------------------------------
 # 2. LEFT ZONE: INSULATED RAIL PLINTH & MAGNET LOCATING CRADLE
@@ -242,11 +258,26 @@ rail_insulators_and_stops = union([
   | mat("matte_rubber", color=(0.08, 0.08, 0.09), metallic=0.0, roughness=0.72)
   | group("shared_rails")
 
-rail_binding_posts = union([
-    make_binding_post(-9.0, y_rail_a, z_sub + 2.2),
-    make_binding_post(-9.0, y_rail_b, z_sub + 2.2)
+rail_binding_posts_ins = union([
+    make_post_insulator(-9.0, y_rail_a, z_sub + 1.8),
+    make_post_insulator(-9.0, y_rail_b, z_sub + 1.8)
   ])
-  | mat("knurled_brass", color=(0.76, 0.56, 0.20), metallic=0.90, roughness=0.30)
+  | mat("bakelite_black", color=(0.08, 0.08, 0.08), metallic=0.0, roughness=0.40)
+  | group("shared_rails")
+
+rail_binding_posts = union([
+    make_post_brass(-9.0, y_rail_a, z_sub + 1.8),
+    make_post_brass(-9.0, y_rail_b, z_sub + 1.8)
+  ])
+  | mat("machined_brass", color=(0.76, 0.56, 0.20), metallic=0.90, roughness=0.30)
+  | group("shared_rails")
+
+rail_binding_post_cap_red = make_post_cap(-9.0, y_rail_a, z_sub + 1.8)
+  | mat("crimson_bakelite", color=(0.54, 0.07, 0.07), metallic=0.0, roughness=0.32)
+  | group("shared_rails")
+
+rail_binding_post_cap_black = make_post_cap(-9.0, y_rail_b, z_sub + 1.8)
+  | mat("bakelite_black", color=(0.08, 0.08, 0.08), metallic=0.0, roughness=0.36)
   | group("shared_rails")
 
 # -----------------------------------------------------------------------------
@@ -402,12 +433,20 @@ battery_outer_tray = union([
   | group("realistic_battery")
 
 battery_outer_posts = union([
-    make_binding_post(x_bat_c - 24.5, y_bat_c, z_board + 7.5),
-    make_binding_post(x_bat_c + 24.5, y_bat_c, z_board + 7.5),
+    make_post_brass(x_bat_c - 24.5, y_bat_c, z_board + 6.5),
+    make_post_brass(x_bat_c + 24.5, y_bat_c, z_board + 6.5),
     slotted_screw(1.8, 1.5, x_bat_c - 22.0, y_bat_c - 17.0, z_board + 3.8, 25),
     slotted_screw(1.8, 1.5, x_bat_c + 22.0, y_bat_c + 17.0, z_board + 3.8, -30)
   ])
-  | mat("knurled_brass", color=(0.76, 0.56, 0.20), metallic=0.90, roughness=0.30)
+  | mat("machined_brass", color=(0.76, 0.56, 0.20), metallic=0.90, roughness=0.30)
+  | group("realistic_battery")
+
+battery_outer_cap_red = make_post_cap(x_bat_c + 24.5, y_bat_c, z_board + 6.5)
+  | mat("crimson_bakelite", color=(0.54, 0.07, 0.07), metallic=0.0, roughness=0.32)
+  | group("realistic_battery")
+
+battery_outer_cap_black = make_post_cap(x_bat_c - 24.5, y_bat_c, z_board + 6.5)
+  | mat("bakelite_black", color=(0.08, 0.08, 0.08), metallic=0.0, roughness=0.36)
   | group("realistic_battery")
 
 battery_holder_inner = union([
@@ -511,15 +550,22 @@ switch_contacts = union([
     box(5.4, 1.4, 11.6, at=(x_sw_h, y_sw_c + 1.85, z_board + 10.8)) | bevel(top_rim, 0.3, segs=1),
     cyl(1.05, 6.2, segs=18, axis=y, at=(x_sw_h, y_sw_c, z_mid)),
     box(13.0, 5.2, 2.0, at=(x_sw_h - 3.0, y_sw_c, z_board + 6.0)),
-    make_binding_post(x_sw_h - 6.5, y_sw_c, z_board + 7.0),
+    make_post_brass(x_sw_h - 6.5, y_sw_c, z_board + 6.2),
     box(5.4, 1.2, 11.8, at=(x_sw_j, y_sw_c - 1.55, z_board + 10.9)) | bevel(top_rim, 0.3, segs=1),
     box(5.4, 1.2, 11.8, at=(x_sw_j, y_sw_c + 1.55, z_board + 10.9)) | bevel(top_rim, 0.3, segs=1),
     box(6.0, 12.5, 2.0, at=(x_sw_j, y_sw_c + 4.2, z_board + 6.0)),
-    make_binding_post(x_sw_j, y_sw_c + 8.5, z_board + 7.0),
+    make_post_brass(x_sw_j, y_sw_c + 8.5, z_board + 6.2),
     slotted_screw(1.6, 1.4, x_sw_h - 6.0, y_sw_c - 8.5, z_board + 5.5, 22),
     slotted_screw(1.6, 1.4, x_sw_j + 6.0, y_sw_c - 8.5, z_board + 5.5, -34)
   ])
   | mat("machined_brass", color=(0.76, 0.56, 0.20), metallic=0.90, roughness=0.30)
+  | group("realistic_switch")
+
+switch_post_caps = union([
+    make_post_cap(x_sw_h - 6.5, y_sw_c, z_board + 6.2),
+    make_post_cap(x_sw_j, y_sw_c + 8.5, z_board + 6.2)
+  ])
+  | mat("crimson_bakelite", color=(0.54, 0.07, 0.07), metallic=0.0, roughness=0.32)
   | group("realistic_switch")
 
 schem_switch_nodes = union([
