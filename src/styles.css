@@ -181,17 +181,17 @@ input:focus-visible {
   background: #2563eb;
 }
 
-/* Top Minimal Header Bar */
+/* Top Minimal Header Bar — CSS Grid locks center tabs & right controls against status text jitter */
 .surface-bar {
   position: fixed;
   top: 16px;
   left: 20px;
   right: 20px;
   z-index: 20;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
   padding: 8px 14px;
   border-radius: var(--radius-xl);
   background: var(--surface-elevated);
@@ -206,18 +206,32 @@ input:focus-visible {
   gap: 10px;
 }
 
+.bar-left {
+  min-width: 0;
+}
+
+.bar-right {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
 .app-title {
   font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.015em;
   color: var(--ink-primary);
   padding-left: 4px;
+  white-space: nowrap;
 }
 
 .live-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
   padding: 4px 11px;
   border-radius: var(--radius-pill);
   background: var(--surface-hover);
@@ -225,6 +239,10 @@ input:focus-visible {
   font-size: 13px;
   font-weight: 500;
   color: var(--ink-secondary);
+}
+
+.live-pill > span {
+  flex-shrink: 0;
 }
 
 .status-dot {
@@ -247,6 +265,8 @@ input:focus-visible {
 /* Apple Segmented Control */
 .segmented-control {
   display: inline-flex;
+  flex-shrink: 0;
+  white-space: nowrap;
   padding: 3px;
   border-radius: 11px;
   background: var(--surface-track);
@@ -258,6 +278,7 @@ input:focus-visible {
   border: none;
   background: transparent;
   color: var(--ink-secondary);
+  white-space: nowrap;
   font-size: 13px;
   font-weight: 500;
   padding: 6px 15px;
@@ -992,6 +1013,7 @@ body.presentation-mode .live-pill {
   position: relative;
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
 }
 
 .exp-switcher-btn {
