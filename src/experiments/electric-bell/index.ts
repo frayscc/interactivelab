@@ -27,7 +27,7 @@ const ELECTRIC_BELL_META: ExperimentMeta = {
   grade: '初中物理',
   chapter: '电与磁',
   modelUrl: './models/electric-bell.glb?v=20261218',
-  defaultSpeed: 0.2,
+  defaultSpeed: 1.0,
   switchLabelPrefix: '开关 S',
   cameraPresets: [
     { id: 'overview', label: '全景', pos: [0.036, 0.278, 0.258], target: [0.0, 0.018, 0.004] },

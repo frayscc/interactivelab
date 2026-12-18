@@ -3,7 +3,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'meshoptimizer';
 import { createFallbackStudioEnvironment, loadStudioHdriEnvironment } from './StudioEnvironment';
-import type { CameraPose, LabelDef, PipTargetSpec, StageHostContext } from './types';
+import type { CameraPose, DragHandleSpec, LabelDef, PipTargetSpec, StageHostContext } from './types';
 
 interface FadeMaterialEntry {
   mat: THREE.MeshStandardMaterial;
@@ -79,6 +79,7 @@ export class StageHost {
   private lastMorph = -1;
 
   public switchHitbox: THREE.Mesh | null = null;
+  public dragHandle: DragHandleSpec | null = null;
   public pickableMeshes: THREE.Mesh[] = [];
   public componentResolver: (mesh: THREE.Object3D) => string | null = () => null;
   private onLabelsUpdate: (defs: LabelDef[]) => void;
@@ -233,6 +234,9 @@ export class StageHost {
       setSwitchHitbox: hitbox => {
         this.switchHitbox = hitbox;
       },
+      setDragHandle: spec => {
+        this.dragHandle = spec;
+      },
       setPickableMeshes: (meshes, resolver) => {
         this.pickableMeshes = meshes;
         this.componentResolver = resolver;
@@ -248,6 +252,7 @@ export class StageHost {
     this.realisticFadeMats = [];
     this.schematicFadeMats = [];
     this.switchHitbox = null;
+    this.dragHandle = null;
     this.pickableMeshes = [];
     this.componentResolver = () => null;
     this.lastMorph = -1;

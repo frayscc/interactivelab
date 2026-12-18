@@ -21,6 +21,10 @@ export class CameraRig {
   private downPos = new THREE.Vector2();
   private lastHoverMs = 0;
   private lastHoverId: string | null = null;
+  private isDraggingHandle = false;
+  private dragPlane = new THREE.Plane();
+  private dragIntersect = new THREE.Vector3();
+  private dragOffsetCoord = 0;
 
   private anim: {
     startPos: THREE.Vector3;
@@ -44,14 +48,84 @@ export class CameraRig {
       }
     });
 
-    canvas.addEventListener('pointerdown', e => {
-      this.downPos.set(e.clientX, e.clientY);
-    });
+    canvas.addEventListener(
+      'pointerdown',
+      e => {
+        this.downPos.set(e.clientX, e.clientY);
+        const dh = this.host.dragHandle;
+        if (dh) {
+          this.ndc.set(
+            (e.clientX / window.innerWidth) * 2 - 1,
+            -(e.clientY / window.innerHeight) * 2 + 1
+          );
+          this.raycaster.setFromCamera(this.ndc, this.host.camera);
+          const hits = this.raycaster.intersectObject(dh.hitbox, false);
+          if (hits.length > 0) {
+            this.isDraggingHandle = true;
+            this.host.controls.enabled = false;
+            canvas.style.cursor = 'ew-resize';
+            // Construct a plane containing axisDir maximally facing the camera
+            const camDir = new THREE.Vector3();
+            this.host.camera.getWorldDirection(camDir);
+            const side = new THREE.Vector3().crossVectors(camDir, dh.axisDir);
+            const planeNormal = new THREE.Vector3().crossVectors(dh.axisDir, side).normalize();
+            if (planeNormal.lengthSq() < 1e-4) planeNormal.set(0, 1, 0);
+            this.dragPlane.setFromNormalAndCoplanarPoint(planeNormal, dh.axisOrigin);
+            if (this.raycaster.ray.intersectPlane(this.dragPlane, this.dragIntersect)) {
+              const curHitCoord = this.dragIntersect.clone().sub(dh.axisOrigin).dot(dh.axisDir);
+              const boxCoord = dh.hitbox.position.clone().sub(dh.axisOrigin).dot(dh.axisDir);
+              this.dragOffsetCoord = boxCoord - curHitCoord;
+            } else {
+              this.dragOffsetCoord = 0;
+            }
+            e.stopPropagation();
+            return;
+          }
+        }
+      },
+      { capture: true }
+    );
 
-    canvas.addEventListener('pointermove', e => {
+    window.addEventListener('pointermove', e => {
+      if (this.isDraggingHandle && this.host.dragHandle) {
+        const dh = this.host.dragHandle;
+        this.ndc.set(
+          (e.clientX / window.innerWidth) * 2 - 1,
+          -(e.clientY / window.innerHeight) * 2 + 1
+        );
+        this.raycaster.setFromCamera(this.ndc, this.host.camera);
+        if (this.raycaster.ray.intersectPlane(this.dragPlane, this.dragIntersect)) {
+          const rawCoord =
+            this.dragIntersect.clone().sub(dh.axisOrigin).dot(dh.axisDir) + this.dragOffsetCoord;
+          const clamped = Math.max(dh.minCoord, Math.min(dh.maxCoord, rawCoord));
+          const t01 = (clamped - dh.minCoord) / Math.max(1e-6, dh.maxCoord - dh.minCoord);
+          dh.onChange(t01);
+          this.host.requestRender(4);
+        }
+        return;
+      }
+
       const now = performance.now();
       if (now - this.lastHoverMs < 48 || e.buttons !== 0) return;
       this.lastHoverMs = now;
+
+      const dh = this.host.dragHandle;
+      if (dh) {
+        this.ndc.set(
+          (e.clientX / window.innerWidth) * 2 - 1,
+          -(e.clientY / window.innerHeight) * 2 + 1
+        );
+        this.raycaster.setFromCamera(this.ndc, this.host.camera);
+        if (this.raycaster.intersectObject(dh.hitbox, false).length > 0) {
+          canvas.style.cursor = 'ew-resize';
+          if (this.lastHoverId !== 'rheostat') {
+            this.lastHoverId = 'rheostat';
+            callbacks.onComponentHover('rheostat');
+          }
+          return;
+        }
+      }
+
       const hitId = this.pickComponent(e.clientX, e.clientY);
       if (hitId !== this.lastHoverId) {
         this.lastHoverId = hitId;
@@ -60,7 +134,17 @@ export class CameraRig {
       }
     });
 
+    const endDrag = () => {
+      if (!this.isDraggingHandle) return;
+      this.isDraggingHandle = false;
+      this.host.controls.enabled = true;
+      canvas.style.cursor = 'grab';
+    };
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+
     canvas.addEventListener('pointerup', e => {
+      if (this.isDraggingHandle) return;
       if (Math.hypot(e.clientX - this.downPos.x, e.clientY - this.downPos.y) > 6) return;
 
       this.ndc.set(

@@ -98,7 +98,7 @@ export const BELL_KINEMATICS = {
 export class BellPhysics {
   public switchClosed = true;
   public playing = true;
-  public simSpeed = 0.2;
+  public simSpeed = 1.0;
 
   public faultMode: FaultModeId = 'none';
 
@@ -169,7 +169,7 @@ export class BellPhysics {
   }
 
   public setSpeed(speed: number): void {
-    this.simSpeed = Math.min(1.0, Math.max(0.05, speed));
+    this.simSpeed = Math.min(2.0, Math.max(0.05, speed));
   }
 
   public setFaultMode(mode: FaultModeId): void {

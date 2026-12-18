@@ -53,6 +53,9 @@ export class LabShell {
   private elExtraActions = document.getElementById('extra-actions-group')!;
   private extraActionBtns = new Map<string, HTMLButtonElement>();
   private lastActionStates = new Map<string, string>();
+  private elExtraSlidersRow = document.getElementById('extra-sliders-row')!;
+  private extraSliderEls = new Map<string, { input: HTMLInputElement; readout: HTMLElement }>();
+  private lastSliderStates = new Map<string, string>();
   private elPlayLabel = document.getElementById('play-label')!;
   private elPlayIcon = document.getElementById('icon-play-pause')!;
   private elSliderSpeed = document.getElementById('slider-speed') as HTMLInputElement;
@@ -167,6 +170,45 @@ export class LabShell {
       });
       this.elExtraActions.appendChild(btn);
       this.extraActionBtns.set(act.id, btn);
+    }
+
+    // 3c. Optional Experiment-Specific Parameter Sliders (e.g. Sliding Rheostat & Magnetic Field)
+    this.elExtraSlidersRow.innerHTML = '';
+    this.extraSliderEls.clear();
+    this.lastSliderStates.clear();
+    const extraSliders = meta.extraSliders ?? [];
+    this.elExtraSlidersRow.classList.toggle('hidden', extraSliders.length === 0);
+    for (const sl of extraSliders) {
+      const wrap = document.createElement('label');
+      wrap.className = 'param-slider-item';
+      wrap.title = sl.title ?? sl.label;
+
+      const lbl = document.createElement('span');
+      lbl.className = 'ctrl-label';
+      lbl.textContent = sl.label;
+
+      const input = document.createElement('input');
+      input.type = 'range';
+      input.min = String(sl.min);
+      input.max = String(sl.max);
+      input.step = String(sl.step);
+      input.value = String(sl.value);
+      input.dataset.slider = sl.id;
+      input.setAttribute('aria-label', sl.label);
+
+      const readout = document.createElement('span');
+      readout.className = 'tabular-val param-readout';
+      readout.textContent = '';
+
+      input.addEventListener('input', () => {
+        this.activeExperiment?.unlockAudio();
+        this.activeExperiment?.setSliderValue?.(sl.id, parseFloat(input.value));
+        this.host.requestRender(16);
+      });
+
+      wrap.append(lbl, input, readout);
+      this.elExtraSlidersRow.appendChild(wrap);
+      this.extraSliderEls.set(sl.id, { input, readout });
     }
 
     // 4. Sync Initial Controls
@@ -458,7 +500,11 @@ export class LabShell {
     this.elValSpeed.textContent = `${speed.toFixed(2)}×`;
     const pitch = this.activeExperiment?.getAudioPitchMultiplier(speed) ?? 1.0;
     this.elPitchReadout.textContent =
-      speed >= 0.98 ? '音调 1.00× (原声)' : `音调 ${pitch.toFixed(2)}× (慢放变调)`;
+      speed > 1.02
+        ? `音调 ${pitch.toFixed(2)}× (倍速变调)`
+        : speed >= 0.98
+          ? '音调 1.00× (原声)'
+          : `音调 ${pitch.toFixed(2)}× (慢放变调)`;
 
     document.querySelectorAll<HTMLButtonElement>('[data-speed]').forEach(btn => {
       btn.classList.toggle('active', Math.abs(parseFloat(btn.dataset.speed!) - speed) < 0.015);
@@ -524,6 +570,22 @@ export class LabShell {
           if (btn) {
             btn.textContent = st.label;
             btn.classList.toggle('active', st.active);
+          }
+        }
+      }
+    }
+
+    if (tel.sliderStates) {
+      for (const [id, st] of Object.entries(tel.sliderStates)) {
+        const key = `${st.value.toFixed(3)}|${st.readout}`;
+        if (this.lastSliderStates.get(id) !== key) {
+          this.lastSliderStates.set(id, key);
+          const pair = this.extraSliderEls.get(id);
+          if (pair) {
+            if (document.activeElement !== pair.input) {
+              pair.input.value = String(st.value);
+            }
+            pair.readout.textContent = st.readout;
           }
         }
       }

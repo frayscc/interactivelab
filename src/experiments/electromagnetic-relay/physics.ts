@@ -88,7 +88,7 @@ export const RELAY_KINEMATICS = {
 export class RelayPhysics {
   public switchClosed = true;
   public playing = true;
-  public simSpeed = 0.2;
+  public simSpeed = 1.0;
   public faultMode: FaultModeId = 'none';
 
   public theta = 0;
@@ -144,7 +144,7 @@ export class RelayPhysics {
   }
 
   public setSpeed(speed: number): void {
-    this.simSpeed = Math.max(0.05, Math.min(1.0, speed));
+    this.simSpeed = Math.max(0.05, Math.min(2.0, speed));
   }
 
   public setFaultMode(mode: FaultModeId): void {

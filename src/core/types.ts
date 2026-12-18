@@ -37,6 +37,16 @@ export interface ExperimentActionSpec {
   title?: string;
 }
 
+export interface ExperimentSliderSpec {
+  id: string;
+  label: string;
+  min: number;
+  max: number;
+  step: number;
+  value: number;
+  title?: string;
+}
+
 export interface ExperimentMeta {
   id: string;
   title: string;
@@ -50,6 +60,7 @@ export interface ExperimentMeta {
   stages: readonly StageStepSpec[];
   switchLabelPrefix?: string;
   extraActions?: readonly ExperimentActionSpec[];
+  extraSliders?: readonly ExperimentSliderSpec[];
 }
 
 export interface TelemetryPillItem {
@@ -67,12 +78,22 @@ export interface ExperimentTelemetry {
   showPoleBadges: boolean;
   hasActiveVisuals: boolean;
   actionStates?: Record<string, { label: string; active: boolean }>;
+  sliderStates?: Record<string, { value: number; readout: string }>;
 }
 
 export interface VisualSyncOptions {
   morphValue: number;
   showCurrent: boolean;
   showMagnet: boolean;
+}
+
+export interface DragHandleSpec {
+  hitbox: THREE.Mesh;
+  axisOrigin: THREE.Vector3;
+  axisDir: THREE.Vector3;
+  minCoord: number;
+  maxCoord: number;
+  onChange: (t01: number) => void;
 }
 
 export interface StageHostContext {
@@ -83,6 +104,7 @@ export interface StageHostContext {
   invalidateShadows(): void;
   registerFadeBuckets(realisticRoots: THREE.Object3D[], schematicRoots: Array<THREE.Object3D | null>): void;
   setSwitchHitbox(hitbox: THREE.Mesh | null): void;
+  setDragHandle(spec: DragHandleSpec | null): void;
   setPickableMeshes(meshes: THREE.Mesh[], resolver: (mesh: THREE.Object3D) => string | null): void;
   setLabels(defs: LabelDef[]): void;
 }
@@ -100,6 +122,7 @@ export interface ExperimentModule {
   setPlaying(playing: boolean): void;
   toggleSwitch(): void;
   triggerAction?(actionId: string): void;
+  setSliderValue?(sliderId: string, value: number): void;
   triggerSingleStep(): void;
   reset(): void;
   setSpeed(speed: number): void;

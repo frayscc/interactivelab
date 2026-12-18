@@ -62,7 +62,7 @@ def apply_battery_sleeves(cell1_obj, cell2_obj):
     col_img = bm.load_packed_image(os.path.join(TEX_DIR, "battery_col.png"), "sRGB")
     orm_img = bm.load_packed_image(os.path.join(TEX_DIR, "battery_orm.png"), "Non-Color")
     mat = bm.make_gltf_pbr_material("battery_label", base_img=col_img, orm_img=orm_img)
-    for obj, reverse_v in ((cell1_obj, False), (cell2_obj, True)):
+    for obj, reverse_v in ((cell1_obj, True), (cell2_obj, False)):
         if not obj:
             continue
         mesh = obj.data
@@ -93,6 +93,8 @@ def main():
     for pref in (
         "magnet_assembly",
         "conductor_rod",
+        "rheostat_wiper",
+        "schem_rheostat_wiper",
         "battery_polarity_unit",
         "schem_bat_polarity",
         "switch_lever",
@@ -115,14 +117,22 @@ def main():
         bm.find_mesh_by_prefix("battery_cell_right_body"),
     )
 
+    # Hide schematic-only polarity & rheostat wiper nodes during Cycles beauty renders
+    for pref in ("schem_bat_polarity", "schem_rheostat_wiper"):
+        for o in bm.get_objects_under_ancestor(pref):
+            o.hide_render = True
+
     shots = [
-        ("01-hero-product.png",     ( 0.025, -0.265, 0.220), (-0.004,  0.002, 0.032), 48),
-        ("02-macro-magnet-rod.png", (-0.015, -0.118, 0.102), (-0.048,  0.006, 0.044), 54),
-        ("03-macro-rails-side.png", ( 0.022, -0.092, 0.072), (-0.035,  0.006, 0.040), 58),
-        ("04-macro-switch.png",     ( 0.095, -0.095, 0.078), ( 0.064, -0.030, 0.026), 56),
-        ("05-macro-battery.png",    ( 0.110, -0.065, 0.105), ( 0.066,  0.034, 0.026), 54),
+        ("01-hero-product.png",     ( 0.025, -0.275, 0.228), (-0.004,  0.002, 0.032), 48),
+        ("02-macro-magnet-rod.png", (-0.020, -0.118, 0.102), (-0.054,  0.008, 0.044), 54),
+        ("03-macro-rheostat.png",   ( 0.036, -0.120, 0.088), ( 0.018, -0.048, 0.028), 54),
+        ("04-macro-switch.png",     ( 0.112, -0.088, 0.078), ( 0.082, -0.022, 0.026), 56),
+        ("05-macro-battery.png",    ( 0.120, -0.062, 0.105), ( 0.078,  0.038, 0.026), 54),
     ]
     bm.render_studio_verification_shots(shots, RENDER_DIR)
+    for pref in ("schem_bat_polarity", "schem_rheostat_wiper"):
+        for o in bm.get_objects_under_ancestor(pref):
+            o.hide_render = False
     bm.export_baked_outputs(OUT_BLEND, OUT_GLB)
     print("[Ampere Force] Blender bake complete.")
 
