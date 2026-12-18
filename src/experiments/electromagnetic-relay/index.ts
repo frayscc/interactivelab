@@ -26,7 +26,7 @@ const ELECTROMAGNETIC_RELAY_META: ExperimentMeta = {
   subtitle: '低压控制电路操纵高压工作电路的电磁自动开关',
   grade: '初中物理',
   chapter: '电与磁',
-  modelUrl: './models/electromagnetic-relay.glb',
+  modelUrl: './models/electromagnetic-relay.glb?v=20261218',
   defaultSpeed: 0.2,
   switchLabelPrefix: '开关 S',
   cameraPresets: [

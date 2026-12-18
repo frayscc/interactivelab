@@ -26,7 +26,7 @@ const ELECTRIC_BELL_META: ExperimentMeta = {
   subtitle: '3V 直流电磁铁与自动断续器工作原理',
   grade: '初中物理',
   chapter: '电与磁',
-  modelUrl: './models/electric-bell.glb',
+  modelUrl: './models/electric-bell.glb?v=20261218',
   defaultSpeed: 0.2,
   switchLabelPrefix: '开关 S',
   cameraPresets: [
