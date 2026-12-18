@@ -498,15 +498,16 @@ switch_blade = (
     box(1.5, 19.0, 3.4, at=(x_sw, 22.8, z_mid))
     | bevel(all, 0.25, segs=1)
   )
-  | add(cyl(2.1, 2.8, segs=18, at=(x_sw, 31.6, z_mid + 2.4)))
+  | add(cyl(2.1, 2.8, segs=18, axis=y, at=(x_sw, 33.4, z_mid)))
   | mat("machined_brass", color=(0.76, 0.56, 0.20), metallic=0.90, roughness=0.28)
   | group("switch_lever", pivot=(x_sw, 14.0, z_mid))
 
 _handle_prof = [
-  (0.0, 0.0), (1.7, 0.0), (1.9, 2.2), (2.6, 5.8), (2.7, 8.2), (2.1, 9.8), (1.1, 10.6), (0.0, 10.8)
+  (0.0, 0.0), (1.7, 0.0), (1.9, 2.2), (2.6, 5.6), (2.7, 7.8), (2.1, 9.4), (1.1, 10.2), (0.0, 10.5)
 ]
 switch_handle = revolve(_handle_prof, segs=24)
-  | move(x_sw, 31.6, z_mid + 3.4)
+  | rot(-90, 0, 0)
+  | move(x_sw, 34.6, z_mid)
   | mat("crimson_bakelite", color=(0.52, 0.07, 0.07), metallic=0.0, roughness=0.30)
   | group("switch_lever")
 
@@ -827,6 +828,7 @@ clearance(moving_contact_silver, contact_a_silver)
 clearance(moving_contact_silver, contact_c_silver)
 clearance(realistic_wires_pos, battery_holder)
 clearance(realistic_wires_pos, switch_base)
+clearance(switch_handle, binding_posts_caps_red)
 clearance(relay_internal_leads, coil_bobbin_main)
 clearance(relay_internal_leads, coil_lead_wires)
 clearance(realistic_wires_pos, work_power_body)
