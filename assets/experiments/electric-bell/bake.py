@@ -296,7 +296,8 @@ def make_cell_sleeve(prefix: str, pos_at_bottom: bool):
     c_draw.rectangle([0, neg_y0, s - 1, neg_y1], fill=(165, 172, 182))
 
     # Jacket longitudinal crimp seam on back side (x ~ 32)
-    c_draw.rectangle([22, 0, 32, s - 1], fill=(16, 28, 52))
+    c_draw.rectangle([22, 0, 27, s - 1], fill=(16, 28, 52))
+    c_draw.line([(28, 0), (28, s - 1)], fill=(63, 81, 112), width=2)
 
     # Subtle realistic chalk/handling micro-scuffs on navy jacket
     for _ in range(42):
@@ -306,35 +307,42 @@ def make_cell_sleeve(prefix: str, pos_at_bottom: bool):
             continue
         c_draw.line([(sx, sy), (sx + rng_b.randint(-22, 22), sy + rng_b.randint(-14, 14))], fill=(42, 66, 106), width=1)
 
-    # Center top face (cx = s // 2) classic arched white crest & crisp typography (compact 48-deg arc!)
+    # High-contrast silk-screen lettering, without a fictional brand or model.
     cx = s // 2
-    bw = 104
-    bh = 102
-    c_draw.rounded_rectangle([cx - bw, badge_cy - bh - 12, cx + bw, badge_cy + bh - 12], radius=24, outline=(238, 242, 248), width=4)
-
-    f_brand = lu.load_cjk_font(48)
-    f_volt = lu.load_cjk_font(40)
-    f_sub = lu.load_cjk_font(24)
-    f_plus = lu.load_cjk_font(62)
-
-    c_draw.text((cx, badge_cy - 44), "实验电池", font=f_brand, fill=(242, 245, 250), anchor="mm")
-    c_draw.text((cx, badge_cy + 24), "1.5V", font=f_volt, fill=(240, 206, 132), anchor="mm")
-    c_draw.text((cx, badge_cy + 66), "R20 · 教学专用", font=f_sub, fill=(214, 224, 238), anchor="mm")
-    c_draw.text((cx, plus_cy), "+", font=f_plus, fill=(32, 22, 12), anchor="mm")
-
+    ink_mask = Image.new("L", (s, s), 0)
+    ink_draw = ImageDraw.Draw(ink_mask)
+    f_brand = lu.load_cjk_font(58)
+    f_volt = lu.load_cjk_font(52)
+    f_sub = lu.load_cjk_font(31)
+    f_sign = lu.load_cjk_font(70)
+    labels = [
+        (badge_cy - 51, "实验电池", f_brand, (244, 246, 248)),
+        (badge_cy + 27, "1.5 V", f_volt, (244, 221, 170)),
+        (badge_cy + 83, "R20 · 教学专用", f_sub, (212, 225, 239)),
+        (plus_cy, "+", f_sign, (37, 27, 17)),
+        (int(s * (0.10 if pos_at_bottom else 0.90)), "−", f_sign, (231, 240, 247)),
+    ]
+    for cy, label, font, ink_color in labels:
+        c_draw.text((cx, cy), label, font=font, fill=ink_color, anchor="mm", stroke_width=1, stroke_fill=ink_color)
+        ink_draw.text((cx, cy), label, font=font, fill=255, anchor="mm", stroke_width=1, stroke_fill=255)
+    c_draw.line([(cx - 122, badge_cy - 4), (cx + 122, badge_cy - 4)], fill=(217, 229, 241), width=3)
     c_img.save(os.path.join(tex_dir, f"{{prefix}}_col.png"))
 
-    # ORM: painted tin body (roughness ~0.28, metallic ~0.24) vs metallic copper band (roughness ~0.23, metallic ~0.85)
-    b_orm = Image.new("RGB", (s, s), (255, 74, 62))
+    # Printed sleeve is a dielectric film above the metal can. The gold band
+    # has metallic ink, and the folded seam is slightly rougher than the label.
+    b_orm = Image.new("RGB", (s, s), (255, 90, 17))
     o_draw = ImageDraw.Draw(b_orm)
-    o_draw.rectangle([0, cop_y0, s - 1, cop_y1], fill=(255, 58, 218))
-    o_draw.rectangle([0, neg_y0, s - 1, neg_y1], fill=(255, 56, 230))
-    for _ in range(36):
-        sx = rng_b.randint(20, s - 20)
-        sy = rng_b.randint(20, s - 20)
-        rr = rng_b.randint(14, 48)
-        o_draw.ellipse([sx - rr, sy - rr, sx + rr, sy + rr], fill=(250, rng_b.randint(68, 108), 62))
-    b_orm = b_orm.filter(ImageFilter.GaussianBlur(radius=4.0))
+    o_draw.rectangle([0, cop_y0, s - 1, cop_y1], fill=(255, 69, 218))
+    o_draw.rectangle([0, neg_y0, s - 1, neg_y1], fill=(255, 69, 230))
+    for _ in range(34):
+        sx = rng_b.randint(38, s - 10)
+        sy = rng_b.randint(int(s * 0.08), int(s * 0.92))
+        if cop_y0 <= sy <= cop_y1:
+            o_draw.line([(sx, sy), (min(s - 1, sx + rng_b.randint(8, 54)), sy)], fill=(255, 89, 217), width=1)
+        else:
+            o_draw.line([(sx, sy), (sx, min(s - 1, sy + rng_b.randint(15, 85)))], fill=(255, 107, 17), width=1)
+    o_draw.rectangle([22, 0, 29, s - 1], fill=(255, 128, 17))
+    b_orm.paste(Image.new("RGB", (s, s), (255, 106, 10)), mask=ink_mask)
     b_orm.save(os.path.join(tex_dir, f"{{prefix}}_orm.png"))
 
 make_cell_sleeve("battery_left", pos_at_bottom=True)
@@ -443,9 +451,9 @@ def bake_benchmark_plywood_baseboard(board_obj, hidden_dynamic_objs):
         0.52
         + 0.09 * (fiber_long - 0.5)
         - 0.045 * latewood
-        + 0.13 * real_grain
+        + 0.17 * real_grain
         - 0.06 * pore_pit
-        + 0.08 * (macro_warmth - 0.5),
+        + 0.045 * (macro_warmth - 0.5),
         0.12,
         0.95,
     )
@@ -460,9 +468,9 @@ def bake_benchmark_plywood_baseboard(board_obj, hidden_dynamic_objs):
         fiber_long * 0.13
         - latewood * 0.05
         - pore_pit * 0.20
-        + real_grain * 0.06
+        + real_grain * 0.095
     ).astype(np.float32)
-    rough = np.clip(0.35 + latewood * 0.05 + pore_pit * 0.22 - (fiber_long - 0.5) * 0.06 + (macro_warmth - 0.5) * 0.07, 0.28, 0.62)
+    rough = np.clip(0.39 + latewood * 0.05 + pore_pit * 0.20 - (fiber_long - 0.5) * 0.04 - real_grain * 0.025, 0.30, 0.66)
 
     # Dedicated 9-Ply Birch Plywood edge laminations in side perimeter UV strip: u >= 0.49, v <= 0.32
     side_mask = (uu >= 0.49) & (vv <= 0.32)
@@ -500,12 +508,8 @@ def bake_benchmark_plywood_baseboard(board_obj, hidden_dynamic_objs):
     # Moving components are excluded from the board AO, including the vibrating gong.
     combined_ao = np.clip(0.26 + static_ao * 0.74, 0.26, 1.0)
 
-    # Subtle realistic wood darkening directly under long-mounted parts (varnish contact aging)
-    contact_darken = 0.84 + 0.16 * combined_ao
-    col[:, :, 0] *= contact_darken
-    col[:, :, 1] *= contact_darken * 0.99
-    col[:, :, 2] *= contact_darken * 0.97
-
+    # The optical contact darkening belongs in ORM; retain the veneer color
+    # independently of the mounted parts so direct and indirect light agree.
     col_img = save_and_pack_rgba("plywood_2k_basecolor", col, "sRGB")
     nrm_img = save_and_pack_rgba("plywood_2k_normal", height_to_normal_rgba(height, strength=1.1), "Non-Color")
 
@@ -586,6 +590,7 @@ def bake_benchmark_copper_coils(coil_left, coil_right, hidden_dynamic_objs):
     # Subtle natural multi-layer winding cross-over wobble & per-turn height variation
     rng = np.random.default_rng(4242)
     turn_jitter = rng.normal(0.0, 0.055, int(n_turns) + 6).astype(np.float32)
+    turn_finish = rng.normal(0.0, 0.021, int(n_turns) + 6).astype(np.float32)
     layer_wave = 0.055 * np.sin(uu * 2.0 * math.pi * 2.0 + vv * 11.0) + 0.035 * np.cos(uu * 2.0 * math.pi * 3.0 - vv * 7.0)
 
     helix_coord = vv * n_turns + uu * 1.0 + layer_wave
@@ -610,6 +615,7 @@ def bake_benchmark_copper_coils(coil_left, coil_right, hidden_dynamic_objs):
 
     crevice_1k = downsample_2x(wire_arc)
     var_1k = bm.make_seamless_noise(1024, seed=406, aniso_x=0.6, aniso_y=1.6, exponent=1.25)
+    turn_finish_1k = downsample_2x(turn_finish[turn_idx])
 
     scene_ao = np.clip(0.38 + ao_left * 0.62, 0.38, 1.0)
     full_ao = np.clip(scene_ao * (0.28 + 0.72 * (crevice_1k ** 0.75)), 0.14, 1.0)
@@ -617,13 +623,13 @@ def bake_benchmark_copper_coils(coil_left, coil_right, hidden_dynamic_objs):
     # Rich polyurethane-enameled reddish-amber copper (dark burnt-amber crevices -> glowing copper crowns)
     crown = np.clip((crevice_1k - 0.15) / 0.85, 0.0, 1.0)
     col = np.ones((1024, 1024, 4), dtype=np.float32)
-    col[:, :, 0] = np.clip((0.26 + 0.54 * (crown ** 0.72) + (var_1k - 0.5) * 0.06) * (0.58 + 0.42 * scene_ao), 0.10, 0.86)
-    col[:, :, 1] = np.clip((0.065 + 0.255 * (crown ** 0.88) + (var_1k - 0.5) * 0.03) * (0.55 + 0.45 * scene_ao), 0.02, 0.39)
-    col[:, :, 2] = np.clip((0.018 + 0.082 * (crown ** 1.05) + (var_1k - 0.5) * 0.015) * (0.55 + 0.45 * scene_ao), 0.008, 0.14)
+    col[:, :, 0] = np.clip((0.26 + 0.54 * (crown ** 0.72) + (var_1k - 0.5) * 0.06), 0.10, 0.86)
+    col[:, :, 1] = np.clip((0.065 + 0.255 * (crown ** 0.88) + (var_1k - 0.5) * 0.03), 0.02, 0.39)
+    col[:, :, 2] = np.clip((0.018 + 0.082 * (crown ** 1.05) + (var_1k - 0.5) * 0.015), 0.008, 0.14)
 
     orm = np.ones((1024, 1024, 4), dtype=np.float32)
     orm[:, :, 0] = full_ao
-    orm[:, :, 1] = np.clip(0.34 - 0.16 * crown + (var_1k - 0.5) * 0.05, 0.15, 0.44)
+    orm[:, :, 1] = np.clip(0.36 - 0.16 * crown + (var_1k - 0.5) * 0.04 + turn_finish_1k, 0.15, 0.45)
     orm[:, :, 2] = np.clip(0.74 + 0.18 * crown, 0.70, 0.93)
 
     col_img = save_and_pack_rgba("copper_basecolor", col, "sRGB")
@@ -660,14 +666,20 @@ def bake_benchmark_spun_brass_bell(bell_obj, hidden_dynamic_objs):
     max_z = max(v.co.z for v in mesh.vertices)
 
     for poly in mesh.polygons:
+        # Outer and inner shells must occupy separate UV islands. Otherwise
+        # the strongly occluded inside can overwrite the visible outer dome.
+        radial_dot = poly.normal.x * (poly.center.x - cx) + poly.normal.y * (poly.center.y - cy)
+        exterior = radial_dot > 0 or poly.normal.z > 0.02
         for li in poly.loop_indices:
             v = mesh.vertices[mesh.loops[li].vertex_index].co
-            # Allocate texture radius to both the projected dome and the vertical
-            # skirt so circumferential machining never stretches into a single line.
             radius = math.hypot(v.x - cx, v.y - cy)
             arc = 0.72 * radius / max_r + 0.28 * (max_z - v.z) / (max_z - min_z)
-            scale = 0.475 * arc / max(radius, 1e-6)
-            uv_layer[li].uv = (0.5 + scale * (v.x - cx), 0.5 + scale * (v.y - cy))
+            if exterior:
+                scale = 0.475 * arc / max(radius, 1e-6)
+                uv_layer[li].uv = (0.5 + scale * (v.x - cx), 0.5 + scale * (v.y - cy))
+            else:
+                scale = 0.065 * arc / max(radius, 1e-6)
+                uv_layer[li].uv = (0.91 + scale * (v.x - cx), 0.91 + scale * (v.y - cy))
 
     # Bake real Cycles AO from top stepped washer & hex nut onto bell dome!
     other_dyn = [o for o in hidden_dynamic_objs if o != bell_obj]
@@ -684,73 +696,122 @@ def bake_benchmark_spun_brass_bell(bell_obj, hidden_dynamic_objs):
     rr = np.sqrt(nx * nx + ny * ny)
     ang = np.arctan2(ny, nx)
 
-    # Multi-frequency concentric lathe-spinning tool grooves (anti-aliased via 2x2 downsample)
+    # Finite tool feed: primary turning grooves remain resolved at 1K and
+    # smaller finishing passes add microtexture without a noisy heightfield.
     rng = np.random.default_rng(1909)
-    prof_a = np.convolve(rng.normal(0.0, 1.0, 512).astype(np.float32), np.array([0.15, 0.25, 0.2, 0.25, 0.15], dtype=np.float32), mode="same")
-    prof_b = np.convolve(rng.normal(0.0, 1.0, 1024).astype(np.float32), np.array([0.25, 0.5, 0.25], dtype=np.float32), mode="same")
+    feed = rng.uniform(0.76, 1.24, 132).astype(np.float32)
+    feed_positions = np.concatenate(([0.0], np.cumsum(feed)))
+    feed_positions /= feed_positions[-1]
+    phase = np.interp(rr, feed_positions, np.arange(len(feed_positions))).astype(np.float32)
+    phase += 0.035 * np.sin(ang * 3.0 + rr * 25.0)
+    track = np.exp(-((phase - np.floor(phase) - 0.5) / 0.13) ** 2)
+    fine_phase = rr * 213.0 + 0.11 * np.sin(rr * 18.0 + 1.4)
+    fine_track = 0.5 + 0.5 * np.sin(fine_phase * 2.0 * math.pi)
+    feed_variation = rng.uniform(0.65, 1.35, 136).astype(np.float32)
+    track *= feed_variation[np.clip(phase.astype(np.int32), 0, 135)]
 
-    rings_med = prof_a[np.clip((rr * 460.0).astype(np.int32), 0, 511)]
-    rings_fine = prof_b[np.clip((rr * 940.0).astype(np.int32), 0, 1023)]
-    rings_sin = 0.35 * np.sin(rr * 390.0) + 0.20 * np.sin(rr * 830.0 + 0.7)
-
-    # Subtle circumferential wiping micro-scratches (anisotropic in polar angle)
-    polar_scratch = np.sin(rr * 620.0 + np.sin(ang * 7.0) * 1.4) * 0.18
-    # Short circumferential scuffs from handling and cleaning along turning lines.
+    # Segmented circumferential micro-scuffs along the working direction.
+    # Individual arcs vary in depth, arc length and radial position.
     scuffs = np.zeros_like(rr, dtype=np.float32)
-    for _ in range(28):
-        radius = rng.uniform(0.15, 0.96)
+    for _ in range(46):
+        radius = rng.uniform(0.10, 0.97)
         center = rng.uniform(-math.pi, math.pi)
-        length = rng.uniform(0.12, 0.85)
-        width = rng.uniform(0.0012, 0.003)
+        length = rng.uniform(0.08, 0.72)
+        width = rng.uniform(0.0009, 0.0021)
         angular_distance = np.arctan2(np.sin(ang - center), np.cos(ang - center))
         scratch = np.exp(-((rr - radius) / width) ** 2)
         scratch *= np.clip(1.0 - np.abs(angular_distance) / length, 0.0, 1.0)
         scuffs += scratch * rng.uniform(0.25, 0.85)
-    spun_hi = (rings_med * 0.38 + rings_fine * 0.32 + rings_sin * 0.30 + polar_scratch * 0.25 - scuffs * 0.25).astype(np.float32)
 
-    nrm_hi = height_to_normal_rgba(spun_hi, strength=0.72)
+    # A handful of short handling scratches crossing the turning direction.
+    handling = np.zeros_like(rr, dtype=np.float32)
+    for _ in range(13):
+        radius = rng.uniform(0.22, 0.89)
+        center = rng.uniform(-math.pi, math.pi)
+        length = rng.uniform(0.012, 0.062)
+        angular_distance = np.arctan2(np.sin(ang - center), np.cos(ang - center))
+        scratch = np.exp(-((angular_distance - (rr - radius) * 1.2) * radius / 0.0015) ** 2)
+        scratch *= np.clip(1.0 - np.abs(rr - radius) / length, 0.0, 1.0)
+        handling += scratch * rng.uniform(0.3, 0.75)
+    marks = scuffs + handling
+    height = (-0.19 * track + 0.055 * fine_track - 0.20 * marks).astype(np.float32)
+
+    nrm_hi = height_to_normal_rgba(height, strength=0.95)
     nrm_1k = downsample_2x(nrm_hi)
     nn = nrm_1k[:, :, :3] * 2.0 - 1.0
     nn /= np.sqrt(np.sum(nn * nn, axis=2, keepdims=True) + 1e-12)
     nrm_1k[:, :, :3] = 0.5 + 0.5 * nn
 
-    spun_1k = downsample_2x(spun_hi)
-    scuffs_1k = downsample_2x(scuffs)
+    track_1k = downsample_2x(track)
+    fine_1k = downsample_2x(fine_track)
+    marks_1k = downsample_2x(marks)
     rr_1k = downsample_2x(rr)
     nx_1k = downsample_2x(nx)
     ny_1k = downsample_2x(ny)
 
-    # Subtle authentic oxidation (NOT blotchy mud: gentle antique warmth near center collar & bottom lip)
-    patina_soft = bm.make_seamless_noise(1024, seed=1910, exponent=1.40)
-    patina_fine = bm.make_seamless_noise(1024, seed=1911, exponent=0.85)
-    collar_ox = np.clip((0.26 - rr_1k) / 0.16, 0.0, 1.0) * 0.38
-    rim_ox = np.clip((rr_1k - 0.84) / 0.16, 0.0, 1.0) * 0.22
+    # Tarnishing is concentrated at the collar, exposed rim and tool valleys.
+    # AO is kept exclusively in the occlusion channel, not multiplied into
+    # conductor reflectance or reused as a stain mask.
+    collar_ox = np.clip((0.24 - rr_1k) / 0.16, 0.0, 1.0) * 0.34
+    rim_ox = np.clip((rr_1k - 0.82) / 0.18, 0.0, 1.0) * 0.18
     strike_burnish = np.exp(-((nx_1k + 0.03) ** 2 + (ny_1k - 0.92) ** 2) / 0.014) * 0.45
+    tarnish = np.clip(collar_ox + rim_ox + 0.075 * track_1k + 0.10 * marks_1k - strike_burnish * 0.18, 0.0, 0.48)
 
-    tarnish = np.clip((patina_soft - 0.48) * 0.24 + collar_ox + rim_ox + (1.0 - bell_ao) * 0.35 - strike_burnish * 0.30, 0.0, 0.52)
-
-    # Authentic olive-gold school-apparatus brass matching reference benchmark photo
+    # Clean brass conductor reflectance (sRGB texture, approximately
+    # 0.74/0.52/0.19 in scene-linear at the polished areas).
     col = np.ones((1024, 1024, 4), dtype=np.float32)
-    col[:, :, 0] = np.clip(0.80 - tarnish * 0.24 + spun_1k * 0.024 + (patina_fine - 0.5) * 0.025 + strike_burnish * 0.07, 0.48, 0.90)
-    col[:, :, 1] = np.clip(0.65 - tarnish * 0.22 + spun_1k * 0.020 + (patina_fine - 0.5) * 0.022 + strike_burnish * 0.06, 0.36, 0.76)
-    col[:, :, 2] = np.clip(0.33 - tarnish * 0.14 + spun_1k * 0.012 + (patina_fine - 0.5) * 0.014 + strike_burnish * 0.04, 0.15, 0.42)
-    col[:, :, :3] *= 1.0 - np.clip(scuffs_1k[:, :, None] * 0.10, 0.0, 0.14)
+    col[:, :, 0] = np.clip(0.875 - tarnish * 0.21 - track_1k * 0.024 - marks_1k * 0.035, 0.58, 0.90)
+    col[:, :, 1] = np.clip(0.750 - tarnish * 0.22 - track_1k * 0.029 - marks_1k * 0.039, 0.39, 0.77)
+    col[:, :, 2] = np.clip(0.465 - tarnish * 0.17 - track_1k * 0.023 - marks_1k * 0.033, 0.21, 0.48)
 
-    rgh = np.clip(0.27 + tarnish * 0.19 + np.abs(spun_1k) * 0.045 + (patina_fine - 0.5) * 0.04 - strike_burnish * 0.07 + scuffs_1k * 0.12, 0.20, 0.52)
+    # Local polish tracks and oxidized grooves produce distinct specular widths.
+    rim_finish = np.clip((rr_1k - 0.72) / 0.23, 0.0, 1.0) ** 1.6
+    rgh = np.clip(0.235 + tarnish * 0.13 + track_1k * 0.043 + fine_1k * 0.022
+                  + rim_finish * 0.105 + marks_1k * 0.11 - strike_burnish * 0.06, 0.18, 0.49)
     orm = np.ones((1024, 1024, 4), dtype=np.float32)
-    orm[:, :, 0] = np.clip(0.32 + bell_ao * 0.68, 0.32, 1.0)
+    orm[:, :, 0] = np.clip(0.44 + bell_ao * 0.56, 0.44, 1.0)
     orm[:, :, 1] = rgh
-    orm[:, :, 2] = np.clip(0.95 - tarnish * 0.12, 0.80, 0.96)
+    orm[:, :, 2] = np.clip(0.98 - tarnish * 0.12, 0.88, 0.98)
 
     col_img = save_and_pack_rgba("bell_basecolor", col, "sRGB")
     orm_img = save_and_pack_rgba("bell_orm", orm, "Non-Color")
     nrm_img = save_and_pack_rgba("bell_normal", nrm_1k, "Non-Color")
 
     mat = bm.make_gltf_pbr_material(
-        "polished_brass", base_img=col_img, orm_img=orm_img, normal_img=nrm_img, normal_strength=0.52
+        "polished_brass", base_img=col_img, orm_img=orm_img, normal_img=nrm_img, normal_strength=0.72
     )
     bell_obj.data.materials.clear()
     bell_obj.data.materials.append(mat)
+
+
+def unwrap_milled_faces(obj):
+    """Project planar milling along each rectangular face's machine axes."""
+    mesh = obj.data
+    if not mesh.uv_layers:
+        mesh.uv_layers.new(name="UVMap")
+    uv = mesh.uv_layers.active.data
+    for poly in mesh.polygons:
+        axis = max(range(3), key=lambda i: abs(poly.normal[i]))
+        # Keep tool strokes along the longer horizontal machine axis.
+        u_axis, v_axis = ((1, 2), (0, 2), (0, 1))[axis]
+        for loop_index in poly.loop_indices:
+            co = mesh.vertices[mesh.loops[loop_index].vertex_index].co
+            uv[loop_index].uv = (co[u_axis] / 0.014, co[v_axis] / 0.014)
+
+
+def unwrap_cell_end_faces(obj):
+    """Center circular machining around the two real cell axes in CAD space."""
+    mesh = obj.data
+    if not mesh.uv_layers:
+        mesh.uv_layers.new(name="UVMap")
+    uv = mesh.uv_layers.active.data
+    x_centers = (-0.1008, -0.0872)
+    z_center = 0.0248
+    for poly in mesh.polygons:
+        for loop_index in poly.loop_indices:
+            co = obj.matrix_world @ mesh.vertices[mesh.loops[loop_index].vertex_index].co
+            cx = min(x_centers, key=lambda x: abs(co.x - x))
+            uv[loop_index].uv = (0.5 + (co.x - cx) / 0.0124, 0.5 + (co.z - z_center) / 0.0124)
 
 
 def assign_benchmark_material_library():
@@ -766,7 +827,7 @@ def assign_benchmark_material_library():
     nrm_cast = save_and_pack_rgba("eb_cast_iron_nrm", height_to_normal_rgba(cast_h, strength=1.55), "Non-Color")
 
     col_cast = np.ones((s, s, 4), dtype=np.float32)
-    cast_v = 0.25 + (cast_macro - 0.5) * 0.06 + (cast_pit_a - 0.5) * 0.045
+    cast_v = 0.29 + (cast_macro - 0.5) * 0.07 + (cast_pit_a - 0.5) * 0.065
     col_cast[:, :, 0] = np.clip(cast_v * 0.98, 0.14, 0.38)
     col_cast[:, :, 1] = np.clip(cast_v * 1.00, 0.15, 0.39)
     col_cast[:, :, 2] = np.clip(cast_v * 1.05, 0.16, 0.41)
@@ -775,7 +836,7 @@ def assign_benchmark_material_library():
     orm_cast = np.ones((s, s, 4), dtype=np.float32)
     orm_cast[:, :, 0] = np.clip(0.82 + cast_pit_a * 0.18, 0.78, 1.0)
     orm_cast[:, :, 1] = np.clip(0.45 + (1.0 - cast_pit_a) * 0.14 + (cast_macro - 0.5) * 0.06, 0.36, 0.62)
-    orm_cast[:, :, 2] = 0.82
+    orm_cast[:, :, 2] = 0.87
     img_orm_cast = save_and_pack_rgba("eb_cast_iron_orm", orm_cast, "Non-Color")
 
     # 2. Directional surface-ground dark steel (for rectangular armature bar)
@@ -825,23 +886,34 @@ def assign_benchmark_material_library():
     # 5. Turned & Milled C36000 Instrument Brass (clean directional finish, zero mud clouds!)
     lathe_brass = bm.make_seamless_noise(s, seed=541, aniso_x=0.20, aniso_y=4.5, exponent=0.92)
     brass_soft = bm.make_seamless_noise(s, seed=542, aniso_x=1.0, aniso_y=1.0, exponent=1.40)
-    nrm_brass = save_and_pack_rgba("eb_turned_brass_nrm", height_to_normal_rgba(lathe_brass * 0.8 + brass_soft * 0.2, strength=0.65), "Non-Color")
+    # Fine directional tool paths, with interrupted longer wiping scratches.
+    yy, xx = np.mgrid[0:s, 0:s].astype(np.float32)
+    tool_feed = 0.5 + 0.5 * np.sin(xx * (2.0 * math.pi / 5.7) + 0.09 * np.sin(yy * 0.021))
+    scratch_height = np.zeros((s, s), dtype=np.float32)
+    rng = np.random.default_rng(541)
+    for _ in range(38):
+        sx, sy = rng.uniform(0, s, 2)
+        dy = np.minimum(np.abs(yy - sy), s - np.abs(yy - sy))
+        dx = np.minimum(np.abs(xx - sx), s - np.abs(xx - sx))
+        scratch_height += np.exp(-(dx / rng.uniform(0.6, 1.1)) ** 2) * np.clip(1 - dy / rng.uniform(16, 82), 0, 1) * rng.uniform(0.10, 0.40)
+    brass_height = lathe_brass * 0.45 + brass_soft * 0.08 - tool_feed * 0.12 - scratch_height * 0.23
+    nrm_brass = save_and_pack_rgba("eb_turned_brass_nrm", height_to_normal_rgba(brass_height, strength=0.95), "Non-Color")
 
     col_br = np.ones((s, s, 4), dtype=np.float32)
-    br_pat = (brass_soft - 0.5) * 0.07 + (lathe_brass - 0.5) * 0.035
+    br_pat = (brass_soft - 0.5) * 0.045 + (lathe_brass - 0.5) * 0.035 - tool_feed * 0.022 - scratch_height * 0.055
     col_br[:, :, 0] = np.clip(0.79 + br_pat, 0.66, 0.88)
     col_br[:, :, 1] = np.clip(0.62 + br_pat * 0.85, 0.49, 0.72)
     col_br[:, :, 2] = np.clip(0.28 + br_pat * 0.45, 0.19, 0.36)
     img_col_br = save_and_pack_rgba("eb_turned_brass_col", col_br, "sRGB")
 
     orm_br = np.ones((s, s, 4), dtype=np.float32)
-    orm_br[:, :, 1] = np.clip(0.25 + (1.0 - lathe_brass) * 0.09 + (brass_soft - 0.5) * 0.05, 0.19, 0.38)
+    orm_br[:, :, 1] = np.clip(0.26 + (1.0 - lathe_brass) * 0.07 + tool_feed * 0.035 + scratch_height * 0.08, 0.20, 0.42)
     orm_br[:, :, 2] = 0.93
     img_orm_br = save_and_pack_rgba("eb_turned_brass_orm", orm_br, "Non-Color")
 
     # 6. Bright Nickel-Plated Steel & Mirror-Satin Chrome
     orm_nickel = np.ones((s, s, 4), dtype=np.float32)
-    orm_nickel[:, :, 1] = np.clip(0.19 + (1.0 - lathe_brass) * 0.07, 0.14, 0.28)
+    orm_nickel[:, :, 1] = np.clip(0.21 + (1.0 - lathe_brass) * 0.085 + scratch_height * 0.08, 0.17, 0.36)
     orm_nickel[:, :, 2] = 0.94
     img_orm_nickel = save_and_pack_rgba("eb_nickel_orm", orm_nickel, "Non-Color")
 
@@ -850,6 +922,12 @@ def assign_benchmark_material_library():
     orm_chrome[:, :, 2] = 0.96
     img_orm_chrome = save_and_pack_rgba("eb_chrome_orm", orm_chrome, "Non-Color")
 
+    # Stamped dry-cell end discs have a circular die/brushed finish, distinct
+    # from the helically formed nickel spring and the polished hammer.
+    cap_radius = np.hypot((xx + 0.5) / s - 0.5, (yy + 0.5) / s - 0.5)
+    cap_rings = 0.14 * np.sin(cap_radius * 2.0 * math.pi * 98) + 0.05 * np.sin(cap_radius * 2.0 * math.pi * 192)
+    cap_normal = save_and_pack_rgba("eb_cell_end_nrm", height_to_normal_rgba(cap_rings, strength=0.70), "Non-Color")
+
     # 7. Molded Phenolic Bakelite & Extruded Flexible PVC Wire Insulation
     mold_micro = bm.make_seamless_noise(s, seed=551, aniso_x=1.0, aniso_y=1.0, exponent=0.75)
     pvc_extrude = bm.make_seamless_noise(s, seed=552, aniso_x=0.22, aniso_y=4.2, exponent=0.95)
@@ -857,12 +935,12 @@ def assign_benchmark_material_library():
     nrm_pvc = save_and_pack_rgba("eb_pvc_wire_nrm", height_to_normal_rgba(pvc_extrude * 0.7 + mold_micro * 0.3, strength=0.32), "Non-Color")
 
     orm_phenolic = np.ones((s, s, 4), dtype=np.float32)
-    orm_phenolic[:, :, 1] = np.clip(0.26 + (mold_micro - 0.5) * 0.08, 0.20, 0.36)
+    orm_phenolic[:, :, 1] = np.clip(0.37 + (mold_micro - 0.5) * 0.13, 0.28, 0.48)
     orm_phenolic[:, :, 2] = 0.0
     img_orm_phenolic = save_and_pack_rgba("eb_phenolic_orm", orm_phenolic, "Non-Color")
 
     orm_pvc = np.ones((s, s, 4), dtype=np.float32)
-    orm_pvc[:, :, 1] = np.clip(0.31 + (pvc_extrude - 0.5) * 0.07, 0.25, 0.39)
+    orm_pvc[:, :, 1] = np.clip(0.29 + (pvc_extrude - 0.5) * 0.075, 0.23, 0.37)
     orm_pvc[:, :, 2] = 0.0
     img_orm_pvc = save_and_pack_rgba("eb_pvc_orm", orm_pvc, "Non-Color")
 
@@ -879,16 +957,18 @@ def assign_benchmark_material_library():
         "black_oxide_steel": bm.make_gltf_pbr_material("black_oxide_steel", base_img=img_col_ox, orm_img=img_orm_ox, normal_img=nrm_ground, normal_strength=0.26, uv_scale=(2.5, 2.5)),
         "blued_spring_steel": bm.make_gltf_pbr_material("blued_spring_steel", base_img=img_col_ox, orm_img=img_orm_ox, normal_img=nrm_ground, normal_strength=0.22, uv_scale=(2.5, 2.5)),
         "nickel_steel": bm.make_gltf_pbr_material("nickel_steel", base_color=srgb_tuple_to_lin((0.80, 0.82, 0.85)), orm_img=img_orm_nickel, normal_img=nrm_brass, normal_strength=0.14, uv_scale=(2.5, 2.5)),
+        "stamped_nickel": bm.make_gltf_pbr_material("stamped_nickel", base_color=srgb_tuple_to_lin((0.78, 0.80, 0.82)), orm_img=img_orm_nickel, normal_img=cap_normal, normal_strength=0.37),
+        "milled_brass": bm.make_gltf_pbr_material("milled_brass", base_img=img_col_br, orm_img=img_orm_br, normal_img=nrm_ground, normal_strength=0.45),
         "machined_steel": bm.make_gltf_pbr_material("machined_steel", base_color=srgb_tuple_to_lin((0.66, 0.69, 0.73)), orm_img=img_orm_nickel, normal_img=nrm_ground, normal_strength=0.20, uv_scale=(2.0, 2.0)),
         "polished_chrome": bm.make_gltf_pbr_material("polished_chrome", base_color=srgb_tuple_to_lin((0.86, 0.88, 0.90)), orm_img=img_orm_chrome, normal_img=nrm_brass, normal_strength=0.08, uv_scale=(2.0, 2.0)),
         "silver_contact": bm.make_gltf_pbr_material("silver_contact", base_color=srgb_tuple_to_lin((0.89, 0.90, 0.92)), orm_img=img_orm_chrome, normal_img=None),
-        "machined_brass": bm.make_gltf_pbr_material("machined_brass", base_img=img_col_br, orm_img=img_orm_br, normal_img=nrm_brass, normal_strength=0.24, uv_scale=(2.5, 2.5)),
-        "knurled_brass": bm.make_gltf_pbr_material("knurled_brass", base_img=img_col_br, orm_img=img_orm_br, normal_img=nrm_brass, normal_strength=0.30, uv_scale=(3.0, 3.0)),
+        "machined_brass": bm.make_gltf_pbr_material("machined_brass", base_img=img_col_br, orm_img=img_orm_br, normal_img=nrm_brass, normal_strength=0.43, uv_scale=(2.5, 2.5)),
+        "knurled_brass": bm.make_gltf_pbr_material("knurled_brass", base_img=img_col_br, orm_img=img_orm_br, normal_img=nrm_brass, normal_strength=0.40, uv_scale=(3.0, 3.0)),
         "phosphor_bronze": bm.make_gltf_pbr_material("phosphor_bronze", base_color=srgb_tuple_to_lin((0.76, 0.56, 0.26)), orm_img=img_orm_br, normal_img=nrm_brass, normal_strength=0.20, uv_scale=(2.5, 2.5)),
         "real_coil_jumper": bm.make_gltf_pbr_material("real_coil_jumper", base_color=srgb_tuple_to_lin((0.77, 0.39, 0.16)), metallic=0.91, roughness=0.20),
         "schematic_copper": bm.make_gltf_pbr_material("schematic_copper", base_color=srgb_tuple_to_lin((0.82, 0.44, 0.19)), metallic=0.88, roughness=0.26),
-        "bakelite_black": bm.make_gltf_pbr_material("bakelite_black", base_color=srgb_tuple_to_lin((0.125, 0.128, 0.138)), orm_img=img_orm_phenolic, normal_img=nrm_mold, normal_strength=0.16, uv_scale=(3.0, 3.0)),
-        "crimson_bakelite": bm.make_gltf_pbr_material("crimson_bakelite", base_color=srgb_tuple_to_lin((0.63, 0.085, 0.085)), orm_img=img_orm_phenolic, normal_img=nrm_mold, normal_strength=0.14, uv_scale=(3.0, 3.0)),
+        "bakelite_black": bm.make_gltf_pbr_material("bakelite_black", base_color=srgb_tuple_to_lin((0.125, 0.128, 0.138)), orm_img=img_orm_phenolic, normal_img=nrm_mold, normal_strength=0.28, uv_scale=(3.0, 3.0)),
+        "crimson_bakelite": bm.make_gltf_pbr_material("crimson_bakelite", base_color=srgb_tuple_to_lin((0.63, 0.085, 0.085)), orm_img=img_orm_phenolic, normal_img=nrm_mold, normal_strength=0.26, uv_scale=(3.0, 3.0)),
         "matte_rubber": bm.make_gltf_pbr_material("matte_rubber", base_color=srgb_tuple_to_lin((0.11, 0.11, 0.12)), orm_img=img_orm_rubber, normal_img=nrm_mold, normal_strength=0.24, uv_scale=(2.5, 2.5)),
         "porcelain_ceramic": bm.make_gltf_pbr_material("porcelain_ceramic", base_color=srgb_tuple_to_lin((0.84, 0.81, 0.74)), metallic=0.0, roughness=0.30),
         "wire_insulation_red": bm.make_gltf_pbr_material("wire_insulation_red", base_color=srgb_tuple_to_lin((0.66, 0.095, 0.090)), orm_img=img_orm_pvc, normal_img=nrm_pvc, normal_strength=0.16, uv_scale=(5.0, 2.0)),
@@ -905,6 +985,12 @@ def assign_benchmark_material_library():
             if slot is None:
                 continue
             key = slot.name.split(".")[0]
+            if obj.name.startswith("contact_bridge") and key == "machined_brass":
+                key = "milled_brass"
+                unwrap_milled_faces(obj)
+            elif obj.name.startswith("battery_cells_metal_ends") and key == "nickel_steel":
+                key = "stamped_nickel"
+                unwrap_cell_end_faces(obj)
             if key in library:
                 if not obj.data.uv_layers:
                     bm.smart_unwrap_mesh(obj, angle_deg=64.0, margin=0.016)

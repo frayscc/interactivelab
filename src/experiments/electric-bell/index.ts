@@ -28,7 +28,7 @@ const ELECTRIC_BELL_META: ExperimentMeta = {
   subtitle: '3V 直流电磁铁与自动断续器工作原理',
   grade: '初中物理',
   chapter: '电与磁',
-  modelUrl: './models/electric-bell.glb?v=20261218-v7',
+  modelUrl: './models/electric-bell.glb?v=20261218-v8',
   defaultSpeed: 1.0,
   switchLabelPrefix: '开关 S',
   cameraPresets: [
@@ -61,6 +61,9 @@ export class ElectricBellExperiment implements ExperimentModule {
   private switchHitbox: THREE.Mesh | null = null;
   private brassDirectionMap: THREE.Texture | null = null;
   private restoreStudio: (() => void) | null = null;
+  private localReflections: ReadonlyMap<string, THREE.WebGLRenderTarget> = new Map();
+  private localReflectionMaterials: Array<{ material: THREE.MeshStandardMaterial; texture: THREE.Texture }> = [];
+  private localReflectionsEnabled = true;
 
   private movingArmatureNode: THREE.Object3D | null = null;
   private switchLeverNode: THREE.Object3D | null = null;
@@ -133,7 +136,16 @@ export class ElectricBellExperiment implements ExperimentModule {
     model.name = 'electric_bell_root';
     this.modelRoot = model;
     this.brassDirectionMap = upgradeBellMaterials(model);
-    this.restoreStudio = ctx.applyStudioProfile(createBellStudio);
+    const captureMaterials = new Set<THREE.Material>();
+    model.traverse(object => {
+      if (!(object instanceof THREE.Mesh)) return;
+      for (const material of Array.isArray(object.material) ? object.material : [object.material]) captureMaterials.add(material);
+    });
+    this.restoreStudio = ctx.applyStudioProfile(renderer => {
+      const profile = createBellStudio(renderer, model);
+      this.localReflections = profile.localReflections;
+      return profile;
+    });
 
     const realisticGroups: THREE.Object3D[] = [];
     let schematicOnlyGroup: THREE.Object3D | null = null;
@@ -201,6 +213,23 @@ export class ElectricBellExperiment implements ExperimentModule {
     ctx.setSwitchHitbox(this.switchHitbox);
     ctx.setPickableMeshes(pickableMeshes, m => this.meshToComponent.get(m as THREE.Mesh) ?? this.resolveComponentId(m));
     ctx.registerFadeBuckets(realisticGroups, [schematicOnlyGroup, schematicCoilsGroup]);
+    // Assign only after component-level material cloning. The probe textures
+    // are owned by this experiment and never affect other shared materials.
+    for (const [name, probe] of this.localReflections) {
+      const mesh = model.getObjectByName(name);
+      if (!(mesh instanceof THREE.Mesh) || !(mesh.material instanceof THREE.MeshStandardMaterial)) continue;
+      const material = mesh.material.clone();
+      material.envMap = probe.texture;
+      mesh.material = material;
+      this.localReflectionMaterials.push({ material, texture: probe.texture });
+    }
+    // Probe rendering compiled the original material instances. Release those
+    // replaced by the component/fade clones, keeping their shared textures.
+    model.traverse(object => {
+      if (!(object instanceof THREE.Mesh)) return;
+      for (const material of Array.isArray(object.material) ? object.material : [object.material]) captureMaterials.delete(material);
+    });
+    for (const material of captureMaterials) material.dispose();
 
     const labels: LabelDef[] = [
       { id: 'lbl-battery', componentId: 'battery_pack', text: '3V 串联电池组', pos: s2t(...COMPONENT_SPECS.battery_pack.labelPosMm), type: 'part' },
@@ -223,6 +252,13 @@ export class ElectricBellExperiment implements ExperimentModule {
   public syncVisuals(dtRealSec: number, opts: VisualSyncOptions): boolean {
     const snap = this.physics.getSnapshot();
     const activeSim = snap.playing || snap.isStepping;
+    const localReflectionsEnabled = opts.morphValue < 0.5;
+    if (localReflectionsEnabled !== this.localReflectionsEnabled) {
+      this.localReflectionsEnabled = localReflectionsEnabled;
+      for (const { material, texture } of this.localReflectionMaterials) {
+        material.envMap = localReflectionsEnabled ? texture : null;
+      }
+    }
 
     if (this.movingArmatureNode) {
       this.movingArmatureNode.rotation.y = -snap.theta;
@@ -404,6 +440,7 @@ export class ElectricBellExperiment implements ExperimentModule {
         });
         for (const geometry of geometries) geometry.dispose();
         for (const material of materials) material.dispose();
+        for (const target of this.localReflections.values()) textures.delete(target.texture);
         for (const texture of textures) texture.dispose();
         this.modelRoot = null;
         this.brassDirectionMap = null;
@@ -415,6 +452,9 @@ export class ElectricBellExperiment implements ExperimentModule {
         (this.switchHitbox.material as THREE.Material).dispose();
       }
     }
+    for (const target of this.localReflections.values()) target.dispose();
+    this.localReflections = new Map();
+    this.localReflectionMaterials.length = 0;
     this.brassDirectionMap?.dispose();
     this.overlays.dispose();
     this.audio.dispose();
