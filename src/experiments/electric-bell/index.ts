@@ -13,10 +13,12 @@ import {
   COMPONENT_SPECS,
   s2t,
   type ComponentId,
+  type FaultModeId,
 } from './topology';
 import { BellPhysics, STAGE_METADATA } from './physics';
 import { BellAudio } from './audio';
 import { BellOverlays } from './overlays';
+import { createBellStudio, upgradeBellMaterials } from './studio';
 
 const D = BELL_DIMENSIONS;
 
@@ -26,7 +28,7 @@ const ELECTRIC_BELL_META: ExperimentMeta = {
   subtitle: '3V 直流电磁铁与自动断续器工作原理',
   grade: '初中物理',
   chapter: '电与磁',
-  modelUrl: './models/electric-bell.glb?v=20261218',
+  modelUrl: './models/electric-bell.glb?v=20261218-v7',
   defaultSpeed: 1.0,
   switchLabelPrefix: '开关 S',
   cameraPresets: [
@@ -57,6 +59,8 @@ export class ElectricBellExperiment implements ExperimentModule {
   private ctx: StageHostContext | null = null;
   private modelRoot: THREE.Group | null = null;
   private switchHitbox: THREE.Mesh | null = null;
+  private brassDirectionMap: THREE.Texture | null = null;
+  private restoreStudio: (() => void) | null = null;
 
   private movingArmatureNode: THREE.Object3D | null = null;
   private switchLeverNode: THREE.Object3D | null = null;
@@ -128,6 +132,8 @@ export class ElectricBellExperiment implements ExperimentModule {
     const model = await ctx.loadGltf(this.meta.modelUrl);
     model.name = 'electric_bell_root';
     this.modelRoot = model;
+    this.brassDirectionMap = upgradeBellMaterials(model);
+    this.restoreStudio = ctx.applyStudioProfile(createBellStudio);
 
     const realisticGroups: THREE.Object3D[] = [];
     let schematicOnlyGroup: THREE.Object3D | null = null;
@@ -238,6 +244,7 @@ export class ElectricBellExperiment implements ExperimentModule {
       }
     }
 
+    const hadTransients = this.overlays.hasActiveTransients();
     this.overlays.update(
       dtRealSec,
       snap.effectiveSpeed,
@@ -264,11 +271,10 @@ export class ElectricBellExperiment implements ExperimentModule {
     }
 
     const overlaysActive =
-      activeSim &&
+      hadTransients || this.overlays.hasActiveTransients() || (activeSim &&
       ((opts.showCurrent && snap.currentLevel > 0.05) ||
         (opts.showMagnet && snap.magnetism > 0.04) ||
-        snap.sparkIntensity > 0.01 ||
-        this.overlays.hasActiveTransients());
+        ((opts.showCurrent || opts.showMagnet) && snap.sparkIntensity > 0.01)));
 
     return activeSim || overlaysActive || geomChanged;
   }
@@ -318,6 +324,7 @@ export class ElectricBellExperiment implements ExperimentModule {
   }
 
   public reset(): void {
+    this.overlays.reset();
     this.physics.setFaultMode('none');
     this.physics.setSwitch(true);
     this.physics.reset();
@@ -368,21 +375,38 @@ export class ElectricBellExperiment implements ExperimentModule {
     return {
       getPhysics: () => this.physics.getSnapshot(),
       step: () => this.physics.stepToNextStage(),
+      setFaultMode: (mode: FaultModeId) => {
+        this.physics.setFaultMode(mode);
+        this.ctx?.requestRender(8);
+      },
     };
   }
 
   public dispose(): void {
+    this.restoreStudio?.();
+    this.restoreStudio = null;
     if (this.ctx) {
       if (this.modelRoot) {
         this.ctx.scene.remove(this.modelRoot);
+        const geometries = new Set<THREE.BufferGeometry>();
+        const materials = new Set<THREE.Material>();
+        const textures = new Set<THREE.Texture>();
         this.modelRoot.traverse(o => {
-          const m = o as THREE.Mesh;
-          if (m.geometry) m.geometry.dispose();
-          if (m.material) {
-            const mats = Array.isArray(m.material) ? m.material : [m.material];
-            for (const mat of mats) mat.dispose();
+          if (!(o instanceof THREE.Mesh)) return;
+          geometries.add(o.geometry);
+          const mats = Array.isArray(o.material) ? o.material : [o.material];
+          for (const mat of mats) {
+            materials.add(mat);
+            for (const value of Object.values(mat)) {
+              if (value instanceof THREE.Texture) textures.add(value);
+            }
           }
         });
+        for (const geometry of geometries) geometry.dispose();
+        for (const material of materials) material.dispose();
+        for (const texture of textures) texture.dispose();
+        this.modelRoot = null;
+        this.brassDirectionMap = null;
       }
       this.ctx.scene.remove(this.overlays.group);
       if (this.switchHitbox) {
@@ -391,6 +415,7 @@ export class ElectricBellExperiment implements ExperimentModule {
         (this.switchHitbox.material as THREE.Material).dispose();
       }
     }
+    this.brassDirectionMap?.dispose();
     this.overlays.dispose();
     this.audio.dispose();
   }

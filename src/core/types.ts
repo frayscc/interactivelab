@@ -87,6 +87,17 @@ export interface VisualSyncOptions {
   showMagnet: boolean;
 }
 
+export interface StudioProfile {
+  environment: THREE.WebGLRenderTarget;
+  lights: THREE.Group;
+  tableMaterial: THREE.MeshStandardMaterial;
+  background: THREE.Color;
+  toneMapping: THREE.ToneMapping;
+  shadowMapType: THREE.ShadowMapType;
+  exposure: number;
+  environmentIntensity: number;
+}
+
 export interface DragHandleSpec {
   hitbox: THREE.Mesh;
   axisOrigin: THREE.Vector3;
@@ -107,6 +118,7 @@ export interface StageHostContext {
   setDragHandle(spec: DragHandleSpec | null): void;
   setPickableMeshes(meshes: THREE.Mesh[], resolver: (mesh: THREE.Object3D) => string | null): void;
   setLabels(defs: LabelDef[]): void;
+  applyStudioProfile(create: (renderer: THREE.WebGLRenderer) => StudioProfile): () => void;
 }
 
 export interface ExperimentModule {

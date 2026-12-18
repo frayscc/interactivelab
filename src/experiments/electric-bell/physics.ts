@@ -248,7 +248,7 @@ export class BellPhysics {
     const settling =
       this.sparkIntensity > 0.004 ||
       this.bellVib > 0.004 ||
-      (!this.circuitClosed &&
+      (!this.switchClosed &&
         (this.theta > 0.0004 || Math.abs(this.omega) > 0.002 || this.magnetism > 0.005 || this.currentLevel > 0.005));
     return this.playing || this.stepModeActive || swMoving || settling;
   }
@@ -266,7 +266,7 @@ export class BellPhysics {
     const shouldIntegrate =
       this.playing ||
       this.stepModeActive ||
-      (!this.circuitClosed &&
+      (!this.switchClosed &&
         (this.theta > 0.0004 || Math.abs(this.omega) > 0.004 || this.magnetism > 0.006 || this.currentLevel > 0.006));
 
     if (!shouldIntegrate) {

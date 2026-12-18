@@ -3,7 +3,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'meshoptimizer';
 import { createFallbackStudioEnvironment, loadStudioHdriEnvironment } from './StudioEnvironment';
-import type { CameraPose, DragHandleSpec, LabelDef, PipTargetSpec, StageHostContext } from './types';
+import type { CameraPose, DragHandleSpec, LabelDef, PipTargetSpec, StageHostContext, StudioProfile } from './types';
 
 interface FadeMaterialEntry {
   mat: THREE.MeshStandardMaterial;
@@ -67,6 +67,10 @@ export class StageHost {
   private pipTarget: PipTargetSpec | null = null;
 
   private studioTableMesh: THREE.Mesh;
+  private defaultTableMaterial: THREE.MeshStandardMaterial;
+  private defaultStudioLights = new THREE.Group();
+  private defaultEnvironment: THREE.Texture;
+  private studioProfile: StudioProfile | null = null;
   private schematicGridGroup: THREE.Group;
 
   // Per-experiment mounted buckets & interaction targets
@@ -127,15 +131,16 @@ export class StageHost {
     this.scene = new THREE.Scene();
     this.scene.background = this.bgReal.clone();
     this.scene.fog = new THREE.Fog(this.bgReal.getHex(), 0.58, 1.35);
-    this.scene.environment = createFallbackStudioEnvironment(this.renderer);
+    this.defaultEnvironment = createFallbackStudioEnvironment(this.renderer);
+    this.scene.environment = this.defaultEnvironment;
     this.scene.environmentIntensity = 1.05;
     this.scene.environmentRotation.y = Math.PI * 0.28;
 
     loadStudioHdriEnvironment(this.renderer, './env/studio.hdr')
       .then(envTex => {
-        const old = this.scene.environment;
-        this.scene.environment = envTex;
-        old?.dispose();
+        this.defaultEnvironment.dispose();
+        this.defaultEnvironment = envTex;
+        if (!this.studioProfile) this.scene.environment = envTex;
         this.requestRender(6);
       })
       .catch(err => console.warn('Studio HDRI fallback active:', err));
@@ -165,7 +170,7 @@ export class StageHost {
     this.pipCamera = new THREE.PerspectiveCamera(26, 4 / 3, 0.004, 2.0);
 
     // AAA Cinematic 3-Point Product Photography Lighting Rig
-    this.scene.add(new THREE.HemisphereLight(0xf6f8fc, 0xbdb9b2, 0.52));
+    this.defaultStudioLights.add(new THREE.HemisphereLight(0xf6f8fc, 0xbdb9b2, 0.52));
 
     const keyLight = new THREE.DirectionalLight(0xfff2dc, 2.15);
     keyLight.position.set(0.27, 0.34, 0.25);
@@ -180,26 +185,25 @@ export class StageHost {
     keyLight.shadow.bias = -0.00035;
     keyLight.shadow.normalBias = 0.0012;
     keyLight.shadow.radius = 3.2;
-    this.scene.add(keyLight);
+    this.defaultStudioLights.add(keyLight);
 
     const fillLight = new THREE.DirectionalLight(0xc8def8, 0.54);
     fillLight.position.set(-0.30, 0.24, -0.16);
-    this.scene.add(fillLight);
+    this.defaultStudioLights.add(fillLight);
 
     const rimLight = new THREE.DirectionalLight(0xffe4b8, 0.96);
     rimLight.position.set(0.18, 0.17, -0.32);
-    this.scene.add(rimLight);
+    this.defaultStudioLights.add(rimLight);
+    this.scene.add(this.defaultStudioLights);
 
     // Grounded warm-neutral matte studio tabletop surface
-    this.studioTableMesh = new THREE.Mesh(
-      new THREE.PlaneGeometry(1.8, 1.8),
-      new THREE.MeshStandardMaterial({
-        map: createWorkbenchTableTexture(),
-        roughness: 0.88,
-        metalness: 0.0,
-        envMapIntensity: 0.45,
-      })
-    );
+    this.defaultTableMaterial = new THREE.MeshStandardMaterial({
+      map: createWorkbenchTableTexture(),
+      roughness: 0.88,
+      metalness: 0.0,
+      envMapIntensity: 0.45,
+    });
+    this.studioTableMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 1.8), this.defaultTableMaterial);
     this.studioTableMesh.rotation.x = -Math.PI / 2;
     this.studioTableMesh.position.y = -0.0036;
     this.studioTableMesh.receiveShadow = true;
@@ -242,10 +246,54 @@ export class StageHost {
         this.componentResolver = resolver;
       },
       setLabels: defs => this.onLabelsUpdate(defs),
+      applyStudioProfile: create => this.applyStudioProfile(create),
     };
   }
 
+  private applyStudioProfile(create: (renderer: THREE.WebGLRenderer) => StudioProfile): () => void {
+    this.restoreStudioProfile();
+    const profile = create(this.renderer);
+    this.studioProfile = profile;
+    this.defaultStudioLights.visible = false;
+    this.scene.add(profile.lights);
+    this.scene.environment = profile.environment.texture;
+    this.scene.environmentIntensity = profile.environmentIntensity;
+    this.scene.environmentRotation.set(0, 0, 0);
+    this.renderer.toneMapping = profile.toneMapping;
+    this.renderer.toneMappingExposure = profile.exposure;
+    this.renderer.shadowMap.type = profile.shadowMapType;
+    this.studioTableMesh.material = profile.tableMaterial;
+    this.lastMorph = -1;
+    this.setMorph(this.morphValue);
+    return () => {
+      if (this.studioProfile === profile) this.restoreStudioProfile();
+    };
+  }
+
+  private restoreStudioProfile(): void {
+    const profile = this.studioProfile;
+    if (!profile) return;
+    this.studioProfile = null;
+    this.scene.remove(profile.lights);
+    profile.lights.traverse(object => {
+      if (object instanceof THREE.DirectionalLight) object.shadow.dispose();
+    });
+    this.defaultStudioLights.visible = true;
+    this.scene.environment = this.defaultEnvironment;
+    this.scene.environmentIntensity = 1.05;
+    this.scene.environmentRotation.set(0, Math.PI * 0.28, 0);
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMappingExposure = 1.04;
+    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.studioTableMesh.material = this.defaultTableMaterial;
+    profile.environment.dispose();
+    profile.tableMaterial.dispose();
+    this.lastMorph = -1;
+    this.setMorph(this.morphValue);
+  }
+
   public clearExperimentBindings(): void {
+    this.restoreStudioProfile();
     this.realisticGroups = [];
     this.realisticGroupBaseY.clear();
     this.schematicRoots = [];
@@ -317,7 +365,7 @@ export class StageHost {
     this.lastMorph = m;
 
     const bg = this.scene.background as THREE.Color;
-    bg.lerpColors(this.bgReal, this.bgSchem, m);
+    bg.lerpColors(this.studioProfile?.background ?? this.bgReal, this.bgSchem, m);
     if (this.scene.fog instanceof THREE.Fog) {
       this.scene.fog.color.copy(bg);
     }

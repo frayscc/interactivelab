@@ -146,6 +146,19 @@ export class BellOverlays {
     slot.mat.opacity = 0.68;
   }
 
+  public reset(): void {
+    for (const w of this.soundWaves) {
+      w.active = false;
+      w.age = 99;
+      w.mesh.visible = false;
+      w.mat.opacity = 0;
+    }
+    this.sparkSprite.visible = false;
+    this.currentFlowOffset = 0;
+    this.fluxFlowOffset = 0;
+    this.forceAnimPhase = 0;
+  }
+
   public hasActiveTransients(): boolean {
     return this.soundWaves.some(w => w.active);
   }
@@ -195,7 +208,8 @@ export class BellOverlays {
       this.forceArrowGroup.position.z = Math.sin(this.forceAnimPhase) * 0.0010;
     }
 
-    this.sparkSprite.visible = sparkIntensity > 0.01;
+    const showTransients = showCurrent || showMagnet;
+    this.sparkSprite.visible = showTransients && isPlaying && sparkIntensity > 0.01;
     if (this.sparkSprite.visible) {
       this.sparkSprite.position.copy(s2t(D.xScrew, D.yContactRest + screwOffsetMm, D.zMid + 0.8));
       this.sparkMat.opacity = sparkIntensity;
@@ -205,8 +219,8 @@ export class BellOverlays {
 
     for (const w of this.soundWaves) {
       if (!w.active) continue;
-      w.age += simDt * Math.max(0.28, effectiveSpeed * 2.1);
-      if (w.age >= 1.0) {
+      w.age += dt * (isPlaying ? Math.max(0.28, effectiveSpeed * 2.1) : 3.5);
+      if (!showTransients || w.age >= 1.0) {
         w.active = false;
         w.mesh.visible = false;
         w.mat.opacity = 0;
