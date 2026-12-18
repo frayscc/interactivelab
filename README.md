@@ -14,7 +14,23 @@
 
 本仓库已配置 GitHub Actions（`.github/workflows/docker-publish.yml`），每次推送至 `main` 会自动构建多架构镜像（`linux/amd64` + `linux/arm64`）并推送到 Docker Hub：**`frayscc/interactivelab:latest`**。
 
-### 方式一：单条 `docker run` 命令（最快）
+### 方式一：配合 Nginx Proxy Manager (NPM) 外部网络部署（推荐）
+
+直接使用仓库中的 [docker-compose.yml](docker-compose.yml)（无需拉取源码，单独保存该文件即可部署）：
+
+```bash
+docker compose pull
+docker compose up -d
+```
+
+- 默认接入外部网络 `npm`（如服务器 NPM 网络名为 `npm_default` 等，执行 `NPM_NETWORK=npm_default docker compose up -d`）。
+- 在 Nginx Proxy Manager 后台新增 **Proxy Host**：
+  - **Scheme**：`http`
+  - **Forward Hostname / IP**：`interactivelab`
+  - **Forward Port**：`80`
+- 当前版本为纯静态前端 WebGL 应用（无后端/无数据库），**无需挂载 `./data`** 即可运行。
+
+### 方式二：单条 `docker run` 命令（直接暴露端口）
 
 ```bash
 docker pull frayscc/interactivelab:latest
@@ -22,13 +38,6 @@ docker run -d --name interactivelab -p 8080:80 --restart unless-stopped frayscc/
 ```
 
 部署完成后，教室电脑或局域网设备访问 `http://<学校服务器IP>:8080/` 即可使用。
-
-### 方式二：使用 `docker compose`
-
-```bash
-docker compose pull
-PORT=8080 docker compose up -d
-```
 
 ### 本地源码构建镜像
 
