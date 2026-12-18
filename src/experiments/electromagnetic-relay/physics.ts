@@ -104,6 +104,8 @@ export class RelayPhysics {
   public switchCount = 0;
 
   private lastTopology: RelayTopologyResult;
+  private wasSeatedAtA = true;
+  private wasSeatedAtC = false;
   private stepModeActive = false;
   private stepTargetStage: RelayStageIndex | null = null;
   private stepElapsedSimSec = 0;
@@ -166,6 +168,8 @@ export class RelayPhysics {
     this.playing = true;
     this.stage = 0;
     this.switchCount = 0;
+    this.wasSeatedAtA = true;
+    this.wasSeatedAtC = false;
     this.stepModeActive = false;
     this.stepTargetStage = null;
     this.accumulator = 0;
@@ -242,24 +246,40 @@ export class RelayPhysics {
     const fDamp = 10.5 * this.omega;
     const alpha = fMag - fSpring - fDamp;
 
-    this.omega += alpha * dt;
-    this.theta += this.omega * dt;
+    // Zero-chatter mechanical stops: if already seated and net torque pushes into the stop, hold cleanly at rest!
+    const pushingIntoA = this.theta <= 0 && alpha <= 0;
+    const pushingIntoC = this.theta >= RELAY_KINEMATICS.thetaMax && alpha >= 0;
 
-    // Mechanical stops: Upper Contact A (theta = 0) and Lower Contact C (theta = thetaMax)
-    if (this.theta <= 0) {
-      if (this.omega < -0.25) {
-        this.events.onArmatureSeat?.('A', Math.min(1, Math.abs(this.omega) / 4.0));
-      }
+    if (pushingIntoA) {
       this.theta = 0;
-      if (this.omega < 0) this.omega = -this.omega * 0.14;
-      if (Math.abs(this.omega) < 0.05) this.omega = 0;
-    } else if (this.theta >= RELAY_KINEMATICS.thetaMax) {
-      if (this.omega > 0.25) {
-        this.events.onArmatureSeat?.('C', Math.min(1, Math.abs(this.omega) / 4.0));
-      }
+      this.omega = 0;
+    } else if (pushingIntoC) {
       this.theta = RELAY_KINEMATICS.thetaMax;
-      if (this.omega > 0) this.omega = -this.omega * 0.12;
-      if (Math.abs(this.omega) < 0.05) this.omega = 0;
+      this.omega = 0;
+    } else {
+      this.omega += alpha * dt;
+      this.theta += this.omega * dt;
+
+      if (this.theta <= 0) {
+        if (!this.wasSeatedAtA && this.omega < -0.35) {
+          this.events.onArmatureSeat?.('A', Math.min(1, Math.abs(this.omega) / 4.0));
+        }
+        this.theta = 0;
+        this.omega = 0;
+        this.wasSeatedAtA = true;
+        this.wasSeatedAtC = false;
+      } else if (this.theta >= RELAY_KINEMATICS.thetaMax) {
+        if (!this.wasSeatedAtC && this.omega > 0.35) {
+          this.events.onArmatureSeat?.('C', Math.min(1, Math.abs(this.omega) / 4.0));
+        }
+        this.theta = RELAY_KINEMATICS.thetaMax;
+        this.omega = 0;
+        this.wasSeatedAtC = true;
+        this.wasSeatedAtA = false;
+      } else {
+        if (this.theta > 0.006) this.wasSeatedAtA = false;
+        if (this.theta < RELAY_KINEMATICS.thetaMax - 0.006) this.wasSeatedAtC = false;
+      }
     }
 
     // 4. SPDT Contact Break / Make Events & Subtle Switching Spark

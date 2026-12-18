@@ -193,14 +193,20 @@ coil_helix_main = tube(v_helix_pts(x_coil, y_coil, 25.2, 47.8, 11.8, 7.5), r=1.0
 
 # -----------------------------------------------------------------------------
 # 4. FULCRUM PILLAR & RESET TENSION SPRING (图20.3-6 Left Side of Relay)
+#    True U-clevis hinge: vertical post stops BELOW armature (z=54.8), two outer
+#    ears clear the 10mm-wide armature by 0.6mm on each side -> ZERO clipping!
 # -----------------------------------------------------------------------------
 fulcrum_pillar = union([
-    box(9.0, 12.0, 39.5, at=(x_piv, y_coil, z_sub + 22.0)) | bevel(vertical, 0.8, segs=2),
+    # Lower vertical column stops cleanly at z = 54.8 (2.6mm below armature underside at rest, clear even at full 6deg tilt!)
+    box(9.0, 12.0, 35.8, at=(x_piv, y_coil, z_sub + 17.9)) | bevel(vertical, 0.8, segs=2),
     box(13.0, 14.0, 3.0, at=(x_piv, y_coil, z_sub + 5.5)) | bevel(top_rim, 0.4, segs=1),
-    # Top clevis ears holding the horizontal Y-axis hinge pin
-    box(8.0, 2.6, 8.0, at=(x_piv, y_coil - 6.8, z_piv)) | bevel(all, 0.35, segs=1),
-    box(8.0, 2.6, 8.0, at=(x_piv, y_coil + 6.8, z_piv)) | bevel(all, 0.35, segs=1),
-    cyl(1.6, 17.5, segs=18, axis=y, at=(x_piv, y_coil, z_piv))
+    # Clevis yoke shoulder bridging out to the two outer ears (z = 52.0 .. 54.8)
+    box(9.0, 16.4, 3.0, at=(x_piv, y_coil, z_piv - 5.5)) | bevel(all, 0.35, segs=1),
+    # Front & Back outer clevis ears (inner faces at y_coil +/- 5.6 -> 0.6mm clearance from 10mm armature!)
+    box(8.0, 2.6, 10.6, at=(x_piv, y_coil - 6.9, z_piv - 1.2)) | bevel(all, 0.35, segs=1),
+    box(8.0, 2.6, 10.6, at=(x_piv, y_coil + 6.9, z_piv - 1.2)) | bevel(all, 0.35, segs=1),
+    # Horizontal Y-axis steel hinge pin (passes through bore in armature_bar)
+    cyl(1.45, 17.5, segs=20, axis=y, at=(x_piv, y_coil, z_piv))
   ])
   | mat("machined_steel", color=(0.50, 0.54, 0.59), metallic=0.88, roughness=0.32)
   | group("shared_spring_mount")
@@ -245,6 +251,8 @@ armature_bar = (
     | bevel(all, 0.55, segs=2)
   )
   | add(cyl(2.2, 2.2, segs=18, at=(x_spr, y_coil, z_piv - 1.6)))
+  # True cylindrical pivot bore (r=1.65mm) with 0.20mm running clearance around the r=1.45mm hinge pin!
+  | cut(cyl(1.65, 12.0, segs=24, axis=y, at=(x_piv, y_coil, z_piv)))
   | mat("soft_iron", color=(0.38, 0.41, 0.46), metallic=0.86, roughness=0.34)
   | group("moving_armature", pivot=(x_piv, y_coil, z_piv))
 
@@ -813,6 +821,7 @@ schematic_wires = union([_sw_c1, _sw_c2, _sw_c3, _sw_w1, _sw_w2, _sw_w3, _sw_w4,
 # -----------------------------------------------------------------------------
 # 12. STRICT CLEARANCE CHECKS (Zero Clipping Gate)
 # -----------------------------------------------------------------------------
+clearance(armature_bar, fulcrum_pillar)
 clearance(armature_bar, electromagnet_core)
 clearance(moving_contact_silver, contact_a_silver)
 clearance(moving_contact_silver, contact_c_silver)
