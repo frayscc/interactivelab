@@ -90,10 +90,12 @@ async function compressTexturesToWebP(doc) {
     if (!raw || raw.byteLength === 0) continue;
     const name = (tex.getName() || `tex_${i}`).toLowerCase();
     const isDataMap = name.includes('normal') || name.includes('nrm') || name.includes('orm') || name.includes('rough');
-    const q = isDataMap ? 92 : 88;
+    const bellBoard = ctx.expId === 'electric-bell' && name.startsWith('plywood_2k_');
+    const maxDim = bellBoard ? 2048 : 1024;
+    const q = bellBoard ? (isDataMap ? 79 : 83) : (isDataMap ? 92 : 88);
 
     const webpBytes = await sharp(Buffer.from(raw))
-      .resize(1024, 1024, { fit: 'inside', withoutEnlargement: true })
+      .resize(maxDim, maxDim, { fit: 'inside', withoutEnlargement: true })
       .webp({ quality: q, effort: 5 })
       .toBuffer();
 
@@ -127,7 +129,8 @@ async function main() {
 
   await doc.transform(
     dedup(),
-    weld({ tolerance: 0.0001 }),
+    // glTF Transform 4 welds bitwise-identical vertices, preserving fine profiles.
+    weld(),
     resample(),
     join({ keepNamed: false, keepMeshes: false }),
     prune()

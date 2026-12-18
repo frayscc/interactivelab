@@ -275,20 +275,6 @@ function sampleCubicBezier(p0: Vec3Mm, p1: Vec3Mm, p2: Vec3Mm, p3: Vec3Mm, segs 
   return out;
 }
 
-function sampleQuadBezier(p0: Vec3Mm, p1: Vec3Mm, p2: Vec3Mm, segs = 14): Vec3Mm[] {
-  const out: Vec3Mm[] = [];
-  for (let i = 0; i <= segs; i++) {
-    const t = i / segs;
-    const mt = 1 - t;
-    out.push([
-      mt * mt * p0[0] + 2 * mt * t * p1[0] + t * t * p2[0],
-      mt * mt * p0[1] + 2 * mt * t * p1[1] + t * t * p2[1],
-      mt * mt * p0[2] + 2 * mt * t * p1[2] + t * t * p2[2],
-    ]);
-  }
-  return out;
-}
-
 /**
  * Generates clean 3D helical coil points matching electric-bell.sculta.
  * Left coil:  enters outer-left (a=pi) at y=+3, spirals -6.5 turns to inner-right (a=-12pi=0) at y=-28 -> Left Pole = N.
@@ -321,6 +307,9 @@ const D = BELL_DIMENSIONS;
  * Coordinates match assets/source/sculta/electric-bell.sculta V6 1:1 with ZERO wire clipping!
  */
 export function getCircuitSegments(): ConductorSegment[] {
+  const zPostClamp = D.zBoard + 4.6;
+  const zRest = D.zBoard + 1.24;
+
   return [
     {
       id: 'seg_bat_pos_to_post',
@@ -328,11 +317,12 @@ export function getCircuitSegments(): ConductorSegment[] {
       from: 'battery_pos',
       to: 'post_bat_pos',
       kind: 'wire_pos',
-      realisticPtsMm: sampleQuadBezier(
-        [D.xCell1, -51.5, D.zBoard + 9.5],
-        [D.xCell1, -56.0, D.zBoard + 10.6],
-        [D.xCell1, -60.5, D.zMid - 1.2],
-        10
+      realisticPtsMm: sampleCubicBezier(
+        [D.xCell1, -54.9, D.zBoard + 9.4],
+        [D.xCell1, -57.2, D.zBoard + 8.6],
+        [D.xCell1, -58.8, zPostClamp + 0.5],
+        [D.xCell1, -60.5, zPostClamp],
+        12
       ),
       schematicPtsMm: [
         [D.xBatCenter, -42.0, D.zMid],
@@ -347,22 +337,25 @@ export function getCircuitSegments(): ConductorSegment[] {
       to: 'switch_hinge',
       kind: 'wire_pos',
       realisticPtsMm: [
-        ...sampleQuadBezier(
-          [D.xCell1, -60.5, D.zMid - 1.2],
-          [-114.5, -60.5, D.zBoard + 6.5],
-          [-118.5, -50.0, D.zBoard + 3.2],
-          12
-        ),
-        ...sampleQuadBezier(
-          [-118.5, -50.0, D.zBoard + 3.2],
-          [-119.5, -28.0, D.zBoard + 2.4],
-          [-118.5, -6.0, D.zBoard + 3.2],
+        ...sampleCubicBezier(
+          [D.xCell1, -60.5, zPostClamp],
+          [-112.5, -60.2, D.zBoard + 3.0],
+          [-116.8, -55.0, zRest + 0.2],
+          [-118.2, -46.0, zRest],
           14
         ),
-        ...sampleQuadBezier(
-          [-118.5, -6.0, D.zBoard + 3.2],
-          [-115.5, 6.0, D.zBoard + 7.5],
-          [D.xSwitch - 1.8, D.ySwitchHinge, D.zMid - 1.2],
+        ...sampleCubicBezier(
+          [-118.2, -46.0, zRest],
+          [-119.2, -28.0, zRest],
+          [-117.4, -12.0, zRest],
+          [-114.2, -2.5, zRest + 0.35],
+          16
+        ),
+        ...sampleCubicBezier(
+          [-114.2, -2.5, zRest + 0.35],
+          [-110.2, 3.2, D.zBoard + 5.8],
+          [-104.2, 2.2, D.zBoard + 6.4],
+          [D.xSwitch - 1.5, 1.8, D.zBoard + 6.1],
           12
         ),
       ],
@@ -393,11 +386,12 @@ export function getCircuitSegments(): ConductorSegment[] {
       from: 'switch_jaw',
       to: 'post_top_left',
       kind: 'wire_pos',
-      realisticPtsMm: sampleQuadBezier(
-        [D.xSwitch, D.ySwitchJaw, D.zMid - 1.5],
-        [D.xSwitch + 2.5, 33.0, D.zBoard + 7.5],
-        [D.xSwitch, 44.0, D.zMid - 1.2],
-        12
+      realisticPtsMm: sampleCubicBezier(
+        [D.xSwitch, 26.2, D.zBoard + 6.1],
+        [D.xSwitch + 1.8, 31.2, D.zBoard + 6.1],
+        [D.xSwitch + 2.4, 37.8, D.zBoard + 3.4],
+        [D.xSwitch, 44.0, zPostClamp],
+        14
       ),
       schematicPtsMm: [
         [D.xSwitch, D.ySwitchJaw, D.zMid],
@@ -410,13 +404,22 @@ export function getCircuitSegments(): ConductorSegment[] {
       from: 'post_top_left',
       to: 'contact_bridge',
       kind: 'wire_pos',
-      realisticPtsMm: sampleCubicBezier(
-        [D.xSwitch, 44.0, D.zMid - 1.2],
-        [-58.0, 58.0, D.zBoard + 6.0],
-        [-12.0, 56.5, D.zBoard + 6.8],
-        [D.xScrew - 6.0, 44.2, D.zMid],
-        24
-      ),
+      realisticPtsMm: [
+        ...sampleCubicBezier(
+          [D.xSwitch, 44.0, zPostClamp],
+          [-76.0, 51.5, D.zBoard + 2.2],
+          [-56.0, 53.2, zRest],
+          [-34.0, 51.8, zRest],
+          16
+        ),
+        ...sampleCubicBezier(
+          [-34.0, 51.8, zRest],
+          [-14.0, 50.4, zRest + 0.6],
+          [-2.5, 47.0, D.zBoard + 8.5],
+          [D.xScrew - 6.0, 44.2, D.zMid],
+          16
+        ),
+      ],
       schematicPtsMm: [
         [D.xSwitch, 55.0, D.zMid],
         [-12.0, 55.0, D.zMid],
@@ -450,10 +453,11 @@ export function getCircuitSegments(): ConductorSegment[] {
       from: 'spring_mount',
       to: 'post_spring',
       kind: 'wire_pos',
-      realisticPtsMm: sampleQuadBezier(
-        [D.xMount, 16.5, D.zMid - 0.8],
-        [D.xMount - 1.5, 12.5, D.zMid - 2.2],
-        [D.xMount, 8.5, D.zMid - 1.2],
+      realisticPtsMm: sampleCubicBezier(
+        [D.xMount, 15.2, D.zMid - 1.2],
+        [D.xMount - 1.6, 12.6, D.zBoard + 9.2],
+        [D.xMount - 0.8, 10.4, zPostClamp + 1.2],
+        [D.xMount, 8.5, zPostClamp],
         10
       ),
       schematicPtsMm: [
@@ -468,10 +472,10 @@ export function getCircuitSegments(): ConductorSegment[] {
       to: 'coil_left_in',
       kind: 'wire_pos',
       realisticPtsMm: sampleCubicBezier(
-        [D.xMount, 8.5, D.zMid - 1.2],
-        [-58.0, 2.5, D.zBoard + 6.5],
-        [-44.0, 4.5, D.zMid - 1.8],
-        [D.xMagL - 10.6, 3.0, D.zMid],
+        [D.xMount, 8.5, zPostClamp],
+        [-61.0, 3.0, zRest + 0.8],
+        [-46.5, 2.8, D.zBoard + 7.2],
+        [D.xMagL - 11.2, 4.7, D.zMid],
         18
       ),
       schematicPtsMm: [
@@ -495,10 +499,10 @@ export function getCircuitSegments(): ConductorSegment[] {
       to: 'coil_right_in',
       kind: 'coil_jumper',
       realisticPtsMm: sampleCubicBezier(
-        [D.xMagL + 10.6, -28.0, D.zMid],
-        [D.xMagL + 13.5, -31.8, D.zMid + 4.8],
-        [D.xMagR - 13.5, -31.8, D.zMid + 4.8],
-        [D.xMagR - 10.6, -28.0, D.zMid],
+        [D.xMagL + 10.2, -28.6, D.zMid],
+        [D.xMagL + 12.4, -30.0, D.zMid],
+        [D.xMagR - 12.4, -30.0, D.zMid],
+        [D.xMagR - 10.2, -28.6, D.zMid],
         16
       ),
       schematicPtsMm: sampleCubicBezier(
@@ -525,10 +529,10 @@ export function getCircuitSegments(): ConductorSegment[] {
       to: 'post_bottom_right',
       kind: 'wire_neg',
       realisticPtsMm: sampleCubicBezier(
-        [D.xMagR + 10.6, 3.0, D.zMid],
-        [38.5, -4.0, D.zMid - 2.5],
-        [40.5, -34.0, D.zBoard + 5.2],
-        [36.0, -60.5, D.zMid - 1.2],
+        [D.xMagR + 11.2, 4.7, D.zMid],
+        [37.5, -1.5, D.zBoard + 8.4],
+        [40.8, -28.0, zRest + 0.2],
+        [36.0, -60.5, zPostClamp],
         22
       ),
       schematicPtsMm: [
@@ -543,13 +547,22 @@ export function getCircuitSegments(): ConductorSegment[] {
       from: 'post_bottom_right',
       to: 'post_bat_neg',
       kind: 'wire_neg',
-      realisticPtsMm: sampleCubicBezier(
-        [36.0, -60.5, D.zMid - 1.2],
-        [2.0, -66.5, D.zBoard + 4.4],
-        [-48.0, -66.5, D.zBoard + 4.4],
-        [D.xCell2, -60.5, D.zMid - 1.2],
-        24
-      ),
+      realisticPtsMm: [
+        ...sampleCubicBezier(
+          [36.0, -60.5, zPostClamp],
+          [18.0, -64.2, D.zBoard + 2.1],
+          [-4.0, -65.4, zRest],
+          [-28.0, -64.6, zRest],
+          16
+        ),
+        ...sampleCubicBezier(
+          [-28.0, -64.6, zRest],
+          [-52.0, -63.8, zRest],
+          [-71.0, -62.6, D.zBoard + 2.1],
+          [D.xCell2, -60.5, zPostClamp],
+          16
+        ),
+      ],
       schematicPtsMm: [
         [36.0, -64.0, D.zMid],
         [-74.0, -64.0, D.zMid],
@@ -562,11 +575,12 @@ export function getCircuitSegments(): ConductorSegment[] {
       from: 'post_bat_neg',
       to: 'battery_neg',
       kind: 'wire_neg',
-      realisticPtsMm: sampleQuadBezier(
-        [D.xCell2, -60.5, D.zMid - 1.2],
-        [D.xCell2, -56.0, D.zBoard + 10.6],
-        [D.xCell2, -51.5, D.zBoard + 9.5],
-        10
+      realisticPtsMm: sampleCubicBezier(
+        [D.xCell2, -60.5, zPostClamp],
+        [D.xCell2, -58.8, zPostClamp + 0.5],
+        [D.xCell2, -57.2, D.zBoard + 8.6],
+        [D.xCell2, -54.9, D.zBoard + 9.4],
+        12
       ),
       // Approaches TOP BLUE (-) plate cleanly from the right — ZERO short-circuit!
       schematicPtsMm: [
