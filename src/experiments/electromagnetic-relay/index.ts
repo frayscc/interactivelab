@@ -88,11 +88,7 @@ export class ElectromagneticRelayExperiment implements ExperimentModule {
         this.audio.playArmatureClack(contact, velocityNorm, this.physics.simSpeed);
         this.ctx?.requestRender(16);
       },
-      onContactBreak: (_contact, withSpark) => {
-        if (withSpark) this.audio.playContactTick(true, this.physics.simSpeed);
-      },
       onSwitchToggle: () => {
-        this.audio.playContactTick(false, this.physics.simSpeed);
         this.ctx?.requestRender(24);
       },
       onStepBlocked: reason => {
