@@ -1,0 +1,824 @@
+# =============================================================================
+# Electromagnetic Relay Teaching Apparatus (电磁继电器演示仪 · 课堂 CAD 源文件)
+# Authoritative parametric Sculta-Pipe source (Z-up, units in millimeters).
+#
+# Based on PEP Junior-High Physics (人教版九年级物理 20.3 图20.3-5 / 20.3-6 / 20.3-8):
+#   - Left Zone: Low-Voltage Control Circuit (3V Series Battery Pack + Knife Switch S)
+#   - Center Zone: Standard Bakelite-Base Electromagnetic Relay
+#       * Vertical soft-iron electromagnet coil (Terminals D / E, Top=N, Bottom=S)
+#       * Fulcrum pillar + left tension reset spring (stretches dynamically!)
+#       * Pivoted soft-iron armature + rigidly fastened moving contact B
+#       * Insulated contact tower with Upper NC Contact A & Lower NO Contact C
+#   - Right Zone: Independent High-Voltage Working Circuit
+#       * Green Indicator Lamp (NC Branch A), Red Indicator Lamp (NO Branch C)
+#       * Independent 12V Working Power Supply Module
+#   - ZERO wire crossovers, ZERO clipping, ZERO floating parts!
+# =============================================================================
+
+units("mm")
+smooth(40)
+
+# --- Master Layout Dimensions (mm) — 1:1 synced with topology.ts ---
+z_board = 13.0
+z_sub   = 19.0
+z_mid   = 27.0
+
+# Zone A: Left Control Circuit
+x_bat_c = -102.0
+x_cell1 = -108.8
+x_cell2 = -95.2
+x_sw    = -102.0
+
+# Zone B: Center Relay
+x_spr   = -42.0
+x_piv   = -28.0
+x_coil  =  -4.0
+y_coil  =   6.0
+x_con   =  32.0
+z_pole  =  52.2
+z_piv   =  59.0
+
+# Zone C: Right Working Circuit
+x_lamp  =  92.0
+y_green =  40.0
+y_red   =  -4.0
+x_wp    =  92.0
+y_wp    = -52.0
+
+# -----------------------------------------------------------------------------
+# 1. LIGHT BEECH/OAK BASEBOARD (272 x 172 x 13 mm), RUBBER FEET & NAMEPLATE
+# -----------------------------------------------------------------------------
+_foot_pts   = [(-120, -72), (120, -72), (-120, 72), (120, 72)]
+_corner_pts = [(-125, -75), (125, -75), (-125, 75), (125, 75)]
+
+base_board = box(272, 172, z_board, at=(0, 0, z_board / 2))
+  | bevel(vertical, 6.5, segs=4)
+  | bevel(top_rim, 2.0, segs=3)
+  | bevel(bottom_rim, 0.8, segs=1)
+  | cut(cyl(3.8, 2.8, segs=24), at=[(x, y, z_board - 0.8) for (x, y) in _corner_pts])
+  | mat("walnut_wood", color=(0.78, 0.66, 0.50), metallic=0.0, roughness=0.45)
+  | group("realistic_baseboard")
+
+_foot_prof = [(0.0, -3.5), (6.2, -3.5), (7.6, -2.5), (8.0, 0.0), (0.0, 0.0)]
+base_feet = union([revolve(_foot_prof, segs=24) | move(x, y, 0.0) for (x, y) in _foot_pts])
+  | mat("matte_rubber", color=(0.06, 0.06, 0.07), metallic=0.0, roughness=0.86)
+  | group("realistic_baseboard")
+
+def slotted_screw(r, h, x, y, z_top, ang=28) = (
+  cyl(r, h, segs=22)
+  | bevel(top_rim, r * 0.25, segs=2)
+  | cut(box(r * 2.2, r * 0.36, h * 0.65) | rot(0, 0, ang) | move(0, 0, h / 2 + 0.05))
+  | move(x, y, z_top - h / 2)
+)
+
+base_corner_washers = union([
+    pipe(3.5, 2.3, 1.0, at=(x, y, z_board - 1.0)) for (x, y) in _corner_pts
+  ])
+  | mat("machined_brass", color=(0.74, 0.54, 0.20), metallic=0.90, roughness=0.32)
+  | group("realistic_baseboard")
+
+_corner_screw_defs = [(-125, -75, 22), (125, -75, 39), (-125, 75, -15), (125, 75, 54)]
+base_corner_screws = union([
+    slotted_screw(2.5, 1.9, x, y, z_board - 0.05, ang)
+    for (x, y, ang) in _corner_screw_defs
+  ])
+  | mat("machined_brass", color=(0.74, 0.54, 0.20), metallic=0.90, roughness=0.30)
+  | group("realistic_baseboard")
+
+# Aged etched brass Chinese nameplate ("电磁继电器演示仪")
+_np_x = -4.0
+_np_y = -68.0
+nameplate = box(60.0, 16.0, 1.2, at=(_np_x, _np_y, z_board + 0.6))
+  | bevel(top_rim, 0.35, segs=2)
+  | mat("engraved_brass", color=(0.74, 0.56, 0.22), metallic=0.84, roughness=0.34)
+  | group("realistic_baseboard")
+
+_np_rivet_pts = [(-27.0, -5.4), (27.0, -5.4), (-27.0, 5.4), (27.0, 5.4)]
+nameplate_rivets = union([
+    sphere(0.9, segs=12, rings=8, at=(_np_x + dx, _np_y + dy, z_board + 1.2))
+    for (dx, dy) in _np_rivet_pts
+  ])
+  | mat("machined_brass", color=(0.74, 0.54, 0.20), metallic=0.90, roughness=0.30)
+  | group("realistic_baseboard")
+
+# -----------------------------------------------------------------------------
+# 2. RELAY BAKELITE SUB-BASE (图20.3-5 Classic Black Bakelite Plinth)
+# -----------------------------------------------------------------------------
+relay_sub_base = box(98.0, 96.0, 6.0, at=(-3.0, 4.0, z_board + 3.0))
+  | bevel(vertical, 4.5, segs=3)
+  | bevel(top_rim, 1.2, segs=2)
+  | mat("bakelite_black", color=(0.07, 0.07, 0.08), metallic=0.0, roughness=0.38)
+  | group("realistic_relay_base")
+
+relay_sub_screws = union([
+    slotted_screw(2.2, 1.6, -45.0, -37.0, z_sub + 0.4, 24),
+    slotted_screw(2.2, 1.6,  39.0, -37.0, z_sub + 0.4, -32),
+    slotted_screw(2.2, 1.6, -45.0,  45.0, z_sub + 0.4, 15),
+    slotted_screw(2.2, 1.6,  39.0,  45.0, z_sub + 0.4, 48)
+  ])
+  | mat("machined_brass", color=(0.74, 0.54, 0.20), metallic=0.90, roughness=0.30)
+  | group("realistic_relay_base")
+
+# -----------------------------------------------------------------------------
+# 3. VERTICAL ELECTROMAGNET (Iron Core + Yoke + 30-Turn Wound Coil + 3D Helix)
+# -----------------------------------------------------------------------------
+_pole_cap_prof = [(0.0, 0.0), (6.5, 0.0), (6.8, 0.4), (6.8, 2.2), (6.0, 2.8), (0.0, 2.8)]
+electromagnet_core = (
+    box(44.0, 16.0, 4.0, at=(-13.0, y_coil, z_sub + 2.0))
+    | bevel(top_rim, 0.5, segs=2)
+  )
+  | add(cyl(6.4, 28.8, segs=32, at=(x_coil, y_coil, z_sub + 16.6)))
+  | add(revolve(_pole_cap_prof, segs=32) | move(x_coil, y_coil, z_pole - 2.8))
+  | mat("silicon_steel", color=(0.26, 0.29, 0.34), metallic=0.86, roughness=0.40)
+  | group("shared_electromagnet")
+
+# 30-turn corrugated enameled copper winding (z = 25.4 .. 47.6)
+_n_turns = 30
+_z_coil_0 = 25.4
+_z_coil_1 = 47.6
+_n_samples = _n_turns * 3
+
+_coil_profile = [(6.5, _z_coil_0)] + [
+  (
+    13.8 + 0.42 * sin(2 * pi * (i / 3.0) - pi / 2) + 0.09 * rand(i // 3, 13),
+    _z_coil_0 + (_z_coil_1 - _z_coil_0) * (i / _n_samples)
+  )
+  for i in range(_n_samples + 1)
+] + [(6.5, _z_coil_1)]
+
+coil_bobbin_main = revolve(_coil_profile, segs=44)
+  | move(x_coil, y_coil, 0.0)
+  | mat("enameled_copper", color=(0.68, 0.30, 0.12), metallic=0.88, roughness=0.28)
+  | group("realistic_electromagnet")
+
+_flange_prof = [
+  (6.45, -1.1), (15.4, -1.1), (16.2, -0.55), (16.2, 0.55), (15.4, 1.1), (6.45, 1.1), (6.45, -1.1)
+]
+coil_flanges = union([
+    revolve(_flange_prof, segs=44) | move(x_coil, y_coil, 24.3),
+    revolve(_flange_prof, segs=44) | move(x_coil, y_coil, 48.7)
+  ])
+  | mat("bakelite_black", color=(0.08, 0.08, 0.08), metallic=0.0, roughness=0.38)
+  | group("realistic_electromagnet")
+
+# Coil lead bushings & internal leads to Terminals D (-26, 42) and E (-26, -34)
+coil_lead_wires = union([
+    tube(bezier([
+      (x_coil - 13.8, y_coil + 6.0, 26.8),
+      (-24.0, 22.0, 25.0),
+      (-26.0, 42.0, z_sub + 7.5)
+    ], segs=20), r=0.82),
+    tube(bezier([
+      (x_coil - 13.8, y_coil - 6.0, 46.2),
+      (-24.0, -14.0, 32.0),
+      (-26.0, -34.0, z_sub + 7.5)
+    ], segs=22), r=0.82)
+  ])
+  | mat("real_coil_jumper", color=(0.76, 0.36, 0.14), metallic=0.90, roughness=0.26)
+  | group("realistic_electromagnet")
+
+# 3D Helical Copper Coil for Schematic Mode (7.5 turns CCW viewed from top -> Top = N, Bottom = S!)
+def v_helix_pts(xc, yc, z0, z1, rad, turns) = [
+  (
+    xc + rad * cos(pi + 2 * pi * turns * i / (turns * 16)),
+    yc + rad * sin(pi + 2 * pi * turns * i / (turns * 16)),
+    z0 + (z1 - z0) * i / (turns * 16)
+  )
+  for i in range(round(turns * 16) + 1)
+]
+
+coil_helix_main = tube(v_helix_pts(x_coil, y_coil, 25.2, 47.8, 11.8, 7.5), r=1.05)
+  | mat("schematic_copper", color=(0.82, 0.42, 0.18), metallic=0.86, roughness=0.28)
+  | group("schematic_coils")
+
+# -----------------------------------------------------------------------------
+# 4. FULCRUM PILLAR & RESET TENSION SPRING (图20.3-6 Left Side of Relay)
+# -----------------------------------------------------------------------------
+fulcrum_pillar = union([
+    box(9.0, 12.0, 39.5, at=(x_piv, y_coil, z_sub + 22.0)) | bevel(vertical, 0.8, segs=2),
+    box(13.0, 14.0, 3.0, at=(x_piv, y_coil, z_sub + 5.5)) | bevel(top_rim, 0.4, segs=1),
+    # Top clevis ears holding the horizontal Y-axis hinge pin
+    box(8.0, 2.6, 8.0, at=(x_piv, y_coil - 6.8, z_piv)) | bevel(all, 0.35, segs=1),
+    box(8.0, 2.6, 8.0, at=(x_piv, y_coil + 6.8, z_piv)) | bevel(all, 0.35, segs=1),
+    cyl(1.6, 17.5, segs=18, axis=y, at=(x_piv, y_coil, z_piv))
+  ])
+  | mat("machined_steel", color=(0.50, 0.54, 0.59), metallic=0.88, roughness=0.32)
+  | group("shared_spring_mount")
+
+spring_anchor_post = union([
+    cyl(3.8, 5.5, segs=22, at=(x_spr, y_coil, z_sub + 2.75)) | bevel(top_rim, 0.4, segs=1),
+    cyl(1.5, 5.0, segs=16, axis=y, at=(x_spr, y_coil, z_sub + 5.0))
+  ])
+  | mat("machined_brass", color=(0.76, 0.56, 0.20), metallic=0.90, roughness=0.30)
+  | group("shared_spring_mount")
+
+# Helical Reset Tension Spring — own node pivoted at bottom anchor (x_spr, y_coil, 24.0)
+# Dynamically stretches in Three.js when armature tilts down!
+_spr_z0 = 24.0
+_spr_z1 = 58.6
+_spr_turns = 11
+_spr_pts = [
+  (x_spr, y_coil, _spr_z0),
+  (x_spr, y_coil, _spr_z0 + 2.6)
+] + [
+  (
+    x_spr + 3.2 * cos(2 * pi * _spr_turns * i / (_spr_turns * 12)),
+    y_coil + 3.2 * sin(2 * pi * _spr_turns * i / (_spr_turns * 12)),
+    _spr_z0 + 3.2 + (_spr_z1 - _spr_z0 - 6.4) * i / (_spr_turns * 12)
+  )
+  for i in range(_spr_turns * 12 + 1)
+] + [
+  (x_spr, y_coil, _spr_z1 - 2.6),
+  (x_spr, y_coil, _spr_z1)
+]
+
+reset_spring_coil = tube(_spr_pts, r=0.58)
+  | mat("blued_spring_steel", color=(0.16, 0.22, 0.34), metallic=0.88, roughness=0.28)
+  | group("reset_spring", pivot=(x_spr, y_coil, _spr_z0))
+
+# -----------------------------------------------------------------------------
+# 5. MOVING ARMATURE & MOVING CONTACT B (Pivot at (x_piv, y_coil, z_piv))
+#    Tilts around Y axis (Sculta) / Z axis (Three.js): right side drops onto pole!
+# -----------------------------------------------------------------------------
+armature_bar = (
+    box(64.0, 10.0, 3.2, at=(-13.0, y_coil, z_piv))
+    | bevel(all, 0.55, segs=2)
+  )
+  | add(cyl(2.2, 2.2, segs=18, at=(x_spr, y_coil, z_piv - 1.6)))
+  | mat("soft_iron", color=(0.38, 0.41, 0.46), metallic=0.86, roughness=0.34)
+  | group("moving_armature", pivot=(x_piv, y_coil, z_piv))
+
+# Brass anti-sticking residual pin on armature underside over pole + insulator rivets
+armature_rivets = union([
+    cyl(1.3, 0.5, segs=16, at=(x_coil, y_coil, z_piv - 1.8)),
+    cyl(1.8, 1.2, segs=18, at=(15.5, y_coil, z_piv + 3.0)),
+    cyl(1.8, 1.2, segs=18, at=(19.8, y_coil, z_piv + 3.0))
+  ])
+  | mat("machined_brass", color=(0.76, 0.56, 0.20), metallic=0.90, roughness=0.28)
+  | group("moving_armature")
+
+# Insulating bakelite coupler block electrically isolating soft-iron armature from moving contact B!
+armature_insulator = box(7.5, 10.6, 4.6, at=(17.5, y_coil, z_piv + 0.6))
+  | bevel(all, 0.4, segs=1)
+  | mat("bakelite_black", color=(0.07, 0.07, 0.08), metallic=0.0, roughness=0.38)
+  | group("moving_armature")
+
+# Solidly riveted phosphor-bronze contact extension blade (insulated from iron armature, starts at x=19.0 -> x_con=32.0)
+_blade_poly = [
+  (18.0, z_piv + 1.6), (22.5, z_piv + 1.6), (25.5, z_piv - 0.6), (35.5, z_piv - 0.6),
+  (35.5, z_piv + 0.6), (25.1, z_piv + 0.6), (22.1, z_piv + 2.8), (18.0, z_piv + 2.8)
+]
+moving_contact_blade = extrude2d(_blade_poly, -3.6, 3.6)
+  | rot(90, 0, 0)
+  | move(0.0, y_coil, 0.0)
+  | mat("phosphor_bronze", color=(0.72, 0.46, 0.18), metallic=0.89, roughness=0.30)
+  | group("moving_armature")
+
+# Double-sided silver moving contact button B at (x_con, y_coil, z_piv)
+# Upper face at z = 61.4 (touches NC Contact A at rest), Lower face at z = 56.6 (hits NO Contact C at theta=0.105)
+_b_top_prof = [(0.0, 0.0), (2.4, 0.0), (2.4, 1.1), (1.8, 1.8), (0.0, 1.8)]
+_b_bot_prof = [(0.0, 0.0), (2.4, 0.0), (2.4, -1.1), (1.8, -1.8), (0.0, -1.8)]
+moving_contact_silver = union([
+    revolve(_b_top_prof, segs=24) | move(x_con, y_coil, z_piv + 0.6),
+    revolve(_b_bot_prof, segs=24) | move(x_con, y_coil, z_piv - 0.6)
+  ])
+  | mat("silver_contact", color=(0.88, 0.89, 0.90), metallic=0.92, roughness=0.20)
+  | group("moving_armature")
+
+# -----------------------------------------------------------------------------
+# 6. INSULATED CONTACT TOWER (UPPER NC CONTACT A & LOWER NO CONTACT C)
+# -----------------------------------------------------------------------------
+contact_tower_body = union([
+    box(16.0, 16.0, 4.0, at=(36.0, 22.0, z_sub + 2.0)) | bevel(top_rim, 0.6, segs=2),
+    box(11.0, 11.0, 49.0, at=(36.0, 22.0, z_sub + 27.5)) | bevel(vertical, 1.2, segs=2) | bevel(top_rim, 0.8, segs=2)
+  ])
+  | mat("bakelite_black", color=(0.08, 0.08, 0.08), metallic=0.0, roughness=0.38)
+  | group("realistic_contacts")
+
+# Upper Static Contact A (常闭静触点, bottom tip at z = 61.4)
+contact_a_bracket = union([
+    box(8.5, 22.0, 3.2, at=(34.0, 15.0, 64.6)) | bevel(all, 0.35, segs=1),
+    cyl(2.6, 2.0, segs=20, at=(x_con, y_coil, 63.0)),
+    cyl(3.2, 2.2, segs=6, at=(x_con, y_coil, 67.2))
+  ])
+  | mat("machined_brass", color=(0.76, 0.56, 0.20), metallic=0.90, roughness=0.30)
+  | group("shared_contacts")
+
+contact_a_silver = revolve([(0.0, 0.0), (2.3, 0.0), (2.3, -0.9), (1.7, -1.6), (0.0, -1.6)], segs=24)
+  | move(x_con, y_coil, 63.0)
+  | mat("silver_contact", color=(0.88, 0.89, 0.90), metallic=0.92, roughness=0.20)
+  | group("shared_contacts")
+
+# Lower Static Contact C (常开静触点, top tip at z = 50.3)
+contact_c_bracket = union([
+    box(8.5, 22.0, 3.2, at=(34.0, 15.0, 47.1)) | bevel(all, 0.35, segs=1),
+    cyl(2.6, 2.0, segs=20, at=(x_con, y_coil, 48.7)),
+    cyl(3.2, 2.2, segs=6, at=(x_con, y_coil, 44.5))
+  ])
+  | mat("machined_brass", color=(0.76, 0.56, 0.20), metallic=0.90, roughness=0.30)
+  | group("shared_contacts")
+
+contact_c_silver = revolve([(0.0, 0.0), (2.3, 0.0), (2.3, 0.9), (1.7, 1.6), (0.0, 1.6)], segs=24)
+  | move(x_con, y_coil, 48.7)
+  | mat("silver_contact", color=(0.88, 0.89, 0.90), metallic=0.92, roughness=0.20)
+  | group("shared_contacts")
+
+# Internal copper bus bars — static contacts A & C only (Moving Contact B uses a dynamic flexible braided shunt in Three.js!)
+relay_internal_leads = union([
+    # Upper Contact A -> Terminal A (36.0, 42.0)
+    tube(bezier([
+      (36.0, 26.0, 64.6),
+      (36.0, 34.0, 52.0),
+      (36.0, 42.0, z_sub + 7.5)
+    ], segs=20), r=0.92),
+    # Lower Contact C -> Terminal C (36.0, -10.0)
+    tube(bezier([
+      (36.0, 14.0, 47.1),
+      (40.0,  2.0, 36.0),
+      (36.0, -10.0, z_sub + 7.5)
+    ], segs=20), r=0.92)
+  ])
+  | mat("real_coil_jumper", color=(0.76, 0.36, 0.14), metallic=0.90, roughness=0.26)
+  | group("realistic_contacts")
+
+# -----------------------------------------------------------------------------
+# 7. LEFT ZONE: 2 x 1.5V SERIES BATTERY PACK + KNIFE SWITCH S
+# -----------------------------------------------------------------------------
+_bat_base = box(31.6, 42.0, 4.2, at=(x_bat_c, -34.0, z_board + 2.1))
+  | bevel(top_rim, 0.6, segs=2)
+
+_bat_front_wall = (
+  box(29.4, 2.4, 11.0, at=(x_bat_c, -53.8, z_board + 7.5))
+  | bevel(top_rim, 0.35, segs=1)
+  | cut(box(4.2, 4.0, 6.0, at=(x_cell1, -53.8, z_board + 11.2)))
+  | cut(box(4.2, 4.0, 6.0, at=(x_cell2, -53.8, z_board + 11.2)))
+)
+
+_bat_walls = union([
+    box(2.2, 40.0,  7.6, at=(x_bat_c - 14.6, -34.0, z_board + 6.0)) | bevel(top_rim, 0.35, segs=1),
+    box(2.2, 40.0,  7.6, at=(x_bat_c + 14.6, -34.0, z_board + 6.0)) | bevel(top_rim, 0.35, segs=1),
+    box(1.9, 39.2, 10.2, at=(x_bat_c,        -34.0, z_board + 7.2)) | bevel(top_rim, 0.3, segs=1),
+    box(29.4, 2.4, 11.8, at=(x_bat_c,        -14.2, z_board + 8.0)) | bevel(top_rim, 0.35, segs=1),
+    _bat_front_wall
+  ])
+
+battery_holder = _bat_base
+  | add(_bat_walls)
+  | mat("bakelite_black", color=(0.08, 0.08, 0.08), metallic=0.0, roughness=0.40)
+  | group("realistic_battery")
+
+battery_polarity_pos = union([
+    box(3.4, 0.9, 0.5, at=(x_cell1 - 4.0, -53.8, z_board + 13.1)),
+    box(0.9, 3.4, 0.5, at=(x_cell1 - 4.0, -53.8, z_board + 13.1))
+  ])
+  | mat("pole_red", color=(0.76, 0.14, 0.14), metallic=0.05, roughness=0.40)
+  | group("realistic_battery")
+
+battery_polarity_neg = box(3.4, 0.9, 0.5, at=(x_cell2 + 4.0, -53.8, z_board + 13.1))
+  | mat("pole_blue", color=(0.14, 0.40, 0.84), metallic=0.05, roughness=0.40)
+  | group("realistic_battery")
+
+battery_cell_left_body = cyl(5.6, 26.8, segs=32, axis=y, at=(x_cell1, -34.0, z_mid - 2.2))
+  | mat("battery_label_1", color=(0.12, 0.19, 0.28), metallic=0.14, roughness=0.38)
+  | group("realistic_battery")
+
+battery_cell_right_body = cyl(5.6, 26.8, segs=32, axis=y, at=(x_cell2, -34.0, z_mid - 2.2))
+  | mat("battery_label_2", color=(0.12, 0.19, 0.28), metallic=0.14, roughness=0.38)
+  | group("realistic_battery")
+
+battery_cells_pos_caps = union([
+    cyl(5.68, 4.6, segs=32, axis=y, at=(x_cell1, -47.1, z_mid - 2.2)) | bevel(outer_rim, 0.4, segs=1),
+    cyl(2.15, 2.2, segs=20, axis=y, at=(x_cell1, -50.4, z_mid - 2.2)) | bevel(outer_rim, 0.35, segs=1),
+    cyl(5.68, 4.6, segs=32, axis=y, at=(x_cell2, -20.9, z_mid - 2.2)) | bevel(outer_rim, 0.4, segs=1),
+    cyl(2.15, 2.2, segs=20, axis=y, at=(x_cell2, -17.6, z_mid - 2.2)) | bevel(outer_rim, 0.35, segs=1)
+  ])
+  | mat("copper_cap", color=(0.76, 0.38, 0.15), metallic=0.90, roughness=0.26)
+  | group("realistic_battery")
+
+battery_cells_neg_caps = union([
+    cyl(5.68, 1.8, segs=32, axis=y, at=(x_cell1, -20.3, z_mid - 2.2)) | bevel(outer_rim, 0.3, segs=1),
+    cyl(5.68, 1.8, segs=32, axis=y, at=(x_cell2, -47.7, z_mid - 2.2)) | bevel(outer_rim, 0.3, segs=1)
+  ])
+  | mat("machined_steel", color=(0.64, 0.67, 0.70), metallic=0.90, roughness=0.28)
+  | group("realistic_battery")
+
+_spring_series_l = tube([
+  (
+    x_cell1 + (3.4 - 1.3 * i / 18) * cos(2 * pi * 3.5 * i / 18),
+    -16.1 - 3.4 * i / 18,
+    z_mid - 2.2 + (3.4 - 1.3 * i / 18) * sin(2 * pi * 3.5 * i / 18)
+  )
+  for i in range(19)
+], r=0.40)
+
+_spring_out_r = tube([
+  (
+    x_cell2 + (3.4 - 1.3 * i / 18) * cos(2 * pi * 3.5 * i / 18),
+    -51.9 + 3.4 * i / 18,
+    z_mid - 2.2 + (3.4 - 1.3 * i / 18) * sin(2 * pi * 3.5 * i / 18)
+  )
+  for i in range(19)
+], r=0.40)
+
+battery_series_contacts = union([
+    box(22.4, 1.4, 9.2, at=(x_bat_c, -15.7, z_mid - 2.2)) | bevel(top_rim, 0.25, segs=1),
+    cyl(2.4, 1.0, segs=18, axis=y, at=(x_cell2, -16.5, z_mid - 2.2)),
+    _spring_series_l,
+    box(8.8, 1.4, 9.2, at=(x_cell1, -52.1, z_mid - 2.2)) | bevel(top_rim, 0.25, segs=1),
+    cyl(2.4, 0.9, segs=18, axis=y, at=(x_cell1, -51.3, z_mid - 2.2)),
+    box(3.2, 3.6, 1.2, at=(x_cell1, -53.7, z_board + 9.5)),
+    box(8.8, 1.4, 9.2, at=(x_cell2, -52.1, z_mid - 2.2)) | bevel(top_rim, 0.25, segs=1),
+    _spring_out_r,
+    box(3.2, 3.6, 1.2, at=(x_cell2, -53.7, z_board + 9.5))
+  ])
+  | mat("machined_brass", color=(0.76, 0.56, 0.20), metallic=0.90, roughness=0.30)
+  | group("realistic_battery")
+
+# 3D Schematic Control Battery Symbol (3V: Top Blue - / Bottom Red +)
+schem_battery_neg = union([
+    box(12.0, 2.6, 5.4, at=(x_bat_c, -27.5, z_mid)) | bevel(all, 0.3, segs=1),
+    box(12.0, 2.6, 5.4, at=(x_bat_c, -38.0, z_mid)) | bevel(all, 0.3, segs=1),
+    box(4.6, 1.2, 2.0, at=(x_bat_c - 12.0, -26.5, z_mid + 1.5))
+  ])
+  | mat("pole_blue", color=(0.14, 0.42, 0.90), metallic=0.14, roughness=0.36)
+  | group("schematic_only")
+
+schem_battery_pos = union([
+    box(24.0, 1.4, 5.4, at=(x_bat_c, -33.0, z_mid)) | bevel(all, 0.25, segs=1),
+    box(24.0, 1.4, 5.4, at=(x_bat_c, -43.5, z_mid)) | bevel(all, 0.25, segs=1),
+    box(4.6, 1.2, 2.0, at=(x_bat_c - 15.5, -45.0, z_mid + 1.5)),
+    box(1.2, 4.6, 2.0, at=(x_bat_c - 15.5, -45.0, z_mid + 1.5))
+  ])
+  | mat("pole_red", color=(0.86, 0.20, 0.19), metallic=0.14, roughness=0.36)
+  | group("schematic_only")
+
+schem_battery_series_link = tube([(x_bat_c, -38.0, z_mid), (x_bat_c, -33.0, z_mid)], r=0.95)
+  | mat("schematic_wire", color=(0.18, 0.22, 0.28), metallic=0.16, roughness=0.40)
+  | group("schematic_only")
+
+# Laboratory Knife Switch S (Vertical-plane UP/DOWN hinge around X axis)
+switch_base = box(20.0, 30.0, 5.0, at=(x_sw, 22.0, z_board + 2.5))
+  | bevel(top_rim, 0.9, segs=2)
+  | bevel(vertical, 1.2, segs=2)
+  | mat("bakelite_black", color=(0.08, 0.08, 0.08), metallic=0.0, roughness=0.40)
+  | group("realistic_switch")
+
+switch_contacts = union([
+    box(1.4, 5.0, 11.5, at=(x_sw - 1.6, 14.0, z_board + 10.5)) | bevel(top_rim, 0.3, segs=1),
+    box(1.4, 5.0, 11.5, at=(x_sw + 1.6, 14.0, z_board + 10.5)) | bevel(top_rim, 0.3, segs=1),
+    cyl(1.1, 5.6, segs=14, axis=x, at=(x_sw, 14.0, z_mid)),
+    box(1.2, 5.2, 11.8, at=(x_sw - 1.5, 30.0, z_board + 10.8)) | bevel(top_rim, 0.3, segs=1),
+    box(1.2, 5.2, 11.8, at=(x_sw + 1.5, 30.0, z_board + 10.8)) | bevel(top_rim, 0.3, segs=1),
+    box(4.8, 5.2, 2.0,  at=(x_sw,       30.0, z_board + 5.8)),
+    box(4.8, 5.0, 2.0,  at=(x_sw,       14.0, z_board + 5.8)),
+    cyl(2.0, 1.2, segs=16, at=(x_sw, 10.2, z_board + 6.4)),
+    cyl(2.0, 1.2, segs=16, at=(x_sw, 33.8, z_board + 6.4)),
+    slotted_screw(1.6, 1.4, x_sw - 6.5, 10.5, z_board + 5.5, 20),
+    slotted_screw(1.6, 1.4, x_sw + 6.5, 33.5, z_board + 5.5, -35)
+  ])
+  | mat("machined_brass", color=(0.76, 0.56, 0.20), metallic=0.90, roughness=0.30)
+  | group("realistic_switch")
+
+schem_switch_nodes = union([
+    sphere(1.8, segs=18, rings=10, at=(x_sw, 14.0, z_mid)),
+    sphere(1.8, segs=18, rings=10, at=(x_sw, 30.0, z_mid))
+  ])
+  | mat("machined_steel", color=(0.50, 0.54, 0.60), metallic=0.84, roughness=0.30)
+  | group("schematic_only")
+
+switch_blade = (
+    box(1.5, 19.0, 3.4, at=(x_sw, 22.8, z_mid))
+    | bevel(all, 0.25, segs=1)
+  )
+  | add(cyl(2.1, 2.8, segs=18, at=(x_sw, 31.6, z_mid + 2.4)))
+  | mat("machined_brass", color=(0.76, 0.56, 0.20), metallic=0.90, roughness=0.28)
+  | group("switch_lever", pivot=(x_sw, 14.0, z_mid))
+
+_handle_prof = [
+  (0.0, 0.0), (1.7, 0.0), (1.9, 2.2), (2.6, 5.8), (2.7, 8.2), (2.1, 9.8), (1.1, 10.6), (0.0, 10.8)
+]
+switch_handle = revolve(_handle_prof, segs=24)
+  | move(x_sw, 31.6, z_mid + 3.4)
+  | mat("crimson_bakelite", color=(0.52, 0.07, 0.07), metallic=0.0, roughness=0.30)
+  | group("switch_lever")
+
+# -----------------------------------------------------------------------------
+# 8. RIGHT ZONE: GREEN LAMP (NC), RED LAMP (NO) & 12V WORKING POWER SUPPLY
+# -----------------------------------------------------------------------------
+def make_lamp_base(xc, yc) = (
+  box(34.0, 22.0, 6.0, at=(xc, yc, z_board + 3.0))
+  | bevel(vertical, 2.4, segs=2)
+  | bevel(top_rim, 0.8, segs=2)
+)
+
+def make_lamp_socket(xc, yc) = union([
+  cyl(7.6, 8.5, segs=28, at=(xc, yc, z_board + 10.0)) | bevel(top_rim, 0.5, segs=1),
+  cyl(8.4, 2.0, segs=28, at=(xc, yc, z_board + 7.0)),
+  # Left & Right terminal lugs on porcelain base
+  cyl(2.4, 6.2, segs=18, at=(xc - 13.5, yc, z_board + 8.5)),
+  cyl(2.4, 6.2, segs=18, at=(xc + 13.5, yc, z_board + 8.5)),
+  cyl(3.8, 2.6, segs=20, at=(xc - 13.5, yc, z_board + 11.8)) | bevel(top_rim, 0.4, segs=1),
+  cyl(3.8, 2.6, segs=20, at=(xc + 13.5, yc, z_board + 11.8)) | bevel(top_rim, 0.4, segs=1),
+  box(10.0, 3.2, 1.0, at=(xc - 9.5, yc, z_board + 6.6)),
+  box(10.0, 3.2, 1.0, at=(xc + 9.5, yc, z_board + 6.6))
+])
+
+_bulb_prof = [
+  (0.0, 0.0), (5.8, 0.0), (6.0, 4.0), (8.4, 9.2), (9.4, 14.0),
+  (8.8, 18.8), (6.4, 22.4), (3.0, 24.4), (0.0, 24.8)
+]
+
+# Green Indicator Lamp (Normally Closed Branch A)
+lamp_green_base = make_lamp_base(x_lamp, y_green)
+  | mat("porcelain_ceramic", color=(0.82, 0.80, 0.74), metallic=0.0, roughness=0.32)
+  | group("realistic_lamp_green")
+
+lamp_green_socket = make_lamp_socket(x_lamp, y_green)
+  | mat("machined_brass", color=(0.76, 0.56, 0.20), metallic=0.90, roughness=0.30)
+  | group("shared_lamp_green")
+
+lamp_green_bulb = revolve(_bulb_prof, segs=36)
+  | move(x_lamp, y_green, z_board + 13.5)
+  | mat("glass_green_lamp", color=(0.10, 0.62, 0.26), metallic=0.0, roughness=0.14)
+  | group("lamp_green_bulb")
+
+# Red Indicator Lamp (Normally Open Branch C)
+lamp_red_base = make_lamp_base(x_lamp, y_red)
+  | mat("porcelain_ceramic", color=(0.82, 0.80, 0.74), metallic=0.0, roughness=0.32)
+  | group("realistic_lamp_red")
+
+lamp_red_socket = make_lamp_socket(x_lamp, y_red)
+  | mat("machined_brass", color=(0.76, 0.56, 0.20), metallic=0.90, roughness=0.30)
+  | group("shared_lamp_red")
+
+lamp_red_bulb = revolve(_bulb_prof, segs=36)
+  | move(x_lamp, y_red, z_board + 13.5)
+  | mat("glass_red_lamp", color=(0.74, 0.12, 0.10), metallic=0.0, roughness=0.14)
+  | group("lamp_red_bulb")
+
+# Independent 12V Working Power Supply Module (front-right)
+work_power_body = box(46.0, 28.0, 17.5, at=(x_wp, y_wp, z_board + 8.75))
+  | bevel(vertical, 2.2, segs=2)
+  | bevel(top_rim, 1.0, segs=2)
+  | mat("bakelite_black", color=(0.08, 0.08, 0.09), metallic=0.0, roughness=0.38)
+  | group("realistic_work_power")
+
+work_power_bezel = box(40.0, 22.0, 1.6, at=(x_wp, y_wp, z_board + 17.8))
+  | bevel(top_rim, 0.4, segs=1)
+  | mat("machined_steel", color=(0.56, 0.60, 0.64), metallic=0.86, roughness=0.32)
+  | group("realistic_work_power")
+
+work_power_polarity = union([
+    box(3.4, 0.9, 0.6, at=(x_wp - 12.0, y_wp - 6.5, z_board + 18.8)),
+    box(0.9, 3.4, 0.6, at=(x_wp - 12.0, y_wp - 6.5, z_board + 18.8))
+  ])
+  | mat("pole_red", color=(0.78, 0.14, 0.14), metallic=0.05, roughness=0.38)
+  | group("realistic_work_power")
+
+work_power_polarity_neg = box(3.4, 0.9, 0.6, at=(x_wp + 12.0, y_wp - 6.5, z_board + 18.8))
+  | mat("pole_blue", color=(0.14, 0.40, 0.84), metallic=0.05, roughness=0.38)
+  | group("realistic_work_power")
+
+work_power_posts = union([
+    cyl(2.2, 9.0, segs=20, at=(x_wp - 12.0, y_wp + 2.0, z_board + 22.0)),
+    cyl(2.2, 9.0, segs=20, at=(x_wp + 12.0, y_wp + 2.0, z_board + 22.0))
+  ])
+  | mat("machined_brass", color=(0.76, 0.56, 0.20), metallic=0.90, roughness=0.30)
+  | group("realistic_work_power")
+
+work_power_cap_pos = cyl(4.0, 4.8, segs=24, at=(x_wp - 12.0, y_wp + 2.0, z_board + 26.8))
+  | bevel(top_rim, 0.5, segs=2)
+  | mat("crimson_bakelite", color=(0.54, 0.07, 0.07), metallic=0.0, roughness=0.32)
+  | group("realistic_work_power")
+
+work_power_cap_neg = cyl(4.0, 4.8, segs=24, at=(x_wp + 12.0, y_wp + 2.0, z_board + 26.8))
+  | bevel(top_rim, 0.5, segs=2)
+  | mat("bakelite_black", color=(0.09, 0.09, 0.10), metallic=0.0, roughness=0.34)
+  | group("realistic_work_power")
+
+# 3D Schematic Working Power Supply Symbol (12V: Left Red +, Right Blue -)
+schem_wp_pos = union([
+    box(1.5, 22.0, 5.4, at=(x_wp - 11.0, y_wp, z_mid)) | bevel(all, 0.25, segs=1),
+    box(1.5, 22.0, 5.4, at=(x_wp - 1.0,  y_wp, z_mid)) | bevel(all, 0.25, segs=1),
+    box(4.4, 1.2, 2.0,  at=(x_wp - 16.0, y_wp - 13.0, z_mid + 1.5)),
+    box(1.2, 4.4, 2.0,  at=(x_wp - 16.0, y_wp - 13.0, z_mid + 1.5))
+  ])
+  | mat("pole_red", color=(0.86, 0.20, 0.19), metallic=0.14, roughness=0.36)
+  | group("schematic_only")
+
+schem_wp_neg = union([
+    box(2.6, 12.0, 5.4, at=(x_wp - 6.0, y_wp, z_mid)) | bevel(all, 0.3, segs=1),
+    box(2.6, 12.0, 5.4, at=(x_wp + 4.0, y_wp, z_mid)) | bevel(all, 0.3, segs=1),
+    box(4.4, 1.2, 2.0,  at=(x_wp + 11.0, y_wp - 13.0, z_mid + 1.5))
+  ])
+  | mat("pole_blue", color=(0.14, 0.42, 0.90), metallic=0.14, roughness=0.36)
+  | group("schematic_only")
+
+schem_wp_link = tube([(x_wp - 6.0, y_wp, z_mid), (x_wp - 1.0, y_wp, z_mid)], r=0.95)
+  | mat("schematic_wire", color=(0.18, 0.22, 0.28), metallic=0.16, roughness=0.40)
+  | group("schematic_only")
+
+# -----------------------------------------------------------------------------
+# 9. BINDING POSTS (Control Battery, Relay D/E, Relay A/C/B)
+# -----------------------------------------------------------------------------
+# Board-level posts (z_base = z_board)
+_bp_board_red   = [(x_cell1, -62.5), (x_sw, 50.0)]
+_bp_board_black = [(x_cell2, -62.5)]
+# Relay sub-base posts (z_base = z_sub): D=(-26,42), E=(-26,-34), A=(36,42), C=(36,-10), B=(36,-34)
+_bp_relay_red   = [(-26.0, 42.0), (36.0, 42.0), (36.0, -10.0), (36.0, -34.0)]
+_bp_relay_black = [(-26.0, -34.0)]
+
+def make_post_brass(x, y, zb) = union([
+  cyl(2.3, 13.0, segs=20, at=(x, y, zb + 6.5)),
+  cyl(4.2, 0.8,  segs=20, at=(x, y, zb + 6.5)),
+  cyl(4.2, 0.8,  segs=20, at=(x, y, zb + 8.3)),
+  cyl(1.8, 0.8,  segs=16, at=(x, y, zb + 14.5))
+])
+
+def make_post_cap(x, y, zb) = (
+  (cyl(3.9, 5.0, segs=24, at=(x, y, zb + 12.0)) | bevel(top_rim, 0.5, segs=2))
+  | cut([
+      cyl(0.40, 5.4, segs=8, at=(
+        x + 3.95 * cos(2 * pi * i / 14),
+        y + 3.95 * sin(2 * pi * i / 14),
+        zb + 12.0
+      ))
+      for i in range(14)
+    ])
+)
+
+binding_posts_insulators = union(
+    [cyl(4.6, 2.4, segs=22, at=(x, y, z_board + 1.2)) | bevel(top_rim, 0.4, segs=1) for (x, y) in (_bp_board_red + _bp_board_black)]
+    + [cyl(4.6, 2.2, segs=22, at=(x, y, z_sub + 1.1)) | bevel(top_rim, 0.4, segs=1) for (x, y) in (_bp_relay_red + _bp_relay_black)]
+  )
+  | mat("bakelite_black", color=(0.08, 0.08, 0.08), metallic=0.0, roughness=0.40)
+  | group("realistic_wiring")
+
+binding_posts_brass = union(
+    [make_post_brass(x, y, z_board) for (x, y) in (_bp_board_red + _bp_board_black)]
+    + [make_post_brass(x, y, z_sub) for (x, y) in (_bp_relay_red + _bp_relay_black)]
+  )
+  | mat("machined_brass", color=(0.76, 0.56, 0.20), metallic=0.90, roughness=0.30)
+  | group("realistic_wiring")
+
+binding_posts_caps_red = union(
+    [make_post_cap(x, y, z_board) for (x, y) in _bp_board_red]
+    + [make_post_cap(x, y, z_sub) for (x, y) in _bp_relay_red]
+  )
+  | mat("crimson_bakelite", color=(0.54, 0.07, 0.07), metallic=0.0, roughness=0.32)
+  | group("realistic_wiring")
+
+binding_posts_caps_black = union(
+    [make_post_cap(x, y, z_board) for (x, y) in _bp_board_black]
+    + [make_post_cap(x, y, z_sub) for (x, y) in _bp_relay_black]
+  )
+  | mat("bakelite_black", color=(0.09, 0.09, 0.10), metallic=0.0, roughness=0.34)
+  | group("realistic_wiring")
+
+# -----------------------------------------------------------------------------
+# 10. COMPLETE ZERO-CLIPPING, ZERO-CROSSOVER 3D WIRES (CONTROL & WORKING)
+# -----------------------------------------------------------------------------
+# --- Control Circuit Positive (Red) ---
+_wc_pos_1 = tube(bezier([
+  (x_cell1, -53.0, z_board + 9.5),
+  (x_cell1, -58.0, z_board + 10.2),
+  (x_cell1, -62.5, z_board + 7.4)
+], segs=12), r=1.05)
+
+# Outer-left sweep (x = -126.0 -> >8mm clearance from battery holder & switch base!)
+_wc_pos_2a = tube(bezier([(x_cell1, -62.5, z_board + 7.4), (-122.0, -62.5, z_board + 5.5), (-126.0, -50.0, z_board + 3.0)], segs=14), r=1.05)
+_wc_pos_2b = tube(bezier([(-126.0, -50.0, z_board + 3.0), (-126.5, -18.0, z_board + 2.4), (-126.0,  14.0, z_board + 3.2)], segs=16), r=1.05)
+_wc_pos_2c = tube(bezier([(-126.0,  14.0, z_board + 3.2), (-120.0,  14.0, z_board + 9.0), (x_sw - 1.8, 14.0, z_mid - 1.2)], segs=14), r=1.05)
+_wc_pos_2  = union([_wc_pos_2a, _wc_pos_2b, _wc_pos_2c])
+
+_wc_pos_3 = tube(bezier([
+  (x_sw, 30.0, z_mid - 1.5),
+  (x_sw, 40.0, z_board + 8.0),
+  (x_sw, 50.0, z_board + 7.4)
+], segs=14), r=1.05)
+
+# Switch output post (-102, 50) -> Relay Terminal D (-26, 42)
+_wc_pos_4 = tube(bezier([
+  (x_sw, 50.0, z_board + 7.4),
+  (-74.0, 56.0, z_board + 6.5),
+  (-56.0, 52.0, z_sub + 5.5),
+  (-26.0, 42.0, z_sub + 7.4)
+], segs=24), r=1.05)
+
+# --- Working Circuit Positive & Branches (Red) ---
+# 12V (+) (80, -50) -> Relay Terminal B (36, -34) (arcs cleanly above work_power_body!)
+_ww_pos_b = tube(bezier([
+  (x_wp - 12.0, y_wp + 2.0, z_board + 22.8),
+  ( 62.0, -48.0, z_board + 23.8),
+  ( 52.0, -40.0, z_sub + 10.5),
+  ( 36.0, -34.0, z_sub + 7.4)
+], segs=22), r=1.10)
+
+# Relay Terminal A (36, 42) -> Green Lamp Left (78.5, 40)
+_ww_pos_a = tube(bezier([
+  (36.0, 42.0, z_sub + 7.4),
+  (54.0, 44.0, z_board + 9.0),
+  (66.0, 42.0, z_board + 8.5),
+  (x_lamp - 13.5, y_green, z_board + 10.2)
+], segs=20), r=1.10)
+
+# Relay Terminal C (36, -10) -> Red Lamp Left (78.5, -4)
+_ww_pos_c = tube(bezier([
+  (36.0, -10.0, z_sub + 7.4),
+  (54.0, -10.0, z_board + 9.0),
+  (66.0,  -6.0, z_board + 8.5),
+  (x_lamp - 13.5, y_red, z_board + 10.2)
+], segs=20), r=1.10)
+
+realistic_wires_pos = union([_wc_pos_1, _wc_pos_2, _wc_pos_3, _wc_pos_4, _ww_pos_b, _ww_pos_a, _ww_pos_c])
+  | mat("wire_insulation_red", color=(0.56, 0.08, 0.08), metallic=0.0, roughness=0.54)
+  | group("realistic_wiring")
+
+# --- Control & Working Return Wires (Black) ---
+# Relay Terminal E (-26, -34) -> Battery (-) post (-95.2, -62.5)
+_wc_neg_1 = tube(bezier([
+  (-26.0, -34.0, z_sub + 7.4),
+  (-56.0, -46.0, z_board + 6.0),
+  (-68.0, -62.5, z_board + 4.8),
+  (x_cell2, -62.5, z_board + 7.4)
+], segs=24), r=1.05)
+
+_wc_neg_2 = tube(bezier([
+  (x_cell2, -62.5, z_board + 7.4),
+  (x_cell2, -58.0, z_board + 10.2),
+  (x_cell2, -53.0, z_board + 9.5)
+], segs=12), r=1.05)
+
+# Working Common Return: Green Lamp Right (105.5, 40) -> outer right -> Red Lamp Right (105.5, -4) -> 12V (-) (104, -50)
+_ww_neg_1 = tube(bezier([
+  (x_lamp + 13.5, y_green, z_board + 10.2),
+  (121.0, 36.0, z_board + 6.5),
+  (122.0, 18.0, z_board + 4.5),
+  (121.0, -2.0, z_board + 6.5),
+  (x_lamp + 13.5, y_red, z_board + 10.2)
+], segs=26), r=1.10)
+
+_ww_neg_2 = tube(bezier([
+  (x_lamp + 13.5, y_red, z_board + 10.2),
+  (122.0, -16.0, z_board + 14.0),
+  (122.0, -46.0, z_board + 24.5),
+  (x_wp + 12.0, y_wp + 2.0, z_board + 22.8)
+], segs=24), r=1.10)
+
+realistic_wires_neg = union([_wc_neg_1, _wc_neg_2, _ww_neg_1, _ww_neg_2])
+  | mat("wire_insulation_black", color=(0.07, 0.08, 0.09), metallic=0.0, roughness=0.56)
+  | group("realistic_wiring")
+
+# -----------------------------------------------------------------------------
+# 11. CLEAN 3D SCHEMATIC CONDUCTORS (ZERO SHORT-CIRCUIT AT BOTH BATTERIES!)
+# -----------------------------------------------------------------------------
+# Control loop schematic wires
+_sw_c1 = tube([
+  (x_bat_c, -43.5, z_mid), (x_bat_c, -62.5, z_mid), (-124.0, -62.5, z_mid), (-124.0, 14.0, z_mid), (x_sw, 14.0, z_mid)
+], r=0.95)
+
+_sw_c2 = tube([
+  (x_sw, 30.0, z_mid), (x_sw, 50.0, z_mid), (-26.0, 50.0, z_mid), (-26.0, 25.2, z_mid), (x_coil - 11.8, y_coil, 25.2)
+], r=0.95)
+
+_sw_c3 = tube([
+  (x_coil - 11.8, y_coil, 47.8), (-26.0, -34.0, 47.8), (-26.0, -34.0, z_mid), (-76.0, -34.0, z_mid), (-76.0, -22.0, z_mid), (x_bat_c, -22.0, z_mid), (x_bat_c, -27.5, z_mid)
+], r=0.95)
+
+# Working loop schematic wires (strictly on the RIGHT side x >= 24mm; flexible vertical lead to moving contact B is animated in Three.js!)
+_sw_w1 = tube([
+  (x_wp - 11.0, y_wp, z_mid), (24.5, y_wp, z_mid), (24.5, y_coil, z_mid)
+], r=0.95)
+
+_sw_w2 = tube([
+  (36.0, 22.0, 64.6), (36.0, 40.0, 64.6), (36.0, 40.0, z_mid), (x_lamp - 13.5, y_green, z_mid)
+], r=0.95)
+
+_sw_w3 = tube([
+  (36.0, 22.0, 47.1), (36.0, -4.0, 47.1), (36.0, -4.0, z_mid), (x_lamp - 13.5, y_red, z_mid)
+], r=0.95)
+
+_sw_w4 = tube([
+  (x_lamp + 13.5, y_green, z_mid), (120.0, y_green, z_mid), (120.0, y_red, z_mid), (x_lamp + 13.5, y_red, z_mid)
+], r=0.95)
+
+_sw_w5 = tube([
+  (120.0, y_red, z_mid), (120.0, y_wp, z_mid), (x_wp + 4.0, y_wp, z_mid)
+], r=0.95)
+
+schematic_wires = union([_sw_c1, _sw_c2, _sw_c3, _sw_w1, _sw_w2, _sw_w3, _sw_w4, _sw_w5])
+  | mat("schematic_wire", color=(0.18, 0.22, 0.28), metallic=0.14, roughness=0.40)
+  | group("schematic_only")
+
+# -----------------------------------------------------------------------------
+# 12. STRICT CLEARANCE CHECKS (Zero Clipping Gate)
+# -----------------------------------------------------------------------------
+clearance(armature_bar, electromagnet_core)
+clearance(moving_contact_silver, contact_a_silver)
+clearance(moving_contact_silver, contact_c_silver)
+clearance(realistic_wires_pos, battery_holder)
+clearance(realistic_wires_pos, switch_base)
+clearance(relay_internal_leads, coil_bobbin_main)
+clearance(relay_internal_leads, coil_lead_wires)
+clearance(realistic_wires_pos, work_power_body)
+clearance(realistic_wires_neg, work_power_body)

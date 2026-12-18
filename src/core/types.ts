@@ -17,14 +17,6 @@ export interface PipTargetSpec extends CameraPose {
   zoom: string;
 }
 
-export interface FaultOptionSpec {
-  id: string;
-  label: string;
-  optionText: string;
-  symptom: string;
-  cause: string;
-}
-
 export interface StageStepSpec {
   index: number;
   label: string;
@@ -50,7 +42,6 @@ export interface ExperimentMeta {
   cameraPresets: readonly CameraPresetSpec[];
   pipTargets: readonly PipTargetSpec[];
   stages: readonly StageStepSpec[];
-  faultOptions: readonly FaultOptionSpec[];
   switchLabelPrefix?: string;
 }
 
@@ -66,7 +57,6 @@ export interface ExperimentTelemetry {
   playing: boolean;
   switchClosed: boolean;
   simSpeed: number;
-  faultMode: string;
   showPoleBadges: boolean;
   hasActiveVisuals: boolean;
 }
@@ -104,21 +94,13 @@ export interface ExperimentModule {
   triggerSingleStep(): void;
   reset(): void;
   setSpeed(speed: number): void;
-  setFaultMode(modeId: string): void;
   setAudioEnabled(enabled: boolean): void;
   unlockAudio(): void;
   getAudioPitchMultiplier(speed: number): number;
 
-  // Component interaction & 2D schematic linkage
+  // Component interaction
   getComponentFocusPose(compId: string): CameraPose | null;
   setHighlightedComponent(compId: string | null, isSelected: boolean): void;
-  mountSchematic(
-    container: HTMLElement,
-    onSelect: (compId: string) => void,
-    onHover: (compId: string | null) => void
-  ): void;
-  syncSchematic(visible: boolean): void;
-  setSchematicHighlight(compId: string | null): void;
 
   // Diagnostics & lifecycle
   getDebugApi(): Record<string, unknown>;

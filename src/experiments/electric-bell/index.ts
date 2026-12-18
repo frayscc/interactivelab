@@ -11,15 +11,12 @@ import type {
 import {
   BELL_DIMENSIONS,
   COMPONENT_SPECS,
-  FAULT_DEFINITIONS,
   s2t,
   type ComponentId,
-  type FaultModeId,
 } from './topology';
 import { BellPhysics, STAGE_METADATA } from './physics';
 import { BellAudio } from './audio';
 import { BellOverlays } from './overlays';
-import { SchematicPanel } from './schematic';
 
 const D = BELL_DIMENSIONS;
 
@@ -52,13 +49,6 @@ const ELECTRIC_BELL_META: ExperimentMeta = {
     { index: 3, label: '4. 磁性衰减' },
     { index: 4, label: '5. 弹性复位' },
   ],
-  faultOptions: FAULT_DEFINITIONS.map((f, idx) => ({
-    id: f.id,
-    label: f.label,
-    optionText: idx === 0 ? '正常状态（3.0 V 串联）' : `故障 ${idx}：${f.label}`,
-    symptom: f.symptom,
-    cause: f.cause,
-  })),
 };
 
 export class ElectricBellExperiment implements ExperimentModule {
@@ -89,7 +79,6 @@ export class ElectricBellExperiment implements ExperimentModule {
   private physics: BellPhysics;
   private audio = new BellAudio();
   private overlays = new BellOverlays();
-  private schematicPanel: SchematicPanel | null = null;
   private onStepBlockedCb?: (reason: string) => void;
 
   constructor(onStepBlocked?: (reason: string) => void) {
@@ -289,15 +278,8 @@ export class ElectricBellExperiment implements ExperimentModule {
     const hasMag = snap.magnetism > 0.14;
 
     let caption: string;
-    if (snap.faultMode !== 'none') {
-      const fDef = FAULT_DEFINITIONS.find(f => f.id === snap.faultMode);
-      caption = fDef ? `【故障探究 · ${fDef.label}】${fDef.symptom}` : snap.topology.statusSummary;
-    } else if (snap.stage === -1) {
+    if (snap.stage === -1) {
       caption = '开关 S 已断开：闸刀向上抬起，总回路断路、无电流与磁性，小锤静止。';
-    } else if (snap.mechanicalState === 'latched') {
-      caption = '接触螺钉旋入过紧：衔铁到达铃碗时触点仍未分离，电磁铁持续吸合导致无法连续打铃。';
-    } else if (!snap.mechanicalContactClosed && snap.theta <= 0.001) {
-      caption = '接触螺钉旋出过多：静止状态下触点即处于分离状态，闭合开关后回路仍无法导通。';
     } else {
       caption = STAGE_METADATA[snap.stage].detail;
     }
@@ -313,7 +295,6 @@ export class ElectricBellExperiment implements ExperimentModule {
       playing: snap.playing,
       switchClosed: snap.switchClosed,
       simSpeed: snap.simSpeed,
-      faultMode: snap.faultMode,
       showPoleBadges: hasMag,
       hasActiveVisuals: snap.playing || snap.isStepping || this.overlays.hasActiveTransients(),
     };
@@ -345,10 +326,6 @@ export class ElectricBellExperiment implements ExperimentModule {
   public setSpeed(speed: number): void {
     this.physics.setSpeed(speed);
     this.audio.updateActivePitch(this.physics.simSpeed);
-  }
-
-  public setFaultMode(modeId: string): void {
-    this.physics.setFaultMode(modeId as FaultModeId);
   }
 
   public setAudioEnabled(enabled: boolean): void {
@@ -387,28 +364,9 @@ export class ElectricBellExperiment implements ExperimentModule {
     }
   }
 
-  public mountSchematic(
-    container: HTMLElement,
-    onSelect: (compId: string) => void,
-    onHover: (compId: string | null) => void
-  ): void {
-    this.schematicPanel = new SchematicPanel(container, onSelect, onHover);
-  }
-
-  public syncSchematic(visible: boolean): void {
-    if (visible && this.schematicPanel) {
-      this.schematicPanel.sync(this.physics.getSnapshot());
-    }
-  }
-
-  public setSchematicHighlight(compId: string | null): void {
-    this.schematicPanel?.setHighlightedComponent(compId as ComponentId | null);
-  }
-
   public getDebugApi(): Record<string, unknown> {
     return {
       getPhysics: () => this.physics.getSnapshot(),
-      setFault: (f: FaultModeId) => this.physics.setFaultMode(f),
       step: () => this.physics.stepToNextStage(),
     };
   }

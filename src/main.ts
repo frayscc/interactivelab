@@ -9,14 +9,12 @@ async function bootstrap(): Promise<void> {
   const canvas = document.getElementById('webgl-canvas') as HTMLCanvasElement;
   const labelsLayer = document.getElementById('labels-layer') as HTMLElement;
   const pipFrame = document.getElementById('pip-frame') as HTMLElement;
-  const schematicCard = document.getElementById('schematic-card') as HTMLElement;
   const loaderOverlay = document.getElementById('loader-overlay') as HTMLElement;
 
   const hudPanels = [
     document.getElementById('top-bar')!,
     document.getElementById('bottom-dock')!,
     document.getElementById('secondary-tray')!,
-    schematicCard,
     pipFrame,
   ];
 
@@ -61,7 +59,6 @@ async function bootstrap(): Promise<void> {
       getDiagnostics: () => host.getDiagnostics(),
       setMorph: (m: number) => host.setMorph(m),
       flyTo: (presetId: string) => rig.flyToPreset(presetId),
-      toggleSchematic: (v?: boolean) => shell.toggleSchematicCard(v),
       ...exp.getDebugApi(),
     };
   }

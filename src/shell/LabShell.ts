@@ -14,7 +14,6 @@ export class LabShell {
   public showMagnet = true;
   public showLabels = true;
   public showPip = false;
-  public showSchematicCard = false;
   public presentationMode = false;
 
   private activeExperiment: ExperimentModule | null = null;
@@ -56,16 +55,12 @@ export class LabShell {
   private elSliderSpeed = document.getElementById('slider-speed') as HTMLInputElement;
   private elValSpeed = document.getElementById('val-speed')!;
   private elPitchReadout = document.getElementById('pitch-readout')!;
-  private elSelectFault = document.getElementById('select-fault') as HTMLSelectElement;
-  private elFaultNote = document.getElementById('fault-note')!;
   private elTray = document.getElementById('secondary-tray')!;
   private elBtnTray = document.getElementById('btn-tray')!;
   private elPipFrame = document.getElementById('pip-frame')!;
   private elPipTabs = document.getElementById('pip-tabs')!;
   private elPipTitle = document.getElementById('pip-target-name')!;
   private elPipZoom = document.getElementById('pip-zoom-badge')!;
-  private elSchemCard = document.getElementById('schematic-card')!;
-  private elBtnSchemPanel = document.getElementById('btn-schematic-panel')!;
 
   private host: StageHost;
   private rig: CameraRig;
@@ -150,25 +145,7 @@ export class LabShell {
       this.elStageItems.push(li);
     }
 
-    // 4. Dynamic Fault Inquiry Dropdown
-    this.elSelectFault.innerHTML = '';
-    for (const f of meta.faultOptions) {
-      const opt = document.createElement('option');
-      opt.value = f.id;
-      opt.textContent = f.optionText;
-      this.elSelectFault.appendChild(opt);
-    }
-    this.syncFaultUI('none');
-
-    // 5. Mount 2D Linked Schematic Panel
-    exp.mountSchematic(
-      this.elSchemCard,
-      compId => this.selectComponent(compId, true),
-      compId => this.hoverComponent(compId)
-    );
-    document.getElementById('btn-close-schem')?.addEventListener('click', () => this.toggleSchematicCard(false));
-
-    // 6. Sync Initial Controls
+    // 4. Sync Initial Controls
     const tel = exp.getTelemetry();
     this.syncSpeedUI(tel.simSpeed);
     this.syncPlayUI(tel.playing);
@@ -223,19 +200,8 @@ export class LabShell {
     document.getElementById('mode-cutaway')!.addEventListener('click', () => this.animateMorphTo(0.52));
     document.getElementById('mode-schem')!.addEventListener('click', () => this.animateMorphTo(1));
 
-    // Linked 2D Schematic Panel & Presentation Mode
-    this.elBtnSchemPanel.addEventListener('click', () => this.toggleSchematicCard());
+    // Presentation Mode
     document.getElementById('btn-present')!.addEventListener('click', () => this.togglePresentationMode());
-
-    // Fault Inquiry Selector
-    this.elSelectFault.addEventListener('change', () => {
-      if (!this.activeExperiment) return;
-      const mode = this.elSelectFault.value;
-      this.activeExperiment.setFaultMode(mode);
-      this.syncFaultUI(mode);
-      this.syncPlayUI(this.activeExperiment.getTelemetry().playing);
-      this.host.requestRender(8);
-    });
 
     // Core Controls
     this.elBtnSwitch.addEventListener('click', () => this.toggleSwitch());
@@ -317,8 +283,6 @@ export class LabShell {
         this.triggerFullReset();
       } else if (e.key.toLowerCase() === 'p') {
         this.togglePresentationMode();
-      } else if (e.key.toLowerCase() === 'd') {
-        this.toggleSchematicCard();
       } else if (this.activeExperiment && e.key >= '1' && e.key <= '9') {
         const idx = parseInt(e.key, 10) - 1;
         const preset = this.activeExperiment.meta.cameraPresets[idx];
@@ -354,7 +318,6 @@ export class LabShell {
     this.stepNotice = null;
     this.selectComponent(null);
     const tel = this.activeExperiment.getTelemetry();
-    this.syncFaultUI(tel.faultMode);
     this.syncSwitchUI(tel.switchClosed);
     this.syncPlayUI(tel.playing);
     const firstPreset = this.activeExperiment.meta.cameraPresets[0];
@@ -373,20 +336,9 @@ export class LabShell {
     this.host.requestRender(12);
   }
 
-  public toggleSchematicCard(force?: boolean): void {
-    this.showSchematicCard = force !== undefined ? force : !this.showSchematicCard;
-    this.elSchemCard.classList.toggle('hidden', !this.showSchematicCard);
-    this.elBtnSchemPanel.classList.toggle('active', this.showSchematicCard);
-    if (this.showSchematicCard) {
-      this.activeExperiment?.syncSchematic(true);
-    }
-    requestAnimationFrame(() => this.labels.invalidateLayoutCache());
-  }
-
   public selectComponent(id: string | null, focusCamera = false): void {
     if (!this.activeExperiment) return;
     this.activeExperiment.setHighlightedComponent(id, true);
-    this.activeExperiment.setSchematicHighlight(id);
     this.labels.setHighlightedComponent(id);
     if (id && focusCamera) {
       const pose = this.activeExperiment.getComponentFocusPose(id);
@@ -402,7 +354,6 @@ export class LabShell {
     if (!this.activeExperiment) return;
     this.activeExperiment.setHighlightedComponent(id, false);
     this.labels.setHighlightedComponent(id);
-    if (id) this.activeExperiment.setSchematicHighlight(id);
     this.host.requestRender(2);
   }
 
@@ -490,26 +441,22 @@ export class LabShell {
     });
   }
 
-  private syncFaultUI(faultMode: string): void {
-    this.elSelectFault.value = faultMode;
-    const fDef = this.activeExperiment?.meta.faultOptions.find(f => f.id === faultMode);
-    if (fDef && fDef.id !== 'none') {
-      this.elFaultNote.classList.remove('hidden');
-      this.elFaultNote.textContent = `现象：${fDef.symptom} 原因：${fDef.cause}`;
-    } else {
-      this.elFaultNote.classList.add('hidden');
-      this.elFaultNote.textContent = '';
-    }
-  }
-
   private syncMorphUI(m: number): void {
-    document.getElementById('mode-real')!.classList.toggle('active', m < 0.22);
-    document.getElementById('mode-cutaway')!.classList.toggle('active', m >= 0.22 && m <= 0.78);
-    document.getElementById('mode-schem')!.classList.toggle('active', m > 0.78);
+    const isReal = m < 0.22;
+    const isCut = m >= 0.22 && m <= 0.78;
+    const isSchem = m > 0.78;
+    const elR = document.getElementById('mode-real')!;
+    const elC = document.getElementById('mode-cutaway')!;
+    const elS = document.getElementById('mode-schem')!;
+    elR.classList.toggle('active', isReal);
+    elR.setAttribute('aria-selected', String(isReal));
+    elC.classList.toggle('active', isCut);
+    elC.setAttribute('aria-selected', String(isCut));
+    elS.classList.toggle('active', isSchem);
+    elS.setAttribute('aria-selected', String(isSchem));
   }
 
   public syncTelemetry(nowMs: number, tel: ExperimentTelemetry): void {
-    this.activeExperiment?.syncSchematic(this.showSchematicCard);
     this.syncPlayUI(tel.playing);
     this.syncSwitchUI(tel.switchClosed);
 
@@ -532,7 +479,7 @@ export class LabShell {
         const el = this.elStageItems[i];
         const spec = stages[i];
         el.classList.remove('active', 'active-strike');
-        if (spec && spec.index === tel.activeStage && tel.faultMode === 'none') {
+        if (spec && spec.index === tel.activeStage) {
           el.classList.add(spec.isHighlightStrike ? 'active-strike' : 'active');
         }
       }

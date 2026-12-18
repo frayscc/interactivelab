@@ -50,23 +50,16 @@
       <button class="seg-btn" role="tab" aria-selected="false" id="mode-schem" data-mode="schematic">3D 原理</button>
     </div>
 
-    <!-- Right: Dynamic Camera Views + Linked Schematic + Classroom Presentation Mode -->
+    <!-- Right: Dynamic Camera Views + Classroom Presentation Mode -->
     <div class="bar-right">
       <div class="cam-group" id="cam-group" role="group" aria-label="观察视角"></div>
       <div class="divider-v" aria-hidden="true"></div>
-      <button class="ghost-btn icon-label-btn" id="btn-schematic-panel" title="打开/收起同步电路原理图 (D)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h4m2 0h4M7 15h10"/></svg>
-        <span>原理图</span>
-      </button>
       <button class="ghost-btn icon-label-btn" id="btn-present" title="切换 16:9 课堂投影演示模式 (P)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
         <span>课堂演示</span>
       </button>
     </div>
   </header>
-
-  <!-- Interactive Bidirectional 2D Circuit Schematic Card (On-Demand) -->
-  <aside id="schematic-card" class="surface-card hidden" aria-label="同步电路原理图"></aside>
 
   <!-- Optional Throttled 3D Optical Magnifier (Default OFF for Zero Overhead) -->
   <aside id="pip-frame" class="hidden" aria-label="局部放大镜">
@@ -78,10 +71,10 @@
     <div class="pip-footer" id="pip-tabs"></div>
   </aside>
 
-  <!-- Secondary Inspector Popover (Display & Fault Inquiry) -->
-  <section id="secondary-tray" class="surface-popover hidden" aria-label="辅助显示与故障探究">
+  <!-- Secondary Inspector Popover (Display Options) -->
+  <section id="secondary-tray" class="surface-popover hidden" aria-label="辅助显示设置">
     <div class="tray-header">
-      <span class="tray-title">辅助显示与故障探究</span>
+      <span class="tray-title">辅助显示设置</span>
       <span class="tray-meta" id="pitch-readout">音调 0.35×</span>
     </div>
     <div class="tray-toggles">
@@ -99,22 +92,13 @@
       </button>
       <button class="toggle-chip active" id="toggle-audio">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-        <span>电铃音效</span>
+        <span>实验音效</span>
       </button>
       <button class="toggle-chip" id="toggle-pip">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <span>局部放大镜</span>
       </button>
     </div>
-
-    <div class="tray-divider"></div>
-
-    <!-- Fault Inquiry Mode -->
-    <div class="tray-fault-row">
-      <label for="select-fault" class="tray-section-title">故障探究模式</label>
-      <select id="select-fault" class="apple-select" aria-label="故障探究模式"></select>
-    </div>
-    <p class="tray-fault-note hidden" id="fault-note"></p>
   </section>
 
   <!-- Bottom Unified Process + Core Experiment Control Dock -->
@@ -164,7 +148,7 @@
 
       <button class="secondary-btn" id="btn-tray" aria-expanded="false" aria-controls="secondary-tray">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
-        <span>显示与故障</span>
+        <span>显示设置</span>
       </button>
     </div>
   </footer>
