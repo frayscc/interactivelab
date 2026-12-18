@@ -1,0 +1,21 @@
+[
+  "moving_armature",
+  "switch_lever",
+  "bell_gong",
+  "contact_screw",
+  "contact_locknut",
+  "realistic_baseboard",
+  "realistic_battery",
+  "realistic_switch",
+  "realistic_electromagnet",
+  "realistic_spring_mount",
+  "realistic_contact_post",
+  "realistic_bell_mount",
+  "realistic_wiring",
+  "shared_electromagnet",
+  "shared_spring_mount",
+  "shared_contact_post",
+  "shared_bell_mount",
+  "schematic_only",
+  "schematic_coils"
+]

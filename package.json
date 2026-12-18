@@ -1,17 +1,18 @@
 {
-  "name": "electric-bell-lab-v2",
-  "version": "2.0.0",
+  "name": "interactivelab",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
-  "description": "直流电铃 3D 虚拟实验室 V2 — Sculta + Blender Headless + glTF Transform + Three.js + Apple Industrial UI",
+  "description": "InteractiveLab — 中学物理 3D 虚拟演示实验平台（Sculta + Blender Headless + glTF Transform + Three.js）",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "assets:sculta": "node assets/scripts/build-sculta.mjs",
-    "assets:blender": "node assets/scripts/run-blender.mjs",
-    "assets:optimize": "node assets/scripts/optimize-glb.mjs",
-    "assets:all": "npm run assets:sculta && npm run assets:blender && npm run assets:optimize"
+    "assets:fetch-pbr": "node assets/pipeline/fetch-pbr-assets.mjs",
+    "assets:sculta": "node assets/pipeline/build-sculta.mjs",
+    "assets:blender": "node assets/pipeline/run-blender.mjs",
+    "assets:optimize": "node assets/pipeline/optimize-glb.mjs",
+    "assets:all": "node assets/pipeline/build-sculta.mjs && node assets/pipeline/run-blender.mjs && node assets/pipeline/optimize-glb.mjs"
   },
   "dependencies": {
     "meshoptimizer": "^0.22.0",

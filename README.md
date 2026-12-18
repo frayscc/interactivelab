@@ -48,18 +48,19 @@ docker run -d --name interactivelab -p 8080:80 frayscc/interactivelab:local
 
 ---
 
-## 本地开发与资产构建
+## 本地开发与多实验资产构建
 
 ```bash
 npm install
-npm run dev          # 本地开发（加 -- --host 0.0.0.0 可供局域网手机访问）
-npm run build        # TypeScript 类型检查 + Vite 生产打包
-npm run assets:all   # 完整重建 3D 资产：Sculta -> Blender Cycles -> glTF Transform
+npm run dev                                  # 本地开发（加 -- --host 0.0.0.0 可供局域网手机访问）
+npm run build                                # TypeScript 类型检查 + Vite 生产打包
+npm run assets:all -- --exp electric-bell    # 重建指定实验 3D 资产：Sculta -> Blender -> Meshopt+WebP GLB
 ```
 
-## 文档与扩展规划
+## 规范与文档
 
-- 多实验平台扩展架构与接口开发计划书：[docs/multi-experiment-roadmap.md](docs/multi-experiment-roadmap.md)
+- **开发与验收总规范（人 & AI 必读）**：[AGENTS.md](AGENTS.md)
+- 多实验平台架构与路线图：[docs/multi-experiment-roadmap.md](docs/multi-experiment-roadmap.md)
 - 科学准确性与验收报告：[docs/v4-verification-report.md](docs/v4-verification-report.md)
 - 三维资产生产管线规范：[docs/asset-pipeline.md](docs/asset-pipeline.md)
 - UI/UX 设计规范：[docs/design-spec.md](docs/design-spec.md)

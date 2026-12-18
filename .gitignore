@@ -6,3 +6,9 @@ dist/
 *.log
 npm-debug.log*
 .vite/
+
+# Heavy reproducible 3D intermediate build artifacts (keep .sculta, scripts & final public/models/*.glb in Git)
+assets/experiments/*/build/
+assets/source/blender/*.blend
+assets/source/blender/*-baked.glb
+assets/source/blender/textures/

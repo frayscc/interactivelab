@@ -1,10 +1,9 @@
-import { BellPhysics } from './physics/BellPhysics';
-import { BellAudio } from './physics/BellAudio';
-import { BellSceneEngine } from './rendering/BellSceneEngine';
-import { CameraDirector } from './interaction/CameraDirector';
-import { LabelProjector } from './ui/LabelProjector';
-import { SchematicPanel } from './ui/SchematicPanel';
-import { AppController } from './ui/AppController';
+import { StageHost } from './core/StageHost';
+import { CameraRig } from './core/CameraRig';
+import { LabelProjector } from './core/LabelProjector';
+import { LabShell } from './shell/LabShell';
+import { createExperimentById, resolveInitialExperimentId } from './core/ExperimentRegistry';
+import type { ExperimentModule } from './core/types';
 
 async function bootstrap(): Promise<void> {
   const canvas = document.getElementById('webgl-canvas') as HTMLCanvasElement;
@@ -21,66 +20,60 @@ async function bootstrap(): Promise<void> {
     pipFrame,
   ];
 
-  const audio = new BellAudio();
-  const engine = new BellSceneEngine(canvas, pipFrame);
-  let ui!: AppController;
-
-  const physics = new BellPhysics({
-    onStrike: velocityNorm => {
-      audio.playStrike(velocityNorm, physics.simSpeed);
-      engine.overlays.triggerSoundWave();
-      engine.requestRender(20);
-    },
-    onContactBreak: withSpark => {
-      if (withSpark) audio.playContactTick(true, physics.simSpeed);
-    },
-    onContactClose: () => {
-      audio.playContactTick(false, physics.simSpeed);
-    },
-    onStagePause: () => {
-      ui.syncPlayUI();
-    },
-    onStepBlocked: reason => {
-      ui.showStepBlockedNotice(reason);
-    },
-  });
-
   const labels = new LabelProjector(labelsLayer, hudPanels);
+  const host = new StageHost(canvas, pipFrame, defs => labels.setItems(defs));
 
-  const schematic = new SchematicPanel(
-    schematicCard,
-    compId => ui.selectComponent(compId, true),
-    compId => ui.hoverComponent(compId)
-  );
+  let activeExp: ExperimentModule | null = null;
+  let shell!: LabShell;
 
-  const director = new CameraDirector(engine, canvas, {
-    onSwitchClick: () => ui.toggleSwitch(),
-    onComponentSelect: compId => ui.selectComponent(compId, false),
-    onComponentHover: compId => ui.hoverComponent(compId),
-    onPresetChanged: preset => ui.setActiveCameraBtn(preset),
+  const rig = new CameraRig(host, canvas, {
+    onSwitchClick: () => shell.toggleSwitch(),
+    onComponentSelect: compId => shell.selectComponent(compId, false),
+    onComponentHover: compId => shell.hoverComponent(compId),
+    onPresetChanged: presetId => shell.setActiveCameraBtn(presetId),
   });
 
-  ui = new AppController(engine, physics, audio, director, labels, schematic);
+  async function loadExperiment(expId: string): Promise<void> {
+    loaderOverlay.classList.remove('done');
+    if (activeExp) {
+      activeExp.dispose();
+      host.clearExperimentBindings();
+      labels.clear();
+      activeExp = null;
+    }
 
-  // Load V4 Meshopt + WebP optimized GLB asset produced by Sculta + Blender + glTF Transform
-  await engine.loadBellModel('./models/electric-bell-v2.glb');
-  loaderOverlay.classList.add('done');
-  labels.invalidateLayoutCache();
+    const exp = createExperimentById(expId);
+    await exp.mount(host.createContext());
+    activeExp = exp;
+    shell.bindExperiment(exp);
 
-  // Lightweight runtime telemetry & verification hook
-  (window as unknown as Record<string, unknown>).__V2_LAB = {
-    getDiagnostics: () => engine.getDiagnostics(),
-    getPhysics: () => physics.getSnapshot(),
-    setMorph: (m: number) => engine.setMorph(m),
-    flyTo: (preset: 'overview' | 'battery' | 'contact' | 'magnet' | 'hammer' | 'schematic') => director.flyTo(preset),
-    setFault: (f: Parameters<BellPhysics['setFaultMode']>[0]) => physics.setFaultMode(f),
-    toggleSchematic: (v?: boolean) => ui.toggleSchematicCard(v),
-    setPlaying: (p: boolean) => { physics.setPlaying(p); ui.syncPlayUI(); },
-    step: () => ui.triggerSingleStep(),
-  };
+    const url = new URL(window.location.href);
+    url.searchParams.set('exp', exp.meta.id);
+    window.history.replaceState(null, '', url.toString());
+
+    loaderOverlay.classList.add('done');
+    labels.invalidateLayoutCache();
+    host.requestRender(8);
+
+    // Lightweight telemetry & debugging hook
+    (window as unknown as Record<string, unknown>).__INTERACTIVE_LAB = {
+      experimentId: exp.meta.id,
+      getDiagnostics: () => host.getDiagnostics(),
+      setMorph: (m: number) => host.setMorph(m),
+      flyTo: (presetId: string) => rig.flyToPreset(presetId),
+      toggleSchematic: (v?: boolean) => shell.toggleSchematicCard(v),
+      ...exp.getDebugApi(),
+    };
+  }
+
+  shell = new LabShell(host, rig, labels, expId => {
+    void loadExperiment(expId);
+  });
+
+  await loadExperiment(resolveInitialExperimentId());
 
   window.addEventListener('resize', () => {
-    engine.resize(window.innerWidth, window.innerHeight);
+    host.resize(window.innerWidth, window.innerHeight);
     labels.invalidateLayoutCache();
   });
 
@@ -89,7 +82,7 @@ async function bootstrap(): Promise<void> {
     pageHidden = document.hidden;
     if (!pageHidden) {
       lastNow = performance.now();
-      engine.requestRender(4);
+      host.requestRender(4);
     }
   });
 
@@ -98,44 +91,44 @@ async function bootstrap(): Promise<void> {
 
   function frame(now: number): void {
     requestAnimationFrame(frame);
-    if (pageHidden) return;
+    if (pageHidden || !activeExp) return;
 
     const dt = Math.min(0.05, Math.max(0.0001, (now - lastNow) / 1000));
     lastNow = now;
 
-    const physMoved = physics.update(dt);
-    const morphMoved = ui.updateMorphAnimation(dt);
-    const camMoved = director.isAnimating();
-    director.update(dt);
+    const physMoved = activeExp.updatePhysics(dt);
+    const morphMoved = shell.updateMorphAnimation(dt);
+    const camMoved = rig.isAnimating();
+    rig.update(dt);
+
+    const visualActive = activeExp.syncVisuals(dt, {
+      morphValue: host.getMorph(),
+      showCurrent: shell.showCurrent,
+      showMagnet: shell.showMagnet,
+    });
 
     if (physMoved || morphMoved || camMoved) {
-      engine.requestRender(2);
+      host.requestRender(2);
     }
 
-    const snap = physics.getSnapshot();
-    const didRender = engine.syncAndRender(
-      dt,
-      snap,
-      ui.showCurrent,
-      ui.showMagnet,
-      camMoved
-    );
+    const didRender = host.renderIfNeeded(visualActive, camMoved);
+    const tel = activeExp.getTelemetry();
 
     if (didRender) {
       const renderDelta = now - lastRenderTime;
       lastRenderTime = now;
-      engine.updateDynamicDpr(renderDelta);
-      labels.update(engine.camera, ui.showLabels, ui.showMagnet && snap.magnetism > 0.14);
+      host.updateDynamicDpr(renderDelta);
+      labels.update(host.camera, shell.showLabels, shell.showMagnet && tel.showPoleBadges);
     }
 
-    ui.syncTelemetry(now, snap);
+    shell.syncTelemetry(now, tel);
   }
 
   requestAnimationFrame(frame);
 }
 
 bootstrap().catch(err => {
-  console.error('Failed to initialize Electric Bell Lab V4:', err);
+  console.error('Failed to initialize InteractiveLab:', err);
   const el = document.querySelector('.loader-text');
-  if (el) el.textContent = '模型加载失败，请刷新重试。';
+  if (el) el.textContent = '三维实验加载失败，请刷新重试。';
 });

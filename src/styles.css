@@ -984,3 +984,109 @@ body.presentation-mode .live-pill {
   font-size: 16px;
   padding: 6px 15px;
 }
+
+/* ============================================================================
+ * Multi-Experiment Switcher Popover (Unobtrusive Top-Left Title Menu)
+ * ============================================================================ */
+.exp-switcher-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.exp-switcher-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  margin-left: -6px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-primary);
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+
+.exp-switcher-btn:hover {
+  background: var(--surface-hover);
+}
+
+.exp-chevron {
+  width: 14px;
+  height: 14px;
+  color: var(--ink-tertiary);
+}
+
+.exp-switcher-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  width: 246px;
+  padding: 8px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-popover);
+  backdrop-filter: blur(16px);
+  z-index: 40;
+}
+
+.exp-switcher-popover.hidden {
+  display: none;
+}
+
+.exp-menu-header {
+  padding: 4px 10px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-tertiary);
+  letter-spacing: 0.03em;
+}
+
+.exp-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.exp-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-primary);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+
+.exp-menu-item:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+
+.exp-menu-item.active {
+  background: var(--accent-blue-tint);
+  color: var(--accent-blue-ink);
+}
+
+.exp-menu-item.planned {
+  opacity: 0.56;
+  cursor: not-allowed;
+}
+
+.exp-item-meta {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-tertiary);
+}
+
+.exp-menu-item.active .exp-item-meta {
+  color: var(--accent-blue-ink);
+}
