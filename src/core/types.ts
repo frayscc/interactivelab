@@ -31,6 +31,12 @@ export interface LabelDef {
   type: 'part' | 'pole-n' | 'pole-s';
 }
 
+export interface ExperimentActionSpec {
+  id: string;
+  label: string;
+  title?: string;
+}
+
 export interface ExperimentMeta {
   id: string;
   title: string;
@@ -43,6 +49,7 @@ export interface ExperimentMeta {
   pipTargets: readonly PipTargetSpec[];
   stages: readonly StageStepSpec[];
   switchLabelPrefix?: string;
+  extraActions?: readonly ExperimentActionSpec[];
 }
 
 export interface TelemetryPillItem {
@@ -59,6 +66,7 @@ export interface ExperimentTelemetry {
   simSpeed: number;
   showPoleBadges: boolean;
   hasActiveVisuals: boolean;
+  actionStates?: Record<string, { label: string; active: boolean }>;
 }
 
 export interface VisualSyncOptions {
@@ -91,6 +99,7 @@ export interface ExperimentModule {
   togglePlay(): void;
   setPlaying(playing: boolean): void;
   toggleSwitch(): void;
+  triggerAction?(actionId: string): void;
   triggerSingleStep(): void;
   reset(): void;
   setSpeed(speed: number): void;

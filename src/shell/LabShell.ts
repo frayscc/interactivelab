@@ -50,6 +50,9 @@ export class LabShell {
   private elCaption = document.getElementById('stage-caption')!;
   private elBtnSwitch = document.getElementById('btn-switch')!;
   private elSwitchLabel = document.getElementById('switch-label')!;
+  private elExtraActions = document.getElementById('extra-actions-group')!;
+  private extraActionBtns = new Map<string, HTMLButtonElement>();
+  private lastActionStates = new Map<string, string>();
   private elPlayLabel = document.getElementById('play-label')!;
   private elPlayIcon = document.getElementById('icon-play-pause')!;
   private elSliderSpeed = document.getElementById('slider-speed') as HTMLInputElement;
@@ -143,6 +146,27 @@ export class LabShell {
       li.textContent = st.label;
       this.elStageTrack.appendChild(li);
       this.elStageItems.push(li);
+    }
+
+    // 3b. Optional Experiment-Specific Classroom Actions (e.g. Polarity / Magnet Flip)
+    this.elExtraActions.innerHTML = '';
+    this.extraActionBtns.clear();
+    this.lastActionStates.clear();
+    const extraActions = meta.extraActions ?? [];
+    this.elExtraActions.style.display = extraActions.length ? '' : 'none';
+    for (const act of extraActions) {
+      const btn = document.createElement('button');
+      btn.className = 'secondary-btn';
+      btn.dataset.action = act.id;
+      btn.title = act.title ?? act.label;
+      btn.textContent = act.label;
+      btn.addEventListener('click', () => {
+        this.activeExperiment?.unlockAudio();
+        this.activeExperiment?.triggerAction?.(act.id);
+        this.host.requestRender(24);
+      });
+      this.elExtraActions.appendChild(btn);
+      this.extraActionBtns.set(act.id, btn);
     }
 
     // 4. Sync Initial Controls
@@ -489,6 +513,20 @@ export class LabShell {
     if (cap !== this.lastCaption) {
       this.lastCaption = cap;
       this.elCaption.textContent = cap;
+    }
+
+    if (tel.actionStates) {
+      for (const [id, st] of Object.entries(tel.actionStates)) {
+        const key = `${st.label}|${st.active ? '1' : '0'}`;
+        if (this.lastActionStates.get(id) !== key) {
+          this.lastActionStates.set(id, key);
+          const btn = this.extraActionBtns.get(id);
+          if (btn) {
+            btn.textContent = st.label;
+            btn.classList.toggle('active', st.active);
+          }
+        }
+      }
     }
   }
 }

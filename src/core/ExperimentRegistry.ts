@@ -1,6 +1,7 @@
 import type { ExperimentModule, PlannedExperimentEntry } from './types';
 import { createElectricBellExperiment } from '../experiments/electric-bell';
 import { createElectromagneticRelayExperiment } from '../experiments/electromagnetic-relay';
+import { createAmpereForceExperiment } from '../experiments/ampere-force';
 
 export interface RegisteredExperiment {
   id: string;
@@ -28,12 +29,19 @@ export const EXPERIMENT_REGISTRY: readonly RegisteredExperiment[] = [
     chapter: '电与磁',
     create: createElectromagneticRelayExperiment,
   },
+  {
+    id: 'ampere-force',
+    title: '通电导体棒在磁场中运动',
+    chapter: '电与磁',
+    create: createAmpereForceExperiment,
+  },
 ];
 
 /** Classroom catalog showing ready experiments + upcoming junior-high physics roadmap */
 export const EXPERIMENT_CATALOG: readonly PlannedExperimentEntry[] = [
   { id: 'electric-bell', title: '直流电铃', chapter: '电与磁', status: 'ready' },
   { id: 'electromagnetic-relay', title: '电磁继电器', chapter: '电与磁', status: 'ready' },
+  { id: 'ampere-force', title: '通电导体棒在磁场中运动', chapter: '电与磁', status: 'ready' },
   { id: 'oersted-experiment', title: '奥斯特电流磁效应', chapter: '电与磁', status: 'planned' },
   { id: 'dc-motor', title: '直流电动机与换向器', chapter: '电与磁', status: 'planned' },
   { id: 'series-parallel-circuit', title: '串并联电路规律', chapter: '电路与欧姆定律', status: 'planned' },
