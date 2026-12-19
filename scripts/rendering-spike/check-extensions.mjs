@@ -39,6 +39,12 @@ export async function checkKit(id, { p, report, click, action, stats, snap, wait
     await click('#btn-reset');
     await wait(900);
   };
+  if (id === 'four-stroke-engine') {
+    assert.equal(scene.before.tour?.index, 0);
+    await action('tour');
+    await wait(700);
+    assert.equal((await state()).tour, null);
+  }
   await snap(id, 'bench');
   if (!quick && id === 'resistance-box') {
     // The automatic lesson deliberately waits between detents. Exercise the

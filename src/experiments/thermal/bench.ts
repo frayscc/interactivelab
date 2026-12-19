@@ -29,7 +29,8 @@ export abstract class ThermalBench implements ExperimentModule {
   abstract readonly meta: ExperimentMeta;
   protected readonly audio = new AudioSynthBase();
   protected ctx?: StageHostContext;
-  private model?: T.Group;
+  protected model?: T.Group;
+  protected labels: LabelDef[] = [];
   private selected: string | null = null;
   private hover: string | null = null;
   private highlights = new Map<T.MeshStandardMaterial, string>();
@@ -87,7 +88,8 @@ export abstract class ThermalBench implements ExperimentModule {
     );
     ctx.useClassroomStudio(model, dynamic, []);
     ctx.setPickableMeshes([...ids.keys()], (o) => ids.get(o as T.Mesh) ?? null);
-    ctx.setLabels(this.setup(ctx));
+    this.labels = this.setup(ctx);
+    ctx.setLabels(this.labels);
     ctx.requestRender(6);
   }
   getComponentFocusPose(id: string): CameraPose | null {

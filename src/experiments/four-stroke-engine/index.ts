@@ -9,6 +9,7 @@ import { createSleekChevronGeometry, createSparkTexture } from '../../core/Overl
 import { ThermalBench, label, material } from '../thermal/bench';
 import { Cycle, chamber, strokes } from './physics';
 import { drawEngine } from './diagram';
+import { EngineTour } from './tour';
 
 function description(pair: boolean): ExperimentMeta {
   const id = pair ? 'engine-comparison' : 'four-stroke-engine';
@@ -24,6 +25,7 @@ function description(pair: boolean): ExperimentMeta {
     overviewBounds: [0.18, 0.92],
     stages: strokes.map((label, index) => ({ label, index })),
     switchLabels: ['外力带转', '正常供油'],
+    extraActions: pair ? [] : [{ id: 'tour', label: '整车导览', title: '切换整车导览和单缸剖面' }],
     extraSliders: [
       {
         id: 'angle',
@@ -117,6 +119,7 @@ function flowMarkers(ctx: StageHostContext, x: number, deck: number, diesel: boo
   );
   plume.frustumCulled = false;
   plume.renderOrder = 12;
+  arrows.visible = sparkle.visible = plume.visible = false;
   ctx.scene.add(arrows, sparkle, plume);
   return {
     draw(p: Cycle, show: boolean) {
@@ -185,9 +188,26 @@ export class Engine extends ThermalBench {
   private lastFuel = false;
   private lastShow = false;
   private active = false;
-  constructor(private readonly pair: boolean) {
+  introduction?: EngineTour;
+  constructor(
+    private readonly pair: boolean,
+    private guided = false,
+  ) {
     super();
     this.meta = description(pair);
+  }
+  override async mount(ctx: StageHostContext) {
+    await super.mount(ctx);
+    if (this.guided && !this.pair) {
+      try {
+        const tour = await ctx.loadGltf('./models/four-stroke-engine-tour.glb');
+        this.introduction = new EngineTour(ctx, tour, this.model!, this.meta.cameraPresets[0], this.labels);
+      } catch (err) {
+        // The original apparatus can still be used on an older asset deployment.
+        console.warn('Vehicle introduction unavailable', err);
+        this.meta.extraActions = [];
+      }
+    }
   }
   protected component(root: string) {
     if (root.endsWith('_gas')) return null;
@@ -258,6 +278,16 @@ export class Engine extends ThermalBench {
     };
   }
   updatePhysics(dt: number) {
+    const tour = this.introduction;
+    if (tour?.active) {
+      const changed = tour.advance(dt, this.p.speed);
+      if (!tour.active) {
+        // The cutaway inherits the playback state at the end of the guided zoom.
+        this.p.playing = tour.playing;
+        tour.playing = false;
+      }
+      return changed;
+    }
     const before = this.p.stage;
     const moved = this.p.update(dt);
     if (before !== this.p.stage) this.audio.playContactTick(this.p.burning, this.p.speed);
@@ -265,7 +295,17 @@ export class Engine extends ThermalBench {
   }
   syncVisuals(_dt: number, opts: VisualSyncOptions) {
     const p = this.p;
-    this.active = this.last !== p.degrees || this.lastFuel !== p.firing || this.lastShow !== opts.showCurrent;
+    const tour = this.introduction;
+    const moved = tour?.draw() ?? false;
+    if (tour?.active) {
+      if (this.last !== -1) {
+        this.last = -1;
+        for (const part of this.parts) part.draw(p, false);
+      }
+      return (this.active = moved);
+    }
+    this.active =
+      moved || this.last !== p.degrees || this.lastFuel !== p.firing || this.lastShow !== opts.showCurrent;
     if (!this.active) return false;
     this.last = p.degrees;
     this.lastFuel = p.firing;
@@ -279,7 +319,9 @@ export class Engine extends ThermalBench {
   }
   getTelemetry(): ExperimentTelemetry {
     const p = this.p;
+    if (this.introduction?.active) return this.introduction.telemetry(p.speed, this.active);
     return {
+      actionStates: this.introduction ? { tour: { label: '整车导览', active: false } } : undefined,
       pills: [
         { text: strokes[p.stage] + '冲程', dotClass: p.burning ? 'on-contact' : 'on-current' },
         {
@@ -313,22 +355,32 @@ export class Engine extends ThermalBench {
       sliderStates: { angle: { value: p.degrees, readout: Math.floor(p.degrees) + '°' } },
     };
   }
+  triggerAction(id: string) {
+    const tour = this.introduction;
+    if (id !== 'tour' || !tour) return;
+    this.p.reset();
+    tour.seek(tour.active ? 1 : 0);
+    this.ctx?.requestRender(5);
+  }
   setPlaying(run: boolean) {
-    this.p.playing = run;
+    if (this.introduction?.active) this.introduction.playing = run;
+    else this.p.playing = run;
   }
   toggleSwitch() {
-    this.p.firing = !this.p.firing;
+    if (!this.introduction?.active) this.p.firing = !this.p.firing;
   }
   triggerSingleStep() {
-    this.p.step();
+    if (this.introduction?.active) this.introduction.step();
+    else this.p.step();
   }
   setSliderValue(id: string, v: number) {
-    if (id === 'angle') this.p.seek(v);
+    if (id === 'angle' && !this.introduction?.active) this.p.seek(v);
   }
   setSpeed(s: number) {
     this.p.speed = s;
   }
   reset() {
+    if (this.introduction?.active) this.introduction.seek(0);
     this.p.reset();
   }
   getDebugApi() {
@@ -339,7 +391,14 @@ export class Engine extends ThermalBench {
         angle: p.degrees,
         stage: p.stage,
         firing: p.firing,
-        playing: p.playing,
+        playing: this.introduction?.active ? this.introduction.playing : p.playing,
+        tour: this.introduction?.active
+          ? {
+              index: this.introduction.index,
+              seconds: this.introduction.time,
+              angle: this.introduction.angle,
+            }
+          : null,
         spark: p.spark,
         injecting: this.pair && p.injecting,
         pinZ: p.pinZ,
@@ -349,6 +408,8 @@ export class Engine extends ThermalBench {
     };
   }
   dispose() {
+    this.introduction?.dispose();
+    this.introduction = undefined;
     this.fill.removeFromParent();
     this.fill.dispose();
     for (const part of this.parts) part.dispose();
@@ -356,4 +417,4 @@ export class Engine extends ThermalBench {
     super.dispose();
   }
 }
-export const createFourStrokeEngineExperiment = () => new Engine(false);
+export const createFourStrokeEngineExperiment = () => new Engine(false, true);

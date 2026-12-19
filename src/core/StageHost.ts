@@ -222,10 +222,18 @@ export class StageHost {
     this.scene.add(this.schematicGridGroup);
   }
 
+  private boardVisibility = 1;
+
   public createContext(experimentId: string): StageHostContext {
     return {
       scene: this.scene,
       camera: this.camera,
+      setSceneView: (pose, boardVisibility) => {
+        this.boardVisibility = boardVisibility;
+        const table = this.studioProfile?.tableMaterial;
+        if (table?.aoMap) table.aoMapIntensity = boardVisibility;
+        this.setCameraPoseImmediate(pose);
+      },
       loadGltf: async (url: string) => {
         await MeshoptDecoder.ready;
         const loader = new GLTFLoader();
@@ -316,6 +324,7 @@ export class StageHost {
   }
 
   public clearExperimentBindings(): void {
+    this.boardVisibility = 1;
     this.mountId++;
     this.pacing.reset();
     this.restoreStudioProfile();
@@ -421,7 +430,7 @@ export class StageHost {
     this.schematicGridGroup.visible = m > 0.35;
     this.studioTableMesh.visible = realAlpha > 0.2;
     if (this.studioProfile?.tableMaterial.aoMap) {
-      this.studioProfile.tableMaterial.aoMapIntensity = realAlpha;
+      this.studioProfile.tableMaterial.aoMapIntensity = realAlpha * this.boardVisibility;
     }
 
     const schemTransparent = schemAlpha < 0.995;

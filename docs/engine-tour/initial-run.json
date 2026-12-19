@@ -1,0 +1,20 @@
+{
+  "device": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+  "width": 1920,
+  "height": 1080,
+  "dpr": [
+    1
+  ],
+  "stops": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "durationMs": 16697.9,
+  "frames": 450,
+  "fps": 26.94,
+  "p95ms": 33.4
+}

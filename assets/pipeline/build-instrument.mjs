@@ -15,6 +15,11 @@ const run = (file) =>
 run('build-sculta.mjs');
 run('run-blender.mjs');
 run('optimize-glb.mjs');
+if (ctx.expId === 'four-stroke-engine') {
+  execFileSync(process.execPath, ['assets/experiments/four-stroke-engine/tour/build.mjs'], {
+    cwd: ROOT, stdio: 'inherit',
+  });
+}
 if (ctx.expId === 'ampere-rule') run('build-right-hand.mjs');
 if (ctx.expId === 'electric-bell') {
   // The original E atlas is valid only for the benchmark triangle order.

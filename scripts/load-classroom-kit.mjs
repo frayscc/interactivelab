@@ -5,12 +5,12 @@ import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { MeshoptDecoder } from 'meshoptimizer';
 import * as T from 'three';
 
-export async function sceneFor(exp) {
+export async function loadClassroomModel(id) {
   await MeshoptDecoder.ready;
   const io = new NodeIO()
     .registerExtensions(ALL_EXTENSIONS)
     .registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
-  const doc = await io.read('public/models/' + exp.meta.id + '.glb');
+  const doc = await io.read('public/models/' + id + '.glb');
   const model = new T.Group();
   function node(n) {
     const primitive = n.getMesh()?.listPrimitives()[0];
@@ -30,13 +30,26 @@ export async function sceneFor(exp) {
     return o;
   }
   for (const root of doc.getRoot().listScenes()[0].listChildren()) model.add(node(root));
+  return model;
+}
+
+export async function sceneFor(exp) {
+  const model = await loadClassroomModel(exp.meta.id);
   const scene = new T.Scene();
+  const camera = new T.PerspectiveCamera(34, 16 / 9, 0.005, 4);
   const noop = () => {};
   let drag;
   await exp.mount({
     scene,
-    camera: new T.PerspectiveCamera(34, 16 / 9, 0.005, 4),
-    loadGltf: async () => model,
+    camera,
+    setSceneView: ({ pos, target }) => {
+      camera.position.fromArray(pos);
+      camera.lookAt(...target);
+    },
+    loadGltf: async (url) => {
+      const id = url?.match(/\/([\w-]+)\.glb$/)?.[1];
+      return !id || id === exp.meta.id ? model : loadClassroomModel(id);
+    },
     disposeGltf: noop,
     requestRender: noop,
     invalidateShadows: noop,

@@ -1,0 +1,322 @@
+{
+  "browser": "159.0.8154.58",
+  "shots": [
+    {
+      "name": "01-car",
+      "angle": 0,
+      "stage": 0,
+      "firing": true,
+      "playing": false,
+      "tour": {
+        "index": 0,
+        "seconds": 0,
+        "angle": 0
+      },
+      "spark": false,
+      "injecting": false,
+      "pinZ": 132,
+      "inlet": 0,
+      "exhaust": 0
+    },
+    {
+      "name": "02-hood",
+      "angle": 0,
+      "stage": 0,
+      "firing": true,
+      "playing": false,
+      "tour": {
+        "index": 1,
+        "seconds": 2.5,
+        "angle": 0
+      },
+      "spark": false,
+      "injecting": false,
+      "pinZ": 132,
+      "inlet": 0,
+      "exhaust": 0
+    },
+    {
+      "name": "03-engine",
+      "angle": 0,
+      "stage": 0,
+      "firing": true,
+      "playing": false,
+      "tour": {
+        "index": 2,
+        "seconds": 5.3,
+        "angle": 0
+      },
+      "spark": false,
+      "injecting": false,
+      "pinZ": 132,
+      "inlet": 0,
+      "exhaust": 0
+    },
+    {
+      "name": "04-block",
+      "angle": 0,
+      "stage": 0,
+      "firing": true,
+      "playing": false,
+      "tour": {
+        "index": 3,
+        "seconds": 7.5,
+        "angle": 205.71428571428575
+      },
+      "spark": false,
+      "injecting": false,
+      "pinZ": 132,
+      "inlet": 0,
+      "exhaust": 0
+    },
+    {
+      "name": "05-four",
+      "angle": 0,
+      "stage": 0,
+      "firing": true,
+      "playing": false,
+      "tour": {
+        "index": 4,
+        "seconds": 10,
+        "angle": 439.4805194805195
+      },
+      "spark": false,
+      "injecting": false,
+      "pinZ": 132,
+      "inlet": 0,
+      "exhaust": 0
+    },
+    {
+      "name": "06-one",
+      "angle": 0,
+      "stage": 0,
+      "firing": true,
+      "playing": false,
+      "tour": {
+        "index": 5,
+        "seconds": 13,
+        "angle": 720
+      },
+      "spark": false,
+      "injecting": false,
+      "pinZ": 132,
+      "inlet": 0,
+      "exhaust": 0
+    },
+    {
+      "name": "07-section",
+      "angle": 0,
+      "stage": 0,
+      "firing": true,
+      "playing": false,
+      "tour": null,
+      "spark": false,
+      "injecting": false,
+      "pinZ": 132,
+      "inlet": 0,
+      "exhaust": 0
+    },
+    {
+      "name": "transition-122",
+      "angle": 0,
+      "stage": 0,
+      "firing": true,
+      "playing": false,
+      "tour": {
+        "index": 0,
+        "seconds": 1.83,
+        "angle": 0
+      },
+      "spark": false,
+      "injecting": false,
+      "pinZ": 132,
+      "inlet": 0,
+      "exhaust": 0
+    },
+    {
+      "name": "transition-255",
+      "angle": 0,
+      "stage": 0,
+      "firing": true,
+      "playing": false,
+      "tour": {
+        "index": 1,
+        "seconds": 3.825,
+        "angle": 0
+      },
+      "spark": false,
+      "injecting": false,
+      "pinZ": 132,
+      "inlet": 0,
+      "exhaust": 0
+    },
+    {
+      "name": "transition-413",
+      "angle": 0,
+      "stage": 0,
+      "firing": true,
+      "playing": false,
+      "tour": {
+        "index": 2,
+        "seconds": 6.195,
+        "angle": 83.68831168831173
+      },
+      "spark": false,
+      "injecting": false,
+      "pinZ": 132,
+      "inlet": 0,
+      "exhaust": 0
+    },
+    {
+      "name": "transition-570",
+      "angle": 0,
+      "stage": 0,
+      "firing": true,
+      "playing": false,
+      "tour": {
+        "index": 3,
+        "seconds": 8.55,
+        "angle": 303.89610389610397
+      },
+      "spark": false,
+      "injecting": false,
+      "pinZ": 132,
+      "inlet": 0,
+      "exhaust": 0
+    },
+    {
+      "name": "transition-768",
+      "angle": 0,
+      "stage": 0,
+      "firing": true,
+      "playing": false,
+      "tour": {
+        "index": 4,
+        "seconds": 11.52,
+        "angle": 581.6103896103896
+      },
+      "spark": false,
+      "injecting": false,
+      "pinZ": 132,
+      "inlet": 0,
+      "exhaust": 0
+    },
+    {
+      "name": "transition-914",
+      "angle": 0,
+      "stage": 0,
+      "firing": true,
+      "playing": false,
+      "tour": {
+        "index": 5,
+        "seconds": 13.71,
+        "angle": 720
+      },
+      "spark": false,
+      "injecting": false,
+      "pinZ": 132,
+      "inlet": 0,
+      "exhaust": 0
+    },
+    {
+      "name": "transition-943",
+      "angle": 0,
+      "stage": 0,
+      "firing": true,
+      "playing": false,
+      "tour": {
+        "index": 5,
+        "seconds": 14.145,
+        "angle": 720
+      },
+      "spark": false,
+      "injecting": false,
+      "pinZ": 132,
+      "inlet": 0,
+      "exhaust": 0
+    },
+    {
+      "name": "08-spark",
+      "angle": 355,
+      "stage": 1,
+      "firing": true,
+      "playing": false,
+      "tour": null,
+      "spark": true,
+      "injecting": false,
+      "pinZ": 131.90871138471513,
+      "inlet": 0,
+      "exhaust": 0
+    }
+  ],
+  "errors": [],
+  "idleFrames": 0,
+  "playback": {
+    "device": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+    "width": 1920,
+    "height": 1080,
+    "dpr": [
+      1
+    ],
+    "stops": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "durationMs": 15049,
+    "frames": 450,
+    "fps": 29.9,
+    "p95ms": 33.4,
+    "maxIntervalMs": 83.3,
+    "over50ms": 1
+  },
+  "replays": [
+    {
+      "device": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "width": 1920,
+      "height": 1080,
+      "dpr": [
+        1
+      ],
+      "stops": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationMs": 15017.5,
+      "frames": 451,
+      "fps": 30,
+      "p95ms": 33.4,
+      "maxIntervalMs": 33.5,
+      "over50ms": 0
+    },
+    {
+      "device": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "width": 1920,
+      "height": 1080,
+      "dpr": [
+        1
+      ],
+      "stops": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "durationMs": 15017.9,
+      "frames": 451,
+      "fps": 30,
+      "p95ms": 33.4,
+      "maxIntervalMs": 33.4,
+      "over50ms": 0
+    }
+  ]
+}

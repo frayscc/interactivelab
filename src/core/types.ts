@@ -134,6 +134,8 @@ export type DragHandleSpec = {
 export interface StageHostContext {
   scene: THREE.Scene;
   camera: THREE.PerspectiveCamera;
+  /** Match the orbit pivot and table occlusion to a guided camera move. */
+  setSceneView(pose: CameraPose, boardVisibility: number): void;
   loadGltf(url: string): Promise<THREE.Group>;
   disposeGltf(model: THREE.Group): void;
   /** Call after registerFadeBuckets. All moving or luminous objects go in dynamicRoots. */
@@ -156,7 +158,16 @@ export interface ExperimentReading {
   issue: string;
 }
 
+export interface ExperimentIntroduction {
+  readonly active: boolean;
+  readonly stages: readonly StageStepSpec[];
+  readonly progress: number;
+  seek(progress: number): void;
+  goTo(index: number): void;
+}
+
 export interface ExperimentModule {
+  readonly introduction?: ExperimentIntroduction;
   getReading?(): ExperimentReading;
   getHeatReading?(): { seconds: number; water: number; oil: number };
   readonly meta: ExperimentMeta;

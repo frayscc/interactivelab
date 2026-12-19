@@ -18,7 +18,7 @@
 | [发光二极管](led-polarity-bench.webp) · `led-polarity` | 合闸，放大 PN 结，再反接电池 | 对比[正向](led-polarity-forward.webp)和[反向](led-polarity-action.webp)的耗尽层宽度、电子和空穴运动及发光 |
 | [验电器](electroscope-bench.webp) · `electroscope` | 用 0.2× 观察靠近、接触和移走，再选「连通两球」。换正电体或用绝缘棒重做 | [左侧带电](electroscope-charged.webp) → [两球连通](electroscope-bridge.webp) → [移开导体](electroscope-action.webp)。比较两对箔片的最终张角 |
 | [摩擦起电](static-electricity-bench.webp) · `static-electricity` | 切换两根橡胶棒、橡胶和玻璃、两根玻璃棒，单步观察电子转移与释放 | [摩擦](static-electricity-rub.webp)后，[同号相斥](static-electricity-pair.webp)、[异号相吸](static-electricity-action.webp)。正号标出缺少电子的位置 |
-| [四冲程汽油机](four-stroke-engine-bench.webp) · `four-stroke-engine` | 单步或拖动曲轴角度。选「气门」观察压缩末期，切换外力带转比较停油前后 | [吸气](four-stroke-engine-intake.webp) → [压缩](four-stroke-engine-compression.webp) → [点火](four-stroke-engine-spark.webp) → [做功](four-stroke-engine-power.webp) → [排气](four-stroke-engine-exhaust.webp) |
+| [四冲程汽油机](four-stroke-engine-bench.webp) · `four-stroke-engine` | 播放[整车导览](../engine-tour/README.md)观察四缸联动，或选「直接看单缸」。拖动曲轴角度，选「气门」查看压缩末期，切换外力带转比较停油前后 | [吸气](four-stroke-engine-intake.webp) → [压缩](four-stroke-engine-compression.webp) → [点火](four-stroke-engine-spark.webp) → [做功](four-stroke-engine-power.webp) → [排气](four-stroke-engine-exhaust.webp) |
 | [汽油机与柴油机](engine-comparison-bench.webp) · `engine-comparison` | 先比较吸入的物质，再选「点火对比」，拖到 355°，最后看两缸做功 | 左侧[火花塞放电](engine-comparison-action.webp)，右侧喷入柴油并压燃。对照[两缸原理图](engine-comparison-diagram.webp) |
 | [扩散现象](diffusion-bench.webp) · `diffusion` | 移开集气瓶间的隔板，比较金片和铅片、硫酸铜溶液和水、气体三组的界面 | [微观放大](diffusion-micro.webp)观察混合，三组使用不同时间尺度 |
 | [比较比热容](specific-heat-bench.webp) · `specific-heat` | 先记录初温，每按一次单步前进到下一个 30 s 刻度。每次记录，最后画 T–t 图 | 对照[平视读数](specific-heat-action.webp)和[数据表与曲线](specific-heat-record.webp)。删除表中一行，两个对应点一起消失 |

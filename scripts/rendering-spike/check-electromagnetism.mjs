@@ -210,7 +210,7 @@ async function projection(id) {
   const result = (report.scenes[id] = {});
   if (id === 'ac-generator') {
     for (const key of ['drive', 'fast', 'reverse']) await action(key);
-  } else if (await p.locator('#btn-switch.off').count()) await click('#btn-switch');
+  } else if (await p.locator('#btn-switch.off:visible').count()) await click('#btn-switch');
   for (const [width, height] of [
     [1366, 768],
     [1280, 720],

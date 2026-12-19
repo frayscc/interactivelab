@@ -50,6 +50,8 @@ export class LabShell {
   private elCamGroup = document.getElementById('cam-group')!;
   private elStageTrack = document.getElementById('stage-track')!;
   private elStageItems: HTMLElement[] = [];
+  private inIntro = false;
+  private introRange = document.getElementById('intro-range') as HTMLInputElement;
   private elCaption = document.getElementById('stage-caption')!;
   private elBtnSwitch = document.getElementById('btn-switch')!;
   private elSwitchLabel = document.getElementById('switch-label')!;
@@ -209,17 +211,7 @@ export class LabShell {
       this.elPipZoom.textContent = meta.pipTargets[0].zoom;
     }
 
-    // 3. Dynamic Stage Track
-    this.elStageTrack.innerHTML = '';
-    this.elStageItems = [];
-    for (const st of meta.stages) {
-      const li = document.createElement('li');
-      li.className = 'stage-item';
-      li.id = `stage-${st.index}`;
-      li.textContent = st.label;
-      this.elStageTrack.appendChild(li);
-      this.elStageItems.push(li);
-    }
+    this.bindStages(exp);
 
     // 3b. Optional Experiment-Specific Classroom Actions (e.g. Polarity / Magnet Flip)
     this.elExtraActions.innerHTML = '';
@@ -286,6 +278,48 @@ export class LabShell {
     this.syncPlayUI(tel.playing);
     this.syncSwitchUI(tel.switchClosed);
     this.syncMorphUI(this.host.getMorph());
+    this.frameApparatus();
+  }
+
+  // Guided scenes reuse the classroom controls, but their chapter stops and
+  // progress are independent of the physical cycle and the crank-angle input.
+  private bindStages(exp: ExperimentModule): void {
+    const guide = exp.introduction?.active ? exp.introduction : null;
+    this.inIntro = !!guide;
+    document.body.classList.toggle('in-intro', this.inIntro);
+    this.lastStage = -1;
+    this.elStageTrack.replaceChildren();
+    this.elStageTrack.setAttribute('aria-label', guide ? '导览镜头' : '工作循环阶段');
+    this.elStageItems = [];
+    for (const st of guide?.stages ?? exp.meta.stages) {
+      const li = document.createElement('li');
+      const item = guide ? document.createElement('button') : li;
+      item.className = 'stage-item';
+      item.id = 'stage-' + st.index;
+      item.textContent = st.label;
+      if (guide) {
+        li.append(item);
+        item.addEventListener('click', () => {
+          guide.goTo(st.index);
+          this.host.requestRender(4);
+        });
+      }
+      this.elStageTrack.append(li);
+      this.elStageItems.push(item);
+    }
+    if (guide) {
+      this.rig.setPresets(exp.meta.cameraPresets);
+      this.morphAnimating = false;
+      this.host.setMorph(0);
+      this.syncMorphUI(0);
+      this.selectComponent(null);
+      this.setDiagramOpen(false);
+      this.elTray.classList.add('hidden');
+      this.elBtnTray.classList.remove('active');
+      this.elBtnTray.setAttribute('aria-expanded','false');
+    }
+    this.elPipFrame.classList.toggle('hidden', this.inIntro || !this.showPip);
+    this.host.setPipEnabled(!this.inIntro && this.showPip);
     this.frameApparatus();
   }
 
@@ -363,6 +397,14 @@ export class LabShell {
 
     // Presentation Mode
     document.getElementById('btn-present')!.addEventListener('click', () => this.togglePresentationMode());
+
+    this.host.controls.addEventListener('start', () => {
+      if (this.inIntro) this.activeExperiment?.setPlaying(false);
+    });
+    this.introRange.addEventListener('input', () => {
+      this.activeExperiment?.introduction?.seek(this.introRange.valueAsNumber / 1000);
+      this.host.requestRender(4);
+    });
 
     // Core Controls
     this.elBtnSwitch.addEventListener('click', () => this.toggleSwitch());
@@ -445,6 +487,11 @@ export class LabShell {
         this.togglePresentationMode();
       } else if (this.activeExperiment && e.key >= '1' && e.key <= '9') {
         const idx = parseInt(e.key, 10) - 1;
+        if (this.inIntro) {
+          this.activeExperiment.introduction?.goTo(idx);
+          this.host.requestRender(4);
+          return;
+        }
         const preset = this.activeExperiment.meta.cameraPresets[idx];
         if (preset) {
           this.selectPreset(preset);
@@ -479,7 +526,7 @@ export class LabShell {
     this.syncSwitchUI(tel.switchClosed);
     this.syncPlayUI(tel.playing);
     const firstPreset = this.activeExperiment.meta.cameraPresets[0];
-    if (firstPreset) {
+    if (firstPreset && !this.inIntro) {
       this.selectPreset(firstPreset);
     }
     this.host.requestRender(8);
@@ -625,6 +672,15 @@ export class LabShell {
   }
 
   public syncTelemetry(nowMs: number, tel: ExperimentTelemetry, rendered: boolean): void {
+    const guide = this.activeExperiment?.introduction;
+    if (this.activeExperiment && this.inIntro !== !!guide?.active) {
+      this.bindStages(this.activeExperiment);
+      if (!this.inIntro) this.setActiveCameraBtn('overview');
+    }
+    if (guide?.active) {
+      const value = Math.round(1000 * guide.progress);
+      if (this.introRange.valueAsNumber !== value) this.introRange.valueAsNumber = value;
+    }
     this.syncPlayUI(tel.playing);
     this.syncSwitchUI(tel.switchClosed);
     if (this.diagramOpen) {
@@ -654,10 +710,11 @@ export class LabShell {
 
     if (tel.activeStage !== this.lastStage) {
       this.lastStage = tel.activeStage;
-      const stages = this.activeExperiment?.meta.stages ?? [];
+      const stages = guide?.active ? guide.stages : this.activeExperiment?.meta.stages ?? [];
       for (let i = 0; i < this.elStageItems.length; i++) {
         const el = this.elStageItems[i];
         const spec = stages[i];
+        if (this.inIntro) el.setAttribute('aria-current', spec?.index === tel.activeStage ? 'step' : 'false');
         el.classList.remove('active', 'active-strike');
         if (spec && spec.index === tel.activeStage) {
           el.classList.add(spec.isHighlightStrike ? 'active-strike' : 'active');

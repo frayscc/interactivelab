@@ -1,0 +1,39 @@
+{
+  "browser": "159.0.8154.58",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "scenes": {
+    "four-stroke-engine": {
+      "1024": {
+        "colliding": [],
+        "clearHeight": 508.15625
+      },
+      "1280": {
+        "colliding": [],
+        "clearHeight": 459.15625
+      },
+      "1366": {
+        "colliding": [],
+        "clearHeight": 507.15625
+      }
+    },
+    "engine-comparison": {
+      "1024": {
+        "colliding": [],
+        "clearHeight": 507.765625
+      },
+      "1280": {
+        "colliding": [],
+        "clearHeight": 458.3125
+      },
+      "1366": {
+        "colliding": [],
+        "clearHeight": 506.3125
+      }
+    }
+  },
+  "errors": [],
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)"
+}

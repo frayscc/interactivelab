@@ -1,5 +1,7 @@
 # 12 个实验的实机采样
 
+下表中四冲程汽油机的数据对应单缸教具。后续增加的[整车导览](../engine-tour/README.md)单独测量，两个模型合计 2.75 MB。
+
 使用 ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)，Chrome 159.0.8154.58，视口 1920 × 1080。尺寸按十进制 MB 计算，三角面计入实例。DPR 为测试期间实际渲染的像素比。
 
 | 实验 | GLB / MB | 三角面 | FPS | P95 / ms | DPR | GPU 忙碌 / % | GPU 功率 / W | 静止新增帧 |
