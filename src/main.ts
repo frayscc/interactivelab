@@ -31,7 +31,26 @@ async function bootstrap(): Promise<void> {
     onPresetChanged: presetId => shell.setActiveCameraBtn(presetId),
   });
 
+  // Only one mount can own the shared scene at a time. Collapse rapid menu
+  // selections to the latest pending experiment while the current GLB loads.
+  let pendingId: string | null = null;
+  let loading = false;
   async function loadExperiment(expId: string): Promise<void> {
+    pendingId = expId;
+    if (loading) return;
+    loading = true;
+    try {
+      while (pendingId) {
+        const id: string = pendingId;
+        pendingId = null;
+        await mountExperiment(id);
+      }
+    } finally {
+      loading = false;
+    }
+  }
+
+  async function mountExperiment(expId: string): Promise<void> {
     loaderOverlay.classList.remove('done');
     if (activeExp) {
       activeExp.dispose();
@@ -41,7 +60,7 @@ async function bootstrap(): Promise<void> {
     }
 
     const exp = createExperimentById(expId);
-    await exp.mount(host.createContext());
+    await exp.mount(host.createContext(exp.meta.id));
     activeExp = exp;
     shell.bindExperiment(exp);
 
@@ -79,12 +98,11 @@ async function bootstrap(): Promise<void> {
     pageHidden = document.hidden;
     if (!pageHidden) {
       lastNow = performance.now();
-      host.requestRender(4);
+      host.resetPacing();
     }
   });
 
   let lastNow = performance.now();
-  let lastRenderTime = lastNow;
 
   function frame(now: number): void {
     requestAnimationFrame(frame);
@@ -108,13 +126,10 @@ async function bootstrap(): Promise<void> {
       host.requestRender(2);
     }
 
-    const didRender = host.renderIfNeeded(visualActive, camMoved);
+    const didRender = host.renderIfNeeded(visualActive || physMoved, camMoved || morphMoved, now);
     const tel = activeExp.getTelemetry();
 
     if (didRender) {
-      const renderDelta = now - lastRenderTime;
-      lastRenderTime = now;
-      host.updateDynamicDpr(renderDelta);
       labels.update(host.camera, shell.showLabels, shell.showMagnet && tel.showPoleBadges);
     }
 

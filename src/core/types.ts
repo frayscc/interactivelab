@@ -88,6 +88,10 @@ export interface VisualSyncOptions {
 }
 
 export interface StudioProfile {
+  /** Sampling can vary with motion. Geometry and the simulation never change here. */
+  applyQuality?(moving: boolean, level: number): void;
+  beforeDraw?(morph: number, invalidate: boolean): void;
+  dispose?(): void;
   environment: THREE.WebGLRenderTarget;
   lights: THREE.Group;
   tableMaterial: THREE.MeshStandardMaterial;
@@ -111,6 +115,9 @@ export interface StageHostContext {
   scene: THREE.Scene;
   camera: THREE.PerspectiveCamera;
   loadGltf(url: string): Promise<THREE.Group>;
+  disposeGltf(model: THREE.Group): void;
+  /** Call after registerFadeBuckets. All moving or luminous objects go in dynamicRoots. */
+  useClassroomStudio(model: THREE.Group, dynamicRoots: (THREE.Object3D | null)[], receivers: string[]): void;
   requestRender(frames?: number): void;
   invalidateShadows(): void;
   registerFadeBuckets(realisticRoots: THREE.Object3D[], schematicRoots: Array<THREE.Object3D | null>): void;

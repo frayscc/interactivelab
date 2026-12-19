@@ -168,6 +168,7 @@ export class CameraRig {
   }
 
   public setPresets(presets: readonly CameraPresetSpec[]): void {
+    this.anim = null;
     this.presets.clear();
     for (const p of presets) {
       this.presets.set(p.id, p);

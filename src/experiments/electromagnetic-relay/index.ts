@@ -14,7 +14,7 @@ import {
   s2t,
   type ComponentId,
 } from './topology';
-import { RelayPhysics, STAGE_METADATA } from './physics';
+import { RelayPhysics, STAGE_METADATA, type RelayPhysicsSnapshot } from './physics';
 import { RelayAudio } from './audio';
 import { RelayOverlays } from './overlays';
 
@@ -26,7 +26,7 @@ const ELECTROMAGNETIC_RELAY_META: ExperimentMeta = {
   subtitle: '低压控制电路操纵高压工作电路的电磁自动开关',
   grade: '初中物理',
   chapter: '电与磁',
-  modelUrl: './models/electromagnetic-relay.glb?v=20261218',
+  modelUrl: './models/electromagnetic-relay.glb?v=b1a97086',
   defaultSpeed: 1.0,
   switchLabelPrefix: '开关 S',
   cameraPresets: [
@@ -60,8 +60,8 @@ export class ElectromagneticRelayExperiment implements ExperimentModule {
   private movingArmatureNode: THREE.Object3D | null = null;
   private resetSpringNode: THREE.Object3D | null = null;
   private switchLeverNode: THREE.Object3D | null = null;
-  private greenBulbMat: THREE.MeshStandardMaterial | null = null;
-  private redBulbMat: THREE.MeshStandardMaterial | null = null;
+  private greenBulb: THREE.Mesh | null = null;
+  private redBulb: THREE.Mesh | null = null;
 
   private meshToComponent = new Map<THREE.Mesh, ComponentId>();
   private componentMeshes = new Map<ComponentId, THREE.Mesh[]>();
@@ -73,8 +73,8 @@ export class ElectromagneticRelayExperiment implements ExperimentModule {
   private readonly greenLitEmissive = new THREE.Color('#16a34a');
   private readonly redLitEmissive = new THREE.Color('#dc2626');
 
-  private lastShadowTheta = -999;
-  private lastShadowSwitch = -999;
+  private lastVisualState: RelayPhysicsSnapshot | null = null;
+  private hasActiveVisuals = false;
 
   private physics: RelayPhysics;
   private audio = new RelayAudio();
@@ -162,9 +162,9 @@ export class ElectromagneticRelayExperiment implements ExperimentModule {
         }
         mesh.material = c;
         if (mesh.name.startsWith('lamp_green_bulb')) {
-          this.greenBulbMat = c as THREE.MeshStandardMaterial;
+          this.greenBulb = mesh;
         } else if (mesh.name.startsWith('lamp_red_bulb')) {
-          this.redBulbMat = c as THREE.MeshStandardMaterial;
+          this.redBulb = mesh;
         }
       }
     }
@@ -183,6 +183,10 @@ export class ElectromagneticRelayExperiment implements ExperimentModule {
     ctx.setSwitchHitbox(this.switchHitbox);
     ctx.setPickableMeshes(pickableMeshes, m => this.meshToComponent.get(m as THREE.Mesh) ?? this.resolveComponentId(m));
     ctx.registerFadeBuckets(realisticGroups, [schematicOnlyGroup, schematicCoilsGroup]);
+    ctx.useClassroomStudio(model, [
+      this.movingArmatureNode, this.resetSpringNode, this.switchLeverNode,
+      this.greenBulb, this.redBulb, this.overlays.flexRealMesh, this.overlays.flexSolderTop,
+    ], ['coil_bobbin_main', 'electromagnet_core', 'armature_bar']);
 
     const labels: LabelDef[] = [
       { id: 'lbl-ctrl-bat', componentId: 'control_battery', text: '3V 控制电源', pos: s2t(...COMPONENT_SPECS.control_battery.labelPosMm), type: 'part' },
@@ -224,33 +228,24 @@ export class ElectromagneticRelayExperiment implements ExperimentModule {
     }
 
     // 4. Indicator Lamp Bulbs emissive state (preserve highlight if hovered/selected)
-    if (this.greenBulbMat && this.highlightedComp !== 'lamp_green' && this.selectedComp !== 'lamp_green') {
-      if (snap.topology.greenLampLit) {
-        this.greenBulbMat.emissive.copy(this.greenLitEmissive);
-        this.greenBulbMat.emissiveIntensity = 1.45;
-      } else {
-        this.greenBulbMat.emissive.copy(this.zeroEmissive);
-        this.greenBulbMat.emissiveIntensity = 0;
-      }
+    // Use the current materials even after a late studio upgrade.
+    const green = this.greenBulb?.material as THREE.MeshStandardMaterial | undefined;
+    const red = this.redBulb?.material as THREE.MeshStandardMaterial | undefined;
+    if (green && this.highlightedComp !== 'lamp_green' && this.selectedComp !== 'lamp_green') {
+      green.emissive.copy(snap.topology.greenLampLit ? this.greenLitEmissive : this.zeroEmissive);
+      green.emissiveIntensity = snap.topology.greenLampLit ? 1.45 : 0;
     }
-    if (this.redBulbMat && this.highlightedComp !== 'lamp_red' && this.selectedComp !== 'lamp_red') {
-      if (snap.topology.redLampLit) {
-        this.redBulbMat.emissive.copy(this.redLitEmissive);
-        this.redBulbMat.emissiveIntensity = 1.55;
-      } else {
-        this.redBulbMat.emissive.copy(this.zeroEmissive);
-        this.redBulbMat.emissiveIntensity = 0;
-      }
+    if (red && this.highlightedComp !== 'lamp_red' && this.selectedComp !== 'lamp_red') {
+      red.emissive.copy(snap.topology.redLampLit ? this.redLitEmissive : this.zeroEmissive);
+      red.emissiveIntensity = snap.topology.redLampLit ? 1.55 : 0;
     }
 
-    if (
-      Math.abs(snap.theta - this.lastShadowTheta) > 0.002 ||
-      Math.abs(snap.switchAngle - this.lastShadowSwitch) > 0.004
-    ) {
-      this.ctx?.invalidateShadows();
-      this.lastShadowTheta = snap.theta;
-      this.lastShadowSwitch = snap.switchAngle;
-    }
+    const prev = this.lastVisualState;
+    const changed = !prev || prev.theta !== snap.theta || prev.switchAngle !== snap.switchAngle ||
+      prev.topology.springActive !== snap.topology.springActive ||
+      prev.topology.activeWorkBranch !== snap.topology.activeWorkBranch;
+    if (changed) this.ctx?.invalidateShadows();
+    this.lastVisualState = snap;
 
     this.overlays.update(
       dtRealSec,
@@ -267,13 +262,16 @@ export class ElectromagneticRelayExperiment implements ExperimentModule {
       opts.showMagnet
     );
 
+    // Opening the control switch can leave the independent green lamp
+    // branch carrying current. Keep its visible chevrons live while playing.
     const hasFlow =
       activeSim &&
       ((opts.showCurrent && (snap.controlCurrent > 0.05 || snap.topology.activeWorkBranch !== 'none')) ||
         (opts.showMagnet && snap.magnetism > 0.04) ||
         snap.sparkIntensity > 0.01);
 
-    return hasFlow;
+    this.hasActiveVisuals = changed || hasFlow;
+    return this.hasActiveVisuals;
   }
 
   public getTelemetry(): ExperimentTelemetry {
@@ -314,7 +312,7 @@ export class ElectromagneticRelayExperiment implements ExperimentModule {
       switchClosed: snap.switchClosed,
       simSpeed: snap.simSpeed,
       showPoleBadges: snap.magnetism > 0.12,
-      hasActiveVisuals: snap.playing || snap.isStepping || snap.sparkIntensity > 0.01,
+      hasActiveVisuals: this.hasActiveVisuals,
     };
   }
 
@@ -408,6 +406,8 @@ export class ElectromagneticRelayExperiment implements ExperimentModule {
     this.overlays.dispose();
     if (this.modelRoot && this.ctx) {
       this.ctx.scene.remove(this.modelRoot);
+      this.ctx.disposeGltf(this.modelRoot);
+      this.modelRoot = null;
     }
     if (this.switchHitbox && this.ctx) {
       this.ctx.scene.remove(this.switchHitbox);
@@ -415,6 +415,8 @@ export class ElectromagneticRelayExperiment implements ExperimentModule {
       (this.switchHitbox.material as THREE.Material).dispose();
     }
     this.ctx?.scene.remove(this.overlays.group);
+    this.meshToComponent.clear();
+    this.componentMeshes.clear();
     this.ctx = null;
   }
 }

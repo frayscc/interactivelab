@@ -1,0 +1,120 @@
+{
+  "sculta": "sculta 0.4.7",
+  "validator": "2.0.0-dev.3.10",
+  "experiments": {
+    "ampere-force": {
+      "cad": {
+        "sha256": "3a7b509f0ed1c01a350adfc7a0d22040c1bdbe29f79d1e77b2bfb9c040613c8d",
+        "watertightParts": 56,
+        "clearanceChecks": 13,
+        "contacts": []
+      },
+      "models": [
+        {
+          "path": "public/models/ampere-force.glb",
+          "sha256": "de640f3a7bc73df7e1cdb8c11a49cf7535ef24bc9e516da7c55c90163e568905",
+          "bytes": 1540812,
+          "triangles": 31944,
+          "trianglesWithInstances": 31944,
+          "belowTargetRange": false,
+          "preservedNodes": 15,
+          "webpImages": 28,
+          "materials": 18,
+          "normalMapped": 14,
+          "errors": 0,
+          "warnings": 0
+        }
+      ]
+    },
+    "coil-in-magnetic-field": {
+      "cad": {
+        "sha256": "e90d1d89b623f1f6420dd75f762811b8888c332f5423a8eb53bc6b5ae0e31eb9",
+        "watertightParts": 46,
+        "clearanceChecks": 14,
+        "contacts": []
+      },
+      "models": [
+        {
+          "path": "public/models/coil-in-magnetic-field.glb",
+          "sha256": "ab92a38fd7451c99da238c957c44edd36d0b48c399bf7f65637d0e302e208326",
+          "bytes": 1295408,
+          "triangles": 22448,
+          "trianglesWithInstances": 22448,
+          "belowTargetRange": true,
+          "preservedNodes": 10,
+          "webpImages": 25,
+          "materials": 16,
+          "normalMapped": 12,
+          "errors": 0,
+          "warnings": 0
+        }
+      ]
+    },
+    "electric-bell": {
+      "cad": {
+        "sha256": "46603e51f8e08c638e37bc08d2613850313ae6703827be93ed6f35f2a238d911",
+        "watertightParts": 58,
+        "clearanceChecks": 12,
+        "contacts": [
+          "contact_screw, contact_pad"
+        ]
+      },
+      "models": [
+        {
+          "path": "public/models/electric-bell.glb",
+          "sha256": "0d9887b6be9c0d581f635e63cd28eac6e3db2b92a9f44caba878ef07120448b5",
+          "bytes": 3320108,
+          "triangles": 79156,
+          "trianglesWithInstances": 79156,
+          "belowTargetRange": false,
+          "preservedNodes": 19,
+          "webpImages": 37,
+          "materials": 31,
+          "normalMapped": 22,
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "path": "public/models/electric-bell/preview.glb",
+          "sha256": "8bd09a6e2ba532fddb9040802472720e875953552f992fc3d833a26be851d2fb",
+          "bytes": 2899552,
+          "triangles": 79156,
+          "trianglesWithInstances": 79156,
+          "belowTargetRange": false,
+          "preservedNodes": 19,
+          "webpImages": 88,
+          "materials": 39,
+          "normalMapped": 30,
+          "errors": 0,
+          "warnings": 0
+        }
+      ]
+    },
+    "electromagnetic-relay": {
+      "cad": {
+        "sha256": "533f2033285fe3406acca9b3a2fe9093519dbf5d50471ec33ee94a6a1b374d77",
+        "watertightParts": 66,
+        "clearanceChecks": 11,
+        "contacts": [
+          "moving_contact_silver, contact_a_silver"
+        ]
+      },
+      "models": [
+        {
+          "path": "public/models/electromagnetic-relay.glb",
+          "sha256": "b1a9708603ddd45e4b70fe4f286614a4bdaaeb9eecda52a9d92cc6e598fb709a",
+          "bytes": 2109196,
+          "triangles": 49580,
+          "trianglesWithInstances": 49672,
+          "belowTargetRange": false,
+          "preservedNodes": 22,
+          "webpImages": 36,
+          "materials": 25,
+          "normalMapped": 17,
+          "errors": 0,
+          "warnings": 0
+        }
+      ]
+    }
+  }
+}

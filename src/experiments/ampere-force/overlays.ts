@@ -80,7 +80,7 @@ export class AmpereForceOverlays {
   private frictionHead: THREE.Mesh;
 
   // Real-time flexible braided copper shunt wire on knife switch hinge + silver solder beads
-  private flexShuntGroup = new THREE.Group();
+  public readonly flexShuntGroup = new THREE.Group();
   private flexShuntMesh: THREE.Mesh;
   private flexShuntMat: THREE.MeshStandardMaterial;
   private solderFixed: THREE.Mesh;
@@ -215,7 +215,7 @@ export class AmpereForceOverlays {
   }
 
   private updateFlexibleSwitchShunt(switchAngleRad: number): void {
-    if (Math.abs(switchAngleRad - this.lastFlexAngle) < 0.001) return;
+    if (switchAngleRad === this.lastFlexAngle) return;
     this.lastFlexAngle = switchAngleRad;
 
     const p0 = s2t(D.xSwHinge - 3.8, D.ySwC + 2.2, D.zBoard + 7.2);
@@ -270,7 +270,10 @@ export class AmpereForceOverlays {
       const dirSign = physics.currentAmp >= 0 ? 1 : -1;
       const currentSpeedFactor = 0.25 + (currentMag / 2.0) * 1.25;
       const speedScale = 0.18 * currentSpeedFactor * (0.35 + physics.simSpeed * 0.85);
-      this.currentOffset = (this.currentOffset + dtRealSec * speedScale * dirSign + 1.0) % 1.0;
+      if (physics.playing) {
+        this.currentOffset = (this.currentOffset + dtRealSec * speedScale * dirSign + 1.0) % 1.0;
+        animating = true;
+      }
 
       const s = 0.68 + Math.min(0.45, currentMag * 0.22);
       _scale.set(s, s, s);
@@ -285,7 +288,6 @@ export class AmpereForceOverlays {
         this.currentInstanced.setMatrixAt(i, _mat4);
       }
       this.currentInstanced.instanceMatrix.needsUpdate = true;
-      animating = true;
     }
 
     // 2. Dynamic Density Magnetic Field Lines (4 / 9 / 12 / 20 lines)
@@ -298,10 +300,14 @@ export class AmpereForceOverlays {
       const showTier = fluxVisible && t === activeTier;
       tier.group.visible = showTier;
       if (showTier) {
-        this.fluxOffset = (this.fluxOffset + dtRealSec * (0.32 + physics.fieldStrength * 0.14)) % 1.0;
+        // The permanent field remains visible at rest. Do not wake the GPU
+        // solely to scroll a static direction marker after power is off.
+        if (physics.playing && currentMag > 0.05) {
+          this.fluxOffset = (this.fluxOffset + dtRealSec * (0.32 + physics.fieldStrength * 0.14)) % 1.0;
+          animating = true;
+        }
         const curves = physics.magnetFlipped ? tier.curvesUp : tier.curvesDown;
         updateChevronsAcrossCurves(tier.instanced, curves, FLUX_CHEVRONS_PER_LINE, this.fluxOffset);
-        animating = true;
       }
     }
 
@@ -329,12 +335,14 @@ export class AmpereForceOverlays {
   }
 
   public dispose(): void {
+    this.currentInstanced.dispose();
     this.currentInstanced.geometry.dispose();
     this.currentMat.dispose();
     this.fluxLineMat.dispose();
     this.fluxChevronGeo.dispose();
     this.fluxChevronMat.dispose();
     for (const tier of this.fluxTiers) {
+      tier.instanced.dispose();
       tier.group.traverse(o => {
         if ((o as THREE.Line).isLine) {
           (o as THREE.Line).geometry.dispose();

@@ -1,0 +1,24 @@
+{
+  "blender": "5.3.1",
+  "samples": 24,
+  "resolution": [
+    1024,
+    1024
+  ],
+  "allVisibleVsStaticOnly": {
+    "changedTexels": 124719,
+    "maxAbs": 0.3333333432674408
+  },
+  "mechanismOnlyVsStaticOnly": {
+    "changedTexels": 38147,
+    "maxAbs": 0.16862747073173523
+  },
+  "schematicOnlyVsStaticOnly": {
+    "changedTexels": 110551,
+    "maxAbs": 0.3333333432674408
+  },
+  "repeatAllVisible": {
+    "changedTexels": 0,
+    "maxAbs": 0.0
+  }
+}

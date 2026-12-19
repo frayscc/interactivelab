@@ -1,0 +1,90 @@
+{
+  "browser": "159.0.8154.58",
+  "viewport": [
+    1920,
+    1080
+  ],
+  "errors": [],
+  "runs": {
+    "electric-bell": {
+      "overview": {
+        "drawCalls": 46,
+        "triangles": 72226,
+        "geometries": 59,
+        "textures": 45,
+        "dpr": 1,
+        "isIdle": true,
+        "pipEnabled": false
+      },
+      "hammer": {
+        "drawCalls": 29,
+        "triangles": 60508,
+        "geometries": 59,
+        "textures": 45,
+        "dpr": 1,
+        "isIdle": true,
+        "pipEnabled": false
+      }
+    },
+    "electromagnetic-relay": {
+      "overview": {
+        "drawCalls": 55,
+        "triangles": 45976,
+        "geometries": 65,
+        "textures": 43,
+        "dpr": 1,
+        "isIdle": true,
+        "pipEnabled": false
+      },
+      "magnet": {
+        "drawCalls": 42,
+        "triangles": 43784,
+        "geometries": 65,
+        "textures": 43,
+        "dpr": 1,
+        "isIdle": true,
+        "pipEnabled": false
+      }
+    },
+    "ampere-force": {
+      "overview": {
+        "drawCalls": 44,
+        "triangles": 31156,
+        "geometries": 60,
+        "textures": 32,
+        "dpr": 1,
+        "isIdle": true,
+        "pipEnabled": false
+      },
+      "magnet-rod": {
+        "drawCalls": 25,
+        "triangles": 22610,
+        "geometries": 60,
+        "textures": 32,
+        "dpr": 1,
+        "isIdle": true,
+        "pipEnabled": false
+      }
+    },
+    "coil-in-magnetic-field": {
+      "overview": {
+        "drawCalls": 41,
+        "triangles": 24538,
+        "geometries": 48,
+        "textures": 29,
+        "dpr": 1,
+        "isIdle": true,
+        "pipEnabled": false
+      },
+      "coil-magnet": {
+        "drawCalls": 33,
+        "triangles": 20162,
+        "geometries": 48,
+        "textures": 29,
+        "dpr": 1,
+        "isIdle": true,
+        "pipEnabled": false
+      }
+    }
+  }
+}

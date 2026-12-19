@@ -82,9 +82,9 @@ export class RelayOverlays {
   private redHaloMat: THREE.SpriteMaterial;
   private sparkSprite: THREE.Sprite;
   private sparkMat: THREE.SpriteMaterial;
-  private flexRealMesh: THREE.Mesh;
+  public readonly flexRealMesh: THREE.Mesh;
   private flexRealMat: THREE.MeshStandardMaterial;
-  private flexSolderTop: THREE.Mesh;
+  public readonly flexSolderTop: THREE.Mesh;
   private flexSolderBot: THREE.Mesh;
   private flexSolderMat: THREE.MeshStandardMaterial;
   private flexSchemMesh: THREE.Mesh;
@@ -306,7 +306,7 @@ export class RelayOverlays {
     const isSchem = morphValue >= 0.5;
 
     // 0. Dynamic Flexible Braided Copper Shunt Wire + Solder Fillets (zero gap, zero clipping!)
-    if (Math.abs(theta - this.lastFlexTheta) > 0.0004) {
+    if (theta !== this.lastFlexTheta) {
       this.lastFlexTheta = theta;
       this.flexRealMesh.geometry.dispose();
       this.flexRealMesh.geometry = this.buildFlexRealGeometry(theta);
@@ -402,6 +402,9 @@ export class RelayOverlays {
   }
 
   public dispose(): void {
+    this.controlInstanced.dispose();
+    this.workInstanced.dispose();
+    this.fluxInstanced.dispose();
     this.group.traverse(obj => {
       const m = obj as THREE.Mesh;
       if (m.geometry) m.geometry.dispose();

@@ -1,0 +1,130 @@
+{
+  "browser": "159.0.8154.58",
+  "viewport": [
+    1920,
+    1080
+  ],
+  "errors": [],
+  "runs": {
+    "electric-bell": {
+      "overview": {
+        "frames": 104,
+        "lastFrameTime": 4485,
+        "moving": false,
+        "level": 0,
+        "studio": true,
+        "drawCalls": 46,
+        "triangles": 72226,
+        "geometries": 61,
+        "textures": 128,
+        "dpr": 1,
+        "isIdle": true,
+        "pipEnabled": false
+      },
+      "hammer": {
+        "frames": 127,
+        "lastFrameTime": 6684.9,
+        "moving": false,
+        "level": 0,
+        "studio": true,
+        "drawCalls": 28,
+        "triangles": 57292,
+        "geometries": 61,
+        "textures": 128,
+        "dpr": 1,
+        "isIdle": true,
+        "pipEnabled": false
+      }
+    },
+    "electromagnetic-relay": {
+      "overview": {
+        "frames": 78,
+        "lastFrameTime": 3277.3,
+        "moving": false,
+        "level": 0,
+        "studio": true,
+        "drawCalls": 55,
+        "triangles": 45976,
+        "geometries": 65,
+        "textures": 50,
+        "dpr": 1,
+        "isIdle": true,
+        "pipEnabled": false
+      },
+      "magnet": {
+        "frames": 100,
+        "lastFrameTime": 5344,
+        "moving": false,
+        "level": 0,
+        "studio": true,
+        "drawCalls": 42,
+        "triangles": 43784,
+        "geometries": 65,
+        "textures": 50,
+        "dpr": 1,
+        "isIdle": true,
+        "pipEnabled": false
+      }
+    },
+    "ampere-force": {
+      "overview": {
+        "frames": 90,
+        "lastFrameTime": 3760.2,
+        "moving": false,
+        "level": 0,
+        "studio": true,
+        "drawCalls": 44,
+        "triangles": 31156,
+        "geometries": 60,
+        "textures": 39,
+        "dpr": 1,
+        "isIdle": true,
+        "pipEnabled": false
+      },
+      "magnet-rod": {
+        "frames": 112,
+        "lastFrameTime": 5893.5,
+        "moving": false,
+        "level": 0,
+        "studio": true,
+        "drawCalls": 25,
+        "triangles": 22610,
+        "geometries": 60,
+        "textures": 39,
+        "dpr": 1,
+        "isIdle": true,
+        "pipEnabled": false
+      }
+    },
+    "coil-in-magnetic-field": {
+      "overview": {
+        "frames": 29,
+        "lastFrameTime": 3567,
+        "moving": false,
+        "level": 0,
+        "studio": true,
+        "drawCalls": 41,
+        "triangles": 24538,
+        "geometries": 48,
+        "textures": 34,
+        "dpr": 1,
+        "isIdle": true,
+        "pipEnabled": false
+      },
+      "coil-magnet": {
+        "frames": 51,
+        "lastFrameTime": 5616.9,
+        "moving": false,
+        "level": 0,
+        "studio": true,
+        "drawCalls": 33,
+        "triangles": 20162,
+        "geometries": 48,
+        "textures": 34,
+        "dpr": 1,
+        "isIdle": true,
+        "pipEnabled": false
+      }
+    }
+  }
+}

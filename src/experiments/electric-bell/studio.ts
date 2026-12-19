@@ -47,7 +47,7 @@ function createDiffuserTexture(): THREE.DataTexture {
   return tex;
 }
 
-function captureEnvironment(renderer: THREE.WebGLRenderer, scene: THREE.Scene, position: THREE.Vector3, size: number): THREE.WebGLRenderTarget {
+export function captureEnvironment(renderer: THREE.WebGLRenderer, scene: THREE.Scene, position: THREE.Vector3, size: number): THREE.WebGLRenderTarget {
   // Capture scene-linear HDR without a uniform pre-blur. The PMREM
   // roughness levels perform the actual BRDF-dependent filtering.
   const cube = new THREE.WebGLCubeRenderTarget(size, { type: THREE.HalfFloatType });

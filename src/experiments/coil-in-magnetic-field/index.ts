@@ -81,6 +81,7 @@ export class CoilInMagneticFieldExperiment implements ExperimentModule {
 
   private lastShadowTheta = -999;
   private lastShadowSw = -999;
+  private hasActiveVisuals = false;
 
   private physics: CoilPhysics;
   private audio = new CoilAudio();
@@ -182,6 +183,9 @@ export class CoilInMagneticFieldExperiment implements ExperimentModule {
     ctx.scene.add(model);
     ctx.scene.add(this.overlays.root);
     ctx.registerFadeBuckets(realisticGroups, [schematicOnlyGroup]);
+    ctx.useClassroomStudio(model, [
+      this.movingCoilNode, this.switchLeverNode, this.overlays.flexGroup,
+    ], ['coil_winding', 'coil_shaft', 'bearing_stands']);
 
     this.switchHitbox = new THREE.Mesh(
       new THREE.BoxGeometry(0.056, 0.036, 0.032),
@@ -220,13 +224,12 @@ export class CoilInMagneticFieldExperiment implements ExperimentModule {
   }
 
   public syncVisuals(dtRealSec: number, opts: VisualSyncOptions): boolean {
-    let animated = false;
-
     // 1. Rotate rectangular coil around Y (Sculta +Y = Three.js -Z => rotation.z = -theta)
-    if (this.movingCoilNode) {
-      this.movingCoilNode.rotation.z = -this.physics.theta;
+    const coilMoved = this.physics.theta !== this.lastShadowTheta;
+    if (coilMoved) {
+      if (this.movingCoilNode) this.movingCoilNode.rotation.z = -this.physics.theta;
+      this.syncCoilLabels();
     }
-    this.syncCoilLabels();
 
     // 2. Knife switch blade rotation in vertical XZ plane (around Sculta +Y => Three.js +Z)
     const bladeAngleRad = (1 - this.physics.switchAnim) * 0.68;
@@ -234,22 +237,20 @@ export class CoilInMagneticFieldExperiment implements ExperimentModule {
       this.switchLeverNode.rotation.z = bladeAngleRad;
     }
 
-    // 3. Invalidate shadows only when moving parts actually shift
-    if (
-      Math.abs(this.physics.theta - this.lastShadowTheta) > 0.008 ||
-      Math.abs(this.physics.switchAnim - this.lastShadowSw) > 0.015
-    ) {
+    // 3. Include the final snap to the balance angle in the shadow update.
+    const moved = coilMoved || this.physics.switchAnim !== this.lastShadowSw;
+    if (moved) {
       this.lastShadowTheta = this.physics.theta;
       this.lastShadowSw = this.physics.switchAnim;
       this.ctx?.invalidateShadows();
     }
 
     // 4. Sync 3D overlays & real-time flexing coil leads
-    if (this.overlays.sync(dtRealSec, this.physics, bladeAngleRad, opts.morphValue, opts.showCurrent, opts.showMagnet)) {
-      animated = true;
-    }
-
-    return animated;
+    const flow = this.overlays.sync(
+      dtRealSec, this.physics, bladeAngleRad, opts.morphValue, opts.showCurrent, opts.showMagnet
+    );
+    this.hasActiveVisuals = moved || flow;
+    return this.hasActiveVisuals;
   }
 
   public getTelemetry(): ExperimentTelemetry {
@@ -293,7 +294,7 @@ export class CoilInMagneticFieldExperiment implements ExperimentModule {
       switchClosed: p.switchClosed,
       simSpeed: p.simSpeed,
       showPoleBadges: true,
-      hasActiveVisuals: hasI || Math.abs(p.omega) > 0.01,
+      hasActiveVisuals: this.hasActiveVisuals,
       actionStates: {
         'preset-jia': { label: '甲：水平位置', active: p.activePreset === 'jia' },
         'preset-yi': { label: '乙：平衡位置', active: p.activePreset === 'yi' },
@@ -398,9 +399,11 @@ export class CoilInMagneticFieldExperiment implements ExperimentModule {
   }
 
   public dispose(): void {
+    this.audio.dispose();
     this.overlays.dispose();
     if (this.modelRoot && this.ctx) {
       this.ctx.scene.remove(this.modelRoot);
+      this.ctx.disposeGltf(this.modelRoot);
     }
     if (this.switchHitbox && this.ctx) {
       this.ctx.scene.remove(this.switchHitbox);

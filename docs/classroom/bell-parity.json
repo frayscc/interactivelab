@@ -1,0 +1,121 @@
+{
+  "browser": "159.0.8154.58",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "images": {
+    "prior": {
+      "png": "9d749fa97a06bbd43bd1a54002409be2585cb3be25873e904b7af7433d19699e",
+      "rgb": "c6f515a80fb8491d602059fccac199b0b81ecbf88005672b90385655d0ebea4a",
+      "triangles": 72226
+    },
+    "open": {
+      "png": "9d749fa97a06bbd43bd1a54002409be2585cb3be25873e904b7af7433d19699e",
+      "rgb": "c6f515a80fb8491d602059fccac199b0b81ecbf88005672b90385655d0ebea4a",
+      "triangles": 72226
+    },
+    "schematic": {
+      "png": "593cc62a441b1711bc264d579218b13e4812de96dcb842170ef4fbd3afb1cb5c",
+      "rgb": "f72e0a470dc70264e697947e9cffd110a56adfb42f2818fd9625e38d6f299007",
+      "triangles": 35080
+    },
+    "returned": {
+      "png": "9d749fa97a06bbd43bd1a54002409be2585cb3be25873e904b7af7433d19699e",
+      "rgb": "c6f515a80fb8491d602059fccac199b0b81ecbf88005672b90385655d0ebea4a",
+      "triangles": 72226
+    }
+  },
+  "recovery": {
+    "invalidHD": {
+      "id": "electric-bell",
+      "quality": "fallback",
+      "diagnostics": {
+        "frames": 5,
+        "lastFrameTime": 1344.9,
+        "moving": true,
+        "level": 0,
+        "studio": true,
+        "drawCalls": 50,
+        "triangles": 72610,
+        "geometries": 60,
+        "textures": 126,
+        "dpr": 1,
+        "isIdle": false,
+        "pipEnabled": false
+      }
+    },
+    "staging": {
+      "id": "electric-bell",
+      "quality": "preview",
+      "diagnostics": {
+        "frames": 17,
+        "lastFrameTime": 2644.8,
+        "moving": true,
+        "level": 0,
+        "studio": true,
+        "drawCalls": 50,
+        "triangles": 72610,
+        "geometries": 60,
+        "textures": 126,
+        "dpr": 1,
+        "isIdle": false,
+        "pipEnabled": false
+      }
+    },
+    "switched": {
+      "id": "coil-in-magnetic-field",
+      "diagnostics": {
+        "frames": 21,
+        "lastFrameTime": 2778.2,
+        "moving": true,
+        "level": 0,
+        "studio": true,
+        "drawCalls": 51,
+        "triangles": 24718,
+        "geometries": 49,
+        "textures": 35,
+        "dpr": 1,
+        "isIdle": false,
+        "pipEnabled": false
+      }
+    },
+    "reentered": {
+      "id": "electric-bell",
+      "quality": "ready",
+      "diagnostics": {
+        "frames": 41,
+        "lastFrameTime": 4228.1,
+        "moving": true,
+        "level": 0,
+        "studio": true,
+        "drawCalls": 1,
+        "triangles": 2,
+        "geometries": 61,
+        "textures": 128,
+        "dpr": 1,
+        "isIdle": false,
+        "pipEnabled": false
+      }
+    },
+    "invalidLayout": {
+      "id": "electric-bell",
+      "quality": "fallback",
+      "diagnostics": {
+        "frames": 5,
+        "lastFrameTime": 555.7,
+        "moving": true,
+        "level": 0,
+        "studio": true,
+        "drawCalls": 62,
+        "triangles": 75248,
+        "geometries": 58,
+        "textures": 44,
+        "dpr": 1,
+        "isIdle": false,
+        "pipEnabled": false
+      }
+    }
+  },
+  "errors": []
+}

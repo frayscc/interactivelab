@@ -115,9 +115,12 @@ export class AmpereForceExperiment implements ExperimentModule {
   private readonly zeroEmissive = new THREE.Color('#000000');
 
   private lastShadowRodX = -999;
+  private lastShadowRoll = -999;
   private lastShadowWiper = -999;
   private lastShadowMagT = -999;
+  private lastShadowBatteryT = -999;
   private lastShadowSw = -999;
+  private hasActiveVisuals = false;
 
   private physics: AmpereForcePhysics;
   private audio = new AmpereForceAudio();
@@ -240,6 +243,10 @@ export class AmpereForceExperiment implements ExperimentModule {
     ctx.scene.add(model);
     ctx.scene.add(this.overlays.root);
     ctx.registerFadeBuckets(realisticGroups, [schematicOnlyGroup, schemBatGroup, schemRheoGroup]);
+    ctx.useClassroomStudio(model, [
+      this.conductorRodNode, this.magnetNode, this.rheostatWiperNode, this.batteryPolarityNode,
+      this.switchLeverNode, this.overlays.flexShuntGroup,
+    ], ['conductor_rod_body', 'conductor_rod_caps', 'metal_rails']);
 
     this.switchHitbox = new THREE.Mesh(
       new THREE.BoxGeometry(0.056, 0.036, 0.032),
@@ -291,7 +298,13 @@ export class AmpereForceExperiment implements ExperimentModule {
   }
 
   public updatePhysics(dtRealSec: number): boolean {
-    return this.physics.update(dtRealSec);
+    // The solver reports "energized" even at the end stop. Geometry and
+    // visible flow are checked in syncVisuals, including the last substep.
+    const p = this.physics;
+    const { currentAmp, ampereForceMn, frictionForceMn } = p;
+    p.update(dtRealSec);
+    return currentAmp !== p.currentAmp || ampereForceMn !== p.ampereForceMn ||
+      frictionForceMn !== p.frictionForceMn;
   }
 
   public syncVisuals(dtRealSec: number, opts: VisualSyncOptions): boolean {
@@ -368,26 +381,34 @@ export class AmpereForceExperiment implements ExperimentModule {
       this.switchLeverNode.rotation.z = this.physics.switchAngleRad;
     }
 
-    if (
-      Math.abs(this.physics.xOffsetMm - this.lastShadowRodX) > 0.15 ||
-      Math.abs(wiperDxM - this.lastShadowWiper) > 0.0005 ||
-      Math.abs(this.physics.magnetFlipT - this.lastShadowMagT) > 0.01 ||
-      Math.abs(this.physics.switchAngleRad - this.lastShadowSw) > 0.01
-    ) {
+    // Compare actual transforms, including the reversible cell cartridge.
+    // A motion threshold would strand its last shadow after a slow move.
+    const moved =
+      this.physics.xOffsetMm !== this.lastShadowRodX ||
+      this.physics.rollAngleRad !== this.lastShadowRoll ||
+      wiperDxM !== this.lastShadowWiper ||
+      this.physics.magnetFlipT !== this.lastShadowMagT ||
+      this.physics.batteryFlipT !== this.lastShadowBatteryT ||
+      this.physics.switchAngleRad !== this.lastShadowSw;
+    if (moved) {
       this.lastShadowRodX = this.physics.xOffsetMm;
+      this.lastShadowRoll = this.physics.rollAngleRad;
       this.lastShadowWiper = wiperDxM;
       this.lastShadowMagT = this.physics.magnetFlipT;
+      this.lastShadowBatteryT = this.physics.batteryFlipT;
       this.lastShadowSw = this.physics.switchAngleRad;
       this.ctx?.invalidateShadows();
     }
 
-    return this.overlays.sync(
+    const flow = this.overlays.sync(
       dtRealSec,
       this.physics,
       opts.morphValue,
       opts.showCurrent,
       opts.showMagnet
     );
+    this.hasActiveVisuals = moved || flow;
+    return this.hasActiveVisuals;
   }
 
   public getTelemetry(): ExperimentTelemetry {
@@ -432,7 +453,7 @@ export class AmpereForceExperiment implements ExperimentModule {
       switchClosed: this.physics.switchClosed,
       simSpeed: this.physics.simSpeed,
       showPoleBadges: true,
-      hasActiveVisuals: true,
+      hasActiveVisuals: this.hasActiveVisuals,
       actionStates: {
         'flip-current': {
           label: this.physics.currentReversed ? '电源：b→a' : '电源：a→b',
@@ -566,8 +587,10 @@ export class AmpereForceExperiment implements ExperimentModule {
   }
 
   public dispose(): void {
+    this.audio.dispose();
     if (this.modelRoot) {
       this.ctx?.scene.remove(this.modelRoot);
+      this.ctx?.disposeGltf(this.modelRoot);
       this.modelRoot = null;
     }
     if (this.switchHitbox) {
@@ -590,6 +613,7 @@ export class AmpereForceExperiment implements ExperimentModule {
     this.ctx?.setLabels([]);
     this.meshToComponent.clear();
     this.componentMeshes.clear();
+    this.ctx = null;
   }
 }
 

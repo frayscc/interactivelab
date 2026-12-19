@@ -50,7 +50,7 @@ export class CoilOverlays {
   private forceMat: THREE.MeshStandardMaterial;
 
   // 4. Real-time flexing coil leads (A & D) + 4 shiny silver solder joints
-  private flexGroup = new THREE.Group();
+  public readonly flexGroup = new THREE.Group();
   private flexLeadAMesh: THREE.Mesh;
   private flexLeadDMesh: THREE.Mesh;
   private flexLeadAMat: THREE.MeshStandardMaterial;
@@ -206,7 +206,7 @@ export class CoilOverlays {
   }
 
   private updateFlexCoilLeads(thetaRad: number): void {
-    if (Math.abs(thetaRad - this.lastFlexTheta) < 0.002) return;
+    if (thetaRad === this.lastFlexTheta) return;
     this.lastFlexTheta = thetaRad;
 
     const curveA = buildFlexLeadCurve('a', thetaRad);
@@ -223,7 +223,7 @@ export class CoilOverlays {
   }
 
   private updateSwitchShunt(bladeAngleRad: number): void {
-    if (Math.abs(bladeAngleRad - this.lastSwAngle) < 0.003) return;
+    if (bladeAngleRad === this.lastSwAngle) return;
     this.lastSwAngle = bladeAngleRad;
 
     const pFixed = s2t(D.xSwH - 4.2, D.ySwC + 2.2, D.zBoard + 7.2);
@@ -288,7 +288,8 @@ export class CoilOverlays {
     // 2. Magnetic field lines (N -> S)
     this.fluxGroup.visible = showMagnet;
     if (showMagnet) {
-      if (physics.playing) {
+      // The field of the permanent magnets stays visible on an open circuit.
+      if (physics.playing && physics.currentNorm > 0.06) {
         this.fluxOffset = (this.fluxOffset + dt * 0.34 * Math.max(0.35, physics.simSpeed)) % 1.0;
         animated = true;
       }
@@ -318,11 +319,19 @@ export class CoilOverlays {
   }
 
   public dispose(): void {
+    this.currentInstanced.dispose();
+    this.fluxInstanced.dispose();
     this.currentInstanced.geometry.dispose();
     this.currentMat.dispose();
+    for (const line of this.fluxGroup.children) {
+      if (line instanceof THREE.Line) line.geometry.dispose();
+    }
     this.fluxLineMat.dispose();
     this.fluxInstanced.geometry.dispose();
     this.fluxChevronMat.dispose();
+    for (const group of [this.forceAbGroup, this.forceCdGroup]) {
+      for (const arrow of group.children) (arrow as THREE.Mesh).geometry.dispose();
+    }
     this.forceMat.dispose();
     this.flexLeadAMesh.geometry.dispose();
     this.flexLeadDMesh.geometry.dispose();
@@ -330,5 +339,8 @@ export class CoilOverlays {
     this.flexLeadDMat.dispose();
     this.swShuntMesh.geometry.dispose();
     this.swShuntMat.dispose();
+    this.solderPostA.geometry.dispose();
+    this.swSolderFixed.geometry.dispose();
+    (this.solderPostA.material as THREE.Material).dispose();
   }
 }

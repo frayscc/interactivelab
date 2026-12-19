@@ -2,8 +2,19 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'meshoptimizer';
-import { createFallbackStudioEnvironment, loadStudioHdriEnvironment } from './StudioEnvironment';
+import { ClassroomPacer } from './ClassroomPacer';
+import { createClassroomStudio, loadStudioAssets, disposeGltf } from './ClassroomStudio';
+import { createFallbackStudioEnvironment } from './StudioEnvironment';
 import type { CameraPose, DragHandleSpec, LabelDef, PipTargetSpec, StageHostContext, StudioProfile } from './types';
+
+// r170 reuses the shadow depth material across scene switches. For opaque
+// casters the RGB map has no effect on depth. Keeping it in that uniform can
+// upload a previously disposed ImageBitmap when the next experiment starts.
+const opaqueShadow: THREE.Mesh['onBeforeShadow'] = (_r, _s, _c, _sc, _g, depth) => {
+  if (depth instanceof THREE.MeshDepthMaterial && !depth.alphaTest && !depth.alphaHash) {
+    depth.map = null;
+  }
+};
 
 interface FadeMaterialEntry {
   mat: THREE.MeshStandardMaterial;
@@ -12,6 +23,11 @@ interface FadeMaterialEntry {
 }
 
 export interface RenderDiagnostics {
+  frames: number;
+  lastFrameTime: number;
+  moving: boolean;
+  level: number;
+  studio: boolean;
   drawCalls: number;
   triangles: number;
   geometries: number;
@@ -88,17 +104,16 @@ export class StageHost {
   public componentResolver: (mesh: THREE.Object3D) => string | null = () => null;
   private onLabelsUpdate: (defs: LabelDef[]) => void;
 
-  // Dynamic DPR governor
-  private maxAllowedDpr = Math.min(window.devicePixelRatio || 1, 1.5);
-  private currentDpr = Math.min(window.devicePixelRatio || 1, 1.5);
-  private emaFrameMs = 16.6;
-  private dprCooldown = 0;
+  private readonly pacing = new ClassroomPacer();
+  private currentDpr = 1;
+  private frames = 0;
+  private lastFrameTime = 0;
+  private mountId = 0;
 
   // On-demand render state
   private lastCamPos = new THREE.Vector3(99, 99, 99);
   private lastCamTarget = new THREE.Vector3(99, 99, 99);
   private dirtyFrames = 6;
-  private cameraMoving = false;
   public isIdle = false;
 
   private readonly bgReal = new THREE.Color('#E6E6EA');
@@ -136,15 +151,6 @@ export class StageHost {
     this.scene.environmentIntensity = 1.05;
     this.scene.environmentRotation.y = Math.PI * 0.28;
 
-    loadStudioHdriEnvironment(this.renderer, './env/studio.hdr')
-      .then(envTex => {
-        this.defaultEnvironment.dispose();
-        this.defaultEnvironment = envTex;
-        if (!this.studioProfile) this.scene.environment = envTex;
-        this.requestRender(6);
-      })
-      .catch(err => console.warn('Studio HDRI fallback active:', err));
-
     this.camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.005, 4.0);
     this.camera.position.set(0.036, 0.278, 0.258);
 
@@ -158,12 +164,10 @@ export class StageHost {
     this.controls.update();
 
     this.controls.addEventListener('start', () => {
-      this.cameraMoving = true;
       this.requestRender(6);
     });
     this.controls.addEventListener('change', () => this.requestRender(4));
     this.controls.addEventListener('end', () => {
-      this.cameraMoving = false;
       this.requestRender(12);
     });
 
@@ -217,7 +221,7 @@ export class StageHost {
     this.scene.add(this.schematicGridGroup);
   }
 
-  public createContext(): StageHostContext {
+  public createContext(experimentId: string): StageHostContext {
     return {
       scene: this.scene,
       camera: this.camera,
@@ -226,7 +230,20 @@ export class StageHost {
         const loader = new GLTFLoader();
         loader.setMeshoptDecoder(MeshoptDecoder);
         const gltf = await loader.loadAsync(url);
+        gltf.scene.traverse(node => {
+          if (node instanceof THREE.Mesh && !node.customDepthMaterial) node.onBeforeShadow = opaqueShadow;
+        });
         return gltf.scene;
+      },
+      disposeGltf,
+      useClassroomStudio: (model, dynamicRoots, receivers) => {
+        // First paint may use the built-in studio. A late HDRI must never
+        // install lights or own resources in a subsequently mounted scene.
+        const mounted = this.mountId;
+        void loadStudioAssets(experimentId).then(assets => {
+          if (mounted !== this.mountId || model.parent !== this.scene) return;
+          this.applyStudioProfile(renderer => createClassroomStudio(renderer, model, dynamicRoots, receivers, assets));
+        }).catch(error => console.warn('Using fallback lighting', error));
       },
       requestRender: (frames = 2) => this.requestRender(frames),
       invalidateShadows: () => {
@@ -274,6 +291,7 @@ export class StageHost {
     const profile = this.studioProfile;
     if (!profile) return;
     this.studioProfile = null;
+    profile.dispose?.();
     this.scene.remove(profile.lights);
     profile.lights.traverse(object => {
       if (object instanceof THREE.DirectionalLight) object.shadow.dispose();
@@ -293,6 +311,8 @@ export class StageHost {
   }
 
   public clearExperimentBindings(): void {
+    this.mountId++;
+    this.pacing.reset();
     this.restoreStudioProfile();
     this.realisticGroups = [];
     this.realisticGroupBaseY.clear();
@@ -360,7 +380,7 @@ export class StageHost {
 
   public setMorph(value: number): void {
     const m = Math.min(1, Math.max(0, value));
-    if (Math.abs(m - this.morphValue) < 0.0005 && this.lastMorph >= 0) return;
+    if (Math.abs(m - this.morphValue) < 1e-7 && this.lastMorph >= 0) return;
     this.morphValue = m;
     this.lastMorph = m;
 
@@ -379,7 +399,11 @@ export class StageHost {
     }
     const realTransparent = realAlpha < 0.995;
     for (const entry of this.realisticFadeMats) {
-      entry.mat.transparent = entry.initiallyTransparent || realTransparent;
+      const transparent = entry.initiallyTransparent || realTransparent;
+      if (entry.mat.transparent !== transparent) {
+        entry.mat.transparent = transparent;
+        entry.mat.needsUpdate = true;
+      }
       entry.mat.opacity = entry.baseOpacity * realAlpha;
       entry.mat.depthWrite = !realTransparent;
     }
@@ -391,10 +415,17 @@ export class StageHost {
     }
     this.schematicGridGroup.visible = m > 0.35;
     this.studioTableMesh.visible = realAlpha > 0.2;
+    if (this.studioProfile?.tableMaterial.aoMap) {
+      this.studioProfile.tableMaterial.aoMapIntensity = realAlpha;
+    }
 
     const schemTransparent = schemAlpha < 0.995;
     for (const entry of this.schematicFadeMats) {
-      entry.mat.transparent = entry.initiallyTransparent || schemTransparent;
+      const transparent = entry.initiallyTransparent || schemTransparent;
+      if (entry.mat.transparent !== transparent) {
+        entry.mat.transparent = transparent;
+        entry.mat.needsUpdate = true;
+      }
       entry.mat.opacity = entry.baseOpacity * schemAlpha;
       entry.mat.depthWrite = !schemTransparent;
     }
@@ -418,7 +449,9 @@ export class StageHost {
   }
 
   public requestRender(frames = 2): void {
-    this.dirtyFrames = Math.max(this.dirtyFrames, frames);
+    // Ongoing motion is tracked by the solver, camera and visual sync.
+    // A legacy request for 45 frames should not keep a settled stage alive.
+    this.dirtyFrames = Math.max(this.dirtyFrames, Math.min(frames, 3));
   }
 
   public resize(width: number, height: number): void {
@@ -428,30 +461,12 @@ export class StageHost {
     this.requestRender(4);
   }
 
-  public updateDynamicDpr(frameMs: number): void {
-    if (frameMs <= 0 || frameMs > 250) return;
-    this.emaFrameMs = this.emaFrameMs * 0.9 + frameMs * 0.1;
-    if (this.dprCooldown > 0) {
-      this.dprCooldown--;
-      return;
-    }
-
-    let nextDpr = this.currentDpr;
-    if (this.emaFrameMs > 21.5 && this.currentDpr > 1.0) {
-      nextDpr = Math.max(1.0, +(this.currentDpr - 0.25).toFixed(2));
-    } else if (this.emaFrameMs < 14.5 && this.currentDpr < this.maxAllowedDpr) {
-      nextDpr = Math.min(this.maxAllowedDpr, +(this.currentDpr + 0.25).toFixed(2));
-    }
-
-    if (Math.abs(nextDpr - this.currentDpr) > 0.01) {
-      this.currentDpr = nextDpr;
-      this.renderer.setPixelRatio(this.currentDpr);
-      this.renderer.setSize(window.innerWidth, window.innerHeight, false);
-      this.dprCooldown = 90;
-    }
+  public resetPacing(): void {
+    this.pacing.reset();
+    this.requestRender(2);
   }
 
-  public renderIfNeeded(experimentActive: boolean, cameraAnimating: boolean): boolean {
+  public renderIfNeeded(experimentActive: boolean, cameraAnimating: boolean, now = performance.now()): boolean {
     this.controls.update();
     const camDelta =
       this.camera.position.distanceToSquared(this.lastCamPos) +
@@ -462,20 +477,22 @@ export class StageHost {
       this.lastCamTarget.copy(this.controls.target);
     }
 
-    const needsFrame =
-      this.dirtyFrames > 0 ||
-      this.cameraMoving ||
-      cameraAnimating ||
-      controlsMoved ||
-      experimentActive;
-
-    if (!needsFrame) {
-      this.isIdle = true;
+    const moving = cameraAnimating || controlsMoved || experimentActive;
+    const needsFrame = this.dirtyFrames > 0 || moving;
+    if (!this.pacing.shouldDraw(now, moving, needsFrame)) {
+      this.isIdle = !needsFrame && !this.pacing.moving;
       return false;
     }
-
     this.isIdle = false;
     if (this.dirtyFrames > 0) this.dirtyFrames--;
+    this.lastFrameTime = now;
+    this.frames++;
+    if (this.currentDpr !== this.pacing.dpr) {
+      this.currentDpr = this.pacing.dpr;
+      this.renderer.setPixelRatio(this.currentDpr);
+    }
+    this.studioProfile?.applyQuality?.(this.pacing.moving, this.pacing.level);
+    this.studioProfile?.beforeDraw?.(this.morphValue, this.renderer.shadowMap.needsUpdate);
 
     const w = window.innerWidth;
     const h = window.innerHeight;
@@ -517,6 +534,11 @@ export class StageHost {
   public getDiagnostics(): RenderDiagnostics {
     const info = this.renderer.info;
     return {
+      frames: this.frames,
+      lastFrameTime: this.lastFrameTime,
+      moving: this.pacing.moving,
+      level: this.pacing.level,
+      studio: !!this.studioProfile,
       drawCalls: info.render.calls,
       triangles: info.render.triangles,
       geometries: info.memory.geometries,

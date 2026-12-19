@@ -19,6 +19,7 @@ import { BellPhysics, STAGE_METADATA } from './physics';
 import { BellAudio } from './audio';
 import { BellOverlays } from './overlays';
 import { createBellStudio, upgradeBellMaterials } from './studio';
+import type { BellAssets } from './rendering/assets';
 
 const D = BELL_DIMENSIONS;
 
@@ -28,7 +29,7 @@ const ELECTRIC_BELL_META: ExperimentMeta = {
   subtitle: '3V 直流电磁铁与自动断续器工作原理',
   grade: '初中物理',
   chapter: '电与磁',
-  modelUrl: './models/electric-bell.glb?v=20261218-v8',
+  modelUrl: './models/electric-bell/preview.glb',
   defaultSpeed: 1.0,
   switchLabelPrefix: '开关 S',
   cameraPresets: [
@@ -56,6 +57,8 @@ const ELECTRIC_BELL_META: ExperimentMeta = {
 export class ElectricBellExperiment implements ExperimentModule {
   public readonly meta = ELECTRIC_BELL_META;
 
+  private readonly abort = new AbortController();
+  private quality: 'loading' | 'preview' | 'ready' | 'fallback' = 'loading';
   private ctx: StageHostContext | null = null;
   private modelRoot: THREE.Group | null = null;
   private switchHitbox: THREE.Mesh | null = null;
@@ -132,7 +135,37 @@ export class ElectricBellExperiment implements ExperimentModule {
 
   public async mount(ctx: StageHostContext): Promise<void> {
     this.ctx = ctx;
-    const model = await ctx.loadGltf(this.meta.modelUrl);
+    const { signal } = this.abort;
+    // Lighting and texture code is bell-specific. Keep its download off the
+    // critical path of other experiments. Failed HD upgrades keep a usable GLB.
+    const [scene, lighting] = await Promise.allSettled([
+      ctx.loadGltf(this.meta.modelUrl),
+      Promise.all([import('./rendering/assets'), import('./rendering/studio')])
+        .then(async ([loader, studio]) => ({
+          assets: await loader.loadLighting(signal),
+          create: studio.createClassroomBellStudio,
+        })),
+    ]);
+    if (signal.aborted) {
+      if (scene.status === 'fulfilled') ctx.disposeGltf(scene.value);
+      return;
+    }
+    let model: THREE.Group;
+    let classroom: { assets: BellAssets; create: typeof import('./rendering/studio').createClassroomBellStudio } | null = null;
+    if (scene.status === 'fulfilled' && lighting.status === 'fulfilled') {
+      model = scene.value;
+      classroom = lighting.value;
+      this.quality = 'preview';
+    } else {
+      if (scene.status === 'fulfilled') ctx.disposeGltf(scene.value);
+      console.warn('Classroom bell assets unavailable. Loading built-in model.');
+      this.quality = 'fallback';
+      model = await ctx.loadGltf('./models/electric-bell.glb?v=20261218-v8');
+      if (signal.aborted) {
+        ctx.disposeGltf(model);
+        return;
+      }
+    }
     model.name = 'electric_bell_root';
     this.modelRoot = model;
     this.brassDirectionMap = upgradeBellMaterials(model);
@@ -142,7 +175,12 @@ export class ElectricBellExperiment implements ExperimentModule {
       for (const material of Array.isArray(object.material) ? object.material : [object.material]) captureMaterials.add(material);
     });
     this.restoreStudio = ctx.applyStudioProfile(renderer => {
-      const profile = createBellStudio(renderer, model);
+      const profile = classroom
+        ? classroom.create(renderer, model, classroom.assets, signal, ready => {
+            this.quality = ready ? 'ready' : 'fallback';
+            ctx.requestRender(4);
+          })
+        : createBellStudio(renderer, model);
       this.localReflections = profile.localReflections;
       return profile;
     });
@@ -245,13 +283,27 @@ export class ElectricBellExperiment implements ExperimentModule {
     ctx.setLabels(labels);
   }
 
+  private openBellChanged = false;
+  private openBellVisuals = false;
   public updatePhysics(dtRealSec: number): boolean {
-    return this.physics.update(dtRealSec);
+    const p = this.physics;
+    if (p.switchClosed) return p.update(dtRealSec);
+
+    // The solver still integrates while the switch is open. Wake the WebGL
+    // stage only for actual pose, vibration, current or overlay changes.
+    const { switchAngle, theta, bellVib, currentLevel, magnetism, sparkIntensity } = p;
+    p.update(dtRealSec);
+    this.openBellChanged =
+      switchAngle !== p.switchAngle || theta !== p.theta || bellVib !== p.bellVib ||
+      currentLevel !== p.currentLevel || magnetism !== p.magnetism ||
+      sparkIntensity !== p.sparkIntensity;
+    return this.openBellChanged;
   }
 
   public syncVisuals(dtRealSec: number, opts: VisualSyncOptions): boolean {
     const snap = this.physics.getSnapshot();
     const activeSim = snap.playing || snap.isStepping;
+    if (this.modelRoot) this.modelRoot.userData.bellMorph = opts.morphValue;
     const localReflectionsEnabled = opts.morphValue < 0.5;
     if (localReflectionsEnabled !== this.localReflectionsEnabled) {
       this.localReflectionsEnabled = localReflectionsEnabled;
@@ -312,6 +364,10 @@ export class ElectricBellExperiment implements ExperimentModule {
         (opts.showMagnet && snap.magnetism > 0.04) ||
         ((opts.showCurrent || opts.showMagnet) && snap.sparkIntensity > 0.01)));
 
+    if (!snap.switchClosed) {
+      this.openBellVisuals = this.openBellChanged || overlaysActive || geomChanged;
+      return this.openBellVisuals;
+    }
     return activeSim || overlaysActive || geomChanged;
   }
 
@@ -338,7 +394,9 @@ export class ElectricBellExperiment implements ExperimentModule {
       switchClosed: snap.switchClosed,
       simSpeed: snap.simSpeed,
       showPoleBadges: hasMag,
-      hasActiveVisuals: snap.playing || snap.isStepping || this.overlays.hasActiveTransients(),
+      hasActiveVisuals: !snap.switchClosed
+        ? this.openBellVisuals
+        : snap.playing || snap.isStepping || this.overlays.hasActiveTransients(),
     };
   }
 
@@ -409,6 +467,7 @@ export class ElectricBellExperiment implements ExperimentModule {
 
   public getDebugApi(): Record<string, unknown> {
     return {
+      getBellQuality: () => this.quality,
       getPhysics: () => this.physics.getSnapshot(),
       step: () => this.physics.stepToNextStage(),
       setFaultMode: (mode: FaultModeId) => {
@@ -419,29 +478,13 @@ export class ElectricBellExperiment implements ExperimentModule {
   }
 
   public dispose(): void {
+    this.abort.abort();
     this.restoreStudio?.();
     this.restoreStudio = null;
     if (this.ctx) {
       if (this.modelRoot) {
         this.ctx.scene.remove(this.modelRoot);
-        const geometries = new Set<THREE.BufferGeometry>();
-        const materials = new Set<THREE.Material>();
-        const textures = new Set<THREE.Texture>();
-        this.modelRoot.traverse(o => {
-          if (!(o instanceof THREE.Mesh)) return;
-          geometries.add(o.geometry);
-          const mats = Array.isArray(o.material) ? o.material : [o.material];
-          for (const mat of mats) {
-            materials.add(mat);
-            for (const value of Object.values(mat)) {
-              if (value instanceof THREE.Texture) textures.add(value);
-            }
-          }
-        });
-        for (const geometry of geometries) geometry.dispose();
-        for (const material of materials) material.dispose();
-        for (const target of this.localReflections.values()) textures.delete(target.texture);
-        for (const texture of textures) texture.dispose();
+        this.ctx.disposeGltf(this.modelRoot);
         this.modelRoot = null;
         this.brassDirectionMap = null;
       }

@@ -115,12 +115,21 @@ def main():
     if board_obj:
         bm.bake_light_wood_baseboard(board_obj, dynamic_objs, TEX_DIR)
 
-    bm.bake_aged_copper_coils(
-        [bm.find_mesh_by_prefix("coil_bobbin_main")],
-        patina_cloud,
-        nrm_brushed,
-        TEX_DIR,
-    )
+    # The board bake restores visibility. The winding also uses scene AO
+    # for its albedo and ORM, so keep the armature and schematic out again.
+    visibility = [(o, o.hide_render) for o in dynamic_objs]
+    try:
+        for obj, _ in visibility:
+            obj.hide_render = True
+        bm.bake_aged_copper_coils(
+            [bm.find_mesh_by_prefix("coil_bobbin_main")],
+            patina_cloud,
+            nrm_brushed,
+            TEX_DIR,
+        )
+    finally:
+        for obj, hidden in visibility:
+            obj.hide_render = hidden
 
     plate_obj = bm.find_mesh_by_prefix("nameplate")
     if plate_obj:

@@ -233,6 +233,8 @@ export class BellOverlays {
   }
 
   public dispose(): void {
+    this.currentInstanced.dispose();
+    this.fluxInstanced.dispose();
     this.group.traverse(obj => {
       const m = obj as THREE.Mesh;
       if (m.geometry) m.geometry.dispose();

@@ -1,0 +1,89 @@
+{
+  "switching": [
+    {
+      "id": "electric-bell",
+      "geometries": 61,
+      "textures": 128
+    },
+    {
+      "id": "electromagnetic-relay",
+      "geometries": 66,
+      "textures": 49
+    },
+    {
+      "id": "ampere-force",
+      "geometries": 61,
+      "textures": 38
+    },
+    {
+      "id": "coil-in-magnetic-field",
+      "geometries": 49,
+      "textures": 35
+    },
+    {
+      "id": "electric-bell",
+      "geometries": 61,
+      "textures": 128
+    },
+    {
+      "id": "electromagnetic-relay",
+      "geometries": 66,
+      "textures": 49
+    },
+    {
+      "id": "ampere-force",
+      "geometries": 61,
+      "textures": 38
+    },
+    {
+      "id": "coil-in-magnetic-field",
+      "geometries": 49,
+      "textures": 35
+    },
+    {
+      "id": "electric-bell",
+      "geometries": 61,
+      "textures": 128
+    },
+    {
+      "id": "electromagnetic-relay",
+      "geometries": 66,
+      "textures": 49
+    },
+    {
+      "id": "ampere-force",
+      "geometries": 61,
+      "textures": 38
+    },
+    {
+      "id": "coil-in-magnetic-field",
+      "geometries": 49,
+      "textures": 35
+    },
+    {
+      "id": "electric-bell",
+      "geometries": 61,
+      "textures": 128
+    },
+    {
+      "id": "electromagnetic-relay",
+      "geometries": 66,
+      "textures": 49
+    },
+    {
+      "id": "ampere-force",
+      "geometries": 61,
+      "textures": 38
+    },
+    {
+      "id": "coil-in-magnetic-field",
+      "geometries": 49,
+      "textures": 35
+    },
+    {
+      "id": "electric-bell",
+      "geometries": 61,
+      "textures": 128
+    }
+  ]
+}
