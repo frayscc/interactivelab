@@ -10,10 +10,11 @@ const base = process.env.LAB_URL || 'http://localhost:5183';
 const ids = ['electric-bell', 'electromagnetic-relay', 'ampere-force', 'coil-in-magnetic-field'];
 const apple = process.platform === 'darwin' && process.arch === 'arm64';
 const fast = process.argv.includes('--cycle');
+const schematic = process.argv.includes('--schematic');
 const browser = await chromium.launch({ channel: 'chrome', args: apple ? ['--use-angle=metal'] : [] });
 const viewport = { width: 1920, height: 1080 };
 const p = await browser.newPage({ viewport, deviceScaleFactor: 1 });
-const out = 'docs/classroom/';
+const out = process.env.LAB_OUTPUT || 'docs/classroom/';
 const report = { browser: browser.version(), viewport, measurements: {}, switching: [], errors: [] };
 p.on('console', (m) => {
   if (m.type() === 'error') report.errors.push(m.text().slice(0, 500));
@@ -120,36 +121,59 @@ async function measure(id) {
   await ui(id, 'panel');
   assert.ok((await stats()).pipEnabled);
   await click('#toggle-pip');
-  if (id === 'electromagnetic-relay') await click('#toggle-current');
   await click('#btn-tray');
-  await click('#mode-schem');
-  await p.waitForTimeout(1500);
-  await ui(id, 'schematic');
+  await captureSchematic(id);
   await click('#mode-real');
-  await p.waitForTimeout(1350);
+  await p.waitForTimeout(350);
+  await waitIdle();
+  if (id === 'electromagnetic-relay') {
+    await click('#btn-tray');
+    await click('#toggle-current');
+    await click('#btn-tray');
+  }
   await click('#btn-switch');
   await p.waitForTimeout(500);
   assert.ok((await stats()).frames > start.frames);
+}
+async function captureSchematic(id) {
+  await click('#mode-schem');
+  await p.waitForTimeout(350);
+  await waitIdle();
+  await ui(id, 'schematic');
 }
 try {
   await mkdir(out, { recursive: true });
   for (const [i, id] of ids.entries()) {
     await select(id, i === 0);
-    if (!fast) await measure(id);
+    if (schematic) {
+      if (!(await p.locator('#btn-switch.off').count())) await click('#btn-switch');
+      if (id === 'electromagnetic-relay') {
+        await click('#btn-tray');
+        await click('#toggle-current');
+        await click('#btn-tray');
+      }
+      await waitIdle();
+      await captureSchematic(id);
+      await click('#mode-real');
+      await p.waitForTimeout(350);
+      await waitIdle();
+    } else if (!fast) await measure(id);
   }
   report.renderer = await p.evaluate(() => {
     const gl = document.querySelector('#webgl-canvas').getContext('webgl2');
     const ext = gl.getExtension('WEBGL_debug_renderer_info');
     return ext && gl.getParameter(ext.UNMASKED_RENDERER_WEBGL);
   });
-  for (let index = 0; index < (fast ? 3 : 1); index++) for (const id of ids) await select(id);
-  await select(ids[0]);
+  if (!schematic) {
+    for (let index = 0; index < (fast ? 3 : 1); index++) for (const id of ids) await select(id);
+    await select(ids[0]);
+  }
   assert.deepEqual(report.errors, []);
   if (fast) {
     // Ignore the first warm-up lap. In a stable view the same experiment
     // should not own more and more buffer geometries or GL textures.
     for (const id of ids) {
-      const samples = report.switching.filter(item => item.id === id).slice(1);
+      const samples = report.switching.filter((item) => item.id === id).slice(1);
       for (const sample of samples.slice(1)) {
         assert.ok(sample.geometries <= samples[0].geometries + 1, id + ' geometry growth');
         assert.ok(sample.textures <= samples[0].textures + 1, id + ' texture growth');
@@ -157,7 +181,7 @@ try {
     }
     await writeFile(out + 'switching.json', JSON.stringify(report, null, 2) + '\n');
   }
-  if (!fast) await writeFile(out + 'production.json', JSON.stringify(report, null, 2) + '\n');
+  if (!fast && !schematic) await writeFile(out + 'production.json', JSON.stringify(report, null, 2) + '\n');
 } catch (e) {
   console.error(await stats(), report.errors);
   throw e;

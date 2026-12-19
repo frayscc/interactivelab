@@ -1,7 +1,16 @@
+import { loadBounce, attachBounce, bounceLighting } from './InstrumentLight';
 import * as T from 'three';
 import type { StudioProfile } from './types';
 import { rig } from './ClassroomRig';
-import { diskLights, loadAgx, loadPaper, loadSky, matchColor, softenReceiver } from './ClassroomLighting';
+import {
+  diskLights,
+  loadAgx,
+  loadPaper,
+  loadSky,
+  tuneMaterials,
+  matchColor,
+  softenReceiver,
+} from './ClassroomLighting';
 
 // The ground visibility mask is specific to the static feet and board.
 // An unavailable optional bake leaves the live shadows intact.
@@ -11,6 +20,10 @@ export const loadStudioAssets = (experimentId: string) =>
     loadPaper(),
     loadAgx(),
     new T.ImageLoader().loadAsync('./models/' + experimentId + '-ground.png').catch(() => null),
+    loadBounce(experimentId).catch((e) => {
+      console.warn('Using live studio fill', e);
+      return null;
+    }),
   ]);
 
 // The loader does not share GLTF textures between mounts. Studio environments
@@ -81,7 +94,7 @@ function localReflections(
   if (!anchor || !isSurface(anchor)) return;
   const source = new T.Scene();
   source.environment = environment;
-  source.environmentIntensity = 1;
+  source.environmentIntensity = rig.env;
   for (const cfg of [rig.key, rig.fill]) {
     const lamp = new T.DirectionalLight(cfg.color, cfg.intensity);
     lamp.position.fromArray(cfg.position);
@@ -103,6 +116,9 @@ function localReflections(
       continue;
     }
     const mat = mesh.material.clone();
+    // Do not sample logarithmic irradiance as linear light in the simple
+    // reflection pass. Each clone uses the live, unoccluded environment.
+    mat.lightMap = null;
     mat.transparent = false;
     mat.opacity = 1;
     mat.depthWrite = true;
@@ -176,7 +192,7 @@ export function createClassroomStudio(
   model: T.Group,
   dynamicRoots: (T.Object3D | null)[],
   receivers: string[],
-  [sky, paper, lut, ground]: Awaited<ReturnType<typeof loadStudioAssets>>,
+  [sky, paper, lut, ground, field]: Awaited<ReturnType<typeof loadStudioAssets>>,
 ): StudioProfile {
   const generator = new T.PMREMGenerator(renderer);
   const environment = generator.fromEquirectangular(sky);
@@ -209,43 +225,68 @@ export function createClassroomStudio(
         moving.add(o);
       }
     });
-  const probe = localReflections(renderer, model, surfaces, moving, receivers, environment.texture);
+  tuneMaterials(model);
+  // Component highlighting and fading need stable material references. Isolate
+  // any *moving* mesh sharing a static material before binding the static UVs.
+  const statics = new Set([...surfaces].filter((o) => !moving.has(o)).map((o) => o.material));
+  for (const o of moving) if (statics.has(o.material)) o.material = o.material.clone();
+  let baked = 0;
+  if (field) {
+    try {
+      baked = attachBounce(model, moving, field);
+    } catch (e) {
+      field.image.close();
+      console.warn('Using live studio fill', e);
+    }
+  }
+  const fade = { value: 1 };
+  const batteries = [...surfaces].filter((o) => o.name.startsWith('battery_')).map((o) => o.name);
+  const cabinets = [
+    receivers,
+    ['battery_cell_left_body', ...batteries],
+    ['switch_contacts', 'switch_handle', 'switch_blade', 'switch_post_caps', 'switch_base'],
+  ];
+  const probes = cabinets
+    .map((parts) => localReflections(renderer, model, surfaces, moving, parts, environment.texture))
+    .filter((p) => p !== undefined);
+  model.userData.studio = { staticReceivers: baked, liveProbes: probes.length };
   const count = { value: 16 };
   const patched = new Set<T.Material>();
   for (const mesh of surfaces) {
     const mat = mesh.material;
     if (patched.has(mat)) continue;
     patched.add(mat);
-    // These GLBs carry Cycles occlusion, but no full irradiance atlas.
-    // Keep the full studio fill and the warm wood response of the bell.
-    if (mat.map && /walnut_wood|engraved_brass|battery_|enameled_copper/.test(mat.name)) {
-      mat.map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-      mat.map.needsUpdate = true;
+    softenReceiver(mat);
+    const lamp = mat.name.startsWith('glass_');
+    if (lamp) {
+      mat.color.multiplyScalar(0.24);
+      mat.roughness = 0.19;
     }
-    if (mesh.name === 'base_board') {
-      mat.color.multiply(new T.Color(1.38, 1.23, 1.13));
-      mat.aoMapIntensity = 1.12;
-    }
-    if (mat.name.startsWith('enameled_copper')) {
-      mat.color.multiplyScalar(1.32);
-      mat.roughness *= 0.88;
-    }
-    if (mat.name.startsWith('pole_')) mat.color.multiplyScalar(1.12);
-    if (
-      mesh.name === 'base_board' ||
-      mesh.name.endsWith('_sub_base') ||
-      mesh.name.startsWith('magnet_pole_')
-    ) {
-      softenReceiver(mat);
-    }
-    const local = probe?.receiversSet.has(mat) ? probe : undefined;
+    const local = probes.find((p) => p.receiversSet.has(mat));
     const prev = mat.onBeforeCompile,
       key = mat.customProgramCacheKey();
-    mat.customProgramCacheKey = () => key + (local ? '-local' : '-sky');
+    mat.customProgramCacheKey = () => key + (local ? '-local' : '-sky') + (lamp ? '-glass' : '');
     mat.onBeforeCompile = (shader, r) => {
       prev.call(mat, shader, r);
       shader.uniforms.bellSunSteps = count;
       shader.fragmentShader = 'uniform int bellSunSteps;\n' + diskLights(shader.fragmentShader, 16, 5);
+      if (lamp) {
+        // Translucent glass is brightest when viewed through the centre.
+        // Keep the actual reflected studio highlights, including on dark lamps.
+        shader.fragmentShader = shader.fragmentShader.replace(
+          '#include <emissivemap_fragment>',
+          `
+          #include <emissivemap_fragment>
+          float chord=clamp(dot(normal,normalize(vViewPosition)),0.,1.);
+          totalEmissiveRadiance *= .10+1.45*chord*chord;
+          totalEmissiveRadiance += vec3(.86,.68,.25) * pow(chord,9.) * length(emissive)*.53;
+        `,
+        );
+      }
+      if (mat.lightMap) {
+        shader.uniforms.instrumentMix = fade;
+        shader.fragmentShader = bounceLighting(shader.fragmentShader);
+      }
       if (!local) return;
       shader.uniforms.localMap = { value: local.texture };
       shader.uniforms.localStrength = local.strength;
@@ -268,14 +309,19 @@ export function createClassroomStudio(
     environment,
     tableMaterial: table,
     background: new T.Color(0xd0cfcc),
-    environmentIntensity: 1.05,
+    environmentIntensity: baked ? rig.env : 1.05,
     toneMapping: T.AgXToneMapping,
     exposure: 1.45,
     shadowMapType: T.PCFShadowMap,
     applyQuality(motion, level) {
       count.value = motion ? (level >= 2 ? 3 : 5) : 16;
     },
-    beforeDraw: probe?.beforeDraw,
-    dispose: probe?.dispose,
+    beforeDraw(morph, invalidate) {
+      fade.value = 1 - T.MathUtils.smoothstep(morph, 0, 0.6);
+      for (const probe of probes) probe.beforeDraw(morph, invalidate);
+    },
+    dispose() {
+      for (const probe of probes) probe.dispose();
+    },
   };
 }

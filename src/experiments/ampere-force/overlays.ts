@@ -44,11 +44,10 @@ const _mat4 = new THREE.Matrix4();
 const _upAxis = new THREE.Vector3(0, 1, 0);
 
 /**
- * 3D Physics Overlays & Dynamic Flexible Shunt Lead for `ampere-force`:
+ * 3D Physics Overlays for `ampere-force`:
  *  1. Sleek InstancedMesh V-shaped current chevrons (speed & scale reflect I from sliding rheostat!)
  *  2. 4-tier dynamic magnetic field line density (4 -> 9 -> 12 -> 20 lines as B increases!)
  *  3. Proportional 3D Ampere Force arrow (F = B I L) + Constant Friction arrow (f)
- *  4. Real-time flexing copper shunt lead + silver solder beads on J2352 knife switch hinge
  */
 export class AmpereForceOverlays {
   public readonly root = new THREE.Group();
@@ -58,6 +57,7 @@ export class AmpereForceOverlays {
   private currentMat: THREE.MeshBasicMaterial;
   private currentOffset = 0;
   private lastLoopRodMm = -999;
+  private lastReversed = false;
   private lastLoopWiperMm = -999;
   private cachedRealLoop: THREE.CurvePath<THREE.Vector3>;
   private cachedSchemLoop: THREE.CurvePath<THREE.Vector3>;
@@ -78,14 +78,6 @@ export class AmpereForceOverlays {
   private frictionArrowGroup = new THREE.Group();
   private frictionShaft: THREE.Mesh;
   private frictionHead: THREE.Mesh;
-
-  // Real-time flexible braided copper shunt wire on knife switch hinge + silver solder beads
-  public readonly flexShuntGroup = new THREE.Group();
-  private flexShuntMesh: THREE.Mesh;
-  private flexShuntMat: THREE.MeshStandardMaterial;
-  private solderFixed: THREE.Mesh;
-  private solderMoving: THREE.Mesh;
-  private lastFlexAngle = -999;
 
   constructor() {
     this.root.name = 'ampere_force_overlays';
@@ -183,28 +175,6 @@ export class AmpereForceOverlays {
     this.frictionHead = new THREE.Mesh(fHeadGeo, fricMat);
     this.frictionArrowGroup.add(this.frictionShaft, this.frictionHead);
     this.root.add(this.frictionArrowGroup);
-
-    // 4. Real-time flexible braided copper shunt wire on knife switch hinge + silver solder beads
-    this.flexShuntMat = new THREE.MeshStandardMaterial({
-      color: 0xb87333,
-      metalness: 0.85,
-      roughness: 0.32,
-    });
-    const solderMat = new THREE.MeshStandardMaterial({
-      color: 0xe8edf2,
-      metalness: 0.94,
-      roughness: 0.16,
-    });
-    const solderGeo = new THREE.SphereGeometry(0.00135, 14, 10);
-    this.solderFixed = new THREE.Mesh(solderGeo, solderMat);
-    this.solderMoving = new THREE.Mesh(solderGeo, solderMat);
-    this.solderFixed.position.copy(s2t(D.xSwHinge - 3.8, D.ySwC + 2.2, D.zBoard + 7.2));
-
-    this.flexShuntMesh = new THREE.Mesh(new THREE.BufferGeometry(), this.flexShuntMat);
-    this.flexShuntMesh.castShadow = true;
-    this.flexShuntGroup.add(this.flexShuntMesh, this.solderFixed, this.solderMoving);
-    this.root.add(this.flexShuntGroup);
-    this.updateFlexibleSwitchShunt(0);
   }
 
   private getFluxTierIndex(fieldStrength: number): number {
@@ -212,31 +182,6 @@ export class AmpereForceOverlays {
     if (fieldStrength < 1.15) return 1;
     if (fieldStrength < 1.60) return 2;
     return 3;
-  }
-
-  private updateFlexibleSwitchShunt(switchAngleRad: number): void {
-    if (switchAngleRad === this.lastFlexAngle) return;
-    this.lastFlexAngle = switchAngleRad;
-
-    const p0 = s2t(D.xSwHinge - 3.8, D.ySwC + 2.2, D.zBoard + 7.2);
-    const armLen = 5.2;
-    const mx = D.xSwHinge + armLen * Math.cos(switchAngleRad);
-    const mz = D.zMid + armLen * Math.sin(switchAngleRad);
-    const my = D.ySwC + 0.95;
-    const p3 = s2t(mx, my, mz);
-    this.solderMoving.position.copy(p3);
-
-    const p1 = s2t(D.xSwHinge - 3.2, D.ySwC + 4.4, D.zBoard + 10.2 + Math.sin(switchAngleRad) * 1.6);
-    const p2 = s2t(
-      D.xSwHinge + armLen * 0.65 * Math.cos(switchAngleRad),
-      D.ySwC + 4.2,
-      D.zMid - 1.2 + armLen * 0.55 * Math.sin(switchAngleRad)
-    );
-
-    const curve = new THREE.CubicBezierCurve3(p0, p1, p2, p3);
-    const nextGeo = new THREE.TubeGeometry(curve, 18, 0.00058, 8, false);
-    this.flexShuntMesh.geometry.dispose();
-    this.flexShuntMesh.geometry = nextGeo;
   }
 
   public sync(
@@ -248,20 +193,19 @@ export class AmpereForceOverlays {
   ): boolean {
     let animating = false;
 
-    this.updateFlexibleSwitchShunt(physics.switchAngleRad);
-    const shuntOpacity = Math.max(0, 1 - morphValue * 1.4);
-    this.flexShuntGroup.visible = shuntOpacity > 0.02;
-
     const xRodMm = D.xRod0 + physics.xOffsetMm;
     const xWiperMm = D.xRhC + physics.getWiperOffsetMm();
 
     // 1. Current Chevrons (flow speed & visual size reflect real current I!)
     const currentMag = Math.abs(physics.currentAmp);
-    const curVisible = showCurrent && currentMag > 0.05;
+    const changingBattery = physics.batteryFlipT > 0 && physics.batteryFlipT < 1;
+    const curVisible = showCurrent && !changingBattery && currentMag > 0.05;
     this.currentInstanced.visible = curVisible;
     if (curVisible) {
-      if (Math.abs(xRodMm - this.lastLoopRodMm) > 0.08 || Math.abs(xWiperMm - this.lastLoopWiperMm) > 0.08) {
-        this.cachedRealLoop = buildRealisticCurrentLoop(xRodMm, xWiperMm);
+      if (physics.currentReversed !== this.lastReversed ||
+          Math.abs(xRodMm - this.lastLoopRodMm) > 0.08 || Math.abs(xWiperMm - this.lastLoopWiperMm) > 0.08) {
+        this.lastReversed = physics.currentReversed;
+        this.cachedRealLoop = buildRealisticCurrentLoop(xRodMm, xWiperMm, this.lastReversed);
         this.cachedSchemLoop = buildSchematicCurrentLoop(xRodMm, xWiperMm);
         this.lastLoopRodMm = xRodMm;
         this.lastLoopWiperMm = xWiperMm;
@@ -280,8 +224,8 @@ export class AmpereForceOverlays {
       for (let i = 0; i < CURRENT_CHEVRON_COUNT; i++) {
         const u = (i / CURRENT_CHEVRON_COUNT + this.currentOffset) % 1.0;
         const uNext = (u + 0.006 * dirSign + 1.0) % 1.0;
-        activeLoop.getPointAt(u, _pos);
-        activeLoop.getPointAt(uNext, _ahead);
+        activeLoop.getPoint(u, _pos);
+        activeLoop.getPoint(uNext, _ahead);
         _dir.subVectors(_ahead, _pos).normalize();
         _quat.setFromUnitVectors(_upAxis, _dir);
         _mat4.compose(_pos, _quat, _scale);
@@ -291,7 +235,7 @@ export class AmpereForceOverlays {
     }
 
     // 2. Dynamic Density Magnetic Field Lines (4 / 9 / 12 / 20 lines)
-    const magMidFlip = physics.magnetFlipT > 0.14 && physics.magnetFlipT < 0.86;
+    const magMidFlip = physics.magnetFlipT > 0 && physics.magnetFlipT < 1;
     const fluxVisible = showMagnet && !magMidFlip;
     const activeTier = this.getFluxTierIndex(physics.fieldStrength);
 
@@ -355,9 +299,5 @@ export class AmpereForceOverlays {
     this.frictionShaft.geometry.dispose();
     this.frictionHead.geometry.dispose();
     (this.frictionShaft.material as THREE.Material).dispose();
-    this.flexShuntMesh.geometry.dispose();
-    this.flexShuntMat.dispose();
-    this.solderFixed.geometry.dispose();
-    (this.solderFixed.material as THREE.Material).dispose();
   }
 }

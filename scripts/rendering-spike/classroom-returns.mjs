@@ -7,6 +7,7 @@ import { chromium } from 'playwright';
 import sharp from 'sharp';
 
 const base = process.env.LAB_URL || 'http://localhost:5181';
+const out = process.env.LAB_OUTPUT || 'docs/classroom/';
 const browser = await chromium.launch({
   channel: 'chrome',
   args: process.platform === 'darwin' ? ['--use-angle=metal'] : [],
@@ -148,8 +149,8 @@ async function run(id) {
 try {
   for (const id of ['electromagnetic-relay', 'ampere-force', 'coil-in-magnetic-field']) await run(id);
   assert.deepEqual(report.errors, []);
-  await mkdir('docs/classroom', { recursive: true });
-  await writeFile('docs/classroom/returns.json', JSON.stringify(report, null, 2) + '\n');
+  await mkdir(out, { recursive: true });
+  await writeFile(out + 'returns.json', JSON.stringify(report, null, 2) + '\n');
 } finally {
   await Promise.race([browser.close(), new Promise((r) => setTimeout(r, 2000).unref())]);
 }

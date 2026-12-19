@@ -1,3 +1,4 @@
+import { applyHardware } from './apply-hardware.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -87,12 +88,13 @@ async function compressTexturesToWebP(doc) {
   for (let i = 0; i < textures.length; i++) {
     const tex = textures[i];
     const raw = tex.getImage();
-    if (!raw || raw.byteLength === 0) continue;
+    if (!raw || raw.byteLength === 0 || tex.getMimeType() === 'image/webp') continue;
     const name = (tex.getName() || `tex_${i}`).toLowerCase();
     const isDataMap = name.includes('normal') || name.includes('nrm') || name.includes('orm') || name.includes('rough');
-    const bellBoard = ctx.expId === 'electric-bell' && name.startsWith('plywood_2k_');
-    const maxDim = bellBoard ? 2048 : 1024;
-    const q = bellBoard ? (isDataMap ? 79 : 83) : (isDataMap ? 92 : 88);
+    const plywood = name.startsWith('plywood_2k_');
+    const boardColor = name === 'plywood_2k_basecolor' && ctx.expId !== 'electric-bell';
+    const maxDim = boardColor ? 1536 : plywood ? 2048 : 1024;
+    const q = boardColor ? 81 : plywood ? (isDataMap ? 79 : 83) : (isDataMap ? 92 : 88);
 
     const webpBytes = await sharp(Buffer.from(raw))
       .resize(maxDim, maxDim, { fit: 'inside', withoutEnlargement: true })
@@ -121,6 +123,7 @@ async function main() {
     .registerDependencies({ 'meshopt.encoder': MeshoptEncoder });
   const doc = await io.read(ctx.bakedGlb);
 
+  await applyHardware(doc, ctx);
   const beforeSize = fs.statSync(ctx.bakedGlb).size;
   const beforeStats = countStats(doc);
 

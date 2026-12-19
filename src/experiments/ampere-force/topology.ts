@@ -19,7 +19,7 @@ export const AMPERE_DIMENSIONS = {
   zRail: 38.0,
   rRail: 1.8,
   rRod: 2.4,
-  zRod: 42.25,
+  zRod: 42.2,
   xRod0: -49.5,
   rodMinOffsetMm: -20.5,
   rodMaxOffsetMm: 20.5,
@@ -133,93 +133,129 @@ export const COMPONENT_SPECS: Record<ComponentId, ComponentSpec> = {
     description: '将电源、开关 S、滑动变阻器与平行金属导轨依次串联成闭合回路。',
     labelPosMm: [50.0, -32.0, 22.0],
     focusPose: { pos: [0.024, 0.255, 0.275], target: [-0.002, 0.032, -0.002] },
-    nodePrefixes: ['realistic_wiring', 'wire_', 'solder_joints', 'schematic_only', 'schem_wires'],
+    nodePrefixes: ['realistic_wiring', 'wire_', 'schematic_only', 'schem_wires'],
   },
 };
 
 const D = AMPERE_DIMENSIONS;
 
-function makeSmoothCurve(ptsMm: ReadonlyArray<readonly [number, number, number]>): THREE.CurvePath<THREE.Vector3> {
-  const path = new THREE.CurvePath<THREE.Vector3>();
-  const vecs = ptsMm.map(([x, y, z]) => s2t(x, y, z));
-  path.add(new THREE.CatmullRomCurve3(vecs, false, 'centripetal', 0.25));
-  return path;
+type PointMm = readonly [number, number, number];
+
+// Both assemblies must clear their seats before they can turn. The battery
+// passes above the terminal nuts and the magnet slides out past the left rail
+// supports before rotating, then returns along the same line.
+export const CHANGEOVER = {
+  batteryLiftMm: 19,
+  magnetTravelMm: 63,
+  magnetLiftMm: 8,
+} as const;
+
+function smoothstep(t: number): number {
+  const c = Math.max(0, Math.min(1, t));
+  return c * c * (3 - 2 * c);
 }
 
-/**
- * Builds the continuous closed current path (in Three.js meters) synced to BOTH:
- *  - moving conductor rod `xRodMm`
- *  - moving rheostat wiper `xWiperMm` (shows exact active resistance segment!)
- */
-export function buildRealisticCurrentLoop(xRodMm: number, xWiperMm: number): THREE.CurvePath<THREE.Vector3> {
+export function withdrawal(t: number): number {
+  return smoothstep(Math.min(t, 1 - t) / 0.28);
+}
+
+export function turnAngle(t: number): number {
+  return Math.PI * smoothstep((t - 0.28) / 0.44);
+}
+
+function cubic(a: PointMm, b: PointMm, c: PointMm, d: PointMm): THREE.CubicBezierCurve3 {
+  return new THREE.CubicBezierCurve3(s2t(...a), s2t(...b), s2t(...c), s2t(...d));
+}
+
+// Exact Sculta control polygons. The fixed leads share immutable curves so
+// moving the rod or wiper does not resample the jacket centerlines.
+const toClip = [
+  cubic([109.5, 38, 26], [120, 38, 26], [122, 26, 14.2], [122, 17, 14.2]),
+  cubic([122, 17, 14.2], [122, 11, 14.2], [121, 3, 14.2], [119, -2, 14.2]),
+  cubic([119, -2, 14.2], [116, -9.5, 14.2], [111, -13.5, 25.7], [99, -13.5, 25.7]),
+];
+const toB = [
+  cubic([65.5, -29, 25.7], [65.5, -43, 25.7], [63, -47, 14.2], [60, -57, 14.2]),
+  cubic([60, -57, 14.2], [57.3, -66, 14.2], [53, -73, 14.2], [47, -73, 16]),
+  cubic([47, -73, 16], [41, -73, 17.8], [37.8, -72, 26.5], [37.8, -65.4, 26.5]),
+];
+const toFront = [
+  cubic([-11.2, -41, 38], [-11.2, -35, 38], [-16.8, -36, 28], [-16.8, -30, 26.5]),
+  cubic([-16.8, -30, 26.5], [-16.8, -24, 25], [-9, -27, 27.3], [-9, -21, 27.3]),
+];
+const toLeft = [
+  cubic([-2, 30, 27.3], [11, 30, 27.3], [10, 39, 14.2], [20, 41, 14.2]),
+  cubic([20, 41, 14.2], [29, 42.8, 14.2], [34, 38, 26], [46.5, 38, 26]),
+];
+
+export function buildRealisticCurrentLoop(
+  xRodMm: number, xWiperMm: number, reversed = false,
+): THREE.CurvePath<THREE.Vector3> {
   const loop = new THREE.CurvePath<THREE.Vector3>();
+  const right = s2t(D.xBatPostR, D.yBatC, 26);
+  let tip = right;
+  const line = (x: number, y: number, z: number) => {
+    const end = s2t(x, y, z);
+    loop.add(new THREE.LineCurve3(tip, end));
+    tip = end;
+  };
+  const lead = (curves: THREE.CubicBezierCurve3[]) => {
+    loop.add(new THREE.LineCurve3(tip, curves[0].v0));
+    for (const curve of curves) loop.add(curve);
+    tip = curves[curves.length - 1].v3;
+  };
 
-  // 1. Battery Right Post -> Switch Clip Side Post
-  loop.add(
-    makeSmoothCurve([
-      [102.5, 38.0, D.zBoard + 11.5],
-      [114.0, 30.0, D.zBoard + 2.5],
-      [114.0, -2.0, D.zBoard + 2.5],
-      [106.0, -11.5, D.zBoard + 2.5],
-      [92.0, -13.5, D.zBoard + 11.0],
-    ])
-  );
-  // 2. Across Switch S
-  loop.add(new THREE.LineCurve3(s2t(92.0, -13.5, D.zBoard + 11.0), s2t(92.0, -22.0, D.zMid)));
-  loop.add(new THREE.LineCurve3(s2t(92.0, -22.0, D.zMid), s2t(72.0, -22.0, D.zMid)));
-  loop.add(new THREE.LineCurve3(s2t(72.0, -22.0, D.zMid), s2t(65.5, -22.0, D.zBoard + 11.0)));
+  lead(toClip);
+  line(D.xSwJaw, D.ySwPostR, 25.7);
+  line(D.xSwJaw, D.ySwC, D.zMid);
+  line(D.xSwHinge, D.ySwC, D.zMid);
+  line(D.xSwPostL, D.ySwC, 25.7);
+  lead(toB);
 
-  // 3. Switch Hinge Post -> Rheostat Right Front Lower Post B (37.8, -55.6)
-  loop.add(
-    makeSmoothCurve([
-      [65.5, -22.0, D.zBoard + 11.0],
-      [56.0, -32.0, D.zBoard + 2.5],
-      [50.0, -56.0, D.zBoard + 2.5],
-      [42.0, -58.5, D.zBoard + 8.0],
-      [37.8, -55.6, D.zRhCoil - 0.5],
-    ])
-  );
+  // B -> exposed front turns -> spring shoe -> chrome bar -> axial clamp C.
+  line(37.8, -58.4, D.zRhCoil);
+  line(37.8, -58.4, 24.8);
+  line(34, -54.55, 24.8);
+  line(33.5, -54.7, D.zRhCoil);
+  line(xWiperMm, -54.7, D.zRhCoil);
+  line(xWiperMm, -55.8, D.zRhRod);
+  line(xWiperMm, D.yRhC, D.zRhRod);
+  line(-11.2, D.yRhC, D.zRhRod);
+  lead(toFront);
 
-  // 4. Through active turns of Rheostat -> up Wiper P -> along Chrome Slide Rod -> Left Upper Post C
-  loop.add(new THREE.LineCurve3(s2t(37.8, -55.6, D.zRhCoil - 0.5), s2t(34.0, D.yRhC, D.zRhCoil + 6.6)));
-  if (Math.abs(34.0 - xWiperMm) > 0.5) {
-    loop.add(new THREE.LineCurve3(s2t(34.0, D.yRhC, D.zRhCoil + 6.6), s2t(xWiperMm, D.yRhC, D.zRhCoil + 6.6)));
-  }
-  loop.add(new THREE.LineCurve3(s2t(xWiperMm, D.yRhC, D.zRhCoil + 6.6), s2t(xWiperMm, D.yRhC, D.zRhRod)));
-  loop.add(new THREE.LineCurve3(s2t(xWiperMm, D.yRhC, D.zRhRod), s2t(-13.0, D.yRhC, D.zRhRod)));
+  // Travel up the two risers. Include the rail-to-rod contacts explicitly.
+  line(-9, D.yRailA, 27.3);
+  line(-9, D.yRailA, 21.1);
+  line(-17, D.yRailA, 21.1);
+  line(-17, D.yRailA, D.zRail);
+  line(xRodMm, D.yRailA, D.zRail);
+  line(xRodMm, D.yRailA, D.zRod);
+  line(xRodMm, D.yRailB, D.zRod);
+  line(xRodMm, D.yRailB, D.zRail);
+  line(-17, D.yRailB, D.zRail);
+  line(-17, D.yRailB, 21.1);
+  line(-9, D.yRailB, 21.1);
+  line(-9, D.yRailB, 27.3);
+  lead(toLeft);
 
-  // 5. Rheostat Left Upper Post C -> Front Rail a Terminal
-  loop.add(
-    makeSmoothCurve([
-      [-13.0, -48.0, D.zRhRod],
-      [-16.0, -48.0, D.zBoard + 12.0],
-      [8.0, -34.0, D.zBoard + 3.0],
-      [4.0, -20.0, D.zBoard + 8.0],
-      [-9.0, D.yRailA, D.zSub + 6.2],
-    ])
-  );
-
-  // 6. Front Rail a -> Conductor Rod ab -> Back Rail b
-  loop.add(new THREE.LineCurve3(s2t(-9.0, D.yRailA, D.zSub + 6.2), s2t(-17.0, D.yRailA, D.zRail)));
-  loop.add(new THREE.LineCurve3(s2t(-17.0, D.yRailA, D.zRail), s2t(xRodMm, D.yRailA, D.zRail)));
-  loop.add(new THREE.LineCurve3(s2t(xRodMm, D.yRailA, D.zRod), s2t(xRodMm, D.yRailB, D.zRod)));
-  loop.add(new THREE.LineCurve3(s2t(xRodMm, D.yRailB, D.zRail), s2t(-17.0, D.yRailB, D.zRail)));
-  loop.add(new THREE.LineCurve3(s2t(-17.0, D.yRailB, D.zRail), s2t(-9.0, D.yRailB, D.zSub + 6.2)));
-
-  // 7. Back Rail b Terminal -> Battery Left Post
-  loop.add(
-    makeSmoothCurve([
-      [-9.0, D.yRailB, D.zSub + 6.2],
-      [6.0, 46.0, D.zBoard + 2.5],
-      [30.0, 50.0, D.zBoard + 2.5],
-      [44.0, 44.0, D.zBoard + 2.5],
-      [53.5, 38.0, D.zBoard + 11.5],
-    ])
-  );
-
-  // 8. Internal bridge through Battery Pack
-  loop.add(new THREE.LineCurve3(s2t(53.5, 38.0, D.zBoard + 11.5), s2t(102.5, 38.0, D.zBoard + 11.5)));
-
+  // Left spring -> output strap -> two opposing cells in series -> right
+  // spring. The cartridge moves the series link to the front when reversed.
+  const front = D.yBatC + (reversed ? 1 : -1) * 21.95;
+  const back = D.yBatC + (reversed ? -1 : 1) * 19.2;
+  line(D.xBatPostL, D.yBatC, 26);
+  line(D.xBatPostL, D.yBatC, 19.85);
+  line(D.xBatC - 19.6, D.yBatC, 19.85);
+  line(D.xBatC - 16, D.yBatC, 25.9);
+  line(D.xBatC - 15.65, front, 25.9);
+  line(D.xBatC - 6.8, front, 25.9);
+  line(D.xBatC - 6.8, back, 28.3);
+  line(D.xBatC + 6.8, back, 28.3);
+  line(D.xBatC + 6.8, front, 25.9);
+  line(D.xBatC + 15.65, front, 25.9);
+  line(D.xBatC + 16, D.yBatC, 25.9);
+  line(D.xBatC + 19.6, D.yBatC, 19.85);
+  line(D.xBatPostR, D.yBatC, 19.85);
+  loop.add(new THREE.LineCurve3(tip, right));
   return loop;
 }
 
@@ -241,13 +277,15 @@ export function buildSchematicCurrentLoop(xRodMm: number, xWiperMm: number): THR
     [-6.0, D.yRailA, D.zMid],
     [-17.0, D.yRailA, D.zMid],
     [-17.0, D.yRailA, D.zRail],
+    [xRodMm, D.yRailA, D.zRail],
     [xRodMm, D.yRailA, D.zRod],
     [xRodMm, D.yRailB, D.zRod],
+    [xRodMm, D.yRailB, D.zRail],
     [-17.0, D.yRailB, D.zRail],
     [-17.0, D.yRailB, D.zMid],
     [14.0, D.yRailB, D.zMid],
     [14.0, D.yBatC, D.zMid],
-    [D.xBatC - 8.5, D.yBatC, D.zMid],
+    [D.xBatC - 7.5, D.yBatC, D.zMid],
     [D.xBatC + 7.5, D.yBatC, D.zMid],
   ];
   for (let i = 0; i < pts.length - 1; i++) {

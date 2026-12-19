@@ -25,7 +25,7 @@ if (!blenderExe) {
 }
 
 console.log(`=== Blender Headless Bake [${ctx.expId}] (${blenderExe}) ===`);
-execFileSync(blenderExe, ['--background', '--factory-startup', '--python', ctx.blenderScript], {
+execFileSync(blenderExe, ['--background', '--factory-startup', '--python-exit-code', '1', '--python', ctx.blenderScript], {
   cwd: ROOT,
   stdio: 'inherit',
   env: { ...process.env, EXP: ctx.expId },

@@ -1,0 +1,130 @@
+{
+  "sculta": "sculta 0.4.7",
+  "validator": "2.0.0-dev.3.10",
+  "experiments": {
+    "ampere-force": {
+      "cad": {
+        "sha256": "0257faaca15c11d221acd9668db966c32f39c3a7b1a9197a7f04d40ef48d501b",
+        "watertightParts": 62,
+        "clearanceChecks": 34,
+        "contacts": [
+          "conductor_rod_body, metal_rails",
+          "switch_blade, switch_contacts",
+          "battery_output_straps, battery_outer_leaves"
+        ]
+      },
+      "models": [
+        {
+          "path": "public/models/ampere-force.glb",
+          "sha256": "bb3adfbcb4d47dffd7fef6dac5baba4f4e032edae8e054b0067b9c476a193475",
+          "bytes": 3030996,
+          "triangles": 47946,
+          "trianglesWithInstances": 47946,
+          "belowTargetRange": false,
+          "preservedNodes": 15,
+          "webpImages": 67,
+          "materials": 31,
+          "normalMapped": 23,
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "staticReceivers": 30
+    },
+    "coil-in-magnetic-field": {
+      "cad": {
+        "sha256": "e8ebd939e0faad15a705a6dc77c43abc7df555a037f82dc065e3e8e883e2f178",
+        "watertightParts": 61,
+        "clearanceChecks": 29,
+        "contacts": [
+          "switch_blade, switch_contacts",
+          "battery_output_straps, battery_outer_leaves"
+        ]
+      },
+      "models": [
+        {
+          "path": "public/models/coil-in-magnetic-field.glb",
+          "sha256": "a97c181ba4936b59e3dbdf92bd2dcae1db01ed0fa6be2a91a1ffbadeba5becb3",
+          "bytes": 2971144,
+          "triangles": 45178,
+          "trianglesWithInstances": 45850,
+          "belowTargetRange": false,
+          "preservedNodes": 13,
+          "webpImages": 67,
+          "materials": 29,
+          "normalMapped": 23,
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "staticReceivers": 40
+    },
+    "electric-bell": {
+      "cad": {
+        "sha256": "ef371e174835b5df70266dea4ef5bd4110d7b1e4c3d4e53db4809ac148a0671c",
+        "watertightParts": 58,
+        "clearanceChecks": 12,
+        "contacts": [
+          "contact_screw, contact_pad"
+        ]
+      },
+      "models": [
+        {
+          "path": "public/models/electric-bell.glb",
+          "sha256": "94a56284a88159e0cfa81d923f64d75b4f61d920ce79715afaa49e96cfce1dca",
+          "bytes": 3323360,
+          "triangles": 79156,
+          "trianglesWithInstances": 79156,
+          "belowTargetRange": false,
+          "preservedNodes": 19,
+          "webpImages": 37,
+          "materials": 31,
+          "normalMapped": 22,
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "path": "public/models/electric-bell/preview.glb",
+          "sha256": "6c1f31e9a34399b0b93de08836f0c7542f01d32a727810eec7f5889f00ea4e35",
+          "bytes": 2904560,
+          "triangles": 79156,
+          "trianglesWithInstances": 79156,
+          "belowTargetRange": false,
+          "preservedNodes": 19,
+          "webpImages": 88,
+          "materials": 39,
+          "normalMapped": 30,
+          "errors": 0,
+          "warnings": 0
+        }
+      ]
+    },
+    "electromagnetic-relay": {
+      "cad": {
+        "sha256": "708960b466207201b6acea64a8de1be9be507e8ff5914405692ca048c97d68cf",
+        "watertightParts": 66,
+        "clearanceChecks": 16,
+        "contacts": [
+          "moving_contact_silver, contact_a_silver"
+        ]
+      },
+      "models": [
+        {
+          "path": "public/models/electromagnetic-relay.glb",
+          "sha256": "5bab09320b693942ead5c73c56461cf1980c466504284946585d0c2b71ac0a57",
+          "bytes": 3470944,
+          "triangles": 68452,
+          "trianglesWithInstances": 68544,
+          "belowTargetRange": false,
+          "preservedNodes": 22,
+          "webpImages": 70,
+          "materials": 34,
+          "normalMapped": 23,
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "staticReceivers": 43
+    }
+  }
+}

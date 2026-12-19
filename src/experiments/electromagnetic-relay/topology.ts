@@ -293,11 +293,12 @@ export function buildControlCircuitCurve(mode: 'realistic' | 'schematic'): THREE
   }
 
   return buildPolylineCurve([
-    [D.xCell1, -53.0, D.zBoard + 11.0],
+    [D.xCell1, -56.1, D.zBoard + 11.0],
     [D.xCell1, -62.5, D.zBoard + 9.0],
     [-125.0, -62.5, D.zBoard + 6.5],
     [-126.5, -18.0, D.zBoard + 4.4],
-    [-125.5, 14.0, D.zBoard + 6.5],
+    [-125.5, 5.4, D.zBoard + 6.5],
+    [D.xSw, 9.8, D.zBoard + 8.0],
     [D.xSw, 14.0, D.zMid + 1.2],
     [D.xSw, 30.0, D.zMid + 1.2],
     [D.xSw, 50.0, D.zBoard + 9.4],
@@ -311,7 +312,7 @@ export function buildControlCircuitCurve(mode: 'realistic' | 'schematic'): THREE
     [-26.0, -34.0, D.zSub + 9.2],
     [-64.0, -58.0, D.zBoard + 7.2],
     [D.xCell2, -62.5, D.zBoard + 9.2],
-    [D.xCell2, -53.0, D.zBoard + 11.0],
+    [D.xCell2, -56.1, D.zBoard + 11.0],
   ]);
 }
 
@@ -361,7 +362,7 @@ export function buildWorkingCircuitCurve(
 
   if (branch === 'green') {
     return buildPolylineCurve([
-      [D.xWp - 12.0, D.yWp + 2.0, D.zBoard + 24.5],
+      [D.xWp - 12.0, D.yWp + 2.0, D.zBoard + 26.5],
       [60.0, -46.0, D.zBoard + 24.0],
       [36.0, -34.0, D.zSub + 9.2],
       [28.0, -24.0, 31.5],
@@ -376,12 +377,12 @@ export function buildWorkingCircuitCurve(
       [122.0, 18.0, D.zBoard + 7.0],
       [122.0, -14.0, D.zBoard + 15.0],
       [122.0, -46.0, D.zBoard + 26.0],
-      [D.xWp + 12.0, D.yWp + 2.0, D.zBoard + 24.5],
+      [D.xWp + 12.0, D.yWp + 2.0, D.zBoard + 26.5],
     ]);
   }
 
   return buildPolylineCurve([
-    [D.xWp - 12.0, D.yWp + 2.0, D.zBoard + 24.5],
+    [D.xWp - 12.0, D.yWp + 2.0, D.zBoard + 26.5],
     [60.0, -46.0, D.zBoard + 24.0],
     [36.0, -34.0, D.zSub + 9.2],
     [28.0, -24.0, 31.5],
@@ -395,6 +396,6 @@ export function buildWorkingCircuitCurve(
     [D.xLamp + 13.5, D.yRed, D.zBoard + 12.0],
     [122.0, -16.0, D.zBoard + 15.5],
     [122.0, -46.0, D.zBoard + 26.0],
-    [D.xWp + 12.0, D.yWp + 2.0, D.zBoard + 24.5],
+    [D.xWp + 12.0, D.yWp + 2.0, D.zBoard + 26.5],
   ]);
 }

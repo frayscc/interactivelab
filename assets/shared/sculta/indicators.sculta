@@ -1,0 +1,16 @@
+# Inlaid polarity marks move with the cartridge. Keep both ends legible after reversal.
+_plus_x = x_bat_c + (_bat_pos - x_bat_c) * 1.70
+_minus_x = x_bat_c + (_bat_neg - x_bat_c) * 1.70
+battery_badge_pos = union([
+    union([
+      box(3.8, 0.36, 0.86, at=(_plus_x, _bat_y + s * 21.15, _bat_z + 11.65)),
+      box(0.86, 0.36, 3.5, at=(_plus_x, _bat_y + s * 21.15, _bat_z + 11.65))
+    ]) for s in [-1, 1]
+  ] + [box(1.38, 5.2, 0.24, at=(x_bat_c + (_bat_pos - x_bat_c) * 2.125, _bat_y, _bat_z + 12.25))])
+  | mat("pole_red", color=(0.82, 0.16, 0.15), metallic=0.10, roughness=0.34)
+  | group("{{group}}")
+battery_badge_neg = union([
+    box(3.8, 0.36, 0.86, at=(_minus_x, _bat_y + s * 21.15, _bat_z + 11.65)) for s in [-1, 1]
+  ] + [box(1.38, 5.2, 0.24, at=(x_bat_c + (_bat_neg - x_bat_c) * 2.125, _bat_y, _bat_z + 12.25))])
+  | mat("pole_blue", color=(0.12, 0.38, 0.86), metallic=0.10, roughness=0.34)
+  | group("{{group}}")

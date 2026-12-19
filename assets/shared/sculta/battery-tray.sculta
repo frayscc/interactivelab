@@ -1,0 +1,53 @@
+# Fixed tray and mirrored contact springs. Posts stay on the tray when removed.
+battery_outer_tray = union([
+    box(60.0, 48.0, 3.5, at=(x_bat_c, y_bat_c, z_board + 1.75)) | bevel(vertical, 3.0, segs=3) | bevel(top_rim, 0.6, segs=2),
+    box(11.2, 12.0, 3.6, at=(x_bat_c - 23.4, y_bat_c, z_board + 4.7)) | bevel(vertical, 1.0, segs=2) | bevel(top_rim, 0.4, segs=1),
+    box(11.2, 12.0, 3.6, at=(x_bat_c + 23.4, y_bat_c, z_board + 4.7)) | bevel(vertical, 1.0, segs=2) | bevel(top_rim, 0.4, segs=1)
+  ])
+  | mat("bakelite_black", color=(0.08, 0.08, 0.09), metallic=0.0, roughness=0.38)
+  | group("realistic_battery")
+
+battery_outer_posts = union([
+    make_post_brass(x_bat_c - 24.5, y_bat_c, z_board + 6.5),
+    make_post_brass(x_bat_c + 24.5, y_bat_c, z_board + 6.5),
+    slotted_screw(1.8, 1.5, x_bat_c - 24.0, y_bat_c - 18.5, z_board + 4.6, 25),
+    slotted_screw(1.8, 1.5, x_bat_c + 24.0, y_bat_c + 18.5, z_board + 4.6, -30)
+  ])
+  | mat("machined_brass", color=(0.76, 0.56, 0.20), metallic=0.90, roughness=0.30)
+  | group("realistic_battery")
+
+# Bent bronze leaves clamp the exposed lands at x = ±16, y = 0.
+_leaf_xz = [
+  (24.5, 6.5), (24.5, 7.2), (19.9, 7.2), (18.9, 7.8), (16.7, 11.9),
+  (16.7, 13.6), (17.6, 14.5), (17.1, 15.0), (16.0, 13.9), (16.0, 11.7),
+  (18.4, 7.2), (19.6, 6.5)
+]
+battery_outer_leaves = union([
+    extrude2d([(s * u, v) for (u, v) in _leaf_xz], -1.8, 1.8)
+    | rot(90, 0, 0) | move(x_bat_c, y_bat_c, z_board)
+    for s in [-1, 1]
+  ])
+  | mat("phosphor_bronze", color=(0.62, 0.34, 0.14), metallic=0.86, roughness=0.30)
+  | group("realistic_battery")
+
+battery_outer_cap_red = make_post_cap(x_bat_c + 24.5 * {{pos_sign}}, y_bat_c, z_board + 6.5)
+  | mat("crimson_bakelite", color=(0.54, 0.07, 0.07), metallic=0.0, roughness=0.32)
+  | group("realistic_battery")
+
+battery_outer_cap_black = make_post_cap(x_bat_c - 24.5 * {{pos_sign}}, y_bat_c, z_board + 6.5)
+  | mat("bakelite_black", color=(0.08, 0.08, 0.08), metallic=0.0, roughness=0.36)
+  | group("realistic_battery")
+
+# Separate stamped conductors from the two front tabs to the tray springs.
+# No bridge across the cells here. Only the series strap at the back joins them.
+_strap_xy = [
+  (8.1, -22.3), (15.2, -22.3), (15.7, -22.1), (16.0, -21.6),
+  (16.0, 2.6), (15.3, 2.6), (15.3, -21.3), (15.0, -21.6), (8.1, -21.6)
+]
+battery_output_straps = union([
+    extrude2d([(s * u, v) for (u, v) in _strap_xy], 12.55, 13.25)
+    | move(x_bat_c, y_bat_c, z_board)
+    for s in [-1, 1]
+  ])
+  | mat("machined_brass", color=(0.76, 0.56, 0.20), metallic=0.90, roughness=0.30)
+  | group("{{group}}")

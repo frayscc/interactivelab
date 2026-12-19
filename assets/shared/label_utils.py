@@ -9,6 +9,8 @@ Provides reusable generators for:
 import math
 import os
 import random
+import re
+from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 FONT_CANDIDATES = [
@@ -30,155 +32,211 @@ def load_cjk_font(size: int):
     return ImageFont.load_default()
 
 
-def _clamp8(v: float) -> int:
-    return max(0, min(255, int(round(v))))
+def experiment_title(exp_id: str) -> str:
+    """Use the UI title as the only inscription on the brass plate."""
+    src = Path(__file__).resolve().parents[2] / "src" / "experiments" / exp_id / "index.ts"
+    text = src.read_text(encoding="utf-8")
+    match = re.search(r"""const\s+\w+\s*:\s*ExperimentMeta\s*=\s*\{[^}]*?\btitle:\s*['"]([^'"]+)['"]""", text)
+    if not match:
+        raise ValueError(f"Cannot find experiment title in {src}")
+    return match.group(1)
 
 
-def generate_brass_nameplate(
-    title: str,
-    subtitle: str,
-    footer: str,
-    out_col_path: str,
-    out_orm_path: str,
-    seed: int = 505,
-):
-    """Generate a weathered antique-brass Chinese nameplate (BaseColor + ORM)."""
-    os.makedirs(os.path.dirname(out_col_path), exist_ok=True)
-    os.makedirs(os.path.dirname(out_orm_path), exist_ok=True)
-
-    w, h = 1024, 512
-    rng = random.Random(seed)
-
-    img = Image.new("RGB", (w, h), (190, 144, 54))
-    draw_bg = ImageDraw.Draw(img)
-    for y in range(h):
-        delta = rng.uniform(-12, 12)
-        draw_bg.line(
-            [(0, y), (w - 1, y)],
-            fill=(_clamp8(190 + delta), _clamp8(144 + delta * 0.78), _clamp8(54 + delta * 0.42)),
-        )
-
-    cloud = Image.new("L", (48, 24))
-    cloud.putdata([rng.randint(85, 175) for _ in range(48 * 24)])
-    cloud = cloud.resize((w, h), Image.Resampling.BICUBIC)
-
-    scuff = Image.new("L", (128, 64))
-    scuff.putdata([rng.randint(105, 150) for _ in range(128 * 64)])
-    scuff = scuff.resize((w, h), Image.Resampling.BILINEAR)
-
-    px_img = img.load()
-    px_cld = cloud.load()
-    px_scf = scuff.load()
-    for y in range(h):
-        ny = (y / h - 0.5) * 2.0
-        for x in range(w):
-            nx = (x / w - 0.5) * 2.0
-            edge_dark = min(1.0, (nx * nx + ny * ny) * 0.55)
-            r, g, b = px_img[x, y]
-            k = (px_cld[x, y] - 128) * 0.55 + (px_scf[x, y] - 128) * 0.25 - edge_dark * 32.0
-            px_img[x, y] = (_clamp8(r + k), _clamp8(g + k * 0.80), _clamp8(b + k * 0.48))
-
-    for _ in range(24):
-        sx = rng.randint(40, w - 40)
-        sy = rng.randint(40, h - 40)
-        ln = rng.randint(25, 120)
-        ang = rng.uniform(-0.18, 0.18)
-        draw_bg.line(
-            [(sx, sy), (int(sx + math.cos(ang) * ln), int(sy + math.sin(ang) * ln))],
-            fill=(214, 172, 78),
-            width=1,
-        )
-
-    mask = Image.new("L", (w, h), 0)
-    draw_col = ImageDraw.Draw(img)
-    draw_mask = ImageDraw.Draw(mask)
-    ink_rgb = (26, 20, 12)
-
-    for dr, fill in ((draw_col, ink_rgb), (draw_mask, 255)):
-        dr.rectangle([28, 28, w - 29, h - 29], outline=fill, width=8)
-        dr.rectangle([46, 46, w - 47, h - 47], outline=fill, width=3)
-        dr.line([88, 252, w - 89, 252], fill=fill, width=4)
-
-    font_title = load_cjk_font(84)
-    font_sub = load_cjk_font(44)
-    font_spec = load_cjk_font(34)
-
-    for dr, fill in ((draw_col, ink_rgb), (draw_mask, 255)):
-        dr.text((w // 2, 148), title, font=font_title, fill=fill, anchor="mm")
-        dr.text((w // 2, 322), subtitle, font=font_sub, fill=fill, anchor="mm")
-        dr.text((w // 2, 402), footer, font=font_spec, fill=fill, anchor="mm")
-
-    img.save(out_col_path)
-
-    orm = Image.new("RGB", (w, h))
-    px_orm = orm.load()
-    px_m = mask.load()
-    for y in range(h):
-        ny = (y / h - 0.5) * 2.0
-        for x in range(w):
-            nx = (x / w - 0.5) * 2.0
-            edge_ox = min(1.0, (nx * nx + ny * ny) * 0.55)
-            ink_f = px_m[x, y] / 255.0
-            c_off = (px_cld[x, y] - 128) / 255.0
-            ao = _clamp8(255 * (1.0 - ink_f * 0.35 - edge_ox * 0.14))
-            rgh = _clamp8(255 * max(0.22, min(0.82, 0.30 + edge_ox * 0.18 + c_off * 0.18 + ink_f * 0.40)))
-            met = _clamp8(255 * (0.86 * (1.0 - ink_f) * (1.0 - edge_ox * 0.15) + 0.10 * ink_f))
-            px_orm[x, y] = (ao, rgh, met)
-    orm.save(out_orm_path)
-    print(f"[Labels] Saved aged Chinese nameplate -> {out_col_path}")
-
-
-def generate_battery_sleeve(out_col_path: str, out_orm_path: str, seed: int = 606):
-    """Generate subtly weathered 1.5V R20 teaching dry-cell sleeve texture (1024x1024)."""
-    os.makedirs(os.path.dirname(out_col_path), exist_ok=True)
-    os.makedirs(os.path.dirname(out_orm_path), exist_ok=True)
-
-    s = 1024
-    rng = random.Random(seed)
-    img = Image.new("RGB", (s, s), (22, 36, 58))
+def make_nameplate(tex_dir: str, title_str: str):
+    # 1. Clean Etched Satin-Brass Nameplate
+    w, h = 1024, 280
+    rng = random.Random(2026)
+    img = Image.new("RGB", (w, h), (196, 158, 82))
     draw = ImageDraw.Draw(img)
 
+    for y in range(h):
+        d = rng.uniform(-5.5, 5.5) + 2.5 * math.sin(y * 0.11)
+        r = max(0, min(255, int(198 + d)))
+        g = max(0, min(255, int(160 + d * 0.82)))
+        b = max(0, min(255, int(82 + d * 0.45)))
+        draw.line([(0, y), (w - 1, y)], fill=(r, g, b))
+
+    # Subtle warm patina vignette near edges & rivet positions
+    px = img.load()
+    rivets = [(0.052, 0.17), (0.948, 0.17), (0.052, 0.83), (0.948, 0.83)]
+    for y in range(h):
+        ny = y / h
+        edge_y = max(0.0, 1.0 - min(ny, 1.0 - ny) / 0.10)
+        for x in range(w):
+            nx = x / w
+            edge_x = max(0.0, 1.0 - min(nx, 1.0 - nx) / 0.035)
+            riv_d = min(math.hypot((nx - rx) * 3.7, ny - ry) for rx, ry in rivets)
+            riv_halo = max(0.0, 1.0 - riv_d / 0.14) * 0.55
+            pat = min(1.0, max(edge_x, edge_y) * 0.35 + riv_halo)
+            r, g, b = px[x, y]
+            px[x, y] = (
+                max(0, min(255, int(r * (1.0 - pat * 0.20)))),
+                max(0, min(255, int(g * (1.0 - pat * 0.22)))),
+                max(0, min(255, int(b * (1.0 - pat * 0.25)))),
+            )
+
+    # Fine micro-brushing lines
+    for _ in range(90):
+        sy = rng.randint(4, h - 5)
+        sx = rng.randint(0, w - 120)
+        ln = rng.randint(60, 260)
+        c_off = rng.randint(-8, 10)
+        draw.line([(sx, sy), (min(w - 1, sx + ln), sy)], fill=(198 + c_off, 160 + c_off, 84 + c_off // 2), width=1)
+
+    mask = Image.new("L", (w, h), 0)
+    d_mask = ImageDraw.Draw(mask)
+    # Fit between the rivets. Center on the ink bounds, not the ascender.
+    spaced_title = (" " if len(title_str) <= 6 else "").join(title_str)
+    for size in range(142, 48, -2):
+        font_main = load_cjk_font(size)
+        left, top, right, bottom = d_mask.textbbox((0, 0), spaced_title, font=font_main, stroke_width=1)
+        if right - left <= 854 and bottom - top <= 149:
+            break
+    else:
+        raise ValueError(f"Title too long for plate: {title_str}")
+    xy = ((w - right - left) // 2, (h - bottom - top) // 2)
+    ink = (42, 31, 16)
+    draw.text(xy, spaced_title, font=font_main, fill=ink, stroke_width=1, stroke_fill=ink)
+    d_mask.text(xy, spaced_title, font=font_main, fill=255, stroke_width=1, stroke_fill=255)
+    mask_blur = mask.filter(ImageFilter.GaussianBlur(radius=1.4))
+
+    img.save(os.path.join(tex_dir, "nameplate_col.png"))
+
+    orm = Image.new("RGB", (w, h))
+    nrm = Image.new("RGB", (w, h), (128, 128, 255))
+    p_orm = orm.load()
+    p_m = mask.load()
+    for y in range(h):
+        for x in range(w):
+            m = p_m[x, y] / 255.0
+            ao = max(0, min(255, int(255 * (1.0 - m * 0.42))))
+            rgh = max(0, min(255, int(255 * (0.27 + m * 0.48 + ((x * 13 + y * 37) % 11 - 5) * 0.004))))
+            met = max(0, min(255, int(255 * (0.92 * (1.0 - m)))))
+            p_orm[x, y] = (ao, rgh, met)
+
+    p_nrm = nrm.load()
+    p_m = mask_blur.load()
+    for y in range(1, h - 1):
+        for x in range(1, w - 1):
+            dx = (p_m[x + 1, y] - p_m[x - 1, y]) / 255.0
+            dy = (p_m[x, y + 1] - p_m[x, y - 1]) / 255.0
+            # Recessed groove -> invert height (-m)
+            nx = dx * 0.85
+            ny = -dy * 0.85
+            nz = 1.0
+            inv = 1.0 / math.sqrt(nx * nx + ny * ny + nz * nz)
+            p_nrm[x, y] = (
+                max(0, min(255, int(128 + 127 * nx * inv))),
+                max(0, min(255, int(128 + 127 * ny * inv))),
+                max(128, min(255, int(128 + 127 * nz * inv))),
+            )
+
+    orm.save(os.path.join(tex_dir, "nameplate_orm.png"))
+    nrm.save(os.path.join(tex_dir, "nameplate_nrm.png"))
+
+
+def make_cell_sleeve(tex_dir: str, prefix: str, pos_at_bottom: bool):
+    s = 1024
+    c_img = Image.new("RGB", (s, s), (26, 48, 86))
+    c_draw = ImageDraw.Draw(c_img)
+    rng_b = random.Random(707 if pos_at_bottom else 808)
+
+    # Subtle vertical brushed tin-jacket variation
     for x in range(s):
-        d = rng.uniform(-5, 5)
-        draw.line([(x, 0), (x, s - 1)], fill=(_clamp8(22 + d), _clamp8(36 + d), _clamp8(58 + d)))
+        d = rng_b.uniform(-4.0, 4.0) + 3.0 * math.sin(x * 0.025)
+        c_draw.line([(x, 0), (x, s - 1)], fill=(
+            max(0, min(255, int(25 + d * 0.7))),
+            max(0, min(255, int(47 + d * 0.85))),
+            max(0, min(255, int(86 + d))),
+        ))
 
-    draw.rectangle([0, 0, s - 1, 92], fill=(60, 68, 80))
-    draw.rectangle([0, 92, s - 1, 108], fill=(42, 108, 204))
-    draw.rectangle([0, 786, s - 1, 806], fill=(226, 228, 230))
-    draw.rectangle([0, 806, s - 1, s - 1], fill=(192, 114, 42))
-    draw.rectangle([14, 0, 26, s - 1], fill=(14, 24, 38))
+    if pos_at_bottom:
+        cop_y0, cop_y1 = int(s * 0.76), s - 1
+        stripe_y0, stripe_y1 = int(s * 0.742), int(s * 0.76)
+        neg_y0, neg_y1 = 0, int(s * 0.045)
+        badge_cy = int(s * 0.43)
+        plus_cy = int(s * 0.87)
+    else:
+        cop_y0, cop_y1 = 0, int(s * 0.24)
+        stripe_y0, stripe_y1 = int(s * 0.24), int(s * 0.258)
+        neg_y0, neg_y1 = int(s * 0.955), s - 1
+        badge_cy = int(s * 0.57)
+        plus_cy = int(s * 0.13)
 
-    for _ in range(36):
-        sx = rng.randint(60, s - 60)
-        sy = rng.randint(120, 770)
-        draw.line([(sx, sy), (sx + rng.randint(-18, 18), sy + rng.randint(14, 55))], fill=(34, 48, 70), width=2)
+    # Metallic copper-gold positive band
+    for y in range(cop_y0, cop_y1 + 1):
+        d = rng_b.uniform(-5, 5)
+        c_draw.line([(0, y), (s - 1, y)], fill=(
+            max(0, min(255, int(198 + d))),
+            max(0, min(255, int(136 + d * 0.75))),
+            max(0, min(255, int(74 + d * 0.45))),
+        ))
 
+    # Crisp cream-gold separator pinstripe & rolled steel edge trim
+    c_draw.rectangle([0, stripe_y0, s - 1, stripe_y1], fill=(234, 218, 184))
+    c_draw.rectangle([0, neg_y0, s - 1, neg_y1], fill=(165, 172, 182))
+
+    # Jacket longitudinal crimp seam on back side (x ~ 32)
+    c_draw.rectangle([22, 0, 27, s - 1], fill=(16, 28, 52))
+    c_draw.line([(28, 0), (28, s - 1)], fill=(63, 81, 112), width=2)
+
+    # Subtle realistic chalk/handling micro-scuffs on navy jacket
+    for _ in range(42):
+        sx = rng_b.randint(40, s - 40)
+        sy = rng_b.randint(int(s * 0.08), int(s * 0.92))
+        if cop_y0 <= sy <= cop_y1:
+            continue
+        c_draw.line([(sx, sy), (sx + rng_b.randint(-22, 22), sy + rng_b.randint(-14, 14))], fill=(42, 66, 106), width=1)
+
+    # High-contrast silk-screen lettering, without a fictional brand or model.
     cx = s // 2
-    font_sym = load_cjk_font(78)
-    font_volt = load_cjk_font(66)
-    font_title = load_cjk_font(50)
-    font_small = load_cjk_font(36)
+    ink_mask = Image.new("L", (s, s), 0)
+    ink_draw = ImageDraw.Draw(ink_mask)
+    f_brand = load_cjk_font(58)
+    f_volt = load_cjk_font(52)
+    f_sub = load_cjk_font(31)
+    f_sign = load_cjk_font(70)
+    labels = [
+        (badge_cy - 51, "实验电池", f_brand, (244, 246, 248)),
+        (badge_cy + 27, "1.5 V", f_volt, (244, 221, 170)),
+        (badge_cy + 83, "R20 · 教学专用", f_sub, (212, 225, 239)),
+        (plus_cy, "+", f_sign, (37, 27, 17)),
+        (int(s * (0.10 if pos_at_bottom else 0.90)), "−", f_sign, (231, 240, 247)),
+    ]
+    for cy, label, font, ink_color in labels:
+        c_draw.text((cx, cy), label, font=font, fill=ink_color, anchor="mm", stroke_width=1, stroke_fill=ink_color)
+        ink_draw.text((cx, cy), label, font=font, fill=255, anchor="mm", stroke_width=1, stroke_fill=255)
+    c_draw.line([(cx - 122, badge_cy - 4), (cx + 122, badge_cy - 4)], fill=(217, 229, 241), width=3)
+    c_img.save(os.path.join(tex_dir, f"{prefix}_col.png"))
 
-    cream = (232, 235, 240)
-    gold = (236, 186, 86)
-    dark_ink = (26, 16, 8)
+    # Printed sleeve is a dielectric film above the metal can. The gold band
+    # has metallic ink, and the folded seam is slightly rougher than the label.
+    b_orm = Image.new("RGB", (s, s), (255, 90, 17))
+    o_draw = ImageDraw.Draw(b_orm)
+    o_draw.rectangle([0, cop_y0, s - 1, cop_y1], fill=(255, 69, 218))
+    o_draw.rectangle([0, neg_y0, s - 1, neg_y1], fill=(255, 69, 230))
+    for _ in range(34):
+        sx = rng_b.randint(38, s - 10)
+        sy = rng_b.randint(int(s * 0.08), int(s * 0.92))
+        if cop_y0 <= sy <= cop_y1:
+            o_draw.line([(sx, sy), (min(s - 1, sx + rng_b.randint(8, 54)), sy)], fill=(255, 89, 217), width=1)
+        else:
+            o_draw.line([(sx, sy), (sx, min(s - 1, sy + rng_b.randint(15, 85)))], fill=(255, 107, 17), width=1)
+    o_draw.rectangle([22, 0, 29, s - 1], fill=(255, 128, 17))
+    b_orm.paste(Image.new("RGB", (s, s), (255, 106, 10)), mask=ink_mask)
+    b_orm.save(os.path.join(tex_dir, f"{prefix}_orm.png"))
 
-    draw.text((cx, 48), "−", font=font_sym, fill=cream, anchor="mm")
-    draw.text((cx, 916), "+", font=font_sym, fill=dark_ink, anchor="mm")
-    draw.text((cx, 285), "教学干电池", font=font_title, fill=cream, anchor="mm")
-    draw.text((cx, 445), "1.5V  R20", font=font_volt, fill=gold, anchor="mm")
-    draw.text((cx, 595), "直流 1.5V · 串联", font=font_small, fill=cream, anchor="mm")
 
-    img.save(out_col_path)
+if __name__ == "__main__":
+    import argparse
 
-    orm = Image.new("RGB", (s, s), (255, 102, 42))
-    draw_orm = ImageDraw.Draw(orm)
-    draw_orm.rectangle([0, 806, s - 1, s - 1], fill=(255, 82, 174))
-    for _ in range(45):
-        sx = rng.randint(20, s - 20)
-        sy = rng.randint(20, s - 20)
-        r = rng.randint(15, 55)
-        draw_orm.ellipse([sx - r, sy - r, sx + r, sy + r], fill=(248, rng.randint(86, 128), 44))
-    orm = orm.filter(ImageFilter.GaussianBlur(radius=6.0))
-    orm.save(out_orm_path)
-    print(f"[Labels] Saved weathered battery sleeve -> {out_col_path}")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("folder")
+    parser.add_argument("experiment")
+    parser.add_argument("--plate-only", action="store_true")
+    args = parser.parse_args()
+    os.makedirs(args.folder, exist_ok=True)
+    make_nameplate(args.folder, experiment_title(args.experiment))
+    if not args.plate_only:
+        make_cell_sleeve(args.folder, "battery_left", pos_at_bottom=True)
+        make_cell_sleeve(args.folder, "battery_right", pos_at_bottom=False)

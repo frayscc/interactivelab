@@ -18,6 +18,7 @@ import {
 import { CoilPhysics, type CoilPresetId } from './physics';
 import { CoilAudio } from './audio';
 import { CoilOverlays } from './overlays';
+import { FlexLead } from './flex-lead';
 
 const D = COIL_DIMENSIONS;
 
@@ -63,6 +64,7 @@ export class CoilInMagneticFieldExperiment implements ExperimentModule {
 
   // Dynamic 3D scene nodes
   private movingCoilNode: THREE.Object3D | null = null;
+  private readonly leads: FlexLead[] = [];
   private switchLeverNode: THREE.Object3D | null = null;
 
   // Dynamic 3D labels following the rotating rectangular coil corners a, b, c, d
@@ -180,11 +182,17 @@ export class CoilInMagneticFieldExperiment implements ExperimentModule {
       }
     }
 
+    const flex = model.getObjectByName('moving_flex');
+    for (const side of ['a', 'd'] as const) {
+      const wire = flex?.getObjectByName('coil_flex_' + side);
+      if (!(wire instanceof THREE.Mesh)) throw new Error('Missing flexible lead ' + side);
+      this.leads.push(new FlexLead(wire, side));
+    }
     ctx.scene.add(model);
     ctx.scene.add(this.overlays.root);
     ctx.registerFadeBuckets(realisticGroups, [schematicOnlyGroup]);
     ctx.useClassroomStudio(model, [
-      this.movingCoilNode, this.switchLeverNode, this.overlays.flexGroup,
+      this.movingCoilNode, this.switchLeverNode, flex ?? null,
     ], ['coil_winding', 'coil_shaft', 'bearing_stands']);
 
     this.switchHitbox = new THREE.Mesh(
@@ -228,6 +236,7 @@ export class CoilInMagneticFieldExperiment implements ExperimentModule {
     const coilMoved = this.physics.theta !== this.lastShadowTheta;
     if (coilMoved) {
       if (this.movingCoilNode) this.movingCoilNode.rotation.z = -this.physics.theta;
+      for (const wire of this.leads) wire.update(this.physics.theta);
       this.syncCoilLabels();
     }
 
@@ -245,9 +254,9 @@ export class CoilInMagneticFieldExperiment implements ExperimentModule {
       this.ctx?.invalidateShadows();
     }
 
-    // 4. Sync 3D overlays & real-time flexing coil leads
+    // 4. Sync the current, field and force overlays
     const flow = this.overlays.sync(
-      dtRealSec, this.physics, bladeAngleRad, opts.morphValue, opts.showCurrent, opts.showMagnet
+      dtRealSec, this.physics, opts.morphValue, opts.showCurrent, opts.showMagnet
     );
     this.hasActiveVisuals = moved || flow;
     return this.hasActiveVisuals;
@@ -401,6 +410,7 @@ export class CoilInMagneticFieldExperiment implements ExperimentModule {
   public dispose(): void {
     this.audio.dispose();
     this.overlays.dispose();
+    this.leads.length = 0;
     if (this.modelRoot && this.ctx) {
       this.ctx.scene.remove(this.modelRoot);
       this.ctx.disposeGltf(this.modelRoot);

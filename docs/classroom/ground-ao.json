@@ -21,7 +21,7 @@
   ],
   "experiments": {
     "electromagnetic-relay": {
-      "sourceSha256": "533f2033285fe3406acca9b3a2fe9093519dbf5d50471ec33ee94a6a1b374d77",
+      "sourceSha256": "708960b466207201b6acea64a8de1be9be507e8ff5914405692ca048c97d68cf",
       "xyzBoundsBlenderMm": {
         "base_board": [
           [
@@ -54,7 +54,7 @@
       "sha256": "6d11fa7b7cd54f36ba6dfbe6c29a7fa88d44f7ea2d3803f210cf991e026ca4be"
     },
     "ampere-force": {
-      "sourceSha256": "3a7b509f0ed1c01a350adfc7a0d22040c1bdbe29f79d1e77b2bfb9c040613c8d",
+      "sourceSha256": "0257faaca15c11d221acd9668db966c32f39c3a7b1a9197a7f04d40ef48d501b",
       "xyzBoundsBlenderMm": {
         "base_board": [
           [
@@ -87,7 +87,7 @@
       "sha256": "2dd906d01efca42f35512d235cbba877cab7c62af0c8549971fc7287772298a4"
     },
     "coil-in-magnetic-field": {
-      "sourceSha256": "e90d1d89b623f1f6420dd75f762811b8888c332f5423a8eb53bc6b5ae0e31eb9",
+      "sourceSha256": "e8ebd939e0faad15a705a6dc77c43abc7df555a037f82dc065e3e8e883e2f178",
       "xyzBoundsBlenderMm": {
         "base_board": [
           [

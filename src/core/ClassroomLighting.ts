@@ -46,10 +46,31 @@ export const loadAgx = shared(async () => {
 export function matchColor(m: T.Material, lut: T.Data3DTexture) {
   const prev = m.onBeforeCompile;
   const key = m.customProgramCacheKey();
-  m.customProgramCacheKey = () => key + '-blender-agx';
+  const plate = m.name.startsWith('engraved_brass');
+  m.customProgramCacheKey = () => key + '-blender-agx' + (plate ? '-satin' : '');
   m.onBeforeCompile = (s, r) => {
     prev.call(m, s, r);
     s.uniforms.displayTransform = { value: lut };
+    if (plate) {
+      // Follow the satin brushing on all four plaques. Smooth the high
+      // frequencies away at a distance and leave the etched text intact.
+      s.fragmentShader = s.fragmentShader.replace(
+        '#include <metalnessmap_fragment>',
+        `
+        #include <metalnessmap_fragment>
+        #ifdef USE_MAP
+          vec2 p=vMapUv*vec2(55.,15.);
+          float y=p.y*17.;
+          float grain=sin(y+.42*sin(p.x*.33))*.45+sin(y*2.79+.22*p.x)*.23;
+          grain*=1.-smoothstep(.38,2.6,fwidth(y));
+          float patina=sin(.86*p.x+sin(p.y*1.3))*sin(p.y*.94+p.x*.29);
+          float exposed=smoothstep(.5,.85,metalnessFactor);
+          roughnessFactor=clamp(roughnessFactor+exposed*(.041+.029*patina+.063*grain),.12,1.);
+          diffuseColor.rgb*=1.-exposed*(.046+.033*patina+.054*grain);
+        #endif
+      `,
+      );
+    }
     s.fragmentShader =
       'uniform highp sampler3D displayTransform;\n' +
       s.fragmentShader.replace(
@@ -156,4 +177,35 @@ export function softenReceiver(material: T.Material) {
   };
   material.customProgramCacheKey = () => 'classroom-orthographic-pcss-r170';
   material.needsUpdate = true;
+}
+
+// One surface response for the same pieces in all four experiments.
+export function tuneMaterials(model: T.Group) {
+  const done = new Set<T.Material>();
+  model.traverse((o) => {
+    if (!(o instanceof T.Mesh)) return;
+    const m = o.material as T.MeshPhysicalMaterial;
+    if (done.has(m)) return;
+    done.add(m);
+    if (m.map && /battery_|engraved_brass|walnut_wood|pole_.*_enamel/.test(m.name)) {
+      m.map.anisotropy = 8;
+      m.map.needsUpdate = true;
+    }
+    switch (m.name.split('.')[0]) {
+      case 'polished_brass':
+        m.anisotropy = 0.045;
+        m.roughness = 0.94;
+        break;
+      case 'enameled_copper':
+        m.clearcoatRoughnessMap = m.roughnessMap;
+        m.clearcoatRoughness = 0.8;
+        m.clearcoat = 0.48;
+        break;
+      case 'walnut_wood':
+        m.aoMapIntensity = 1.23;
+        m.clearcoat = 0.14;
+        m.clearcoatRoughness = 0.42;
+        break;
+    }
+  });
 }

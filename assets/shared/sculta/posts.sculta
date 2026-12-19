@@ -1,0 +1,25 @@
+# Bench terminal with two clamping washers, exposed center stud and fluted collar.
+# zb is the seating plane. The taller feed-through version places its clamp 6.5 mm up.
+def make_post_insulator(xp, yp, zb) = (
+  cyl(4.6, 2.2, segs=28, at=(xp, yp, zb + 1.1)) | bevel(top_rim, 0.4, segs=2)
+)
+
+def make_post_brass(xp, yp, zb) = union([
+  cyl(2.2, 7.5, segs=24, at=(xp, yp, zb + 3.75)),
+  cyl(4.2, 0.8, segs=28, at=(xp, yp, zb + 5.6)) | bevel(bottom_rim, 0.14, segs=1),
+  cyl(4.2, 0.8, segs=28, at=(xp, yp, zb + 7.4)) | bevel(top_rim, 0.14, segs=1),
+  cyl(1.8, 7.4, segs=24, at=(xp, yp, zb + 10.5)) | bevel(top_rim, 0.25, segs=1)
+])
+def make_post_cap(xp, yp, zb) = knurled_post_cap(xp, yp, zb + 7.8)
+
+# Flat crimp tongue captured between washers, rolled barrel and strain-relief bead.
+# The cable enters along local X at 7 mm. ang is the outward azimuth in degrees.
+def crimp(xp, yp, zc, ang) = (
+  union([
+    box(3.3, 2.5, 0.94, at=(3.8, 0, 0)),
+    cyl(1.62, 3.05, segs=18, axis=x, at=(6.0, 0, 0)) | bevel(outer_rim, 0.17, segs=1),
+    cyl(1.72, 0.42, segs=18, axis=x, at=(6.86, 0, 0))
+  ])
+  | rot(0, 0, ang)
+  | move(xp, yp, zc)
+)

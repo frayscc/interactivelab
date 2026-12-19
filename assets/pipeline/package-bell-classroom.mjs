@@ -97,3 +97,5 @@ console.log({
   errors: issues.numErrors,
   warnings: issues.numWarnings,
 });
+
+await import('./refresh-bell-plate.mjs');

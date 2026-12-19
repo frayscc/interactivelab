@@ -6,7 +6,8 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
 import validator from 'gltf-validator';
-import { ROOT } from '../assets/pipeline/cli-args.mjs';
+import { assembleSculta } from '../assets/pipeline/assemble-sculta.mjs';
+import { ROOT, resolveExperimentContext } from '../assets/pipeline/cli-args.mjs';
 
 process.chdir(ROOT);
 const sha = b => createHash('sha256').update(b).digest('hex');
@@ -30,6 +31,8 @@ function checkCad(id, path) {
     else assert.equal(result, 'CLEAR', id + ' ' + pair);
   }
   const expected = {
+    'ampere-force': ['conductor_rod_body, metal_rails', 'switch_blade, switch_contacts', 'battery_output_straps, battery_outer_leaves'],
+    'coil-in-magnetic-field': ['switch_blade, switch_contacts', 'battery_output_straps, battery_outer_leaves'],
     'electric-bell': ['contact_screw, contact_pad'],
     'electromagnetic-relay': ['moving_contact_silver, contact_a_silver'],
   };
@@ -69,12 +72,25 @@ const report = { sculta: sculta('--version').trim(), validator: validator.versio
 for (const id of readdirSync('assets/experiments').sort()) {
   const root = 'assets/experiments/' + id;
   if (!existsSync(root + '/model.sculta')) continue;
-  const cad = checkCad(id, root + '/model.sculta');
+  const cad = checkCad(id, assembleSculta(resolveExperimentContext(['--exp', id])));
   const names = JSON.parse(readFileSync(root + '/preserve-nodes.json', 'utf8'));
   const paths = ['public/models/' + id + '.glb'];
   if (id === 'electric-bell') paths.push('public/models/electric-bell/preview.glb');
   const models = await Promise.all(paths.map(path => checkGlb(path, names)));
   report.experiments[id] = { cad, models };
+  const manifest = 'docs/instruments/' + id + '-light.json';
+  if (id !== 'electric-bell' && (existsSync(manifest) || existsSync('public/models/' + id + '-light.bin'))) {
+    const field = JSON.parse(readFileSync(manifest,'utf8'));
+    const payload = readFileSync('public/models/' + id + '-light.bin');
+    assert.equal(field.sha256, sha(payload), 'Light field payload ' + id);
+    assert.equal(field.glb, models[0].sha256, 'Rebake light field ' + id);
+    assert.deepEqual(field.meshes, JSON.parse(payload.subarray(4,4+payload.readUInt32LE(0))), id);
+    assert(field.excluded.includes('switch_blade') && field.excluded.includes('switch_handle'));
+    const meshNames = field.meshes.map(([name])=>name);
+    assert(meshNames.includes('base_board') && !meshNames.some(n=>n.startsWith('schem')));
+    for (const n of field.excluded) assert(!meshNames.includes(n.replaceAll('.','')), n);
+    report.experiments[id].staticReceivers = meshNames.length;
+  }
   console.log(id, cad.watertightParts, 'watertight parts,', cad.clearanceChecks, 'clearance checks');
   for (const model of models) {
     console.log(' ', model.path, model.bytes, 'bytes,', model.triangles, 'triangles, 0E / 0W',
@@ -103,6 +119,7 @@ for (const [id, record] of Object.entries(ground.experiments)) {
   console.log(id, 'table visibility matched the static board');
 }
 if (process.argv.includes('--write')) {
-  mkdirSync('docs/classroom', { recursive: true });
-  writeFileSync('docs/classroom/asset-checks.json', JSON.stringify(report, null, 2) + '\n');
+  const folder = process.env.LAB_OUTPUT || 'docs/classroom/';
+  mkdirSync(folder, { recursive: true });
+  writeFileSync(folder + 'asset-checks.json', JSON.stringify(report, null, 2) + '\n');
 }

@@ -1,3 +1,4 @@
+import { assembleSculta } from './assemble-sculta.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -11,6 +12,7 @@ if (!fs.existsSync(ctx.scultaSource)) {
   process.exit(1);
 }
 
+const assembled = assembleSculta(ctx);
 const scultaBin = path.join(ROOT, 'node_modules/sculta-3d/bin/sculta.mjs');
 if (!fs.existsSync(scultaBin)) {
   console.error('sculta-3d CLI not found at:', scultaBin);
@@ -43,15 +45,15 @@ const evalOut = runSculta([
   '--render', outQuad,
   '--view', 'quad',
   '--draw', outSvg,
-  ctx.scultaSource,
+  assembled,
 ]);
 console.log(evalOut);
 
-runSculta(['eval', '--strict', '--scene', '--render', outIso, '--view', 'iso', ctx.scultaSource]);
-runSculta(['eval', '--strict', '--scene', '--render', outTop, '--view', 'top', ctx.scultaSource]);
+runSculta(['eval', '--strict', '--scene', '--render', outIso, '--view', 'iso', assembled]);
+runSculta(['eval', '--strict', '--scene', '--render', outTop, '--view', 'top', assembled]);
 
 try {
-  const lintOut = runSculta(['lint', '--json', ctx.scultaSource]);
+  const lintOut = runSculta(['lint', '--json', assembled]);
   fs.writeFileSync(path.join(ctx.scultaOutDir, 'lint-report.json'), lintOut, 'utf8');
 } catch (err) {
   console.warn('Lint returned warnings:', err.stdout || err.message);

@@ -386,9 +386,9 @@ export class RelayOverlays {
 
     // Lamp Halos
     this.greenHalo.visible = activeWorkBranch === 'green';
-    this.greenHaloMat.opacity = activeWorkBranch === 'green' ? 0.78 : 0;
+    this.greenHaloMat.opacity = activeWorkBranch === 'green' ? 0.28 : 0;
     this.redHalo.visible = activeWorkBranch === 'red';
-    this.redHaloMat.opacity = activeWorkBranch === 'red' ? 0.84 : 0;
+    this.redHaloMat.opacity = activeWorkBranch === 'red' ? 0.32 : 0;
 
     // Contact Spark
     this.sparkSprite.visible = sparkIntensity > 0.01;

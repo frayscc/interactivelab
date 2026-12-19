@@ -10,6 +10,7 @@ const lab = process.env.LAB_URL || 'http://localhost:5181';
 const reference = process.argv.includes('--reference');
 const prior = process.env.REFERENCE_URL || 'http://localhost:5180';
 const url = lab + '/?exp=electric-bell';
+const out = process.env.LAB_OUTPUT || 'docs/classroom/';
 const browser = await chromium.launch({
   channel: 'chrome',
   args: process.platform === 'darwin' ? ['--use-angle=metal'] : [],
@@ -143,9 +144,9 @@ try {
   await visual(false);
   await recovery();
   assert.deepEqual(log.errors, []);
-  if (reference) {
-    await mkdir('docs/classroom', { recursive: true });
-    await writeFile('docs/classroom/bell-parity.json', JSON.stringify(log, null, 2) + '\n');
+  if (reference || process.env.LAB_OUTPUT) {
+    await mkdir(out, { recursive: true });
+    await writeFile(out + 'bell-parity.json', JSON.stringify(log, null, 2) + '\n');
   }
   console.log(log.images, 'Mode round-trip, recovery and switch during HD upgrade passed');
 } finally {

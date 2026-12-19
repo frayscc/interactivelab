@@ -1,0 +1,93 @@
+_bat_base = box(30.8, 42.4, 3.2, at=(x_bat_c, _bat_y, _bat_z + 1.6))
+  | bevel(vertical, 0.7, segs=2)
+  | bevel(top_rim, 0.4, segs=1)
+
+_bat_front_wall = (
+  box(30.4, 1.7, 11.8, at=(x_bat_c, _bat_y - 20.3, _bat_z + 7.5))
+  | bevel(top_rim, 0.3, segs=1)
+  | cut(box(4.2, 4.0, 6.8, at=(_bat_pos, _bat_y - 20.3, _bat_z + 11.0)))
+  | cut(box(4.2, 4.0, 6.8, at=(_bat_neg, _bat_y - 20.3, _bat_z + 11.0)))
+)
+
+_bat_walls = union([
+    box(1.7, 42.0, 10.6, at=(x_bat_c - 14.45, _bat_y, _bat_z + 6.9)) | bevel(top_rim, 0.3, segs=1),
+    box(1.7, 42.0, 10.6, at=(x_bat_c + 14.45, _bat_y, _bat_z + 6.9)) | bevel(top_rim, 0.3, segs=1),
+    box(1.5, 40.4, 10.2, at=(x_bat_c,         _bat_y, _bat_z + 6.7)) | bevel(top_rim, 0.25, segs=1),
+    box(30.4, 1.7, 12.2, at=(x_bat_c,         _bat_y + 20.3, _bat_z + 7.7)) | bevel(top_rim, 0.3, segs=1),
+    _bat_front_wall
+  ])
+
+battery_holder = _bat_base
+  | add(_bat_walls)
+  | mat("bakelite_black", color=(0.05, 0.05, 0.06), metallic=0.0, roughness=0.38)
+  | group("{{group}}", pivot=(_bat_px, _bat_py, _bat_pz))
+
+# Sleek wrapped cylindrical dry-cell jackets (full sleeve length including metallic copper band in UV!)
+battery_cell_{{positive}}_body = cyl(5.75, 28.4, segs=48, axis=y, at=(_bat_pos, _bat_y - 2.1, _bat_z + 11.8))
+  | mat("battery_label_1", color=(0.12, 0.20, 0.34), metallic=0.22, roughness=0.30)
+  | group("{{group}}")
+
+battery_cell_{{negative}}_body = cyl(5.75, 28.4, segs=48, axis=y, at=(_bat_neg, _bat_y + 2.1, _bat_z + 11.8))
+  | mat("battery_label_2", color=(0.12, 0.20, 0.34), metallic=0.22, roughness=0.30)
+  | group("{{group}}")
+
+# Authentic rolled metal crimp rims, stepped end discs & raised positive button pips
+def cell_pos_end(xc, yc, dir_y) = (
+  union([
+    pipe(5.82, 5.10, 0.85) | rot(-90, 0, 0) | move(xc, yc + dir_y * 0.42, _bat_z + 11.8),
+    cyl(5.25, 0.65, segs=36, axis=y, at=(xc, yc + dir_y * 0.32, _bat_z + 11.8)),
+    (cyl(2.05, 1.65, segs=28, axis=y) | bevel(outer_rim, 0.32, segs=2) | move(xc, yc + dir_y * 1.25, _bat_z + 11.8))
+  ])
+)
+
+def cell_neg_end(xc, yc, dir_y) = (
+  union([
+    pipe(5.82, 5.05, 0.85) | rot(-90, 0, 0) | move(xc, yc + dir_y * 0.42, _bat_z + 11.8),
+    cyl(5.15, 0.65, segs=36, axis=y, at=(xc, yc + dir_y * 0.28, _bat_z + 11.8))
+  ])
+)
+
+battery_cells_metal_ends = union([
+    cell_pos_end(_bat_pos, _bat_y - 16.3, -1.0),
+    cell_neg_end(_bat_pos, _bat_y + 12.1,  1.0),
+    cell_neg_end(_bat_neg, _bat_y - 12.1, -1.0),
+    cell_pos_end(_bat_neg, _bat_y + 16.3,  1.0)
+  ])
+  | mat("nickel_steel", color=(0.76, 0.78, 0.81), metallic=0.93, roughness=0.22)
+  | group("{{group}}")
+
+# Gleaming nickel-plated steel conical helical springs (rear series and front output)
+_spring_series_l = tube([
+  (
+    _bat_pos + (3.65 - 1.55 * i / 72) * cos(2 * pi * 4.2 * i / 72),
+    _bat_y + 18.9 - 6.45 * i / 72,
+    _bat_z + 11.8 + (3.65 - 1.55 * i / 72) * sin(2 * pi * 4.2 * i / 72)
+  )
+  for i in range(73)
+], r=0.42)
+
+_spring_out_r = tube([
+  (
+    _bat_neg + (3.65 - 1.55 * i / 72) * cos(2 * pi * 4.2 * i / 72),
+    _bat_y - 18.9 + 6.45 * i / 72,
+    _bat_z + 11.8 + (3.65 - 1.55 * i / 72) * sin(2 * pi * 4.2 * i / 72)
+  )
+  for i in range(73)
+], r=0.42)
+
+battery_neg_springs = union([_spring_series_l, _spring_out_r])
+  | mat("nickel_steel", color=(0.78, 0.80, 0.84), metallic=0.94, roughness=0.20)
+  | group("{{group}}")
+
+# Stamped sheet-brass series bar & terminal tabs
+battery_series_contacts = union([
+    box(21.8, 0.75, 8.6, at=(x_bat_c, _bat_y + 19.2, _bat_z + 11.8)) | bevel(top_rim, 0.2, segs=1),
+    cyl(2.1, 0.75, segs=20, axis=y, at=(_bat_neg, _bat_y + 18.5, _bat_z + 11.8)),
+    box(7.8, 0.75, 8.6, at=(_bat_pos, _bat_y - 19.2, _bat_z + 11.8)) | bevel(top_rim, 0.2, segs=1),
+    cyl(2.1, 0.75, segs=20, axis=y, at=(_bat_pos, _bat_y - 18.5, _bat_z + 11.8)),
+    box(2.6, 3.2, 0.75, at=(_bat_pos, _bat_y - 20.7, _bat_z + 9.4)),
+    box(7.8, 0.75, 8.6, at=(_bat_neg, _bat_y - 19.2, _bat_z + 11.8)) | bevel(top_rim, 0.2, segs=1),
+    box(2.6, 3.2, 0.75, at=(_bat_neg, _bat_y - 20.7, _bat_z + 9.4))
+  ])
+  | mat("machined_brass", color=(0.76, 0.58, 0.22), metallic=0.92, roughness=0.28)
+  | group("{{group}}")

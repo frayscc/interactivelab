@@ -1,0 +1,6 @@
+def slotted_screw(r, h, x, y, z_top, ang=28) = (
+  cyl(r, h, segs=24)
+  | bevel(top_rim, r * 0.28, segs=2)
+  | cut(box(r * 2.2, r * 0.32, h * 0.62) | rot(0, 0, ang) | move(0, 0, h / 2 + 0.05))
+  | move(x, y, z_top - h / 2)
+)

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:," />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>InteractiveLab · 器材细节对照</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        font:
+          15px/1.5 -apple-system,
+          BlinkMacSystemFont,
+          'PingFang SC',
+          'Microsoft Yahei',
+          sans-serif;
+        color: #18202b;
+        background: #f6f7f9;
+      }
+      body {
+        margin: 0 auto;
+        max-width: 1336px;
+        padding: 32px 5vw 48px;
+      }
+      header,
+      nav,
+      footer,
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      header,
+      footer {
+        justify-content: space-between;
+      }
+      .brand {
+        font-size: 13px;
+        font-weight: 600;
+        color: #526272;
+        letter-spacing: 0.03em;
+      }
+      h1 {
+        margin: 0.15em 0 0.6em;
+        font-size: clamp(22px, 3.5vw, 32px);
+        letter-spacing: -0.03em;
+      }
+      button,
+      a,
+      select {
+        font: inherit;
+        cursor: pointer;
+        color: inherit;
+        text-decoration: none;
+        border: 0;
+        background: none;
+        border-radius: 9px;
+        padding: 7px 13px;
+      }
+      nav {
+        gap: 3px;
+        margin-bottom: 12px;
+      }
+      nav button {
+        color: #536273;
+        font-size: 14px;
+      }
+      button:hover,
+      select:hover {
+        background: #e8edf3;
+      }
+      button[aria-pressed='true'] {
+        background: white;
+        box-shadow: 0 1px 4px #23344a22;
+        color: #0a65cc;
+        font-weight: 600;
+      }
+      a {
+        font-weight: 500;
+        color: white;
+        background: #106adc;
+        padding: 10px 17px;
+      }
+      select {
+        border: 1px solid #d2d7de;
+        background: white;
+        font-size: 15px;
+      }
+      figure {
+        margin: 0;
+        overflow: hidden;
+        aspect-ratio: 16/9;
+        border-radius: 14px;
+        position: relative;
+        background: #e0e1e2;
+        box-shadow: 0 1px 4px #1a27331c;
+        --x: 46%;
+      }
+      figure img {
+        width: 100%;
+        position: absolute;
+        inset: 0;
+        user-select: none;
+        pointer-events: none;
+      }
+      #prior {
+        clip-path: inset(0 calc(100% - var(--x)) 0 0);
+      }
+      .badge {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        padding: 5px 12px;
+        border-radius: 7px;
+        backdrop-filter: blur(12px);
+        background: #161d27b8;
+        color: white;
+        font-size: 13px;
+      }
+      .right {
+        left: auto;
+        right: 16px;
+      }
+      .line {
+        background: white;
+        width: 2px;
+        position: absolute;
+        inset: 0 auto 0 var(--x);
+        box-shadow: 0 0 3px #17243144;
+      }
+      .line:before {
+        content: '‹  ›';
+        letter-spacing: 0.025em;
+        text-align: center;
+        line-height: 34px;
+        font-size: 20px;
+        font-weight: 600;
+        white-space: pre;
+        background: white;
+        border-radius: 50%;
+        width: 36px;
+        height: 36px;
+        position: absolute;
+        top: 50%;
+        transform: translate(-48%, -50%);
+        box-shadow: 0 1px 8px #17243130;
+      }
+      input {
+        position: absolute;
+        inset: 0;
+        margin: 0;
+        opacity: 0;
+        width: 100%;
+        height: 100%;
+        cursor: ew-resize;
+        touch-action: pan-y;
+      }
+      figure:focus-within {
+        outline: 2px solid #007aff;
+        outline-offset: 3px;
+      }
+      footer {
+        color: #596571;
+        font-size: 13px;
+        margin-top: 14px;
+      }
+      footer button {
+        background: #e9edf2;
+        padding: 5px 12px;
+      }
+      #note {
+        max-width: 760px;
+        font-size: 15px;
+        margin: 0.25em 0;
+        color: #253747;
+      }
+      @media (max-width: 655px) {
+        body {
+          padding: 20px 15px;
+        }
+        header {
+          gap: 0;
+        }
+        nav {
+          margin-top: 12px;
+        }
+        nav button {
+          padding: 6px 9px;
+        }
+        .badge {
+          top: 7px;
+          left: 7px;
+          padding: 3px 7px;
+          font-size: 11px;
+        }
+        .right {
+          left: auto;
+          right: 7px;
+        }
+        .row {
+          gap: 6px;
+        }
+        select {
+          max-width: 58vw;
+        }
+        a {
+          padding: 8px;
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <div class="brand">InteractiveLab　/　课堂实物</div>
+        <h1>器材细节对照</h1>
+      </div>
+      <div class="row">
+        <select aria-label="选择实验" id="experiment"></select
+        ><a id="launch" target="_blank" rel="noopener">进入实验 ↗</a>
+      </div>
+    </header>
+    <nav aria-label="机位"></nav>
+    <figure>
+      <img id="now" alt="优化后" />
+      <img id="prior" alt="优化前" />
+      <span class="badge">优化前</span><span class="badge right">优化后</span>
+      <div class="line"></div>
+      <input id="scrub" type="range" min="0" max="100" value="46" aria-label="拖动分隔线查看优化前后画面" />
+    </figure>
+    <footer>
+      <div>
+        <p id="note"></p>
+        同机位 WebGL 2 实拍　·　左右拖动分隔线，或使用方向键
+      </div>
+      <div class="row">
+        <button data-x="100">原图</button><button data-x="50">对照</button><button data-x="0">新图</button>
+      </div>
+    </footer>
+    <script>
+      const list = {
+        'coil-in-magnetic-field': ['通电线圈在磁场中转动', 'joint', 'magnet'],
+        'ampere-force': ['通电导体棒在磁场中运动', 'battery', 'rod', 'slide'],
+        'electromagnetic-relay': ['电磁继电器', 'relay', 'lamps'],
+        'electric-bell': ['直流电铃', 'plate'],
+      };
+      const labels = {
+        overview: '全景',
+        battery: '电池与端子',
+        knife: '闸刀',
+        plate: '底板铭牌',
+        relay: '铁芯与衔铁',
+        lamps: '指示灯',
+        rod: '导体与磁铁',
+        slide: '滑动变阻器',
+        joint: '线圈接头',
+        magnet: '磁极与转轴',
+      };
+      const notes = {
+        joint: '软线经压接套接到旋转端子，黑色绝缘套分隔两侧铜线。',
+        plate: '每块铭牌只刻实验名称。',
+        battery: '电芯反向串联，后端用金属片连接。两极各自接到独立的接线端。',
+        knife: '同类闸刀共用手柄、铰链和夹口，按接线方式选用螺钉或接线柱。',
+        rod: '导体两端落在导轨上，磁铁漆面在棱角和边缘显露轻微磨损。',
+        magnet: '检查转轴、支承与磁极弧面。漆层磨损集中在易磕碰的边缘。',
+        lamps: '切换控制开关，观察两盏指示灯和底座反光。',
+        relay: '检查铜绕组、复位弹簧和衔铁触点。',
+        slide: '查看接线端、滑片和电阻丝的装配关系。',
+        overview: '两侧使用相同的预设视角和复位姿态。',
+      };
+      const sel = document.querySelector('select'),
+        nav = document.querySelector('nav'),
+        fig = document.querySelector('figure');
+      const scrub = document.querySelector('#scrub');
+      for (const [id, [name]] of Object.entries(list)) sel.add(new Option(name, id));
+      function slide(x) {
+        scrub.value = x;
+        fig.style.setProperty('--x', x + '%');
+        document.querySelector('.badge').hidden = x < 12;
+        document.querySelector('.right').hidden = x > 88;
+      }
+      function show(id, key) {
+        if (!Object.hasOwn(list, id)) id = 'coil-in-magnetic-field';
+        sel.value = id;
+        const keys = [...new Set(['overview', ...list[id].slice(1), 'battery', 'knife', 'plate'])];
+        if (!keys.includes(key)) key = list[id][1];
+        nav.replaceChildren();
+        for (const view of keys) {
+          const btn = document.createElement('button');
+          btn.textContent = labels[view];
+          btn.setAttribute('aria-pressed', view === key);
+          btn.onclick = () => show(id, view);
+          nav.append(btn);
+        }
+        document.querySelector('#note').textContent = notes[key];
+        document.querySelector('#launch').href = 'http://localhost:5183/?exp=' + id;
+        document.querySelector('#prior').src = id + '-before-' + key + '.webp';
+        document.querySelector('#now').src = id + '-after-' + key + '.webp';
+        history.replaceState(null, '', '#' + id + '/' + key);
+        slide(46);
+      }
+      scrub.oninput = () => slide(+scrub.value);
+      sel.onchange = () => show(sel.value);
+      for (const b of document.querySelectorAll('[data-x]')) b.onclick = () => slide(+b.dataset.x);
+      show(...location.hash.slice(1).split('/'));
+    </script>
+  </body>
+</html>

@@ -1,5 +1,8 @@
 [
   "moving_coil",
+  "moving_flex",
+  "coil_flex_a",
+  "coil_flex_d",
   "switch_lever",
   "realistic_baseboard",
   "realistic_coil_base",

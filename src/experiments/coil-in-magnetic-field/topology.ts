@@ -21,8 +21,10 @@ export const COIL_DIMENSIONS = {
   yCoilB: 30.0,
   yBrgF: -21.0,
   yBrgB: 43.0,
-  yLeadE: -29.2,
-  lugHalfX: 4.6,
+  yLeadE: -33.0,
+  lugHalfX: 4.0,
+  ySocket: -30.6,
+  zSocket: 30.5,
 
   // Fixed front binding posts (anchors for flexible leads)
   xPostA: -52.0,
@@ -109,7 +111,7 @@ export const COMPONENT_SPECS: Record<ComponentId, ComponentSpec> = {
     labelPosMm: [-42.0, -34.0, 40.0],
     focusPos: [-0.006, 0.095, 0.115],
     focusTarget: [-0.042, 0.044, 0.028],
-    nodePrefixes: ['shared_coil_frame', 'bearing_stands', 'coil_binding_posts'],
+    nodePrefixes: ['shared_coil_frame', 'bearing_stands', 'coil_binding_posts', 'moving_flex', 'coil_crimps'],
   },
   battery: {
     id: 'battery',
@@ -129,139 +131,135 @@ export const COMPONENT_SPECS: Record<ComponentId, ComponentSpec> = {
   },
 };
 
-/**
- * Compute flexible lead curve from fixed binding post (A or D) to rotating lug (a or d).
- * Ensures smooth, realistic flexing and crossing (as in PEP Fig. 20.4-3丙) with ZERO clipping!
- */
-export function buildFlexLeadCurve(
-  side: 'a' | 'd',
-  thetaRad: number
-): THREE.CubicBezierCurve3 {
-  const D = COIL_DIMENSIONS;
-  const isA = side === 'a';
-  const postX = isA ? D.xPostA : D.xPostD;
-  const lugDx = isA ? -D.lugHalfX : D.lugHalfX;
+export type LeadSide = 'a' | 'd';
 
-  const p0 = s2t(postX, D.yPosts, D.zPostTop);
-  const [lx, ly, lz] = rotateCoilMm(lugDx, D.yLeadE, 0, thetaRad);
-  const p3 = s2t(lx, ly, lz);
-
-  // Subtle front-back separation when wires cross beyond 90 deg (Fig 丙) so the two leads never self-clip!
-  const crossFactor = Math.max(0, Math.sin(Math.max(0, thetaRad - Math.PI * 0.35)));
-  const ySep = isA ? -2.2 * crossFactor : 2.2 * crossFactor;
-
-  // Control points: rise smoothly from fixed post, then curve forward into rotating lug
-  const c1 = s2t(
-    postX + (isA ? -2.5 : 2.5),
-    D.yPosts - 1.5 + ySep * 0.6,
-    D.zPostTop + 12.0
+// Flex wire rest pose, in the same 48 intervals as the two Sculta sweeps.
+// Keep its fixed socket tangent upright and its rotor tangent along the axis.
+export const LEAD_SEGMENTS = 48;
+const outerBend = { a: 29, d: 16 } as const;
+function lead(side: LeadSide, theta: number): THREE.CubicBezierCurve3 {
+  const d = COIL_DIMENSIONS;
+  const x = side === 'a' ? d.xPostA : d.xPostD;
+  const end = rotateCoilWorld(side === 'a' ? -d.lugHalfX : d.lugHalfX, d.yLeadE, 0, theta);
+  const control = end.clone();
+  control.z += outerBend[side] * 0.001;
+  return new THREE.CubicBezierCurve3(
+    s2t(x, d.ySocket, d.zSocket),
+    s2t(x, d.ySocket, d.zSocket + 9),
+    control,
+    end,
   );
-  const c2 = s2t(
-    lx + (isA ? -3.0 : 3.0) * Math.cos(thetaRad * 0.5),
-    ly - 6.5 + ySep,
-    lz - 4.0
-  );
-
-  return new THREE.CubicBezierCurve3(p0, c1, c2, p3);
 }
 
-/**
- * Build the complete closed series current loop (conventional current + -> -):
- *   Battery Left (+) -> Wire 1 -> Post D -> Flex Lead D -> Coil (d -> c -> b -> a)
- *   -> Flex Lead A -> Post A -> Wire 2 -> Switch S -> Wire 3 -> Battery Right (-)
- *
- * Strictly verifies PEP Figure 20.4-3 current direction:
- *   cd side: front -> back (+Y, into page) => F_cd points DOWN
- *   ab side: back -> front (-Y, out of page) => F_ab points UP
- */
+const point = new THREE.Vector3();
+const previous = new THREE.Vector3();
+function leadLength(c: THREE.CubicBezierCurve3): number {
+  let length = 0;
+  previous.copy(c.v0);
+  for (let i = 1; i <= LEAD_SEGMENTS; i++) {
+    c.getPoint(i / LEAD_SEGMENTS, point);
+    length += previous.distanceTo(point);
+    previous.copy(point);
+  }
+  return length;
+}
+const restLength = { a: leadLength(lead('a', 0)), d: leadLength(lead('d', 0)) };
+
+/** Solve front-loop slack while preserving each cut length throughout the stroke. */
+export function buildFlexLeadCurve(side: LeadSide, thetaRad: number): THREE.CubicBezierCurve3 {
+  const curve = lead(side, thetaRad);
+  if (!thetaRad) return curve;
+  let lo = 0.002;
+  let hi = 0.04;
+  for (let i = 0; i < 16; i++) {
+    const slack = (lo + hi) / 2;
+    curve.v2.z = curve.v3.z + slack;
+    if (leadLength(curve) < restLength[side]) lo = slack;
+    else hi = slack;
+  }
+  return curve;
+}
+
+type XYZ = [number, number, number];
+const D = COIL_DIMENSIONS;
+
+// The static cable routes mirror the three piecewise cubic Sculta paths.
+// Reuse their arc-length tables as the coil moves.
+function cable(start: XYZ, ...sections: [XYZ, XYZ, XYZ][]) {
+  return sections.map(([a, b, end]) => {
+    const c = new THREE.CubicBezierCurve3(s2t(...start), s2t(...a), s2t(...b), s2t(...end));
+    start = end;
+    return c;
+  });
+}
+const supply = cable([44.5, 36, 26],
+  [[32.5, 36, 26], [32, 18, 14.35], [32, 9, 14.35]],
+  [[32, -9, 14.35], [29, -30, 25.4], [16, -34, 25.4]],
+  [[3, -38, 25.4], [-16, -37, 25.5], [-25, -37, 25.5]]);
+const fromPost = cable([-52, -44, 25.5],
+  [[-52, -54, 25.5], [-43, -54, 14.35], [-24, -54, 14.35]],
+  [[-10, -54, 14.35], [8, -56, 14.35], [20, -53, 14.35]],
+  [[36, -49, 14.35], [32, -34, 25.7], [48.5, -34, 25.7]]);
+const returnWire = cable([89, -25.5, 25.7],
+  [[104, -25.5, 25.7], [117, -14, 14.35], [118, 1, 14.35]],
+  [[119, 16, 14.35], [122, 36, 26], [107.5, 36, 26]]);
+
+// Paths through the actual twin sleeve and bent copper corners, from d to a.
+// Four samples per quarter-turn keep the arrow centre within 0.05 mm of copper.
+function windingPath(): XYZ[] {
+  const pts: XYZ[] = [[4, D.yLeadE, 0], [4, -29, 0], [1.1, -26, 0], [1.1, -13.7, 0],
+    [2, -11, 0], [4.6, -10, 0]];
+  for (const [k, dx, dy] of [[-1, 15.4, -17.4], [0, 15.4, 17.4], [1, -15.4, 17.4], [2, -15.4, -17.4]]) {
+    for (let i = 0; i <= 4; i++) {
+      const a = (k + i / 4) * Math.PI / 2;
+      pts.push([dx + 2.6 * Math.cos(a), D.yCoilC + dy + 2.6 * Math.sin(a), 0]);
+    }
+  }
+  return pts.concat(pts.slice(0, 6).reverse().map(([x, y, z]): XYZ => [-x, y, z]));
+}
+const winding = windingPath();
+
+/** Conventional current goes from the positive post through d-c-b-a and the switch. */
 export function buildCurrentLoop(
   mode: 'realistic' | 'schematic',
-  thetaRad: number
+  thetaRad: number,
 ): THREE.CurvePath<THREE.Vector3> {
-  const D = COIL_DIMENSIONS;
   const path = new THREE.CurvePath<THREE.Vector3>();
-  const addPoly = (pts: readonly THREE.Vector3[]) => {
-    for (let i = 0; i < pts.length - 1; i++) {
-      path.add(new THREE.LineCurve3(pts[i], pts[i + 1]));
-    }
+  const add = (pts: THREE.Vector3[]) => {
+    for (let i = 1; i < pts.length; i++) path.add(new THREE.LineCurve3(pts[i - 1], pts[i]));
   };
-
-  const lugD = rotateCoilWorld(D.lugHalfX, D.yLeadE, 0, thetaRad);
-  const ptD = rotateCoilWorld(D.rCoil, D.yCoilF, 0, thetaRad);
-  const ptC = rotateCoilWorld(D.rCoil, D.yCoilB, 0, thetaRad);
-  const ptB = rotateCoilWorld(-D.rCoil, D.yCoilB, 0, thetaRad);
-  const ptA = rotateCoilWorld(-D.rCoil, D.yCoilF, 0, thetaRad);
-  const lugA = rotateCoilWorld(-D.lugHalfX, D.yLeadE, 0, thetaRad);
-
+  const postD = s2t(D.xPostD, D.yPosts, D.zPostTop);
+  const postA = s2t(D.xPostA, D.yPosts, D.zPostTop);
   if (mode === 'realistic') {
-    // 1. Battery Left (+) -> Fixed Post D
-    const w1 = new THREE.CatmullRomCurve3([
-      s2t(51.5, 36.0, D.zBoard + 11.5),
-      s2t(36.0, 26.0, D.zBoard + 4.0),
-      s2t(34.0, -34.0, D.zSub + 5.5),
-      s2t(12.0, -37.0, D.zSub + 8.0),
-      s2t(D.xPostD, D.yPosts, D.zPostTop),
-    ]);
-    path.add(w1);
-
-    // 2. Flex Lead D -> Rotating Lug D
-    path.add(buildFlexLeadCurve('d', thetaRad));
-
-    // 3. Through Rotating Coil: lugD -> d -> c -> b -> a -> lugA
-    addPoly([lugD, ptD, ptC, ptB, ptA, lugA]);
-
-    // 4. Rotating Lug A -> Flex Lead A (reversed) -> Fixed Post A
-    const leadA = buildFlexLeadCurve('a', thetaRad);
-    path.add(new THREE.CubicBezierCurve3(leadA.v3, leadA.v2, leadA.v1, leadA.v0));
-
-    // 5. Fixed Post A -> Switch Hinge Post (55.5, -34)
-    const w2 = new THREE.CatmullRomCurve3([
-      s2t(D.xPostA, D.yPosts, D.zPostTop),
-      s2t(-52.0, -54.0, D.zBoard + 2.2),
-      s2t(8.0, -55.0, D.zBoard + 2.2),
-      s2t(44.0, -48.0, D.zBoard + 2.2),
-      s2t(55.5, -34.0, D.zBoard + 11.0),
-    ]);
-    path.add(w2);
-
-    // 6. Through closed Switch S
-    addPoly([
-      s2t(55.5, -34.0, D.zBoard + 11.0),
-      s2t(D.xSwH, D.ySwC, D.zMid),
-      s2t(D.xSwJ, D.ySwC, D.zMid),
-      s2t(82.0, -25.5, D.zBoard + 11.0),
-    ]);
-
-    // 7. Switch Clip Post -> Battery Right (-)
-    const w3 = new THREE.CatmullRomCurve3([
-      s2t(82.0, -25.5, D.zBoard + 11.0),
-      s2t(106.0, -16.0, D.zBoard + 2.2),
-      s2t(112.0, 10.0, D.zBoard + 2.2),
-      s2t(110.0, 28.0, D.zBoard + 2.2),
-      s2t(100.5, 36.0, D.zBoard + 11.5),
-    ]);
-    path.add(w3);
+    for (const c of supply) path.add(c);
+    add([supply[2].v3, postD]);
   } else {
-    // Schematic 3D clean orthogonal loop
-    addPoly([
-      s2t(D.xBatC - 7.5, D.yBatC, D.zMid),
-      s2t(28.0, D.yBatC, D.zMid),
-      s2t(28.0, D.yPosts, D.zMid),
-      s2t(D.xPostD, D.yPosts, D.zMid),
+    add([
+      s2t(D.xBatC - 7.5, D.yBatC, D.zMid), s2t(28, D.yBatC, D.zMid),
+      s2t(28, D.yPosts, D.zMid), s2t(D.xPostD, D.yPosts, D.zMid), postD,
     ]);
-    path.add(buildFlexLeadCurve('d', thetaRad));
-    addPoly([lugD, ptD, ptC, ptB, ptA, lugA]);
-    const leadA = buildFlexLeadCurve('a', thetaRad);
-    path.add(new THREE.CubicBezierCurve3(leadA.v3, leadA.v2, leadA.v1, leadA.v0));
-    addPoly([
-      s2t(D.xPostA, D.yPosts, D.zMid),
-      s2t(D.xPostA, -54.0, D.zMid),
-      s2t(48.0, -54.0, D.zMid),
-      s2t(48.0, D.ySwC, D.zMid),
-      s2t(D.xSwH, D.ySwC, D.zMid),
-      s2t(D.xSwJ, D.ySwC, D.zMid),
-      s2t(108.0, D.ySwC, D.zMid),
-      s2t(108.0, D.yBatC, D.zMid),
+  }
+
+  const flexD = buildFlexLeadCurve('d', thetaRad);
+  const flexA = buildFlexLeadCurve('a', thetaRad);
+  add([postD, s2t(D.xPostD, D.ySocket, D.zPostTop), flexD.v0]);
+  path.add(flexD);
+  add(winding.map(([dx, y, dz]) => rotateCoilWorld(dx, y, dz, thetaRad)));
+  path.add(new THREE.CubicBezierCurve3(flexA.v3, flexA.v2, flexA.v1, flexA.v0));
+  add([flexA.v0, s2t(D.xPostA, D.ySocket, D.zPostTop), postA]);
+
+  const hinge = s2t(D.xSwH, D.ySwC, D.zMid);
+  const jaw = s2t(D.xSwJ, D.ySwC, D.zMid);
+  if (mode === 'realistic') {
+    add([postA, fromPost[0].v0]);
+    for (const c of fromPost) path.add(c);
+    add([fromPost[2].v3, s2t(55.5, -34, 25.7), hinge, jaw, s2t(82, -25.5, 25.7), returnWire[0].v0]);
+    for (const c of returnWire) path.add(c);
+  } else {
+    add([
+      postA, s2t(D.xPostA, D.yPosts, D.zMid), s2t(D.xPostA, -54, D.zMid),
+      s2t(48, -54, D.zMid), s2t(48, D.ySwC, D.zMid), hinge, jaw,
+      s2t(108, D.ySwC, D.zMid), s2t(108, D.yBatC, D.zMid),
       s2t(D.xBatC + 8.5, D.yBatC, D.zMid),
     ]);
   }

@@ -1,5 +1,7 @@
 # 直流电铃 3D 虚拟实验室 V2 — 三维资产生产规范与构建流程
 
+本文保留电铃旧版制作过程。当前四台仪器的共享 CAD、单行铭牌、光照和验证命令见[器材构建与验收](instruments/README.md)。
+
 本规范确立了初中物理实验器材（以 J2415 型直流电铃为首个落地样板）的标准化工业级 Web 3D 资产生产管线：**Sculta 参数化 CAD 建模 → Blender Headless 精修与 Cycles 烘焙 → glTF Transform 压缩与验证 → Three.js 运行时渲染**。
 
 ---

@@ -12,7 +12,8 @@
     "assets:sculta": "node assets/pipeline/build-sculta.mjs",
     "assets:blender": "node assets/pipeline/run-blender.mjs",
     "assets:optimize": "node assets/pipeline/optimize-glb.mjs",
-    "assets:all": "node assets/pipeline/build-sculta.mjs && node assets/pipeline/run-blender.mjs && node assets/pipeline/optimize-glb.mjs"
+    "assets:all": "node assets/pipeline/build-instrument.mjs",
+    "assets:check": "node scripts/validate-classroom-assets.mjs && node assets/pipeline/apply-hardware.mjs --verify && node scripts/verify-ampere-assembly.mjs && node scripts/verify-coil-leads.mjs"
   },
   "dependencies": {
     "meshoptimizer": "^0.22.0",

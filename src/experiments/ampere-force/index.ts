@@ -10,6 +10,9 @@ import type {
 } from '../../core/types';
 import {
   AMPERE_DIMENSIONS,
+  CHANGEOVER,
+  withdrawal,
+  turnAngle,
   COMPONENT_SPECS,
   s2t,
   type ComponentId,
@@ -72,11 +75,6 @@ const AMPERE_FORCE_META: ExperimentMeta = {
     { index: 3, label: '4. 到达限位', isHighlightStrike: true },
   ],
 };
-
-function smoothstep(t: number): number {
-  const c = Math.max(0, Math.min(1, t));
-  return c * c * (3 - 2 * c);
-}
 
 export class AmpereForceExperiment implements ExperimentModule {
   public readonly meta = AMPERE_FORCE_META;
@@ -245,7 +243,7 @@ export class AmpereForceExperiment implements ExperimentModule {
     ctx.registerFadeBuckets(realisticGroups, [schematicOnlyGroup, schemBatGroup, schemRheoGroup]);
     ctx.useClassroomStudio(model, [
       this.conductorRodNode, this.magnetNode, this.rheostatWiperNode, this.batteryPolarityNode,
-      this.switchLeverNode, this.overlays.flexShuntGroup,
+      this.switchLeverNode,
     ], ['conductor_rod_body', 'conductor_rod_caps', 'metal_rails']);
 
     this.switchHitbox = new THREE.Mesh(
@@ -342,38 +340,39 @@ export class AmpereForceExperiment implements ExperimentModule {
       this.rheostatHitbox.position.copy(s2t(D.xRhC + this.physics.getWiperOffsetMm(), D.yRhC, D.zRhRod));
     }
 
-    // 3. Reversible Horseshoe Magnet smooth kinematic flip
+    // Clear the rails and the rod before rolling the magnet over.
+    const slide = withdrawal(this.physics.magnetFlipT);
+    const angle = turnAngle(this.physics.magnetFlipT);
     if (this.magnetNode) {
-      const t = smoothstep(this.physics.magnetFlipT);
-      const liftArc = Math.sin(t * Math.PI);
       this.magnetNode.position.set(
-        this.magnetBasePos.x - liftArc * 0.016,
-        this.magnetBasePos.y + liftArc * 0.012,
+        this.magnetBasePos.x - slide * CHANGEOVER.magnetTravelMm * 0.001,
+        this.magnetBasePos.y + slide * CHANGEOVER.magnetLiftMm * 0.001,
         this.magnetBasePos.z
       );
-      this.magnetNode.rotation.x = t * Math.PI;
-    }
-    if (this.physics.magnetFlipT > 0.5) {
-      this.labelPoleN.copy(s2t(-54.0, 8.0, 26.0));
-      this.labelPoleS.copy(s2t(-54.0, 8.0, 75.5));
-    } else {
-      this.labelPoleN.copy(s2t(-54.0, 8.0, 75.5));
-      this.labelPoleS.copy(s2t(-54.0, 8.0, 26.0));
+      this.magnetNode.rotation.x = angle;
+      const x = this.magnetNode.position.x;
+      // Preserve the original label heights (26 and 75.5 mm) at either stop.
+      const y = this.magnetNode.position.y + 0.00475;
+      const z = this.magnetNode.position.z;
+      const dy = 0.02475 * Math.cos(angle);
+      const dz = 0.02475 * Math.sin(angle);
+      this.labelPoleN.set(x, y + dy, z + dz);
+      this.labelPoleS.set(x, y - dy, z - dz);
     }
 
-    // 4. Reversible 3V Battery Polarity Cartridge
-    const batT = smoothstep(this.physics.batteryFlipT);
-    const batLift = Math.sin(batT * Math.PI);
+    // Lift above the fixed terminal nuts, turn, then reseat both contacts.
+    const batAngle = turnAngle(this.physics.batteryFlipT);
+    const batLift = withdrawal(this.physics.batteryFlipT) * CHANGEOVER.batteryLiftMm;
     if (this.batteryPolarityNode) {
       this.batteryPolarityNode.position.set(
         this.batteryPolarityBasePos.x,
-        this.batteryPolarityBasePos.y + batLift * 0.014,
+        this.batteryPolarityBasePos.y + batLift * 0.001,
         this.batteryPolarityBasePos.z
       );
-      this.batteryPolarityNode.rotation.y = batT * Math.PI;
+      this.batteryPolarityNode.rotation.y = batAngle;
     }
     if (this.schemBatPolarityNode) {
-      this.schemBatPolarityNode.rotation.y = batT * Math.PI;
+      this.schemBatPolarityNode.rotation.y = batAngle;
     }
 
     // 5. J2352 Knife Switch blade

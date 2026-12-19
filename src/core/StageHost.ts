@@ -241,7 +241,10 @@ export class StageHost {
         // install lights or own resources in a subsequently mounted scene.
         const mounted = this.mountId;
         void loadStudioAssets(experimentId).then(assets => {
-          if (mounted !== this.mountId || model.parent !== this.scene) return;
+          if (mounted !== this.mountId || model.parent !== this.scene) {
+            assets[4]?.image.close();
+            return;
+          }
           this.applyStudioProfile(renderer => createClassroomStudio(renderer, model, dynamicRoots, receivers, assets));
         }).catch(error => console.warn('Using fallback lighting', error));
       },

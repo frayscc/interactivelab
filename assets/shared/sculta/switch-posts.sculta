@@ -1,0 +1,52 @@
+switch_base = box(40.0, 24.0, 5.0, at=(x_sw_c - 2.0, y_sw_c, z_board + 2.5))
+  | bevel(top_rim, 0.9, segs=2)
+  | bevel(vertical, 1.6, segs=2)
+  | mat("bakelite_black", color=(0.08, 0.08, 0.08), metallic=0.0, roughness=0.40)
+  | group("realistic_switch")
+
+switch_contacts = union([
+    box(5.4, 1.4, 11.6, at=(x_sw_h, y_sw_c - 1.45, z_board + 10.8)) | bevel(top_rim, 0.3, segs=1),
+    box(5.4, 1.4, 11.6, at=(x_sw_h, y_sw_c + 1.45, z_board + 10.8)) | bevel(top_rim, 0.3, segs=1),
+    cyl(1.05, 6.2, segs=18, axis=y, at=(x_sw_h, y_sw_c, z_mid)),
+    box(13.0, 5.2, 2.0, at=(x_sw_h - 3.0, y_sw_c, z_board + 6.0)),
+    make_post_brass(x_sw_h - 6.5, y_sw_c, z_board + 6.2),
+    box(5.4, 1.2, 11.8, at=(x_sw_j, y_sw_c - 1.35, z_board + 10.9)) | bevel(top_rim, 0.3, segs=1),
+    box(5.4, 1.2, 11.8, at=(x_sw_j, y_sw_c + 1.35, z_board + 10.9)) | bevel(top_rim, 0.3, segs=1),
+    box(5.4, 1.05, 2.15) | rot(18, 0, 0) | move(x_sw_j, y_sw_c - 1.9, z_board + 17.45),
+    box(5.4, 1.05, 2.15) | rot(-18, 0, 0) | move(x_sw_j, y_sw_c + 1.9, z_board + 17.45),
+    box(6.0, 12.5, 2.0, at=(x_sw_j, y_sw_c + 4.2, z_board + 6.0)),
+    make_post_brass(x_sw_j, y_sw_c + 8.5, z_board + 6.2),
+    slotted_screw(1.6, 1.4, x_sw_h - 6.0, y_sw_c - 8.5, z_board + 5.5, 22),
+    slotted_screw(1.6, 1.4, x_sw_j + 6.0, y_sw_c - 8.5, z_board + 5.5, -34)
+  ])
+  | mat("machined_brass", color=(0.76, 0.56, 0.20), metallic=0.90, roughness=0.30)
+  | group("realistic_switch")
+
+switch_post_caps = union([
+    make_post_cap(x_sw_h - 6.5, y_sw_c, z_board + 6.2),
+    make_post_cap(x_sw_j, y_sw_c + 8.5, z_board + 6.2)
+  ])
+  | mat("{{cap}}", color=(0.54, 0.07, 0.07), metallic=0.0, roughness=0.32)
+  | group("realistic_switch")
+
+schem_switch_nodes = union([
+    sphere(1.8, segs=18, rings=10, at=(x_sw_h, y_sw_c, z_mid)),
+    sphere(1.8, segs=18, rings=10, at=(x_sw_j, y_sw_c, z_mid))
+  ])
+  | mat("machined_steel", color=(0.50, 0.54, 0.60), metallic=0.84, roughness=0.30)
+  | group("schematic_only")
+
+switch_blade = (
+    box(25.6, 1.5, 3.4, at=(x_sw_h + 10.7, y_sw_c, z_mid))
+    | bevel(all, 0.22, segs=1)
+  )
+  | add(cyl(2.1, 2.8, segs=18, axis=x, at=(x_sw_h + 24.8, y_sw_c, z_mid)))
+  | cut(cyl(1.10, 4.0, segs=24, axis=y, at=(x_sw_h, y_sw_c, z_mid)))
+  | mat("machined_brass", color=(0.76, 0.56, 0.20), metallic=0.90, roughness=0.28)
+  | group("switch_lever", pivot=(x_sw_h, y_sw_c, z_mid))
+
+switch_handle = revolve(_handle_prof, segs=32)
+  | rot(0, 90, 0)
+  | move(x_sw_h + 26.0, y_sw_c, z_mid)
+  | mat("crimson_bakelite", color=(0.52, 0.07, 0.07), metallic=0.0, roughness=0.30)
+  | group("switch_lever")

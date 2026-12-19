@@ -1,5 +1,7 @@
 # InteractiveLab — 中学物理 3D 虚拟演示实验室
 
+[查看最新四台仪器的器材复用、22 组同机位对照及实机验收](docs/instruments/README.md)。
+
 直流电铃、电磁继电器、通电导体棒和通电线圈共用 WebGL 2 课堂渲染管线。直接运行 `npm run dev`，从左上角切换实验。参阅[同机位对照、实机数据和新实验接入方法](docs/classroom/README.md)。
 
 ## 核心亮点

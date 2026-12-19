@@ -6,6 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 
 import bpy
@@ -21,7 +22,9 @@ def static_geometry(exp):
     # Use the same millimetre CAD as the shipped models without loading any
     # glTF compression add-ons or relying on ignored Blender build outputs.
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    source = ROOT / "assets/experiments" / exp / "model.sculta"
+    source = Path(subprocess.check_output([
+        "node", "assets/pipeline/assemble-sculta.mjs", "--exp", exp,
+    ], text=True, cwd=ROOT).strip())
     with tempfile.TemporaryDirectory() as tmp:
         glb = Path(tmp) / "table-source.glb"
         subprocess.run([
@@ -101,13 +104,17 @@ def bake(exp):
     return result
 
 
+out = ROOT / "docs/classroom/ground-ao.json"
+requested = sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []
+if requested and (len(requested)!=1 or requested[0] not in EXPERIMENTS):
+    raise ValueError(requested)
+previous = json.loads(out.read_text())["experiments"] if requested and out.exists() else {}
 info = {
     "blender": bpy.app.version_string, "renderer": "Cycles CPU", "samples": 64, "aoSamples": 16,
     "resolution": [SIZE, SIZE], "spanMeters": SPAN, "centerThree": [0, HEIGHT, 0],
     "png": "linear visibility, white = open, right +X, down +Z",
     "radiusMeters": RADIUS, "occluders": SOURCES,
-    "experiments": {exp: bake(exp) for exp in EXPERIMENTS},
+    "experiments": {exp: previous[exp] if exp in previous and exp not in requested else bake(exp) for exp in EXPERIMENTS},
 }
-out = ROOT / "docs/classroom/ground-ao.json"
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8")

@@ -1,0 +1,526 @@
+{
+  "browser": "159.0.8154.58",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "base": "http://localhost:5183",
+  "method": "Raw 8-bit RGB from browser canvas PNGs at settled poses with labels, current and field overlays hidden",
+  "results": {
+    "electromagnetic-relay": {
+      "start": {
+        "pose": {
+          "size": [
+            1920,
+            1080
+          ],
+          "closed": true,
+          "theta": 0.105,
+          "switchPose": 0,
+          "light": "red"
+        },
+        "frame": 8,
+        "sha256": "26225a2b55493b4545a9e8ffa5a0463876709e5b0b262d83c1291cf1673ee2fd"
+      },
+      "switch": {
+        "frames": [
+          20,
+          34
+        ],
+        "intermediate": {
+          "size": [
+            1920,
+            1080
+          ],
+          "closed": false,
+          "theta": 0,
+          "switchPose": 0.92,
+          "light": "green"
+        },
+        "after": {
+          "size": [
+            1920,
+            1080
+          ],
+          "closed": true,
+          "theta": 0.105,
+          "switchPose": 0,
+          "light": "red"
+        },
+        "departure": {
+          "pixels": 154624,
+          "max": 243
+        },
+        "returned": {
+          "pixels": 0,
+          "max": 0
+        },
+        "sha256": "26225a2b55493b4545a9e8ffa5a0463876709e5b0b262d83c1291cf1673ee2fd"
+      },
+      "cutaway": {
+        "frames": [
+          57,
+          81
+        ],
+        "intermediate": {
+          "size": [
+            1920,
+            1080
+          ],
+          "closed": true,
+          "theta": 0.105,
+          "switchPose": 0,
+          "light": "red"
+        },
+        "after": {
+          "size": [
+            1920,
+            1080
+          ],
+          "closed": true,
+          "theta": 0.105,
+          "switchPose": 0,
+          "light": "red"
+        },
+        "departure": {
+          "pixels": 1328115,
+          "max": 250
+        },
+        "returned": {
+          "pixels": 0,
+          "max": 0
+        },
+        "sha256": "26225a2b55493b4545a9e8ffa5a0463876709e5b0b262d83c1291cf1673ee2fd"
+      },
+      "schematic": {
+        "frames": [
+          107,
+          133
+        ],
+        "intermediate": {
+          "size": [
+            1920,
+            1080
+          ],
+          "closed": true,
+          "theta": 0.105,
+          "switchPose": 0,
+          "light": "red"
+        },
+        "after": {
+          "size": [
+            1920,
+            1080
+          ],
+          "closed": true,
+          "theta": 0.105,
+          "switchPose": 0,
+          "light": "red"
+        },
+        "departure": {
+          "pixels": 2051069,
+          "max": 248
+        },
+        "returned": {
+          "pixels": 0,
+          "max": 0
+        },
+        "sha256": "26225a2b55493b4545a9e8ffa5a0463876709e5b0b262d83c1291cf1673ee2fd"
+      }
+    },
+    "ampere-force": {
+      "start": {
+        "pose": {
+          "size": [
+            1920,
+            1080
+          ],
+          "closed": true,
+          "x": -20.5,
+          "roll": 8.541666666666673,
+          "battery": 0,
+          "magnet": 0,
+          "switchPose": 0
+        },
+        "frame": 18,
+        "sha256": "8a3628d395af458ee21c1c1dfa2d83bdaaa779ea82b1ca7626db71f2a4d4cf8b"
+      },
+      "switch": {
+        "frames": [
+          32,
+          49
+        ],
+        "intermediate": {
+          "size": [
+            1920,
+            1080
+          ],
+          "closed": false,
+          "x": -20.5,
+          "roll": 8.541666666666673,
+          "battery": 0,
+          "magnet": 0,
+          "switchPose": 0.66
+        },
+        "after": {
+          "size": [
+            1920,
+            1080
+          ],
+          "closed": true,
+          "x": -20.5,
+          "roll": 8.541666666666673,
+          "battery": 0,
+          "magnet": 0,
+          "switchPose": 0
+        },
+        "departure": {
+          "pixels": 24671,
+          "max": 180
+        },
+        "returned": {
+          "pixels": 0,
+          "max": 0
+        },
+        "sha256": "8a3628d395af458ee21c1c1dfa2d83bdaaa779ea82b1ca7626db71f2a4d4cf8b"
+      },
+      "battery": {
+        "frames": [
+          74,
+          99
+        ],
+        "intermediate": {
+          "size": [
+            1920,
+            1080
+          ],
+          "closed": true,
+          "x": 20.5,
+          "roll": -8.541666666666647,
+          "battery": 1,
+          "magnet": 0,
+          "switchPose": 0
+        },
+        "after": {
+          "size": [
+            1920,
+            1080
+          ],
+          "closed": true,
+          "x": -20.5,
+          "roll": 8.541666666666671,
+          "battery": 0,
+          "magnet": 0,
+          "switchPose": 0
+        },
+        "departure": {
+          "pixels": 68172,
+          "max": 183
+        },
+        "returned": {
+          "pixels": 0,
+          "max": 0
+        },
+        "sha256": "8a3628d395af458ee21c1c1dfa2d83bdaaa779ea82b1ca7626db71f2a4d4cf8b"
+      },
+      "magnet": {
+        "frames": [
+          128,
+          157
+        ],
+        "intermediate": {
+          "size": [
+            1920,
+            1080
+          ],
+          "closed": true,
+          "x": 20.5,
+          "roll": -8.541666666666675,
+          "battery": 0,
+          "magnet": 1,
+          "switchPose": 0
+        },
+        "after": {
+          "size": [
+            1920,
+            1080
+          ],
+          "closed": true,
+          "x": -20.5,
+          "roll": 8.541666666666671,
+          "battery": 0,
+          "magnet": 0,
+          "switchPose": 0
+        },
+        "departure": {
+          "pixels": 109557,
+          "max": 184
+        },
+        "returned": {
+          "pixels": 0,
+          "max": 0
+        },
+        "sha256": "8a3628d395af458ee21c1c1dfa2d83bdaaa779ea82b1ca7626db71f2a4d4cf8b"
+      },
+      "cutaway": {
+        "frames": [
+          180,
+          204
+        ],
+        "intermediate": {
+          "size": [
+            1920,
+            1080
+          ],
+          "closed": true,
+          "x": -20.5,
+          "roll": 8.541666666666671,
+          "battery": 0,
+          "magnet": 0,
+          "switchPose": 0
+        },
+        "after": {
+          "size": [
+            1920,
+            1080
+          ],
+          "closed": true,
+          "x": -20.5,
+          "roll": 8.541666666666671,
+          "battery": 0,
+          "magnet": 0,
+          "switchPose": 0
+        },
+        "departure": {
+          "pixels": 1289543,
+          "max": 234
+        },
+        "returned": {
+          "pixels": 0,
+          "max": 0
+        },
+        "sha256": "8a3628d395af458ee21c1c1dfa2d83bdaaa779ea82b1ca7626db71f2a4d4cf8b"
+      },
+      "schematic": {
+        "frames": [
+          230,
+          256
+        ],
+        "intermediate": {
+          "size": [
+            1920,
+            1080
+          ],
+          "closed": true,
+          "x": -20.5,
+          "roll": 8.541666666666671,
+          "battery": 0,
+          "magnet": 0,
+          "switchPose": 0
+        },
+        "after": {
+          "size": [
+            1920,
+            1080
+          ],
+          "closed": true,
+          "x": -20.5,
+          "roll": 8.541666666666671,
+          "battery": 0,
+          "magnet": 0,
+          "switchPose": 0
+        },
+        "departure": {
+          "pixels": 1987584,
+          "max": 248
+        },
+        "returned": {
+          "pixels": 0,
+          "max": 0
+        },
+        "sha256": "8a3628d395af458ee21c1c1dfa2d83bdaaa779ea82b1ca7626db71f2a4d4cf8b"
+      }
+    },
+    "coil-in-magnetic-field": {
+      "start": {
+        "pose": {
+          "size": [
+            1920,
+            1080
+          ],
+          "closed": false,
+          "theta": 0,
+          "switchPose": 0
+        },
+        "frame": 6,
+        "sha256": "d67b4a72b715f8a87595d19a4b06b572e0cbd93320684483e6e42878eb54c002"
+      },
+      "equilibrium": {
+        "frames": [
+          10,
+          14
+        ],
+        "intermediate": {
+          "size": [
+            1920,
+            1080
+          ],
+          "closed": false,
+          "theta": 1.5707963267948966,
+          "switchPose": 0
+        },
+        "after": {
+          "size": [
+            1920,
+            1080
+          ],
+          "closed": false,
+          "theta": 0,
+          "switchPose": 0
+        },
+        "departure": {
+          "pixels": 57853,
+          "max": 229
+        },
+        "returned": {
+          "pixels": 0,
+          "max": 0
+        },
+        "sha256": "d67b4a72b715f8a87595d19a4b06b572e0cbd93320684483e6e42878eb54c002"
+      },
+      "beyond": {
+        "frames": [
+          18,
+          22
+        ],
+        "intermediate": {
+          "size": [
+            1920,
+            1080
+          ],
+          "closed": false,
+          "theta": 2.705260340591211,
+          "switchPose": 0
+        },
+        "after": {
+          "size": [
+            1920,
+            1080
+          ],
+          "closed": false,
+          "theta": 0,
+          "switchPose": 0
+        },
+        "departure": {
+          "pixels": 45373,
+          "max": 212
+        },
+        "returned": {
+          "pixels": 0,
+          "max": 0
+        },
+        "sha256": "d67b4a72b715f8a87595d19a4b06b572e0cbd93320684483e6e42878eb54c002"
+      },
+      "interrupt": {
+        "frames": [
+          53,
+          57
+        ],
+        "intermediate": {
+          "size": [
+            1920,
+            1080
+          ],
+          "closed": false,
+          "theta": 2.705260340591211,
+          "switchPose": 0
+        },
+        "after": {
+          "size": [
+            1920,
+            1080
+          ],
+          "closed": false,
+          "theta": 0,
+          "switchPose": 0
+        },
+        "departure": {
+          "pixels": 45373,
+          "max": 212
+        },
+        "returned": {
+          "pixels": 0,
+          "max": 0
+        },
+        "sha256": "d67b4a72b715f8a87595d19a4b06b572e0cbd93320684483e6e42878eb54c002"
+      },
+      "cutaway": {
+        "frames": [
+          80,
+          104
+        ],
+        "intermediate": {
+          "size": [
+            1920,
+            1080
+          ],
+          "closed": false,
+          "theta": 0,
+          "switchPose": 0
+        },
+        "after": {
+          "size": [
+            1920,
+            1080
+          ],
+          "closed": false,
+          "theta": 0,
+          "switchPose": 0
+        },
+        "departure": {
+          "pixels": 1377407,
+          "max": 236
+        },
+        "returned": {
+          "pixels": 0,
+          "max": 0
+        },
+        "sha256": "d67b4a72b715f8a87595d19a4b06b572e0cbd93320684483e6e42878eb54c002"
+      },
+      "schematic": {
+        "frames": [
+          130,
+          156
+        ],
+        "intermediate": {
+          "size": [
+            1920,
+            1080
+          ],
+          "closed": false,
+          "theta": 0,
+          "switchPose": 0
+        },
+        "after": {
+          "size": [
+            1920,
+            1080
+          ],
+          "closed": false,
+          "theta": 0,
+          "switchPose": 0
+        },
+        "departure": {
+          "pixels": 2066829,
+          "max": 247
+        },
+        "returned": {
+          "pixels": 0,
+          "max": 0
+        },
+        "sha256": "d67b4a72b715f8a87595d19a4b06b572e0cbd93320684483e6e42878eb54c002"
+      }
+    }
+  },
+  "errors": []
+}

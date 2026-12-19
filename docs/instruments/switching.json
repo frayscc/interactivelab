@@ -1,0 +1,97 @@
+{
+  "browser": "159.0.8154.58",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "measurements": {},
+  "switching": [
+    {
+      "id": "electric-bell",
+      "geometries": 61,
+      "textures": 128
+    },
+    {
+      "id": "electromagnetic-relay",
+      "geometries": 70,
+      "textures": 88
+    },
+    {
+      "id": "ampere-force",
+      "geometries": 67,
+      "textures": 82
+    },
+    {
+      "id": "coil-in-magnetic-field",
+      "geometries": 63,
+      "textures": 82
+    },
+    {
+      "id": "electric-bell",
+      "geometries": 61,
+      "textures": 130
+    },
+    {
+      "id": "electromagnetic-relay",
+      "geometries": 70,
+      "textures": 88
+    },
+    {
+      "id": "ampere-force",
+      "geometries": 67,
+      "textures": 82
+    },
+    {
+      "id": "coil-in-magnetic-field",
+      "geometries": 63,
+      "textures": 82
+    },
+    {
+      "id": "electric-bell",
+      "geometries": 61,
+      "textures": 130
+    },
+    {
+      "id": "electromagnetic-relay",
+      "geometries": 70,
+      "textures": 88
+    },
+    {
+      "id": "ampere-force",
+      "geometries": 67,
+      "textures": 82
+    },
+    {
+      "id": "coil-in-magnetic-field",
+      "geometries": 63,
+      "textures": 82
+    },
+    {
+      "id": "electric-bell",
+      "geometries": 61,
+      "textures": 130
+    },
+    {
+      "id": "electromagnetic-relay",
+      "geometries": 70,
+      "textures": 88
+    },
+    {
+      "id": "ampere-force",
+      "geometries": 67,
+      "textures": 82
+    },
+    {
+      "id": "coil-in-magnetic-field",
+      "geometries": 63,
+      "textures": 82
+    },
+    {
+      "id": "electric-bell",
+      "geometries": 61,
+      "textures": 130
+    }
+  ],
+  "errors": [],
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)"
+}

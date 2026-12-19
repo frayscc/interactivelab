@@ -1,0 +1,15 @@
+_cap_prof = [
+  (1.78, 0.0), (4.22, 0.0), (4.22, 5.15), (3.65, 5.85), (1.78, 5.85), (1.78, 0.0)
+]
+
+def knurled_post_cap(x, y, bottom) = (
+  (revolve(_cap_prof, segs=48) | move(x, y, bottom))
+  | cut([
+      cyl(0.29, 5.3, segs=8, at=(
+        x + 4.26 * cos(2 * pi * i / 24),
+        y + 4.26 * sin(2 * pi * i / 24),
+        bottom + 2.6
+      ))
+      for i in range(24)
+    ])
+)

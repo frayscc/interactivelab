@@ -26,7 +26,7 @@ const ELECTROMAGNETIC_RELAY_META: ExperimentMeta = {
   subtitle: '低压控制电路操纵高压工作电路的电磁自动开关',
   grade: '初中物理',
   chapter: '电与磁',
-  modelUrl: './models/electromagnetic-relay.glb?v=b1a97086',
+  modelUrl: './models/electromagnetic-relay.glb',
   defaultSpeed: 1.0,
   switchLabelPrefix: '开关 S',
   cameraPresets: [
@@ -70,8 +70,10 @@ export class ElectromagneticRelayExperiment implements ExperimentModule {
 
   private readonly highlightEmissive = new THREE.Color('#0071E3');
   private readonly zeroEmissive = new THREE.Color('#000000');
-  private readonly greenLitEmissive = new THREE.Color('#16a34a');
-  private readonly redLitEmissive = new THREE.Color('#dc2626');
+  // This point follows the live branch. Its spill is never in a static atlas.
+  private readonly indicatorLight = new THREE.PointLight(0xffffff, 0, 0.064, 2);
+  private readonly greenLitEmissive = new THREE.Color('#26e857');
+  private readonly redLitEmissive = new THREE.Color('#ff2e12');
 
   private lastVisualState: RelayPhysicsSnapshot | null = null;
   private hasActiveVisuals = false;
@@ -169,6 +171,7 @@ export class ElectromagneticRelayExperiment implements ExperimentModule {
       }
     }
 
+    model.add(this.indicatorLight);
     ctx.scene.add(model);
     ctx.scene.add(this.overlays.group);
 
@@ -229,15 +232,20 @@ export class ElectromagneticRelayExperiment implements ExperimentModule {
 
     // 4. Indicator Lamp Bulbs emissive state (preserve highlight if hovered/selected)
     // Use the current materials even after a late studio upgrade.
+    const lit = snap.topology.greenLampLit || snap.topology.redLampLit;
+    this.indicatorLight.color.copy(snap.topology.greenLampLit ? this.greenLitEmissive : this.redLitEmissive);
+    this.indicatorLight.position.set(D.xLamp * 0.001, (D.zBoard + 26) * 0.001,
+      -(snap.topology.greenLampLit ? D.yGreen : D.yRed) * 0.001);
+    this.indicatorLight.intensity = lit ? 0.00042 * (1 - opts.morphValue) : 0;
     const green = this.greenBulb?.material as THREE.MeshStandardMaterial | undefined;
     const red = this.redBulb?.material as THREE.MeshStandardMaterial | undefined;
     if (green && this.highlightedComp !== 'lamp_green' && this.selectedComp !== 'lamp_green') {
       green.emissive.copy(snap.topology.greenLampLit ? this.greenLitEmissive : this.zeroEmissive);
-      green.emissiveIntensity = snap.topology.greenLampLit ? 1.45 : 0;
+      green.emissiveIntensity = snap.topology.greenLampLit ? 2.1 : 0;
     }
     if (red && this.highlightedComp !== 'lamp_red' && this.selectedComp !== 'lamp_red') {
       red.emissive.copy(snap.topology.redLampLit ? this.redLitEmissive : this.zeroEmissive);
-      red.emissiveIntensity = snap.topology.redLampLit ? 1.55 : 0;
+      red.emissiveIntensity = snap.topology.redLampLit ? 2.4 : 0;
     }
 
     const prev = this.lastVisualState;
