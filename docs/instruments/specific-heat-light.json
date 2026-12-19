@@ -1,0 +1,140 @@
+{
+  "staticTriangles": 27804,
+  "materials": 16,
+  "noSourceUV": [
+    "oil_bulb",
+    "water_bulb"
+  ],
+  "size": 1536,
+  "samples": 128,
+  "seed": 21,
+  "excluded": [
+    "oil_column",
+    "oil_glass",
+    "oil_liquid",
+    "oil_outline",
+    "oil_stem",
+    "power_button",
+    "water_column",
+    "water_liquid"
+  ],
+  "device": "CPU",
+  "env": 0.42,
+  "indirectMax": 1.7666313648223877,
+  "skyMax": 0.659270703792572,
+  "meshes": [
+    [
+      "base_board",
+      1872,
+      1509156435
+    ],
+    [
+      "base_corner_screws",
+      2460,
+      1045608136
+    ],
+    [
+      "base_corner_washers",
+      5088,
+      -1487033801
+    ],
+    [
+      "base_feet",
+      1728,
+      835283074
+    ],
+    [
+      "nameplate",
+      84,
+      -1528468682
+    ],
+    [
+      "button_bezel",
+      6264,
+      -391790077
+    ],
+    [
+      "controller",
+      13584,
+      98193449
+    ],
+    [
+      "oil_eyelet",
+      14544,
+      -910208933
+    ],
+    [
+      "oil_wire_black",
+      7032,
+      262877919
+    ],
+    [
+      "oil_wire_red",
+      7032,
+      -503369924
+    ],
+    [
+      "power_fascia",
+      276,
+      -495424853
+    ],
+    [
+      "power_red",
+      6432,
+      542680554
+    ],
+    [
+      "oil_heater",
+      6396,
+      -1254403275
+    ],
+    [
+      "oil_bulb",
+      852,
+      1401723959
+    ],
+    [
+      "oil_cap",
+      852,
+      127538293
+    ],
+    [
+      "oil_scale",
+      132,
+      -1124747180
+    ],
+    [
+      "oil_tag",
+      276,
+      -1480881545
+    ],
+    [
+      "water_heater",
+      6396,
+      -1254403275
+    ],
+    [
+      "water_bulb",
+      852,
+      1401723959
+    ],
+    [
+      "water_cap",
+      852,
+      127538293
+    ],
+    [
+      "water_scale",
+      132,
+      -1124747180
+    ],
+    [
+      "water_tag",
+      276,
+      1801120887
+    ]
+  ],
+  "glb": "467428b23cf24b1e58824fe6cd1539e4d8443b74d8cacf2ceb4fa5d06748d106",
+  "sha256": "58366bca8ea3683de45a81098bfb45863604d82224616c893c894afe0d9c5a5d",
+  "bytes": 878296
+}

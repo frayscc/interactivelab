@@ -1,0 +1,111 @@
+{
+  "staticTriangles": 20180,
+  "materials": 13,
+  "noSourceUV": [],
+  "size": 1536,
+  "samples": 128,
+  "seed": 21,
+  "excluded": [
+    "abrasive_sheets",
+    "blue_grip",
+    "carriage",
+    "elevator",
+    "fork_knob",
+    "fork_pin",
+    "fork_slide",
+    "hook",
+    "jack_back",
+    "jack_front",
+    "lap_head",
+    "lap_slide",
+    "lower_seat",
+    "lower_slug",
+    "mass_body",
+    "mass_bolts",
+    "mass_plate"
+  ],
+  "device": "GPU",
+  "env": 0.42,
+  "indirectMax": 2.398423671722412,
+  "skyMax": 0.6447460055351257,
+  "meshes": [
+    [
+      "base_board",
+      1872,
+      1509156435
+    ],
+    [
+      "base_corner_screws",
+      2460,
+      1045608136
+    ],
+    [
+      "base_corner_washers",
+      5088,
+      -1030372357
+    ],
+    [
+      "base_feet",
+      1728,
+      835283074
+    ],
+    [
+      "nameplate",
+      84,
+      -486251301
+    ],
+    [
+      "back_rail",
+      2292,
+      -1629744355
+    ],
+    [
+      "column_mounts",
+      7692,
+      -1903761525
+    ],
+    [
+      "column_socket",
+      3264,
+      -984900222
+    ],
+    [
+      "head_arm",
+      1632,
+      -1815457241
+    ],
+    [
+      "head_knob",
+      5112,
+      1591175344
+    ],
+    [
+      "lap_tower",
+      8232,
+      -791979631
+    ],
+    [
+      "tray_guide",
+      264,
+      -1043930596
+    ],
+    [
+      "head_stud",
+      2796,
+      2007948518
+    ],
+    [
+      "red_grip",
+      13428,
+      2025838247
+    ],
+    [
+      "upper_slug",
+      4596,
+      1996326075
+    ]
+  ],
+  "glb": "d99e5ed05f07ea5023e29f081f0a6a2029cc069e93d45ac4c6a844a5af42a8e9",
+  "sha256": "44ceffc4ad608776d0ebab55e5ca7462879093e8716cbd4b3c7c227bb96a49ed",
+  "bytes": 712144
+}

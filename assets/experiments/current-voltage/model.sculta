@@ -43,7 +43,7 @@ _co = cos(tilt*pi/180)
 _si = sin(tilt*pi/180)
 # @use ohm-meter x=-90 id=voltage
 # @use ohm-meter x=-6 id=current
-# @use ohm-load
+# @use ohm-load x=-83 y=-43 left=-109 right=-57 lstud=-104.5 rstud=-61.5 lcap=-101 rcap=-65 lend=-98.4 rend=-67.6 strip=-54
 _r_wire = 1.12
 # @use ohm-wiring
 # @use ohm-source

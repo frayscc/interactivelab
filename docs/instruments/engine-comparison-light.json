@@ -1,0 +1,180 @@
+{
+  "staticTriangles": 28080,
+  "materials": 13,
+  "noSourceUV": [
+    "plug_insulator"
+  ],
+  "size": 1536,
+  "samples": 128,
+  "seed": 21,
+  "excluded": [
+    "d_bushes",
+    "d_diagram",
+    "d_flywheel",
+    "d_gas",
+    "d_in",
+    "d_in_spring",
+    "d_journal",
+    "d_out",
+    "d_out_spring",
+    "d_piston",
+    "d_rings",
+    "d_rod",
+    "d_rod_cap",
+    "d_web",
+    "d_wrist",
+    "g_bushes",
+    "g_flywheel",
+    "g_gas",
+    "g_in",
+    "g_in_spring",
+    "g_journal",
+    "g_out",
+    "g_out_spring",
+    "g_piston",
+    "g_rings",
+    "g_rod",
+    "g_rod_cap",
+    "g_web",
+    "g_wrist"
+  ],
+  "device": "GPU",
+  "env": 0.42,
+  "indirectMax": 1.7160043716430664,
+  "skyMax": 0.6241886615753174,
+  "meshes": [
+    [
+      "base_board",
+      1872,
+      1509156435
+    ],
+    [
+      "base_corner_screws",
+      2460,
+      1045608136
+    ],
+    [
+      "base_corner_washers",
+      5088,
+      1047186232
+    ],
+    [
+      "base_feet",
+      1728,
+      835283074
+    ],
+    [
+      "nameplate",
+      84,
+      -486251301
+    ],
+    [
+      "d_bearing",
+      18132,
+      376242767
+    ],
+    [
+      "d_casting",
+      1908,
+      292001315
+    ],
+    [
+      "d_fixings",
+      2472,
+      -343020315
+    ],
+    [
+      "d_head",
+      3888,
+      -849398388
+    ],
+    [
+      "d_mount",
+      468,
+      -1136548367
+    ],
+    [
+      "d_rim",
+      1116,
+      557973867
+    ],
+    [
+      "g_bearing",
+      18132,
+      -810406076
+    ],
+    [
+      "g_casting",
+      1908,
+      -1406634299
+    ],
+    [
+      "g_fixings",
+      2472,
+      -343020315
+    ],
+    [
+      "g_head",
+      3888,
+      1879031854
+    ],
+    [
+      "g_mount",
+      468,
+      -1136548367
+    ],
+    [
+      "g_rim",
+      1116,
+      363823879
+    ],
+    [
+      "d_ducts",
+      3696,
+      -907519369
+    ],
+    [
+      "d_liner",
+      780,
+      427703057
+    ],
+    [
+      "g_ducts",
+      3696,
+      811252904
+    ],
+    [
+      "g_liner",
+      780,
+      -917588500
+    ],
+    [
+      "compression_nut",
+      288,
+      2114299884
+    ],
+    [
+      "injector",
+      1344,
+      1925962041
+    ],
+    [
+      "supply_tube",
+      1932,
+      -971418113
+    ],
+    [
+      "plug_hex",
+      1068,
+      1517689420
+    ],
+    [
+      "plug_insulator",
+      3456,
+      628984959
+    ]
+  ],
+  "glb": "4c294828e8d5bed730921fa01edebe63c3f7b799349f7c2f1d9f86afdc65f184",
+  "sha256": "53a8b4b5803fdde33969a840cfffcdfd9be19b865cfe2d0ab2fc65744a9d8b20",
+  "bytes": 832502
+}

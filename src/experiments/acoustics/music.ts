@@ -204,7 +204,9 @@ export class SoundPlayer extends AudioSynthBase {
 
   // Return source seconds, not frame count. The caller uses simulated time
   // when output is disabled, interrupted, hidden or awaiting a user gesture.
-  sync(sound: SoundSource, seconds: number, rate: number, level: number, seek = false): number | undefined {
+  sync(
+    sound: SoundSource, seconds: number, rate: number, level: number, seek = false, keepSourceAtZero = false,
+  ): number | undefined {
     const ctx = this.ctx;
     const bus = this.masterGain;
     if (
@@ -212,7 +214,8 @@ export class SoundPlayer extends AudioSynthBase {
       !bus ||
       ctx.state !== 'running' ||
       !this.enabled ||
-      !(level > 0) ||
+      // A volume divider can mute the output while music still reaches its input.
+      !(level > 0 || (keepSourceAtZero && level === 0)) ||
       !(rate > 0) ||
       (typeof document !== 'undefined' && document.hidden)
     ) {

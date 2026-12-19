@@ -1,0 +1,86 @@
+{
+  "staticTriangles": 12684,
+  "materials": 8,
+  "noSourceUV": [],
+  "size": 1536,
+  "samples": 128,
+  "seed": 21,
+  "excluded": [
+    "cap_0",
+    "cap_1",
+    "fabric_0",
+    "fabric_1",
+    "grip_0",
+    "grip_1",
+    "pile_0",
+    "pile_1",
+    "rod_0",
+    "rod_1",
+    "rod_support_0",
+    "rod_support_1",
+    "schem_bar",
+    "string_0",
+    "string_1",
+    "truck_0",
+    "truck_1"
+  ],
+  "device": "GPU",
+  "env": 0.42,
+  "indirectMax": 4.600213050842285,
+  "skyMax": 0.6103889346122742,
+  "meshes": [
+    [
+      "base_board",
+      1872,
+      -602477437
+    ],
+    [
+      "base_corner_screws",
+      2460,
+      1045608136
+    ],
+    [
+      "base_corner_washers",
+      5088,
+      -284942311
+    ],
+    [
+      "base_feet",
+      1728,
+      1672880181
+    ],
+    [
+      "nameplate",
+      84,
+      -486251301
+    ],
+    [
+      "bases",
+      15348,
+      338322646
+    ],
+    [
+      "endblocks",
+      2136,
+      409664428
+    ],
+    [
+      "feet",
+      1416,
+      763578358
+    ],
+    [
+      "guides",
+      3480,
+      16846524
+    ],
+    [
+      "forks",
+      4440,
+      -1681913653
+    ]
+  ],
+  "glb": "308decf4e532c74f2aff70286c1b42e525156e2f94345d2299ef6d746b636825",
+  "sha256": "6966d9427fded586da1c462de531e841d2322b416e7d589e84e7f89d98d055ae",
+  "bytes": 598868
+}

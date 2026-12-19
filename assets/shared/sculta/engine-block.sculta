@@ -1,0 +1,157 @@
+# Sectioned demonstrator. TDC wrist pin at z=132, crank radius 18, rod c-c 54.
+# Front half of casting, cylinder and skirt milled away along the viewing plane.
+{{p}}_mount = box(99,71,7,at=({{x}},5,16.5))
+  | bevel(vertical,5,segs=4) | bevel(top_rim,1.2,segs=2)
+  | mat("bakelite_black",color=(0.1,0.1,0.1),metallic=0,roughness=0.35)
+  | group("realistic_{{p}}")
+{{p}}_fixings = union([slotted_screw(3.3,2,{{x}}+dx,yy,21.8,dx+yy) for (dx,yy) in [(-42,-23),(-42,33),(42,-23),(42,33)]])
+  | mat("machined_brass",color=(0.8,0.5,0.2),metallic=0.9,roughness=0.31)
+  | group("realistic_{{p}}")
+{{p}}_casting = union([
+   cyl(38,26,segs=60,axis=y,at=({{x}},4,60)) | bevel(outer_rim,1.2,segs=2),
+   box(57,25,22,at=({{x}},4,78)) | bevel(vertical,3,segs=2),
+   box(71,36,9,at=({{x}},3,24.5)) | bevel(vertical,3,segs=2)
+  ])
+  | cut(cyl(31,40,segs=60,axis=y,at=({{x}},-8,60)))
+  | cut(box(46,40,66,at=({{x}},-8,103)))
+  | cut(box(80,60,26.02,at=({{x}},0,102)))
+  | cut(cyl(22.3,12,at=({{x}},0,90),segs=48))
+  | cut(cyl(5.3,40,axis=y,at=({{x}},4,60),segs=28))
+  | mat("cast_iron_core",color=(0.16,0.21,0.23),metallic=0.65,roughness=0.43)
+  | group("realistic_{{p}}")
+{{p}}_shell = union([
+    pipe(27,23.6,{{deck}}-89,at=({{x}},0,({{deck}}+89)/2),segs=56),
+    pipe(31,24,4,at=({{x}},0,{{deck}}-2),segs=56),
+    pipe(31,24,4,at=({{x}},0,91),segs=56)
+  ]) | cut(box(80,60,85,at=({{x}},-30,119)))
+  | mat("soft_iron",color=(0.5,0.51,0.52),metallic=0.8,roughness=0.31)
+  | group("realistic_{{p}}")
+{{p}}_cooling = union([pipe(35,27,2,at=({{x}},0,96+6*i),segs=72) | bevel(outer_rim,0.34,segs=2) for i in range(8)])
+  | cut(box(80,62,80,at=({{x}},-30,118)))
+  | mat("machined_steel",color=(0.69,0.71,0.74),metallic=0.85,roughness=0.28)
+  | group("realistic_{{p}}")
+{{p}}_liner = pipe(23.6,22,{{deck}}-89,segs=64,at=({{x}},0,({{deck}}+89)/2))
+  | cut(box(60,60,78,at=({{x}},-30,117)))
+  | mat("machined_steel",color=(0.72,0.74,0.77),metallic=0.9,roughness=0.27)
+  | group("shared_{{p}}_liner")
+{{p}}_rim = union([
+    pipe(36,33,0.8,segs=56) | rot(90,0,0) | move({{x}},-9.4,60) | cut(box(48,6,47,at=({{x}},-9,104))),
+    box(2.6,0.65,{{deck}}-89,at=({{x}}-25.3,-0.32,({{deck}}+89)/2)),
+    box(2.6,0.65,{{deck}}-89,at=({{x}}+25.3,-0.32,({{deck}}+89)/2))
+  ])
+  | mat("crimson_bakelite",color=(0.72,0.08,0.06),metallic=0.1,roughness=0.38)
+  | group("realistic_{{p}}")
+{{p}}_fasteners = union([cyl(2.35,2,axis=y,segs=6,at=({{x}}+34.5*cos(a*pi/180),-10.65,60+34.5*sin(a*pi/180))) for a in [-150,-90,-30,23,157]])
+  | mat("machined_steel",color=(0.73,0.76,0.79),metallic=0.85,roughness=0.29)
+  | group("realistic_{{p}}")
+# Flywheel, axle, web and crankpin are one rigid assembly.
+{{p}}_flywheel = union([
+    pipe(39,31,10,segs=64) | bevel(outer_rim,0.9,segs=2),
+    cyl(9,12,segs=28),
+    box(68,4,6),box(68,4,6) | rot(0,0,60),box(68,4,6) | rot(0,0,-60)
+  ]) | rot(90,0,0) | move({{x}},42,60)
+  | mat("black_oxide_steel",color=(0.11,0.15,0.22),metallic=0.78,roughness=0.32)
+  | group("moving_{{p}}_crank",pivot=({{x}},0,60))
+{{p}}_web = union([
+    box(14,6,33,at=({{x}},8,63)) | bevel(vertical,1,segs=1),
+    cyl(7.6,6,axis=y,segs=28,at=({{x}},8,78)),
+    cyl(14,6,axis=y,segs=40,at=({{x}},8,48)) | bevel(outer_rim,0.7,segs=1),
+    cyl(5,38,axis=y,segs=28,at=({{x}},30,60))
+  ])
+  | mat("machined_brass",color=(0.73,0.49,0.16),metallic=0.9,roughness=0.34)
+  | group("moving_{{p}}_crank")
+{{p}}_journal = union([cyl(4,13,axis=y,segs=24,at=({{x}},-0.5,78)),
+    cyl(3.4,1.4,axis=y,segs=6,at=({{x}},-7.7,78))])
+  | mat("machined_steel",color=(0.69,0.71,0.74),metallic=0.85,roughness=0.28)
+  | group("moving_{{p}}_crank")
+{{p}}_rod = union([
+    box(7,5,53,at=({{x}},0,105)) | bevel(vertical,0.9,segs=2),
+    cyl(8,9,axis=y,segs=36,at=({{x}},0,78)) | bevel(outer_rim,0.6,segs=2),
+    cyl(6.5,8,axis=y,segs=32,at=({{x}},0,132)) | bevel(outer_rim,0.55,segs=2)
+  ]) | cut(cyl(4.12,16,axis=y,segs=28,at=({{x}},0,78)))
+  | cut(cyl(3.72,16,axis=y,segs=28,at=({{x}},0,132)))
+  | cut(box(4,2,34,at=({{x}},-2.5,105)) | bevel(all,0.85,segs=2))
+  | mat("soft_iron",color=(0.63,0.65,0.66),metallic=0.8,roughness=0.37)
+  | group("moving_{{p}}_rod",pivot=({{x}},0,78))
+{{p}}_bushes = union([pipe(6.6,4.15,0.7,segs=32) | rot(90,0,0) | move({{x}},-4.85,78),
+    pipe(5.45,3.75,0.7,segs=28) | rot(90,0,0) | move({{x}},-4.35,132)])
+  | mat("machined_brass",color=(0.84,0.58,0.2),metallic=0.87,roughness=0.3)
+  | group("moving_{{p}}_rod")
+{{p}}_piston = union([
+    cyl(21.45,19,segs=56,at=({{x}},0,132.5)) | bevel(outer_rim,0.65,segs=2)
+    | cut(box(48,40,22,at=({{x}},-8,128)))
+    | cut(cyl(18.4,20,segs=48,at=({{x}},0,126))),
+    cyl(6,11,axis=y,segs=28,at=({{x}},14,132))
+  ]) | cut(cyl(3.7,52,axis=y,segs=28,at=({{x}},0,132)))
+  | mat("machined_steel",color=(0.78,0.79,0.81),metallic=0.78,roughness=0.23)
+  | group("moving_{{p}}_piston",pivot=({{x}},0,132))
+{{p}}_rings = union([pipe(21.76,21.45,0.9,segs=88,at=({{x}},0,zz)) for zz in [136.7,138.55,140.4]])
+  | mat("black_oxide_steel",color=(0.1,0.12,0.15),metallic=0.8,roughness=0.32)
+  | group("moving_{{p}}_piston")
+{{p}}_wrist = cyl(3.56,28,segs=28,axis=y,at=({{x}},6,132)) | bevel(outer_rim,0.4,segs=2)
+  | mat("polished_chrome",color=(0.82,0.84,0.88),metallic=0.92,roughness=0.19)
+  | group("moving_{{p}}_piston")
+# Gas layer, anchored under cylinder head. Only its height changes.
+{{p}}_gas = cyl(21.74,{{deck}}-142,segs=48,at=({{x}},0,({{deck}}+142)/2))
+  | mat("gas_{{p}}",color=(0.22,0.64,0.97),metallic=0,roughness=0.8)
+  | group("moving_{{p}}_gas",pivot=({{x}},0,{{deck}}))
+# Milled ports. Seated poppets face into the chamber.
+{{p}}_head = box(64,29,18,at=({{x}},5,{{deck}}+9))
+  | bevel(vertical,2,segs=2) | bevel(top_rim,0.7,segs=1)
+  | cut([cyl(5.45,15,at=({{x}}+v,0,{{deck}}+4),segs=28) for v in [-12,12]])
+  | cut([cyl(1.67,30,at=({{x}}+v,0,{{deck}}+12),segs=20) for v in [-12,12]])
+  | cut([cyl(4.9,27,axis=x,at=({{x}}+v,0,{{deck}}+8),segs=24) for v in [-24,24]])
+  | cut(cyl(4.35,24,at=({{x}},0,{{deck}}+9),segs=24))
+  | cut(box(70,20,14,at=({{x}},-10,{{deck}}+6)))
+  | mat("soft_iron",color=(0.58,0.60,0.63),metallic=0.7,roughness=0.34)
+  | group("realistic_{{p}}")
+{{p}}_ducts = union([pipe(7,4.9,18,axis=x,segs=32,at=({{x}}+v,0,{{deck}}+8)) for v in [-41,41]])
+  | add([pipe(8.3,4.9,2.8,axis=x,segs=32,at=({{x}}+v,0,{{deck}}+8)) for v in [-48,48,-34,34]])
+  | cut(box(110,20,20,at=({{x}},-10,{{deck}}+8)))
+  | mat("machined_brass",color=(0.74,0.54,0.18),metallic=0.89,roughness=0.33)
+  | group("shared_{{p}}_liner")
+{{p}}_guides = union([pipe(4,1.75,3,at=({{x}}+v,0,{{deck}}+19.5),segs=24) for v in [-12,12]])
+  | add([cyl(3.2,2,at=({{x}}+v,6,{{deck}}+19),segs=6) for v in [-25,25]])
+  | mat("machined_brass",color=(0.74,0.54,0.18),metallic=0.89,roughness=0.33)
+  | group("shared_{{p}}_liner")
+{{p}}_diagram = union([box(3,1,64,at=({{x}}+v,-1,{{deck}}-32)) for v in [-23.6,23.6]])
+  | add([box(61,1,5,at=({{x}},2,{{deck}}+15.5))])
+  | add([box(13,1,3,at=({{x}}+v,2,{{deck}}+1.5)) for v in [-24.5,24.5]])
+  | add([pipe(6.5,5.1,1,axis=y,segs=24,at=({{x}},13,60))])
+  | mat("diagram_case",color=(0.2,0.29,0.40),metallic=0,roughness=0.7)
+  | group("schematic_only")
+# Turned flywheel tyre. Outer rings follow the crank.
+{{p}}_tyre = union([pipe(39.4,39,2.6,segs=80,at=(0,0,yy)) | bevel(outer_rim,0.22,segs=2) for yy in [-2.4,2.4]])
+  | rot(90,0,0) | move({{x}},42,60)
+  | mat("machined_steel",color=(0.68,0.7,0.71),metallic=0.83,roughness=0.29)
+  | group("moving_{{p}}_crank")
+{{p}}_bearing = union([pipe(11,5.38,5,axis=y,segs=40,at=({{x}},19.5,60)) | bevel(outer_rim,1,segs=2),
+    pipe(8,5.38,4,axis=y,segs=40,at=({{x}},24,60)) | bevel(outer_rim,0.45,segs=2)])
+  | mat("machined_steel",color=(0.68,0.7,0.71),metallic=0.83,roughness=0.29)
+  | group("realistic_{{p}}")
+{{p}}_rod_cap = pipe(5,3.7,1.3,axis=y,at=({{x}},-5.35,132),segs=32)
+  | add([pipe(5.8,4.25,1.2,axis=y,at=({{x}},-5.8,78),segs=32)])
+  | mat("black_oxide_steel",color=(0.14,0.17,0.18),metallic=0.82,roughness=0.31)
+  | group("moving_{{p}}_rod")
+{{p}}_housing_bolts = union([cyl(2.6,3,segs=6,at=({{x}}+v,-7,30.5)) | bevel(outer_rim,0.32,segs=1) for v in [-28,28]])
+  | add([pipe(3.9,2.2,0.84,at=({{x}}+v,-7,29.42),segs=24) | bevel(outer_rim,0.14,segs=1) for v in [-28,28]])
+  | mat("machined_steel",color=(0.68,0.7,0.71),metallic=0.83,roughness=0.29)
+  | group("realistic_{{p}}")
+clearance({{p}}_tyre,{{p}}_cooling)
+clearance({{p}}_rod_cap,{{p}}_journal)
+clearance({{p}}_bearing,{{p}}_web)
+clearance({{p}}_shell,{{p}}_casting)
+clearance({{p}}_flywheel,{{p}}_casting)
+clearance({{p}}_flywheel,{{p}}_cooling)
+clearance({{p}}_flywheel,{{p}}_shell)
+clearance({{p}}_flywheel,{{p}}_mount)
+clearance({{p}}_web,{{p}}_casting)
+clearance({{p}}_web,{{p}}_rod)
+clearance({{p}}_journal,{{p}}_rod)
+clearance({{p}}_wrist,{{p}}_rod)
+clearance({{p}}_rod,{{p}}_piston)
+clearance({{p}}_rings,{{p}}_liner)
+clearance({{p}}_piston,{{p}}_liner)
+clearance({{p}}_piston,{{p}}_head)
+clearance({{p}}_cooling,{{p}}_head)
+clearance({{p}}_mount,nameplate)

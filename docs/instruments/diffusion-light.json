@@ -1,0 +1,111 @@
+{
+  "staticTriangles": 23138,
+  "materials": 14,
+  "noSourceUV": [
+    "column_ticks"
+  ],
+  "size": 1536,
+  "samples": 128,
+  "seed": 21,
+  "excluded": [
+    "air_gas",
+    "column_blue",
+    "column_body",
+    "column_clear",
+    "gold_sample",
+    "lead_sample",
+    "red_gas",
+    "separator",
+    "separator_grip",
+    "upper_jar"
+  ],
+  "device": "GPU",
+  "env": 0.42,
+  "indirectMax": 1.8295389413833618,
+  "skyMax": 0.6070551872253418,
+  "meshes": [
+    [
+      "base_board",
+      1872,
+      1509156435
+    ],
+    [
+      "base_corner_screws",
+      2460,
+      1045608136
+    ],
+    [
+      "base_corner_washers",
+      5088,
+      -1030372357
+    ],
+    [
+      "base_feet",
+      1728,
+      835283074
+    ],
+    [
+      "nameplate",
+      84,
+      -486251301
+    ],
+    [
+      "column_ticks",
+      14208,
+      1414160971
+    ],
+    [
+      "bolts",
+      7440,
+      1035306205
+    ],
+    [
+      "gas_plate",
+      276,
+      -2127773511
+    ],
+    [
+      "liquid_plate",
+      276,
+      -1155588114
+    ],
+    [
+      "plinths",
+      13068,
+      -1400277908
+    ],
+    [
+      "rails",
+      1080,
+      1576625912
+    ],
+    [
+      "solid_plate",
+      276,
+      -372729909
+    ],
+    [
+      "stands",
+      1764,
+      1600540025
+    ],
+    [
+      "press_frame",
+      3186,
+      1571371692
+    ],
+    [
+      "press_rods",
+      1992,
+      631633228
+    ],
+    [
+      "press_spindle",
+      14616,
+      1760504706
+    ]
+  ],
+  "glb": "8631508eaa2ec89ad413b974d8821b8cffcdd24d1c2e14ca4b8f0b8f520a64cb",
+  "sha256": "321b7fc1aacbe2cfad1c627e89ac1bcfa44ecd231edef55d404794b30d67d0d6",
+  "bytes": 751510
+}

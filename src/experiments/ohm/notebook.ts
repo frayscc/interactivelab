@@ -1,5 +1,7 @@
 import type { ExperimentModule, ExperimentReading } from '../../core/types';
 import './notebook.css';
+import { heatGraph, heatMeasurement } from '../specific-heat/notebook';
+import type { HeatReading } from '../specific-heat/physics';
 
 type Sample = Omit<ExperimentReading, 'issue'>;
 const round = (v: number, digits: number) => Number(v.toFixed(digits));
@@ -82,6 +84,8 @@ export class Notebook {
   private readonly table = new Map<string, Sample[]>();
   private experiment?: ExperimentModule;
   private inverse = false;
+  private readonly thermalRows: HeatReading[] = [];
+  private thermal = false;
   private rows: Sample[] = [];
   private plotting = false;
   private notice = '';
@@ -104,7 +108,8 @@ export class Notebook {
       // Check again on click. The switch may have moved since the last UI frame.
       const row = this.read();
       if (typeof row === 'string') return this.sync();
-      this.rows.push(row);
+      if ('seconds' in row) this.thermalRows.push(row);
+      else this.rows.push(row);
       this.draw();
       this.body.lastElementChild?.scrollIntoView({ block: 'nearest' });
     };
@@ -115,8 +120,9 @@ export class Notebook {
     this.body.onclick = (e) => {
       const btn = (e.target as Element).closest<HTMLButtonElement>('button[data-delete]');
       if (!btn) return;
-      this.rows.splice(Number(btn.dataset.delete), 1);
-      if (!this.rows.length) this.plotting = false;
+      const rows = this.thermal ? this.thermalRows : this.rows;
+      rows.splice(Number(btn.dataset.delete), 1);
+      if (!rows.length) this.plotting = false;
       this.draw();
     };
     const highlight = (e: Event) => {
@@ -132,14 +138,25 @@ export class Notebook {
 
   bind(exp: ExperimentModule) {
     this.close();
-    this.button.classList.toggle('hidden', !exp.getReading);
-    this.experiment = exp.getReading ? exp : undefined;
+    this.thermal = !!exp.getHeatReading;
+    this.experiment = exp.getReading || this.thermal ? exp : undefined;
+    this.button.classList.toggle('hidden', !this.experiment);
     if (!this.experiment) return;
+    const columns = this.thermal ? ['t / s', '水 / ℃', '油 / ℃'] : ['R / Ω', 'U / V', 'I / A'];
+    this.card
+      .querySelector('table')!
+      .setAttribute('aria-label', this.thermal ? '已记录的加热时间和温度' : '已记录的电阻、电压和电流');
+    columns.forEach((name, i) => (this.card.querySelectorAll('th')[i + 1].textContent = name));
+    this.notice = '';
     this.inverse = exp.meta.id === 'current-resistance';
     if (!this.table.has(exp.meta.id)) this.table.set(exp.meta.id, []);
     this.rows = this.table.get(exp.meta.id)!;
     this.plotting = false;
-    document.getElementById('record-constant')!.textContent = this.inverse ? '保持 U = 1.50 V' : '保持 R = 10 Ω';
+    document.getElementById('record-constant')!.textContent = this.thermal
+      ? '各 100 g · 各 60 W'
+      : this.inverse
+        ? '保持 U = 1.50 V'
+        : '保持 R = 10 Ω';
   }
 
   close() {
@@ -151,6 +168,8 @@ export class Notebook {
   }
 
   private read() {
+    const heat = this.experiment?.getHeatReading?.();
+    if (heat) return heatMeasurement(heat, this.thermalRows);
     const r = this.experiment?.getReading?.();
     return r ? measurement(r, this.rows, this.inverse) : '无读数';
   }
@@ -159,7 +178,11 @@ export class Notebook {
     if (!this.experiment || this.card.classList.contains('hidden')) return;
     const sample = this.read();
     const text =
-      typeof sample === 'string' ? sample : `${sample.voltage.toFixed(2)} V · ${sample.current.toFixed(3)} A`;
+      typeof sample === 'string'
+        ? sample
+        : 'seconds' in sample
+          ? `${sample.seconds.toFixed(1)} s · 水 ${sample.water.toFixed(1)} ℃ · 油 ${sample.oil.toFixed(1)} ℃`
+          : `${sample.voltage.toFixed(2)} V · ${sample.current.toFixed(3)} A`;
     if (this.notice === text) return;
     this.notice = text;
     this.hint.textContent = text;
@@ -168,25 +191,37 @@ export class Notebook {
 
   private draw() {
     this.sync();
-    const name = this.inverse ? 'I–R' : 'I–U';
-    const total = this.rows.length;
-    this.body.innerHTML =
-      this.rows
-        .map(
-          (r, i) => `
+    const name = this.thermal ? '温度–时间' : this.inverse ? 'I–R' : 'I–U';
+    const total = this.thermal ? this.thermalRows.length : this.rows.length;
+    this.body.innerHTML = this.thermal
+      ? this.thermalRows
+          .map(
+            (r, i) => `
+      <tr data-row="${i}"><td>${i + 1}</td><td>${r.seconds.toFixed(1)}</td><td>${r.water.toFixed(1)}</td><td>${r.oil.toFixed(1)}</td>
+      <td><button data-delete="${i}" aria-label="删除第 ${i + 1} 组">×</button></td></tr>`,
+          )
+          .join('') || '<tr><td class="empty-row" colspan="5">记录初温，再每隔 30 秒记录一次</td></tr>'
+      : this.rows
+          .map(
+            (r, i) => `
       <tr data-row="${i}"><td>${i + 1}</td><td>${r.resistance}</td>
         <td>${r.voltage.toFixed(2)}</td><td>${r.current.toFixed(3)}</td>
         <td><button data-delete="${i}" aria-label="删除第 ${i + 1} 组">×</button></td></tr>`,
-        )
-        .join('') || '<tr><td class="empty-row" colspan="5">读数稳定后，点「记录读数」填入表格</td></tr>';
+          )
+          .join('') || '<tr><td class="empty-row" colspan="5">读数稳定后，点「记录读数」填入表格</td></tr>';
     this.plot.textContent = this.plotting ? '收起图像' : '画 ' + name + ' 图';
     this.plot.disabled = total === 0;
     this.plot.setAttribute('aria-expanded', String(this.plotting));
     this.chart.classList.toggle('hidden', !this.plotting);
     if (!this.plotting) return;
-    const { svg, coefficient } = graph(this.rows, this.inverse);
     const canvas = this.chart.querySelector('svg')!;
     canvas.setAttribute('aria-label', name + ' 图，' + total + ' 个测量点');
+    if (this.thermal) {
+      canvas.innerHTML = heatGraph(this.thermalRows);
+      this.chart.querySelector('figcaption')!.textContent = '比较相同时间内两条曲线的温升';
+      return;
+    }
+    const { svg, coefficient } = graph(this.rows, this.inverse);
     canvas.innerHTML = svg;
     this.chart.querySelector('figcaption')!.textContent = !coefficient
       ? '再记录 ' + (3 - total) + ' 组，查看拟合曲线'

@@ -1,5 +1,6 @@
 // Start a production build with npm run preview -- --port 5183 --strictPort.
 // Observe frames after real WebGL submission, never count skipped rAF callbacks.
+import { kits } from './check-extensions.mjs';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { execFile } from 'node:child_process';
@@ -14,7 +15,7 @@ if (fast && (process.argv.includes('--all') || process.argv.includes('--em'))) {
   ids.push('dc-motor', 'loudspeaker', 'electromagnetic-induction', 'ac-generator', 'dynamic-microphone');
 }
 if (fast && process.argv.includes('--all')) {
-  ids.push('oersted', 'solenoid-field', 'ampere-rule', 'joule-resistance', 'joule-current', 'current-voltage', 'current-resistance');
+  ids.push('oersted', 'solenoid-field', 'ampere-rule', 'joule-resistance', 'joule-current', 'current-voltage', 'current-resistance', ...kits);
 }
 const schematic = process.argv.includes('--schematic');
 const browser = await chromium.launch({ channel: 'chrome', args: apple ? ['--use-angle=metal'] : [] });

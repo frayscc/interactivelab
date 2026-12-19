@@ -1,0 +1,72 @@
+# Ten-position decade box. A → B → C → D is the wired series path.
+units("mm")
+smooth(38)
+z_board = 13
+# @use fastener
+# @use classroom-board x=-99 y=-57
+# @use fluted-cap
+# @use posts
+
+case_base = box(128,154,5,at=(0,0,15.5)) | bevel(vertical,6,segs=5) | bevel(bottom_rim,1.8,segs=3)
+  | mat("bakelite_black",roughness=0.4) | group("shared_case")
+case_side = box(128,154,22,at=(0,0,29)) | bevel(vertical,6,segs=4) | bevel(top_rim,0.46,segs=2)
+  | cut(box(121,147,25,at=(0,0,29)) | bevel(vertical,4,segs=4))
+  | mat("bakelite_black",roughness=0.4) | group("moving_case")
+lid = box(128,154,4,at=(0,0,42)) | bevel(vertical,6,segs=5) | bevel(top_rim,1,segs=2)
+  | cut([cyl(3.65,6,segs=24,at=(u,v,42)) for (u,v) in [(-31,-16), (-31,40), (31,40), (31,-16)]])
+  | cut([cyl(2.3,6,segs=24,at=(u,-63,42)) for u in [-31,31]])
+  | mat("bakelite_black",roughness=0.39) | group("moving_lid")
+lid_screws = union([slotted_screw(2.2,1.13,u,v,45.13,17+u) for (u,v) in [(-57,-70), (-57,70), (57,70), (57,-70)]])
+  | mat("machined_steel",metallic=0.85,roughness=0.3) | group("moving_lid")
+
+# @use decade x=-31 y=-16 id=kilo band=bakelite_black
+# @use decade x=-31 y=40 id=hundred band=crimson_bakelite
+# @use decade x=31 y=40 id=ten band=pole_blue
+# @use decade x=31 y=-16 id=unit band=black_oxide_steel
+
+box_sleeves = union([make_post_insulator(u,-63,44) for u in [-31,31]])
+  | mat("bakelite_black",roughness=0.43) | group("shared_jacks")
+box_posts = union([make_post_brass(u,-63,44) for u in [-31,31]])
+  | add([cyl(2,23.5,segs=22,at=(u,-63,32.25)) for u in [-31,31]])
+  | mat("machined_brass",metallic=0.75,roughness=0.32) | group("shared_jacks")
+box_red = make_post_cap(-31,-63,44)
+  | mat("crimson_bakelite",roughness=0.28) | group("shared_jacks")
+box_black = make_post_cap(31,-63,44)
+  | mat("bakelite_black",roughness=0.29) | group("shared_jacks")
+
+# Raised ribbon links go to the feed-through on the first stud of the
+# next wafer. Return lead and last input have separate vertical levels.
+tap_studs = union([cyl(1.18,6.8,segs=16,at=(u,v-19,24.6)) for (u,v) in [(-31,-16), (-31,40), (31,40), (31,-16)]])
+  | mat("stamped_nickel",metallic=0.83,roughness=0.34) | group("shared_contacts")
+feed_in = tube([(-31,-63,21.5),(-47,-55,21.5),(-47,-43,21.5),(-31,-35,21.5)],r=0.95)
+  | mat("wire_insulation_red",roughness=0.49) | group("shared_links")
+link_left = tube([(-34.81,-16,21.5),(-55,-16,21.5),(-55,21,21.5),(-31,21,21.5)],r=0.9)
+  | mat("wire_insulation_red",roughness=0.49) | group("shared_links")
+link_top = tube([(-31,43.81,21.5),(-31,65,21.5),(5,65,21.5),(5,21,21.5),(31,21,21.5)],r=0.9)
+  | mat("wire_insulation_red",roughness=0.49) | group("shared_links")
+link_right = tube([(34.81,40,21.5),(56,40,21.5),(56,-35,21.5),(31,-35,21.5)],r=0.9)
+  | mat("wire_insulation_red",roughness=0.49) | group("shared_links")
+feed_out = tube([(27.19,-16,21.5),(7,-16,21.5),(7,-53,21.5),(31,-63,21.5)],r=0.95)
+  | mat("wire_insulation_black",roughness=0.48) | group("shared_links")
+clearance(feed_in,link_left)
+clearance(link_left,link_top)
+clearance(link_top,link_right)
+clearance(link_right,feed_out)
+clearance(link_top,feed_out)
+clearance(link_top,case_side)
+clearance(link_left,case_side)
+clearance(link_right,case_side)
+clearance(feed_in,case_side)
+clearance(feed_out,case_side)
+clearance(box_posts,lid)
+clearance(case_base,nameplate)
+clearance(kilo_wheel,hundred_wheel)
+clearance(ten_wheel,unit_wheel)
+clearance(link_left,kilo_rod)
+clearance(link_top,hundred_rod)
+clearance(link_right,ten_rod)
+clearance(feed_out,unit_rod)
+clearance(link_left,kilo_foot)
+clearance(link_top,hundred_foot)
+clearance(link_right,ten_foot)
+clearance(feed_out,unit_foot)

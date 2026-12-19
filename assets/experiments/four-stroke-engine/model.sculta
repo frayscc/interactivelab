@@ -1,0 +1,9 @@
+units("mm")
+smooth(36)
+z_board=13
+# @use fastener
+# @use classroom-board x=0 y=-65
+# @use engine-block p=g x=0 deck=146
+# @use engine-valve p=g side=in x=-12 deck=146
+# @use engine-valve p=g side=out x=12 deck=146
+# @use spark-plug x=0

@@ -1,11 +1,12 @@
 # InteractiveLab — 中学物理 3D 虚拟演示实验室
 
-运行 `npm run dev`，从左上角切换十六台实验。
+运行 `npm run dev`，从左上角切换 28 个实验。
 
-- [磁场、右手握持、焦耳定律和欧姆定律](docs/electricity/README.md)提供七台新实验的课堂步骤、实物截图、数据表和拟合图。
+- [电位器、静电、内燃机与分子热运动等 12 个实验](docs/extensions/README.md)提供课堂操作、实机截图、测量记录与模型适用范围。
+- [磁场、右手握持、焦耳定律和欧姆定律](docs/electricity/README.md)提供七个实验的课堂步骤、实物截图、数据表和拟合图。
 - [电动机、扬声器、感应电流、交流发电机和动圈式麦克风](docs/electromagnetism/README.md)包含声画同步、手动操作和方向验证。
 
-十六台实验沿用同一套 WebGL 2 课堂渲染管线。参阅[首批四台仪器的器材复用与 28 组同机位对照](docs/instruments/README.md)和[渲染性能与新实验接入方法](docs/classroom/README.md)。
+28 个实验沿用同一套 WebGL 2 课堂渲染管线，按实验加载代码和器材。参阅[首批四台仪器的器材复用与 28 组同机位对照](docs/instruments/README.md)和[渲染性能与新实验接入方法](docs/classroom/README.md)。
 
 ## 核心亮点
 

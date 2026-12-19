@@ -65,7 +65,7 @@ async function bootstrap(): Promise<void> {
       activeExp = null;
     }
 
-    const exp = createExperimentById(expId);
+    const exp = await createExperimentById(expId);
     shell.prepareAudio(exp);
     await exp.mount(host.createContext(exp.meta.id));
     activeExp = exp;

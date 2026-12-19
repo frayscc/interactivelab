@@ -38,6 +38,15 @@ function checkCad(id, path) {
   const fieldContacts = [...frontTabs, 'battery_contact_buttons, battery_series_contacts'];
   const expected = {
     'oersted': fieldContacts,
+    'led-polarity': fieldContacts,
+    'potentiometer': [
+      'cassette_jack, cassette_socket', 'audio_button, audio_button_ring', 'cassette_hinge_knuckles, cassette_case',
+      'cassette_left_hub, cassette_left_pack', 'cassette_right_hub, cassette_right_pack',
+      'cassette_right_pack, cassette_tape', 'cassette_guides, cassette_tape',
+      'pot_contacts, pot_track', 'pot_contacts, pot_slip',
+    ],
+    'resistance-box': ['kilo', 'hundred', 'ten', 'unit'].map(key => key + '_brush, ' + key + '_pads'),
+    'fuel-gauge': ['sender_brush, sender_track'],
     'solenoid-field': [...fieldContacts, 'winding, axis_body'],
     'ampere-rule': [...fieldContacts, 'winding, axis_body'],
     'joule-current': ['switch_blade, switch_contacts'],

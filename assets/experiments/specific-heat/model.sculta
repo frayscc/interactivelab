@@ -1,0 +1,43 @@
+units("mm")
+smooth(36)
+z_board=13
+# @use fastener
+# @use classroom-board x=0 y=-67
+# @use fluted-cap
+# @use posts
+# Equal masses; oil needs a greater fill volume. Matching ceramic heater heads.
+# @use calorimeter p=water x=-76 a=-24 b=-10 level=72
+# @use calorimeter p=oil x=76 a=10 b=24 level=76.5
+controller = box(68,62,16,at=(0,3,21)) | bevel(vertical,4,segs=3) | bevel(top_rim,1.3,segs=3)
+  | mat("bakelite_black",color=(0.1,0.11,0.12),metallic=0,roughness=0.33)
+  | group("realistic_bench")
+power_fascia = box(66,1,12,at=(0,-28.5,21)) | bevel(all,0.38,segs=2)
+  | mat("enamel_white",color=(0.93,0.91,0.86),metallic=0,roughness=0.4)
+  | group("realistic_bench")
+power_screws = union([slotted_screw(1.6,1.6,x,y,29.4,x+y) for (x,y) in [(-29,29),(29,29),(-29,-23),(29,-23)]])
+  | mat("machined_steel",color=(0.68,0.7,0.73),metallic=0.8,roughness=0.26)
+  | group("realistic_bench")
+power_sockets = union([make_post_brass(v,16,29) for v in [-24,-10,10,24]])
+  | mat("machined_brass",color=(0.77,0.52,0.25),metallic=0.89,roughness=0.32)
+  | group("realistic_bench")
+power_red = union([make_post_cap(v,16,29) for v in [-24,10]])
+  | mat("crimson_bakelite",color=(0.79,0.1,0.09),metallic=0,roughness=0.35)
+  | group("realistic_bench")
+power_black = union([make_post_cap(v,16,29) for v in [-10,24]])
+  | mat("bakelite_black",color=(0.11,0.12,0.13),metallic=0,roughness=0.35)
+  | group("realistic_bench")
+button_bezel = pipe(10,7.4,2.3,segs=40,at=(0,-10,30.15)) | bevel(outer_rim,0.55,segs=2)
+  | mat("machined_steel",color=(0.67,0.69,0.72),metallic=0.79,roughness=0.24)
+  | group("realistic_bench")
+power_button = cyl(7.2,4.8,segs=36,at=(0,-10,31.4)) | bevel(top_rim,1.05,segs=3)
+  | mat("crimson_bakelite",color=(0.75,0.09,0.1),metallic=0,roughness=0.36)
+  | group("moving_button",pivot=(0,-10,29))
+clearance(button_bezel,power_button)
+clearance(water_wire_red,power_black)
+clearance(oil_wire_red,power_black)
+clearance(water_wire_black,power_red)
+clearance(oil_wire_black,power_red)
+clearance(oil_wire_red,water_wire_black)
+clearance(oil_pad,controller)
+clearance(water_pad,controller)
+clearance(nameplate,controller)

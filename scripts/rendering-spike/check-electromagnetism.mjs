@@ -7,17 +7,19 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
+import { kits, checkKit } from './check-extensions.mjs';
 import { benches, checkBench } from './check-electricity.mjs';
 
 const base = process.env.LAB_URL || 'http://127.0.0.1:5197/';
+const extended = process.argv.includes('--extensions');
 const electricity = process.argv.includes('--electricity');
-const dir = process.env.LAB_OUTPUT || (electricity ? 'docs/electricity' : 'docs/electromagnetism');
+const dir = process.env.LAB_OUTPUT || (extended ? 'docs/extensions' : electricity ? 'docs/electricity' : 'docs/electromagnetism');
 const projector = process.argv.includes('--projector');
 const quick = process.argv.includes('--quick');
 const apple = process.platform === 'darwin' && process.arch === 'arm64';
 const selected = process.argv.filter((arg) => arg.startsWith('--exp=')).map((s) => s.slice(6));
 const newIds = ['dc-motor', 'loudspeaker', 'electromagnetic-induction', 'ac-generator', 'dynamic-microphone'];
-const ids = selected.length ? selected : electricity ? benches : [...newIds, 'coil-in-magnetic-field'];
+const ids = selected.length ? selected : extended ? kits : electricity ? benches : [...newIds, 'coil-in-magnetic-field'];
 await mkdir(dir, { recursive: true });
 const browser = await chromium.launch({ channel: 'chrome', args: apple ? ['--use-angle=metal'] : [] });
 const viewport = { width: 1920, height: 1080 };
@@ -104,7 +106,7 @@ async function select(id, first) {
     { timeout: 18000 },
   );
   await wait(850);
-  assert.equal(await p.locator('.exp-menu-item:not([disabled])').count(), 16);
+  assert.equal(await p.locator('.exp-menu-item:not([disabled])').count(), 16 + kits.length);
 }
 
 async function verify(id) {
@@ -259,6 +261,7 @@ try {
         return ext && gl.getParameter(ext.UNMASKED_RENDERER_WEBGL);
       });
     if (projector) await projection(id);
+    else if (kits.includes(id)) await checkKit(id, {p,report,click,action,stats,snap,wait,measure,idle,quick});
     else if (benches.includes(id)) await checkBench(id, {p,report,click,action,stats,snap,wait,measure,idle,quick});
     else await verify(id);
   }

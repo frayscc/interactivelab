@@ -1,0 +1,183 @@
+# A 3 V educational oil-level indicator. Demonstration scale: float
+# centre z=24..72 mm for a 64 mm lever, pivot z=112 mm, tank radius 31 mm.
+units("mm")
+smooth(40)
+z_board = 13.0
+z_mid = 27.0
+x_rh_c = 18.0
+y_rh_c = -48.0
+z_rh_coil = 26.5
+z_rh_rod = 38.0
+x_bat_c = 78.0
+y_bat_c = 38.0
+x_cell1 = 71.2
+x_cell2 = 84.8
+x_sw_c = 84.0
+y_sw_c = -22.0
+x_sw_h = 72.0
+x_sw_j = 92.0
+
+# @use fastener
+# @use classroom-board x=90 y=-70
+# @use fluted-cap
+# @use posts
+
+_bat_y = y_bat_c
+_bat_z = z_board
+_bat_pos = x_cell2
+_bat_neg = x_cell1
+_bat_px = x_bat_c
+_bat_py = y_bat_c
+_bat_pz = z_board + 11.8
+_spring_end = 18.406
+_spring_span = 5.292
+# @use battery positive=right negative=left group=realistic_battery cell_group=realistic_cells
+# @use battery-fixed
+# @use battery-posts
+# @use compact-posts prefix=battery_posts group=realistic_battery
+# @use handle
+# @use switch-posts cap=crimson_bakelite
+
+tilt = 27.0
+_co = cos(tilt*pi/180)
+_si = sin(tilt*pi/180)
+# @use ohm-meter x=-6 id=current
+# @use ohm-load x=17 y=-58 left=-9 right=43 lstud=-4.5 rstud=38.5 lcap=-1 rcap=35 lend=1.6 rend=32.4 strip=-69
+# @use ohm-source
+_r_wire = 1.12
+# Right front post to the switch clip. The crimp barrels face outwards.
+wire_bat_to_sw = tube(
+  bezier([(91.8, 6.0, 17.6), (98.0, 6.0, 17.6), (100.5, 6.0, 15.1), (104.0, 5.3, 15.1)], segs=12)
+  + bezier([(104.0, 5.3, 15.1), (116.5, 2.8, 15.1), (117.0, -13.5, 25.7), (99.0, -13.5, 25.7)], segs=28),
+  r=_r_wire)
+  | mat("wire_insulation_red", color=(0.58, 0.08, 0.08), metallic=0.0, roughness=0.52)
+  | group("realistic_supply")
+
+# Clear acrylic cylinder. The amber column scales about the tank floor.
+tank_floor = cyl(33,3,at=(-96,-30,14.5),segs=64) | bevel(outer_rim,0.9,segs=2)
+  | mat("cast_steel_block",metallic=0.69,roughness=0.39) | group("shared_tank")
+tank_glass = pipe(31,29.5,61,segs=80,at=(-96,-30,46.5))
+  | mat("tank_clear",roughness=0.16) | group("shared_glass")
+tank_rim = pipe(31.6,29.5,2,segs=80,at=(-96,-30,78)) | bevel(outer_rim,0.4,segs=2)
+  | mat("nickel_steel",metallic=0.9,roughness=0.32) | group("shared_tank")
+tank_ticks = union([box(6.5,0.5,0.66,at=(-96,-61,24+i*6)) for i in [1,2,3,5,6,7]])
+  | mat("black_oxide_steel",roughness=0.42) | group("shared_tank")
+tank_long = union([box(13,0.63,0.86,at=(-96,-61,24+i*24)) for i in range(3)])
+  | mat("bakelite_black",roughness=0.42) | group("shared_tank")
+tank_fluid = revolve([(0,0),(29.36,0),(29.36,32.5),(28.8,32.1),(28,32),(0,32)],segs=64)
+  | move(-96,-30,16)
+  | mat("oil",roughness=0.18) | group("moving_liquid",pivot=(-96,-30,16))
+sender_cork = revolve([(0,-7),(8,-7),(10.6,-6),(12,-4),(12,4),(10.6,6),(8,7),(0,7)],segs=48)
+  | move(-96,-30,48)
+  | mat("crimson_bakelite",roughness=0.42) | group("moving_float",pivot=(-96,-30,48))
+sender_seam = pipe(12.5,12,1.45,segs=48,at=(-96,-30,48))
+  | mat("machined_brass",metallic=0.88,roughness=0.28) | group("moving_float")
+sender_drop = cyl(1.05,57,segs=16,at=(-96,-30,83.5))
+  | add(cyl(2.7,1.8,segs=18,at=(-96,-30,55.9)))
+  | add(cyl(1.16,8,segs=20,axis=y,at=(-96,-33,112)))
+  | mat("stamped_nickel",metallic=0.85,roughness=0.31) | group("moving_float")
+
+# Plated pivot with a conductive upright and a curved resistive track.
+sender_foot = box(25,28,6,at=(-32,-29,16)) | bevel(vertical,3.6,segs=3) | bevel(top_rim,0.9,segs=2)
+  | mat("bakelite_black",roughness=0.39) | group("shared_support")
+sender_post = make_post_brass(-32,-37,19)
+  | add(box(4.2,14,1.2,at=(-32,-30,19.6)))
+  | add(cyl(4,92,segs=32,at=(-32,-23,66)))
+  | add(cyl(6.3,7,axis=y,segs=36,at=(-32,-23,112)))
+  | add(cyl(2.5,13,axis=y,segs=28,at=(-32,-32,112)))
+  | mat("machined_brass",metallic=0.88,roughness=0.29) | group("shared_support")
+sender_cap = make_post_cap(-32,-37,19)
+  | mat("bakelite_black",roughness=0.31) | group("shared_support")
+sender_lock = slotted_screw(4.8,2,0,0,2,35) | rot(90,0,0) | move(-32,-36.5,112)
+  | mat("machined_steel",metallic=0.8,roughness=0.31) | group("shared_support")
+sender_beam = box(108,3,4.6,at=(-42,-34.5,112)) | bevel(vertical,1.32,segs=3)
+  | add(cyl(4,3,axis=y,at=(-96,-34.5,112),segs=32))
+  | add(cyl(5.8,3,axis=y,at=(-32,-34.5,112),segs=32))
+  | cut(cyl(1.25,5,axis=y,at=(-96,-34.5,112),segs=20))
+  | cut(cyl(2.58,5,axis=y,at=(-32,-34.5,112),segs=28))
+  | mat("phosphor_bronze",metallic=0.79,roughness=0.31)
+  | group("moving_sender",pivot=(-32,-34.5,112))
+sender_brush = cyl(1.8,4,axis=y,segs=24,at=(13,-33,112))
+  | mat("silver_contact",metallic=0.95,roughness=0.22) | group("moving_sender")
+def arc_shape(r,span) = [(r*cos(i*span/24),r*sin(i*span/24)) for i in range(-24,25)]
+_arc_outer = arc_shape(49,0.425)
+_arc_inner = arc_shape(41,-0.425)
+sender_track = extrude2d(_arc_outer+_arc_inner,0,3)
+  | rot(90,0,0) | move(-32,-28,112)
+  | mat("black_oxide_steel",roughness=0.43) | group("shared_arc")
+sender_wire = union([box(8,0.04,0.49,at=(45,0,0)) | rot(0,-i*2.19,0) | move(-32,-31.02,112) for i in range(-10,11)])
+  | mat("stamped_nickel",metallic=0.79,roughness=0.37) | group("shared_arc")
+sender_frame = extrude2d(arc_shape(52,0.49)+arc_shape(38,-0.49),0,6)
+  | add(box(36,10,5,at=(25,0,2.5)))
+  | add(pipe(8,6.3,4,at=(0,0,2.5),segs=36))
+  | rot(90,0,0) | move(-32,-22,112)
+  | mat("bakelite_black",roughness=0.42) | group("shared_support")
+sender_screw = cyl(1.85,9,segs=24,axis=y,at=(9.716,-25.5,95.125))
+  | add(cyl(2.5,1.7,segs=24,axis=y,at=(9.716,-21.15,95.125)))
+  | mat("machined_brass",metallic=0.87,roughness=0.28) | group("shared_arc")
+
+wire_crimps = union([
+  crimp(92,-13.5,25.7,0),crimp(65.5,-22,25.7,-90),
+  crimp(43,-58,25.5,0),crimp(-9,-58,25.5,180),
+  crimp(-32,-37,25.5,-90),
+  crimp(-6,4,26.5,-90),crimp(-30,4,26.5,-90)])
+  | mat("machined_brass",metallic=0.9,roughness=0.29) | group("realistic_wiring")
+wire_to_limit = tube(bezier([(65.5,-29,25.7),(65.5,-45,13),(72,-58,19),(50,-58,25.5)],segs=24),r=_r_wire)
+  | mat("wire_insulation_red",roughness=0.5) | group("realistic_wiring")
+wire_to_contact = tube(bezier([(-16,-58,25.5),(-28,-58,21),(-32,-53,22),(-32,-44,25.5)],segs=24),r=_r_wire)
+  | mat("wire_insulation_red",roughness=0.5) | group("realistic_wiring")
+wire_to_meter = tube(bezier([(9.716,-20.3,95.125),(9.716,-7,95.125),(-6,-24,26.5),(-6,-3,26.5)],segs=32),r=_r_wire)
+  | mat("wire_insulation_red",roughness=0.5) | group("realistic_wiring")
+wire_return = tube(bezier([(-30,-3,26.5),(-30,-18,26.5),(-12,-14.5,15.6),(12,-14.5,15.6)],segs=18)
+  + bezier([(12,-14.5,15.6),(58,-14.5,15.6),(39,6,17.6),(64.2,6,17.6)],segs=24),r=_r_wire)
+  | mat("wire_insulation_black",roughness=0.5) | group("realistic_supply")
+schem_out = tube([(85.5,38,27),(108,38,27),(108,-13.5,27),(92,-13.5,25.7)],r=1.05)
+  | mat("schematic_wire",roughness=0.43) | group("schematic_only")
+schem_return = tube([(70.5,38,27),(51,38,27),(51,-13,26.5),(-30,-13,26.5),(-30,-3,26.5)],r=1.05)
+  | mat("schematic_wire",roughness=0.43) | group("schematic_only")
+clearance(current_shoe,battery_holder)
+clearance(current_pointer,current_pane)
+clearance(current_pointer,current_card)
+clearance(current_pointer,current_post)
+clearance(current_pointer,current_bezel)
+clearance(sender_brush,sender_track)
+clearance(sender_beam,sender_track)
+clearance(sender_beam,sender_lock)
+clearance(sender_beam,sender_post)
+clearance(sender_drop,sender_beam)
+clearance(sender_foot,current_shoe)
+clearance(sender_foot,load_base)
+clearance(sender_foot,tank_floor)
+clearance(sender_frame,current_bezel)
+clearance(sender_cork,tank_glass)
+clearance(sender_cork,tank_floor)
+clearance(sender_beam,tank_rim)
+clearance(sender_drop,tank_glass)
+clearance(tank_floor,current_shoe)
+clearance(tank_glass,current_bezel)
+clearance(wire_bat_to_sw,battery_holder)
+clearance(wire_bat_to_sw,switch_base)
+clearance(wire_to_limit,switch_base)
+clearance(wire_to_limit,load_base)
+clearance(wire_to_contact,load_base)
+clearance(wire_to_contact,sender_foot)
+clearance(wire_to_meter,current_shoe)
+clearance(wire_to_meter,current_bezel)
+clearance(wire_to_meter,sender_frame)
+clearance(wire_to_meter,sender_beam)
+clearance(wire_return,current_shoe)
+clearance(wire_return,switch_base)
+clearance(wire_return,battery_holder)
+clearance(wire_return,sender_foot)
+clearance(wire_return,sender_post)
+clearance(wire_to_limit,wire_bat_to_sw)
+clearance(wire_to_limit,wire_to_contact)
+clearance(wire_to_limit,wire_return)
+clearance(wire_to_contact,wire_to_meter)
+clearance(wire_to_contact,wire_return)
+clearance(wire_to_meter,wire_return)
+clearance(wire_return,wire_bat_to_sw)
+clearance(wire_return,base_board)
+clearance(wire_to_meter,base_board)
+clearance(wire_to_limit,base_board)
+clearance(wire_to_contact,base_board)

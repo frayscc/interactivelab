@@ -223,6 +223,31 @@
       ],
       "staticReceivers": 40
     },
+    "diffusion": {
+      "cad": {
+        "sha256": "68e06d27bcef0e179962f165ca3e5875c50e22ba23498ab89b5531a0c18bc2d2",
+        "watertightParts": 28,
+        "clearanceChecks": 20,
+        "contacts": []
+      },
+      "models": [
+        {
+          "path": "public/models/diffusion.glb",
+          "sha256": "8631508eaa2ec89ad413b974d8821b8cffcdd24d1c2e14ca4b8f0b8f520a64cb",
+          "bytes": 1872160,
+          "triangles": 33282,
+          "trianglesWithInstances": 33282,
+          "belowTargetRange": false,
+          "preservedNodes": 13,
+          "webpImages": 36,
+          "materials": 21,
+          "normalMapped": 12,
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "staticReceivers": 16
+    },
     "dynamic-microphone": {
       "cad": {
         "sha256": "107ed0876e9ad7159ffdfc9e9a2d6d0487b043f0c8b7ab665096cf78e6fc2c0c",
@@ -342,6 +367,108 @@
       ],
       "staticReceivers": 43
     },
+    "electroscope": {
+      "cad": {
+        "sha256": "c4b1e1a6abbcd8fe283d58e80d5d32d3a90cbc7b706efac68b7dcad869201c23",
+        "watertightParts": 25,
+        "clearanceChecks": 20,
+        "contacts": []
+      },
+      "models": [
+        {
+          "path": "public/models/electroscope.glb",
+          "sha256": "4104f8cfdd34de317b894fe5149da0395409d63fd402fef8e7c23a1b5748321e",
+          "bytes": 1535784,
+          "triangles": 31266,
+          "trianglesWithInstances": 31350,
+          "belowTargetRange": false,
+          "preservedNodes": 12,
+          "webpImages": 28,
+          "materials": 14,
+          "normalMapped": 10,
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "staticReceivers": 14
+    },
+    "engine-comparison": {
+      "cad": {
+        "sha256": "4555987a04d796874346d54ba78d3414807fd655a5980f2cad83ba41b81c9b23",
+        "watertightParts": 69,
+        "clearanceChecks": 57,
+        "contacts": []
+      },
+      "models": [
+        {
+          "path": "public/models/engine-comparison.glb",
+          "sha256": "4c294828e8d5bed730921fa01edebe63c3f7b799349f7c2f1d9f86afdc65f184",
+          "bytes": 2191728,
+          "triangles": 46672,
+          "trianglesWithInstances": 65140,
+          "belowTargetRange": false,
+          "preservedNodes": 24,
+          "webpImages": 35,
+          "materials": 16,
+          "normalMapped": 13,
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "staticReceivers": 26
+    },
+    "four-stroke-engine": {
+      "cad": {
+        "sha256": "23085a7dfa1606046b21c51770ea4f462f970a7766d065e1fa749a329795f79e",
+        "watertightParts": 37,
+        "clearanceChecks": 27,
+        "contacts": []
+      },
+      "models": [
+        {
+          "path": "public/models/four-stroke-engine.glb",
+          "sha256": "210995d44afb11fe67383fe2db6ac33a66b8c596b092d2646e7175ae3fe8c1a6",
+          "bytes": 1874548,
+          "triangles": 30246,
+          "trianglesWithInstances": 34602,
+          "belowTargetRange": false,
+          "preservedNodes": 13,
+          "webpImages": 33,
+          "materials": 15,
+          "normalMapped": 12,
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "staticReceivers": 15
+    },
+    "fuel-gauge": {
+      "cad": {
+        "sha256": "b4ec1aa369f496407d325796f799e2eb7f728d85fa9d21df72b1a38709342dd9",
+        "watertightParts": 80,
+        "clearanceChecks": 46,
+        "contacts": [
+          "sender_brush, sender_track"
+        ]
+      },
+      "models": [
+        {
+          "path": "public/models/fuel-gauge.glb",
+          "sha256": "e6ca9a3469f2dc50fdcd90ab18568325a80da7e0629db4f110d3a8162990c8af",
+          "bytes": 3302500,
+          "triangles": 54604,
+          "trianglesWithInstances": 54604,
+          "belowTargetRange": false,
+          "preservedNodes": 19,
+          "webpImages": 68,
+          "materials": 35,
+          "normalMapped": 21,
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "staticReceivers": 50
+    },
     "joule-current": {
       "cad": {
         "sha256": "ad960ee10396173cdc2a3d7964b1e0bd30dee981ffa5b9d3f6592e470290912d",
@@ -395,6 +522,60 @@
         }
       ],
       "staticReceivers": 38
+    },
+    "lead-cohesion": {
+      "cad": {
+        "sha256": "0edfc4c1855e9b6ed38cb6c6a1aa18971a6d9e103dd271ef947e584973c3b4e7",
+        "watertightParts": 38,
+        "clearanceChecks": 29,
+        "contacts": []
+      },
+      "models": [
+        {
+          "path": "public/models/lead-cohesion.glb",
+          "sha256": "d99e5ed05f07ea5023e29f081f0a6a2029cc069e93d45ac4c6a844a5af42a8e9",
+          "bytes": 2101708,
+          "triangles": 35778,
+          "trianglesWithInstances": 37434,
+          "belowTargetRange": false,
+          "preservedNodes": 12,
+          "webpImages": 39,
+          "materials": 16,
+          "normalMapped": 14,
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "staticReceivers": 15
+    },
+    "led-polarity": {
+      "cad": {
+        "sha256": "2f5927815bcfc099d34dd3603f21d62788df493e32db44458a95d2e34d0ef027",
+        "watertightParts": 55,
+        "clearanceChecks": 55,
+        "contacts": [
+          "battery_pigtail_red, battery_series_contacts",
+          "battery_pigtail_black, battery_series_contacts",
+          "battery_contact_buttons, battery_series_contacts"
+        ]
+      },
+      "models": [
+        {
+          "path": "public/models/led-polarity.glb",
+          "sha256": "9c82a2792b6d1a43f96eb398d5bb6d838656f0f98a9528b0208a064913d1297e",
+          "bytes": 2880236,
+          "triangles": 45744,
+          "trianglesWithInstances": 45744,
+          "belowTargetRange": false,
+          "preservedNodes": 19,
+          "webpImages": 56,
+          "materials": 26,
+          "normalMapped": 18,
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "staticReceivers": 33
     },
     "loudspeaker": {
       "cad": {
@@ -460,6 +641,71 @@
       ],
       "staticReceivers": 29
     },
+    "potentiometer": {
+      "cad": {
+        "sha256": "5c2e398a4609f7f8d5152cf4fc1ea6661599ded5b1b199f8e7d7b411faf52733",
+        "watertightParts": 83,
+        "clearanceChecks": 53,
+        "contacts": [
+          "cassette_jack, cassette_socket",
+          "audio_button, audio_button_ring",
+          "cassette_hinge_knuckles, cassette_case",
+          "cassette_left_hub, cassette_left_pack",
+          "cassette_right_hub, cassette_right_pack",
+          "cassette_right_pack, cassette_tape",
+          "cassette_guides, cassette_tape",
+          "pot_contacts, pot_track",
+          "pot_contacts, pot_slip"
+        ]
+      },
+      "models": [
+        {
+          "path": "public/models/potentiometer.glb",
+          "sha256": "b4eb1a6bbbc53229fcdda486ffaf8aba1ab1f47d48a10aefdc8563c8e438855e",
+          "bytes": 1969700,
+          "triangles": 33016,
+          "trianglesWithInstances": 33268,
+          "belowTargetRange": false,
+          "preservedNodes": 16,
+          "webpImages": 37,
+          "materials": 18,
+          "normalMapped": 13,
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "staticReceivers": 30
+    },
+    "resistance-box": {
+      "cad": {
+        "sha256": "68093303af44f67e2d08b40cae8d61543314cba88495b3f7b1f751ce31a1e891",
+        "watertightParts": 88,
+        "clearanceChecks": 54,
+        "contacts": [
+          "kilo_brush, kilo_pads",
+          "hundred_brush, hundred_pads",
+          "ten_brush, ten_pads",
+          "unit_brush, unit_pads"
+        ]
+      },
+      "models": [
+        {
+          "path": "public/models/resistance-box.glb",
+          "sha256": "9778e12030a80d7162f241216d309785257a38618fd1b7cd1a81448d186583eb",
+          "bytes": 1874760,
+          "triangles": 41444,
+          "trianglesWithInstances": 44504,
+          "belowTargetRange": false,
+          "preservedNodes": 21,
+          "webpImages": 40,
+          "materials": 21,
+          "normalMapped": 12,
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "staticReceivers": 29
+    },
     "solenoid-field": {
       "cad": {
         "sha256": "d3c7bbd3b93ae348160f28c65f33925a13683f5308bab067ad976d786dcf39e9",
@@ -489,6 +735,81 @@
         }
       ],
       "staticReceivers": 31
+    },
+    "specific-heat": {
+      "cad": {
+        "sha256": "1b8a2dd70b867c95e7149b0416101c5e38e06c7d6b8c62f72ba1d1906bcba21a",
+        "watertightParts": 48,
+        "clearanceChecks": 41,
+        "contacts": []
+      },
+      "models": [
+        {
+          "path": "public/models/specific-heat.glb",
+          "sha256": "467428b23cf24b1e58824fe6cd1539e4d8443b74d8cacf2ceb4fa5d06748d106",
+          "bytes": 1710016,
+          "triangles": 31772,
+          "trianglesWithInstances": 34584,
+          "belowTargetRange": false,
+          "preservedNodes": 11,
+          "webpImages": 35,
+          "materials": 21,
+          "normalMapped": 11,
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "staticReceivers": 22
+    },
+    "static-electricity": {
+      "cad": {
+        "sha256": "112d49ac0946188da16d1feabceccb8bceed8f51dc4006e45ddeb783090e6ed4",
+        "watertightParts": 33,
+        "clearanceChecks": 36,
+        "contacts": []
+      },
+      "models": [
+        {
+          "path": "public/models/static-electricity.glb",
+          "sha256": "308decf4e532c74f2aff70286c1b42e525156e2f94345d2299ef6d746b636825",
+          "bytes": 1483996,
+          "triangles": 32036,
+          "trianglesWithInstances": 50656,
+          "belowTargetRange": false,
+          "preservedNodes": 14,
+          "webpImages": 25,
+          "materials": 13,
+          "normalMapped": 9,
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "staticReceivers": 10
+    },
+    "water-adhesion": {
+      "cad": {
+        "sha256": "0cc669b39f8fb8df5a6dec9c8b967a932da2a00278ba27b2798b1a43d2604af7",
+        "watertightParts": 30,
+        "clearanceChecks": 22,
+        "contacts": []
+      },
+      "models": [
+        {
+          "path": "public/models/water-adhesion.glb",
+          "sha256": "066ae3b07183ab04b0598fefff8a074bb1c26927767ceec3d0a6f442e78988e3",
+          "bytes": 1943032,
+          "triangles": 35098,
+          "trianglesWithInstances": 35098,
+          "belowTargetRange": false,
+          "preservedNodes": 10,
+          "webpImages": 33,
+          "materials": 18,
+          "normalMapped": 12,
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "staticReceivers": 11
     }
   }
 }

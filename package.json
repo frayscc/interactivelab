@@ -8,7 +8,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node scripts/verify-electric-bell.mjs && node scripts/verify-classroom-experiments.mjs && node scripts/test-rotary.mjs && node scripts/test-induction.mjs && node scripts/test-acoustics.mjs && node scripts/test-music.mjs && node scripts/verify-classroom-pacing.mjs && node scripts/test-magnetics.mjs && node scripts/test-joule.mjs && node scripts/test-ohm.mjs && node scripts/test-grip-notebook.mjs",
+    "test": "node scripts/verify-electric-bell.mjs && node scripts/verify-classroom-experiments.mjs && node scripts/test-rotary.mjs && node scripts/test-induction.mjs && node scripts/test-acoustics.mjs && node scripts/test-music.mjs && node scripts/verify-classroom-pacing.mjs && node scripts/test-magnetics.mjs && node scripts/test-joule.mjs && node scripts/test-ohm.mjs && node scripts/test-grip-notebook.mjs && node scripts/test-instruments.mjs && node scripts/test-charge.mjs && node scripts/test-thermal.mjs && node scripts/test-matter.mjs && node scripts/test-thermal-assets.mjs && node scripts/test-matter-assets.mjs",
     "test:electromagnetism:web": "node scripts/rendering-spike/check-electromagnetism.mjs",
     "test:electromagnetism:controls": "node scripts/rendering-spike/check-direct-controls.mjs && node scripts/rendering-spike/check-sound-sources.mjs",
     "assets:fetch-pbr": "node assets/pipeline/fetch-pbr-assets.mjs",
@@ -17,7 +17,9 @@
     "assets:optimize": "node assets/pipeline/optimize-glb.mjs",
     "assets:all": "node assets/pipeline/build-instrument.mjs",
     "assets:check": "node scripts/validate-classroom-assets.mjs && node assets/pipeline/apply-hardware.mjs --verify && node scripts/verify-ampere-assembly.mjs && node scripts/verify-coil-leads.mjs",
-    "test:electricity:web": "node scripts/rendering-spike/check-electromagnetism.mjs --electricity"
+    "test:electricity:web": "node scripts/rendering-spike/check-electromagnetism.mjs --electricity",
+    "test:extensions:web": "node scripts/rendering-spike/check-electromagnetism.mjs --extensions",
+    "test:extensions:audio": "node scripts/rendering-spike/check-potentiometer.mjs"
   },
   "dependencies": {
     "meshoptimizer": "^0.22.0",

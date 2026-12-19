@@ -144,6 +144,14 @@ player.enabled = false;
 assert.equal(player.sync(440, 0.12, 1, 1), undefined);
 player.enabled = true;
 close(player.sync(440, 0.23, 1, 1), 0.23);
+// The potentiometer is downstream of the cassette transport. A muted
+// wiper leaves the player running and turning it back up never seeks.
+const source = clips.at(-1);
+const mutedAt = player.sync(440, 0.23, 1, 0, false, true);
+assert.equal(source.stopped, undefined);
+ctx.currentTime += 0.5;
+assert(player.sync(440, mutedAt, 1, 1, false, true) > mutedAt);
+assert.equal(clips.at(-1), source);
 player.dispose();
 assert.ok(clips.every((c) => c.stopped && c.disconnected));
 console.log(

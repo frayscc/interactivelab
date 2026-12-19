@@ -172,10 +172,15 @@ export function softenReceiver(material: T.Material) {
   const b = chunk.indexOf('#elif defined( SHADOWMAP_TYPE_PCF_SOFT )', a);
   if (a < 0 || b < 0) throw new Error('Unsupported directional shadow shader');
   const soft = chunk.slice(0, a) + '#if defined( SHADOWMAP_TYPE_PCF )\n' + filter + chunk.slice(b);
-  material.onBeforeCompile = (shader) => {
+  // A kit may already have installed a surface effect (e.g. the beaker rim).
+  // Compose the shadow filter with it and keep that shader variant distinct.
+  const previous = material.onBeforeCompile;
+  const key = material.customProgramCacheKey();
+  material.onBeforeCompile = (shader, renderer) => {
+    previous.call(material, shader, renderer);
     shader.fragmentShader = shader.fragmentShader.replace('#include <shadowmap_pars_fragment>', soft);
   };
-  material.customProgramCacheKey = () => 'classroom-orthographic-pcss-r170';
+  material.customProgramCacheKey = () => key + '-classroom-orthographic-pcss-r170';
   material.needsUpdate = true;
 }
 

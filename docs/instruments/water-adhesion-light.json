@@ -1,0 +1,89 @@
+{
+  "staticTriangles": 12620,
+  "materials": 9,
+  "noSourceUV": [],
+  "size": 1536,
+  "samples": 128,
+  "seed": 21,
+  "excluded": [
+    "clamp",
+    "cross_arm",
+    "dial_card",
+    "dial_lens",
+    "dial_support",
+    "ferrule",
+    "housing",
+    "liquid_pool",
+    "meniscus",
+    "needle",
+    "plate",
+    "retainer",
+    "spring",
+    "sucker",
+    "yoke"
+  ],
+  "device": "GPU",
+  "env": 0.42,
+  "indirectMax": 2.676687717437744,
+  "skyMax": 0.6443189978599548,
+  "meshes": [
+    [
+      "base_board",
+      1872,
+      1509156435
+    ],
+    [
+      "base_corner_screws",
+      2460,
+      1045608136
+    ],
+    [
+      "base_corner_washers",
+      5088,
+      430670567
+    ],
+    [
+      "base_feet",
+      1728,
+      835283074
+    ],
+    [
+      "nameplate",
+      84,
+      -486251301
+    ],
+    [
+      "collar",
+      6144,
+      1827808659
+    ],
+    [
+      "stand_foot",
+      1668,
+      -2122451595
+    ],
+    [
+      "stand_screws",
+      2844,
+      692129433
+    ],
+    [
+      "upright",
+      2148,
+      -2105173672
+    ],
+    [
+      "tray_body",
+      10752,
+      406188485
+    ],
+    [
+      "tray_trim",
+      3072,
+      1981247958
+    ]
+  ],
+  "glb": "066ae3b07183ab04b0598fefff8a074bb1c26927767ceec3d0a6f442e78988e3",
+  "sha256": "832f527eb5390b6826fc3d3663feb7c58e0d89ff88ed7c88278383f2040bb36c",
+  "bytes": 591090
+}

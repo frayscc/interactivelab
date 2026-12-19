@@ -1,0 +1,28 @@
+units("mm")
+smooth(36)
+z_board=13
+# @use fastener
+# @use classroom-board x=0 y=-65
+# @use engine-block p=g x=-63 deck=146
+# @use engine-valve p=g side=in x=-75 deck=146
+# @use engine-valve p=g side=out x=-51 deck=146
+# @use spark-plug x=-63
+# @use engine-block p=d x=63 deck=144.25
+# @use engine-valve p=d side=in x=51 deck=144.25
+# @use engine-valve p=d side=out x=75 deck=144.25
+injector = revolve([(0,143.35),(1.3,143.35),(2.8,144.25),(4.1,145.25),(4.1,170),(5,170),(5,177),(3.5,178),(3.5,181),(0,181)],segs=28)
+  | move(63,0,0)
+  | mat("black_oxide_steel",color=(0.14,0.16,0.18),metallic=0.8,roughness=0.32)
+  | group("shared_injector")
+compression_nut = union([pipe(6,4.15,6,segs=6,at=(63,0,165.25)),pipe(5.4,3.55,3,segs=6,at=(63,0,179.5))])
+  | mat("machined_brass",color=(0.73,0.55,0.2),metallic=0.87,roughness=0.35)
+  | group("shared_injector")
+supply_tube = tube(bezier([(63,0,181),(63,0,199),(88,0,192),(88,0,181)],segs=25)+[(88,0,162.25)],r=1.32,segs=12)
+  | mat("copper_cap",color=(0.74,0.3,0.13),metallic=0.78,roughness=0.3)
+  | group("shared_injector")
+clearance(injector,d_piston)
+clearance(injector,d_in)
+clearance(injector,d_out)
+clearance(supply_tube,d_out_spring)
+clearance(g_ducts,d_ducts)
+clearance(g_mount,d_mount)

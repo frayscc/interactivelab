@@ -1,0 +1,23 @@
+[
+  "realistic_baseboard",
+  "shared_case",
+  "shared_contacts",
+  "shared_wafers",
+  "shared_jacks",
+  "shared_links",
+  "shared_marks",
+  "moving_lid",
+  "moving_case",
+  "moving_kilo_arm",
+  "moving_kilo_wheel",
+  "shared_kilo",
+  "moving_hundred_arm",
+  "moving_hundred_wheel",
+  "shared_hundred",
+  "moving_ten_arm",
+  "moving_ten_wheel",
+  "shared_ten",
+  "moving_unit_arm",
+  "moving_unit_wheel",
+  "shared_unit"
+]

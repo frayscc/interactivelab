@@ -251,6 +251,39 @@
       "bytes": 46244,
       "sha256": "2dd906d01efca42f35512d235cbba877cab7c62af0c8549971fc7287772298a4"
     },
+    "diffusion": {
+      "sourceSha256": "68e06d27bcef0e179962f165ca3e5875c50e22ba23498ab89b5531a0c18bc2d2",
+      "xyzBoundsBlenderMm": {
+        "base_board": [
+          [
+            -138.0,
+            -88.0,
+            0.0
+          ],
+          [
+            138.0,
+            88.0,
+            13.0
+          ]
+        ],
+        "base_feet": [
+          [
+            -130.0,
+            -82.0,
+            -3.5
+          ],
+          [
+            130.0,
+            82.0,
+            0.0
+          ]
+        ]
+      },
+      "centerVisibility": 0.0029296875,
+      "minimumBorderVisibility": 1.0,
+      "bytes": 46244,
+      "sha256": "2dd906d01efca42f35512d235cbba877cab7c62af0c8549971fc7287772298a4"
+    },
     "dynamic-microphone": {
       "sourceSha256": "107ed0876e9ad7159ffdfc9e9a2d6d0487b043f0c8b7ab665096cf78e6fc2c0c",
       "xyzBoundsBlenderMm": {
@@ -350,6 +383,138 @@
       "bytes": 45356,
       "sha256": "6d11fa7b7cd54f36ba6dfbe6c29a7fa88d44f7ea2d3803f210cf991e026ca4be"
     },
+    "electroscope": {
+      "sourceSha256": "c4b1e1a6abbcd8fe283d58e80d5d32d3a90cbc7b706efac68b7dcad869201c23",
+      "xyzBoundsBlenderMm": {
+        "base_board": [
+          [
+            -138.0,
+            -88.0,
+            0.0
+          ],
+          [
+            138.0,
+            88.0,
+            13.0
+          ]
+        ],
+        "base_feet": [
+          [
+            -130.0,
+            -82.0,
+            -3.5
+          ],
+          [
+            130.0,
+            82.0,
+            0.0
+          ]
+        ]
+      },
+      "centerVisibility": 0.0029296875,
+      "minimumBorderVisibility": 1.0,
+      "bytes": 46244,
+      "sha256": "2dd906d01efca42f35512d235cbba877cab7c62af0c8549971fc7287772298a4"
+    },
+    "engine-comparison": {
+      "sourceSha256": "4555987a04d796874346d54ba78d3414807fd655a5980f2cad83ba41b81c9b23",
+      "xyzBoundsBlenderMm": {
+        "base_board": [
+          [
+            -138.0,
+            -88.0,
+            0.0
+          ],
+          [
+            138.0,
+            88.0,
+            13.0
+          ]
+        ],
+        "base_feet": [
+          [
+            -130.0,
+            -82.0,
+            -3.5
+          ],
+          [
+            130.0,
+            82.0,
+            0.0
+          ]
+        ]
+      },
+      "centerVisibility": 0.0029296875,
+      "minimumBorderVisibility": 1.0,
+      "bytes": 46244,
+      "sha256": "2dd906d01efca42f35512d235cbba877cab7c62af0c8549971fc7287772298a4"
+    },
+    "four-stroke-engine": {
+      "sourceSha256": "23085a7dfa1606046b21c51770ea4f462f970a7766d065e1fa749a329795f79e",
+      "xyzBoundsBlenderMm": {
+        "base_board": [
+          [
+            -138.0,
+            -88.0,
+            0.0
+          ],
+          [
+            138.0,
+            88.0,
+            13.0
+          ]
+        ],
+        "base_feet": [
+          [
+            -130.0,
+            -82.0,
+            -3.5
+          ],
+          [
+            130.0,
+            82.0,
+            0.0
+          ]
+        ]
+      },
+      "centerVisibility": 0.0029296875,
+      "minimumBorderVisibility": 1.0,
+      "bytes": 46244,
+      "sha256": "2dd906d01efca42f35512d235cbba877cab7c62af0c8549971fc7287772298a4"
+    },
+    "fuel-gauge": {
+      "sourceSha256": "b4ec1aa369f496407d325796f799e2eb7f728d85fa9d21df72b1a38709342dd9",
+      "xyzBoundsBlenderMm": {
+        "base_board": [
+          [
+            -138.0,
+            -88.0,
+            0.0
+          ],
+          [
+            138.0,
+            88.0,
+            13.0
+          ]
+        ],
+        "base_feet": [
+          [
+            -130.0,
+            -82.0,
+            -3.5
+          ],
+          [
+            130.0,
+            82.0,
+            0.0
+          ]
+        ]
+      },
+      "centerVisibility": 0.0029296875,
+      "minimumBorderVisibility": 1.0,
+      "bytes": 46244,
+      "sha256": "2dd906d01efca42f35512d235cbba877cab7c62af0c8549971fc7287772298a4"
+    },
     "joule-current": {
       "sourceSha256": "ad960ee10396173cdc2a3d7964b1e0bd30dee981ffa5b9d3f6592e470290912d",
       "xyzBoundsBlenderMm": {
@@ -385,6 +550,72 @@
     },
     "joule-resistance": {
       "sourceSha256": "eed2841794198a871991f238f31bc727880828462d0958518aba1ce007a1e717",
+      "xyzBoundsBlenderMm": {
+        "base_board": [
+          [
+            -138.0,
+            -88.0,
+            0.0
+          ],
+          [
+            138.0,
+            88.0,
+            13.0
+          ]
+        ],
+        "base_feet": [
+          [
+            -130.0,
+            -82.0,
+            -3.5
+          ],
+          [
+            130.0,
+            82.0,
+            0.0
+          ]
+        ]
+      },
+      "centerVisibility": 0.0029296875,
+      "minimumBorderVisibility": 1.0,
+      "bytes": 46244,
+      "sha256": "2dd906d01efca42f35512d235cbba877cab7c62af0c8549971fc7287772298a4"
+    },
+    "lead-cohesion": {
+      "sourceSha256": "0edfc4c1855e9b6ed38cb6c6a1aa18971a6d9e103dd271ef947e584973c3b4e7",
+      "xyzBoundsBlenderMm": {
+        "base_board": [
+          [
+            -138.0,
+            -88.0,
+            0.0
+          ],
+          [
+            138.0,
+            88.0,
+            13.0
+          ]
+        ],
+        "base_feet": [
+          [
+            -130.0,
+            -82.0,
+            -3.5
+          ],
+          [
+            130.0,
+            82.0,
+            0.0
+          ]
+        ]
+      },
+      "centerVisibility": 0.0029296875,
+      "minimumBorderVisibility": 1.0,
+      "bytes": 46244,
+      "sha256": "2dd906d01efca42f35512d235cbba877cab7c62af0c8549971fc7287772298a4"
+    },
+    "led-polarity": {
+      "sourceSha256": "2f5927815bcfc099d34dd3603f21d62788df493e32db44458a95d2e34d0ef027",
       "xyzBoundsBlenderMm": {
         "base_board": [
           [
@@ -482,8 +713,173 @@
       "bytes": 46244,
       "sha256": "2dd906d01efca42f35512d235cbba877cab7c62af0c8549971fc7287772298a4"
     },
+    "potentiometer": {
+      "sourceSha256": "5c2e398a4609f7f8d5152cf4fc1ea6661599ded5b1b199f8e7d7b411faf52733",
+      "xyzBoundsBlenderMm": {
+        "base_board": [
+          [
+            -138.0,
+            -88.0,
+            0.0
+          ],
+          [
+            138.0,
+            88.0,
+            13.0
+          ]
+        ],
+        "base_feet": [
+          [
+            -130.0,
+            -82.0,
+            -3.5
+          ],
+          [
+            130.0,
+            82.0,
+            0.0
+          ]
+        ]
+      },
+      "centerVisibility": 0.0029296875,
+      "minimumBorderVisibility": 1.0,
+      "bytes": 46244,
+      "sha256": "2dd906d01efca42f35512d235cbba877cab7c62af0c8549971fc7287772298a4"
+    },
+    "resistance-box": {
+      "sourceSha256": "68093303af44f67e2d08b40cae8d61543314cba88495b3f7b1f751ce31a1e891",
+      "xyzBoundsBlenderMm": {
+        "base_board": [
+          [
+            -138.0,
+            -88.0,
+            0.0
+          ],
+          [
+            138.0,
+            88.0,
+            13.0
+          ]
+        ],
+        "base_feet": [
+          [
+            -130.0,
+            -82.0,
+            -3.5
+          ],
+          [
+            130.0,
+            82.0,
+            0.0
+          ]
+        ]
+      },
+      "centerVisibility": 0.0029296875,
+      "minimumBorderVisibility": 1.0,
+      "bytes": 46244,
+      "sha256": "2dd906d01efca42f35512d235cbba877cab7c62af0c8549971fc7287772298a4"
+    },
     "solenoid-field": {
       "sourceSha256": "d3c7bbd3b93ae348160f28c65f33925a13683f5308bab067ad976d786dcf39e9",
+      "xyzBoundsBlenderMm": {
+        "base_board": [
+          [
+            -138.0,
+            -88.0,
+            0.0
+          ],
+          [
+            138.0,
+            88.0,
+            13.0
+          ]
+        ],
+        "base_feet": [
+          [
+            -130.0,
+            -82.0,
+            -3.5
+          ],
+          [
+            130.0,
+            82.0,
+            0.0
+          ]
+        ]
+      },
+      "centerVisibility": 0.0029296875,
+      "minimumBorderVisibility": 1.0,
+      "bytes": 46244,
+      "sha256": "2dd906d01efca42f35512d235cbba877cab7c62af0c8549971fc7287772298a4"
+    },
+    "specific-heat": {
+      "sourceSha256": "1b8a2dd70b867c95e7149b0416101c5e38e06c7d6b8c62f72ba1d1906bcba21a",
+      "xyzBoundsBlenderMm": {
+        "base_board": [
+          [
+            -138.0,
+            -88.0,
+            0.0
+          ],
+          [
+            138.0,
+            88.0,
+            13.0
+          ]
+        ],
+        "base_feet": [
+          [
+            -130.0,
+            -82.0,
+            -3.5
+          ],
+          [
+            130.0,
+            82.0,
+            0.0
+          ]
+        ]
+      },
+      "centerVisibility": 0.0029296875,
+      "minimumBorderVisibility": 1.0,
+      "bytes": 46244,
+      "sha256": "2dd906d01efca42f35512d235cbba877cab7c62af0c8549971fc7287772298a4"
+    },
+    "static-electricity": {
+      "sourceSha256": "112d49ac0946188da16d1feabceccb8bceed8f51dc4006e45ddeb783090e6ed4",
+      "xyzBoundsBlenderMm": {
+        "base_board": [
+          [
+            -138.0,
+            -88.0,
+            0.0
+          ],
+          [
+            138.0,
+            88.0,
+            13.0
+          ]
+        ],
+        "base_feet": [
+          [
+            -130.0,
+            -82.0,
+            -3.5
+          ],
+          [
+            130.0,
+            82.0,
+            0.0
+          ]
+        ]
+      },
+      "centerVisibility": 0.0029296875,
+      "minimumBorderVisibility": 1.0,
+      "bytes": 46244,
+      "sha256": "2dd906d01efca42f35512d235cbba877cab7c62af0c8549971fc7287772298a4"
+    },
+    "water-adhesion": {
+      "sourceSha256": "0cc669b39f8fb8df5a6dec9c8b967a932da2a00278ba27b2798b1a43d2604af7",
       "xyzBoundsBlenderMm": {
         "base_board": [
           [

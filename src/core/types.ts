@@ -158,6 +158,7 @@ export interface ExperimentReading {
 
 export interface ExperimentModule {
   getReading?(): ExperimentReading;
+  getHeatReading?(): { seconds: number; water: number; oil: number };
   readonly meta: ExperimentMeta;
 
   mount(ctx: StageHostContext): Promise<void>;

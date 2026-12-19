@@ -1,0 +1,179 @@
+{
+  "browser": "159.0.8154.58",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "scenes": {
+    "potentiometer": {
+      "1024": {
+        "colliding": [],
+        "clearHeight": 507.765625
+      },
+      "1280": {
+        "colliding": [],
+        "clearHeight": 458.3125
+      },
+      "1366": {
+        "colliding": [],
+        "clearHeight": 506.3125
+      }
+    },
+    "resistance-box": {
+      "1024": {
+        "colliding": [],
+        "clearHeight": 507.765625
+      },
+      "1280": {
+        "colliding": [],
+        "clearHeight": 458.3125
+      },
+      "1366": {
+        "colliding": [],
+        "clearHeight": 506.3125
+      }
+    },
+    "fuel-gauge": {
+      "1024": {
+        "colliding": [],
+        "clearHeight": 507.765625
+      },
+      "1280": {
+        "colliding": [],
+        "clearHeight": 458.3125
+      },
+      "1366": {
+        "colliding": [],
+        "clearHeight": 506.3125
+      }
+    },
+    "led-polarity": {
+      "1024": {
+        "colliding": [],
+        "clearHeight": 546.609375
+      },
+      "1280": {
+        "colliding": [],
+        "clearHeight": 497.15625
+      },
+      "1366": {
+        "colliding": [],
+        "clearHeight": 545.15625
+      }
+    },
+    "electroscope": {
+      "1024": {
+        "colliding": [],
+        "clearHeight": 526.765625
+      },
+      "1280": {
+        "colliding": [],
+        "clearHeight": 497.15625
+      },
+      "1366": {
+        "colliding": [],
+        "clearHeight": 545.15625
+      }
+    },
+    "static-electricity": {
+      "1024": {
+        "colliding": [],
+        "clearHeight": 546.609375
+      },
+      "1280": {
+        "colliding": [],
+        "clearHeight": 497.15625
+      },
+      "1366": {
+        "colliding": [],
+        "clearHeight": 545.15625
+      }
+    },
+    "four-stroke-engine": {
+      "1024": {
+        "colliding": [],
+        "clearHeight": 507.765625
+      },
+      "1280": {
+        "colliding": [],
+        "clearHeight": 458.3125
+      },
+      "1366": {
+        "colliding": [],
+        "clearHeight": 506.3125
+      }
+    },
+    "engine-comparison": {
+      "1024": {
+        "colliding": [],
+        "clearHeight": 507.765625
+      },
+      "1280": {
+        "colliding": [],
+        "clearHeight": 458.3125
+      },
+      "1366": {
+        "colliding": [],
+        "clearHeight": 506.3125
+      }
+    },
+    "diffusion": {
+      "1024": {
+        "colliding": [],
+        "clearHeight": 546.609375
+      },
+      "1280": {
+        "colliding": [],
+        "clearHeight": 497.15625
+      },
+      "1366": {
+        "colliding": [],
+        "clearHeight": 545.15625
+      }
+    },
+    "specific-heat": {
+      "1024": {
+        "colliding": [],
+        "clearHeight": 546.609375
+      },
+      "1280": {
+        "colliding": [],
+        "clearHeight": 497.15625
+      },
+      "1366": {
+        "colliding": [],
+        "clearHeight": 545.15625
+      }
+    },
+    "lead-cohesion": {
+      "1024": {
+        "colliding": [],
+        "clearHeight": 546.609375
+      },
+      "1280": {
+        "colliding": [],
+        "clearHeight": 497.15625
+      },
+      "1366": {
+        "colliding": [],
+        "clearHeight": 545.15625
+      }
+    },
+    "water-adhesion": {
+      "1024": {
+        "colliding": [],
+        "clearHeight": 546.609375
+      },
+      "1280": {
+        "colliding": [],
+        "clearHeight": 497.15625
+      },
+      "1366": {
+        "colliding": [],
+        "clearHeight": 545.15625
+      }
+    }
+  },
+  "errors": [],
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)"
+}

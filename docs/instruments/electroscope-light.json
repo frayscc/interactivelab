@@ -1,0 +1,102 @@
+{
+  "staticTriangles": 25324,
+  "materials": 11,
+  "noSourceUV": [
+    "backplates",
+    "cases"
+  ],
+  "size": 1536,
+  "samples": 128,
+  "seed": 21,
+  "excluded": [
+    "bridge",
+    "bridge_handle",
+    "leaf_0",
+    "leaf_1",
+    "leaf_2",
+    "leaf_3",
+    "probe",
+    "probe_handle",
+    "schem_scale",
+    "windows"
+  ],
+  "device": "GPU",
+  "env": 0.42,
+  "indirectMax": 7.797143936157227,
+  "skyMax": 0.6417631506919861,
+  "meshes": [
+    [
+      "base_board",
+      1872,
+      -602477437
+    ],
+    [
+      "base_corner_screws",
+      2460,
+      1045608136
+    ],
+    [
+      "base_corner_washers",
+      5088,
+      -284942311
+    ],
+    [
+      "base_feet",
+      1728,
+      1672880181
+    ],
+    [
+      "nameplate",
+      84,
+      -486251301
+    ],
+    [
+      "backplates",
+      72,
+      438528256
+    ],
+    [
+      "beading",
+      336,
+      -1378731654
+    ],
+    [
+      "cases",
+      3864,
+      1987907686
+    ],
+    [
+      "feet",
+      1128,
+      -1103339545
+    ],
+    [
+      "graduations",
+      3096,
+      -1083205118
+    ],
+    [
+      "nuts",
+      7440,
+      261125817
+    ],
+    [
+      "brass",
+      5136,
+      1628710317
+    ],
+    [
+      "conductors",
+      30612,
+      1016929804
+    ],
+    [
+      "insulators",
+      13056,
+      2102252955
+    ]
+  ],
+  "glb": "4104f8cfdd34de317b894fe5149da0395409d63fd402fef8e7c23a1b5748321e",
+  "sha256": "7eeac9d3790371a47740950cccf2f8a4629518082f2166dc84f907391a0d7a4b",
+  "bytes": 793430
+}

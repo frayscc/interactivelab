@@ -1,0 +1,111 @@
+{
+  "staticTriangles": 16072,
+  "materials": 11,
+  "noSourceUV": [
+    "plug_insulator"
+  ],
+  "size": 1536,
+  "samples": 128,
+  "seed": 21,
+  "excluded": [
+    "g_bushes",
+    "g_diagram",
+    "g_flywheel",
+    "g_gas",
+    "g_in",
+    "g_in_spring",
+    "g_journal",
+    "g_out",
+    "g_out_spring",
+    "g_piston",
+    "g_rings",
+    "g_rod",
+    "g_rod_cap",
+    "g_web",
+    "g_wrist"
+  ],
+  "device": "GPU",
+  "env": 0.42,
+  "indirectMax": 2.3230788707733154,
+  "skyMax": 0.6616960763931274,
+  "meshes": [
+    [
+      "base_board",
+      1872,
+      1509156435
+    ],
+    [
+      "base_corner_screws",
+      2460,
+      1045608136
+    ],
+    [
+      "base_corner_washers",
+      5088,
+      1047186232
+    ],
+    [
+      "base_feet",
+      1728,
+      835283074
+    ],
+    [
+      "nameplate",
+      84,
+      -486251301
+    ],
+    [
+      "g_bearing",
+      18132,
+      -683303146
+    ],
+    [
+      "g_casting",
+      1908,
+      -1249224886
+    ],
+    [
+      "g_fixings",
+      2472,
+      996594637
+    ],
+    [
+      "g_head",
+      3888,
+      -1062722245
+    ],
+    [
+      "g_mount",
+      468,
+      1159675730
+    ],
+    [
+      "g_rim",
+      1116,
+      -446950492
+    ],
+    [
+      "g_ducts",
+      3696,
+      476138577
+    ],
+    [
+      "g_liner",
+      780,
+      -1536301388
+    ],
+    [
+      "plug_hex",
+      1068,
+      2118819777
+    ],
+    [
+      "plug_insulator",
+      3456,
+      2068846164
+    ]
+  ],
+  "glb": "210995d44afb11fe67383fe2db6ac33a66b8c596b092d2646e7175ae3fe8c1a6",
+  "sha256": "cda9fafac328465b80e08a06d94da5e69206b54b31166d389554da0f289cb865",
+  "bytes": 666310
+}

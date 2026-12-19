@@ -154,7 +154,13 @@ export class LabShell {
     this.elAppTitle.textContent = meta.title;
     this.renderExperimentSwitcher(meta.id);
     this.notebook.bind(exp);
-    document.getElementById('toggle-magnet')!.classList.toggle('hidden', !!exp.getReading || meta.id.startsWith('joule-'));
+    const engine = meta.chapter === '内能的利用';
+    const current = engine || ['电与磁', '电功率', '欧姆定律'].includes(meta.chapter)
+      || ['led-polarity', 'fuel-gauge'].includes(meta.id);
+    const flow = document.getElementById('toggle-current')!;
+    flow.classList.toggle('hidden', !current);
+    flow.querySelector('span')!.textContent = engine ? '气流方向' : '电流方向';
+    document.getElementById('toggle-magnet')!.classList.toggle('hidden', meta.chapter !== '电与磁');
     this.setDiagramOpen(false);
     this.diagram.replaceChildren();
     this.diagramBtn.classList.toggle('hidden', !exp.syncDiagram);
