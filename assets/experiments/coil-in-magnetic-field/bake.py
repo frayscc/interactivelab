@@ -14,6 +14,7 @@ sys.path.insert(0, os.path.join(ROOT, "assets", "shared"))
 
 import blender_materials as bm
 import instrument_materials as im
+from classroom_bake import transparent_mounts
 
 BUILD_DIR = os.path.join(EXP_DIR, "build")
 SCULTA_GLB = os.path.join(BUILD_DIR, "sculta", "coil-in-magnetic-field-sculta.glb")
@@ -33,18 +34,7 @@ def main():
         ("moving_coil", "moving_flex", "switch_lever", "bearing_forks"),
     )
 
-    # Keep the bores optically clear in both Cycles and the GLB. Alpha blend
-    # avoids displacing or doubling the two current paths by refraction.
-    clear = bm.make_gltf_pbr_material("clear_polycarbonate", base_color=(0.45, 0.73, 0.81), roughness=0.13)
-    clear.use_backface_culling = True
-    clear.surface_render_method = "BLENDED"
-    surface = next(n for n in clear.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
-    surface.inputs["Alpha"].default_value = 0.135
-    surface.inputs["IOR"].default_value = 1.5
-    for part in ("coil_insulators", "bearing_forks"):
-        obj = bm.find_mesh_by_prefix(part)
-        obj.data.materials.clear()
-        obj.data.materials.append(clear)
+    transparent_mounts()
 
     shots = [
         ("01-hero-product.png",      ( 0.025, -0.275, 0.232), (-0.006,  0.004, 0.036), 48),

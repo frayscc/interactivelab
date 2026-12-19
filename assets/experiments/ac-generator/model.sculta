@@ -1,0 +1,144 @@
+# Single-turn hand generator in mm. The two unbroken tracks are on different
+# axial stations. A is always on the front ring, B on the rear ring.
+units("mm")
+smooth(40)
+# @use rotary-layout
+# @use fastener
+# @use classroom-board x=-62.0 y=-68.5
+# @use fluted-cap
+# @use posts
+# @use rotary-stator
+# @use rotary-rotor
+# @use rotary-brushes left=-40.9 right=-32.9
+# @use rotary-collar a=-40.9 d=-32.9
+
+def slip_ring(yg) = (
+    revolve([(0,-2.75), (9.21,-2.75), (9.41,-2.66), (9.5,-2.46),
+             (9.5,2.46), (9.41,2.66), (9.21,2.75), (0,2.75)], segs=64) | cut(cyl(6.6, 7.0, segs=64))
+    | rot(90,0,0) | move(x_coil_c, yg, z_axis)
+  )
+track_e = slip_ring(-40.9)
+  | mat("copper_cap", color=(0.78, 0.38, 0.14), metallic=0.90, roughness=0.24)
+  | group("moving_collector")
+track_f = slip_ring(-32.9)
+  | mat("copper_cap", color=(0.78, 0.38, 0.14), metallic=0.90, roughness=0.24)
+  | group("moving_collector")
+
+# Hand crank keyed to the projecting shaft on the opposite side.
+crank_coupler = union([
+    cyl(4.9, 7.0, segs=36, axis=y, at=(x_coil_c, 52.375, z_axis)) | bevel(outer_rim, 0.5, segs=2),
+    cyl(4.1, 4.0, segs=28, axis=y, at=(x_coil_c+21, 53.5, z_axis)) | bevel(outer_rim, 0.45, segs=2),
+    box(21,3.3,6.2,at=(x_coil_c+10.5,53.5,z_axis)) | bevel(all, 0.6, segs=3)
+  ])
+  | mat("machined_steel", color=(0.42, 0.44, 0.47), metallic=0.86, roughness=0.33)
+  | group("moving_crank", pivot=(x_coil_c, y_coil_c, z_axis))
+crank_spindle = union([
+    cyl(1.65, 20.0, segs=24, axis=y, at=(x_coil_c+21, 65.5, z_axis)),
+    cyl(2.9, 1.7, segs=28, axis=y, at=(x_coil_c+21, 56.35, z_axis)) | bevel(outer_rim, 0.22, segs=2),
+    slotted_screw(2.51, 1.45, 0, 0, 1.45, 49) | rot(-90,0,0) | move(x_coil_c+21, 75.5, z_axis),
+    slotted_screw(3.12, 1.95, 0, 0, 1.95, -18) | rot(-90,0,0) | move(x_coil_c, 55.875, z_axis)
+  ])
+  | mat("polished_chrome", color=(0.82, 0.84, 0.86), metallic=0.94, roughness=0.18)
+  | group("moving_crank")
+crank_grip = revolve([
+    (0,0), (3.7,0), (4.3,0.35), (4.5,0.83), (4.5,1.5),
+    (3.91,2.6), (3.75,5.5), (4.16,12.2), (4.65,14.5),
+    (4.95,15.45), (4.95,17.25), (4.69,17.82), (4.3,18.15), (0,18.15)
+  ], segs=32) | cut(cyl(1.73, 20, segs=24, at=(0,0,9))) | rot(-90,0,0) | move(x_coil_c+21,57.3,z_axis)
+  | mat("crimson_bakelite", color=(0.54, 0.07, 0.07), metallic=0.0, roughness=0.32)
+  | group("moving_crank")
+
+# Reuse the relay indicator with its porcelain socket. Both terminal tags
+# lead down to the same bench wiring as the motor. No cells in this circuit.
+# @use rotary-lamp
+# Split the stock socket strap to isolate the left binding screw from
+# the outer brass shell. Its recessed link feeds only the centre pin.
+_socket = make_lamp_socket(x_bat_c, y_bat_c)
+_left_lug = box(8.0, 9.0, 12.0, at=(x_bat_c - 13.2, y_bat_c, z_board+10.0))
+_socket_bore = cyl(2.5, 12.0, segs=32, at=(x_bat_c, y_bat_c, z_board+10.0))
+lamp_green_socket = _socket
+  | cut(_left_lug) | cut(_socket_bore)
+  | mat("machined_brass", color=(0.76, 0.56, 0.20), metallic=0.90, roughness=0.30)
+  | group("realistic_lamp")
+lamp_centre_contact = union([
+    # Intersect by cutting away the shell and lug on the right.
+    _socket | cut(box(34,32,20,at=(x_bat_c+6.5,y_bat_c,z_board+9.0))),
+    cyl(1.85, 2.0, segs=24, at=(x_bat_c - 13.5, y_bat_c, z_board + 5.0)),
+    box(13.5, 2.4, 1.0, at=(x_bat_c - 6.75,y_bat_c,z_board+4.5)),
+    cyl(1.4, 9.5, segs=24, at=(x_bat_c, y_bat_c, z_board + 8.75))
+  ])
+  | mat("machined_brass", color=(0.76, 0.56, 0.20), metallic=0.90, roughness=0.30)
+  | group("realistic_lamp")
+lamp_green_base = union([
+    make_lamp_base(x_bat_c, y_bat_c),
+    box(1.3, 3.5, 1.2, at=(x_bat_c-9.85,y_bat_c,z_board+6.6)) | bevel(top_rim,0.07,segs=1),
+    cyl(2.5, 8.3, segs=32, at=(x_bat_c, y_bat_c, z_board + 9.35))
+  ])
+  | cut(lamp_green_socket) | cut(lamp_centre_contact)
+  | mat("porcelain_ceramic", color=(0.82, 0.80, 0.74), metallic=0.0, roughness=0.32)
+  | group("realistic_lamp")
+lamp_green_bulb = revolve(_bulb_prof, segs=36)
+  | move(x_bat_c, y_bat_c, z_board + 13.5)
+  | mat("glass_green_lamp", color=(0.10, 0.62, 0.26), metallic=0.0, roughness=0.14)
+  | group("lamp_green_bulb")
+lamp_socket_gaskets = pipe(6.86, 5.68, 0.66, segs=32) | move(x_bat_c, y_bat_c, z_board + 14.25)
+  | mat("bakelite_black", color=(0.05, 0.05, 0.06), roughness=0.32)
+  | group("realistic_lamp")
+
+z_post_clamp = z_board + 4.6
+_bat_post_y = y_bat_c - 32.0
+_bp_red = [(x_cell1, _bat_post_y)]
+_bp_black = [(x_cell2, _bat_post_y)]
+_bp_all = _bp_red + _bp_black
+# @use compact-posts prefix=lamp_posts group=realistic_lamp
+lamp_crimps = union([
+    crimp(x_cell1, _bat_post_y, z_post_clamp, 180),
+    crimp(x_cell2, _bat_post_y, z_post_clamp, 0),
+    crimp(x_bat_c - 13.5, y_bat_c, 23.2, -90),
+    crimp(x_bat_c + 13.5, y_bat_c, 23.2, -90)
+  ])
+  | mat("stamped_nickel", color=(0.76, 0.78, 0.81), metallic=0.93, roughness=0.22)
+  | group("realistic_lamp")
+def lamp_drop(side) = tube(bezier([
+    (x_bat_c + 13.5 * side, 29, 23.2), (x_bat_c + 13.5 * side, 18.6, 23.2),
+    (x_bat_c + 6.8 * side, 16.8, z_post_clamp), (x_bat_c + 6.8 * side, 8.3, z_post_clamp)
+  ], segs=22), r=1.05)
+lamp_lead_red = lamp_drop(-1)
+  | mat("wire_insulation_red", color=(0.68, 0.09, 0.09), metallic=0.0, roughness=0.32)
+  | group("realistic_lamp")
+lamp_lead_black = lamp_drop(1)
+  | mat("wire_insulation_black", color=(0.07, 0.07, 0.08), metallic=0.0, roughness=0.54)
+  | group("realistic_lamp")
+
+# Use the standard crossed circle for a filament lamp, centered on the same
+# two input nodes as the cell symbol in the motor.
+schem_lamp = union([
+    pipe(8.95, 7.05, 2.0, segs=48),
+    box(16.0, 1.8, 2.0) | rot(0,0,45),
+    box(16.0, 1.8, 2.0) | rot(0,0,-45)
+  ]) | move(x_bat_c + 0.5, y_bat_c, z_mid)
+  | mat("machined_steel", color=(0.36,0.39,0.43), metallic=0.86, roughness=0.34)
+  | group("schem_load")
+# @use handle
+# @use switch-posts cap=bakelite_black
+# @use rotary-clamps
+# @use rotary-loop
+
+# @use rotary-clearances
+clearance(crank_coupler, bearing_forks)
+clearance(crank_coupler, bearing_bushes)
+clearance(crank_coupler, bearing_stands)
+clearance(crank_coupler, magnet_pole_s)
+clearance(crank_coupler, magnet_pole_n)
+clearance(crank_coupler, coil_shaft)
+clearance(crank_grip, coil_sub_base)
+clearance(crank_grip, crank_spindle)
+clearance(lamp_lead_red, lamp_lead_black)
+clearance(lamp_lead_red, lamp_green_base)
+clearance(lamp_lead_black, lamp_green_base)
+clearance(lamp_lead_red, lamp_posts_caps_red)
+clearance(lamp_lead_black, lamp_posts_caps_black)
+clearance(wire_bat_pos_to_coil_d, lamp_posts_caps_red)
+clearance(wire_sw_to_bat_neg, lamp_posts_caps_black)
+clearance(lamp_centre_contact, lamp_green_socket)
+clearance(lamp_centre_contact, lamp_green_bulb)

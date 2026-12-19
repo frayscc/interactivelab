@@ -77,7 +77,8 @@ export function rotateCoilMm(
   const D = COIL_DIMENSIONS;
   const c = Math.cos(thetaRad);
   const s = Math.sin(thetaRad);
-  return [D.xCoilC + dx * c + dz * s, yMm, D.zAxis - dx * s + dz * c];
+  // Positive angles are counterclockwise as viewed from the front bearing.
+  return [D.xCoilC + dx * c - dz * s, yMm, D.zAxis + dx * s + dz * c];
 }
 
 /** Compute rotated coil point directly in Three.js world meters */
@@ -139,7 +140,7 @@ export type LeadSide = 'a' | 'd';
 // Flex wire rest pose, in the same 48 intervals as the two Sculta sweeps.
 // Keep its fixed socket tangent upright and its rotor tangent along the axis.
 export const LEAD_SEGMENTS = 48;
-const outerBend = { a: 29, d: 16 } as const;
+const outerBend = { a: 16, d: 29 } as const;
 function lead(side: LeadSide, theta: number): THREE.CubicBezierCurve3 {
   const d = COIL_DIMENSIONS;
   const x = side === 'a' ? d.xPostA : d.xPostD;
@@ -283,3 +284,11 @@ export function buildCurrentLoop(
 
   return path;
 }
+
+// The identical physical bench is also fitted with a commutator or two slip
+// rings. Share the terminal, cable and winding paths before adding the brush
+// connections specific to those experiments.
+export const benchPaths = {
+  positiveTab, positiveLead, positivePost, supply, fromPost, returnWire,
+  negativePost, negativeLead, negativeTab, winding,
+} as const;

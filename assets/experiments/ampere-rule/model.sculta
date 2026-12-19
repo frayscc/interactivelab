@@ -1,0 +1,18 @@
+units("mm")
+smooth(30)
+# @use field-bench
+# @use fastener
+# @use classroom-board x=-6 y=-54
+# @use fluted-cap
+# @use posts
+# @use battery positive=left negative=right group=realistic_battery cell_group=battery_polarity_unit
+# @use battery-swap
+# @use battery-posts
+# @use compact-posts prefix=battery_posts group=realistic_battery
+# @use handle
+# @use switch-posts cap=bakelite_black
+# @use rotary-clamps
+# @use field-supply
+# @use field-solenoid y=0 z=130
+# @use field-clearances
+# @use field-solenoid-clearances

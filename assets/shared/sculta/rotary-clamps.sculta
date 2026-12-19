@@ -1,0 +1,6 @@
+wire_power_crimps = union([
+    crimp(x_sw_h - 6.5, y_sw_c, z_board + 12.7, 180),
+    crimp(x_sw_j, y_sw_c + 8.5, z_board + 12.7, 0)
+  ])
+  | mat("stamped_nickel", color=(0.76, 0.78, 0.81), metallic=0.93, roughness=0.22)
+  | group("realistic_wiring")

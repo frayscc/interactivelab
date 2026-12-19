@@ -1,0 +1,142 @@
+# Shared sealed jars. The terminals feed through the lids into the heater.
+# Glass and moving liquid are excluded from static lighting.
+_jar_x = [-67,67]
+_fittings = [-52,52]
+_feeds = [-79,-55,55,79]
+
+jar_base = union([
+   box(58,58,6,at=(x,16,16)) | bevel(vertical,8,segs=4) | bevel(top_rim,1.1,segs=2)
+   for x in _jar_x
+  ])
+  | add([cyl(27.8,6,at=(x,16,22),segs=48) | bevel(top_rim,0.8,segs=2) for x in _jar_x])
+  | mat("bakelite_black", color=(0.08,0.08,0.08),metallic=0,roughness=0.34)
+  | group("shared_jars")
+
+jar_bolts = union([slotted_screw(1.9,1.2,x,y,19.2,x+y)
+    for (x,y) in [(-91,-8),(-43,-8),(-91,40),(-43,40),(43,-8),(91,-8),(43,40),(91,40)]])
+  | mat("machined_brass", color=(0.76,0.56,0.20),metallic=0.9,roughness=0.30)
+  | group("shared_jars")
+# Polished glass cylinders, 48 mm clear bore, 60 mm tall.
+jar_walls = union([pipe(26,24,60,at=(x,16,56),segs=56) for x in _jar_x])
+  | mat("jar_glass",color=(0.8,0.96,0.98),metallic=0,roughness=0.11)
+  | group("shared_glass")
+seals = union([cyl(26.7,1,at=(x,16,25.5),segs=48) for x in _jar_x])
+  | add([pipe(27,22.8,1.5,at=(x,16,86.75),segs=48) for x in _jar_x])
+  | add([pipe(5.4,3.26,3.8,at=(x,25,95.9),segs=16) | bevel(top_rim,0.4,segs=2) for x in _fittings])
+  | mat("matte_rubber", color=(0.09,0.09,0.09),metallic=0,roughness=0.72)
+  | group("shared_jars")
+jar_lids = union([
+   cyl(27.8,6.5,at=(x,16,90.75),segs=48)
+    | bevel(outer_rim,0.95,segs=2) for x in _jar_x
+  ])
+  | cut([cyl(3.26,9,at=(x,25,91),segs=16) for x in _fittings])
+  | cut([cyl(1.2,9,at=(x,8,91),segs=16) for x in _feeds])
+  | mat("bakelite_black", color=(0.07,0.07,0.07),metallic=0,roughness=0.33)
+  | group("shared_jars")
+jar_bands = union([pipe(28,27.8,1.4,at=(x,16,90.75),segs=48) for x in _jar_x])
+  | add([pipe(28,27.8,1.2,at=(x,16,21.8),segs=48) for x in _jar_x])
+  | mat("machined_brass", color=(0.76,0.56,0.20),metallic=0.9,roughness=0.30)
+  | group("shared_jars")
+jar_tag_l = box(23,1,9,at=(-67,-13.4,19.5)) | bevel(all,0.35,segs=1)
+  | mat("enamel_white",color=(0.92,0.94,0.93),metallic=0,roughness=0.4)
+  | group("shared_jars")
+jar_tag_r = box(23,1,9,at=(67,-13.4,19.5)) | bevel(all,0.35,segs=1)
+  | mat("enamel_white",color=(0.92,0.94,0.93),metallic=0,roughness=0.4)
+  | group("shared_jars")
+
+feedthrough = union([make_post_brass(x,8,94) for x in _feeds])
+  | add([crimp(xc,8,100.5,180) for xc in [-79,55]])
+  | add([crimp(xc,8,100.5,0) for xc in [-55,79]])
+  | mat("machined_brass",color=(0.76,0.56,0.20),metallic=0.9,roughness=0.30)
+  | group("shared_heaters")
+jar_caps = union([make_post_cap(x,8,94) for x in _feeds])
+  | mat("crimson_bakelite",color=(0.59,0.07,0.07),metallic=0,roughness=0.33)
+  | group("shared_heaters")
+feed_rods = union([cyl(1.18,41,at=(x,8,73.5),segs=16) for x in _feeds])
+  | add([cyl(1.9,4.4,at=(x,8,55),segs=18) | bevel(outer_rim,0.27,segs=1) for x in _feeds])
+  | add([cyl(1.7,1.1,at=(x,8,84),segs=18) for x in _feeds])
+  | mat("nickel_steel",color=(0.75,0.75,0.78),metallic=0.85,roughness=0.27)
+  | group("shared_heaters")
+# A wound resistance element, with a lead-in to each retaining ferrule.
+def nichrome(x,y,z,n,spread) = tube([(x-spread,y,z),(x-10.6,y,z)] + [
+    (x-9.5+19*i/(14*n), y+3.4-3.4*cos(2*pi*i/14), z+3.4*sin(2*pi*i/14))
+    for i in range(14*n+1)
+   ] + [(x+10.6,y,z),(x+spread,y,z)], r=0.44, segs=8)
+heater_left = nichrome(-67,8,55,7,12)
+  | mat("machined_steel",color=(0.68,0.69,0.7),metallic=0.8,roughness=0.3)
+  | group("shared_heaters")
+heater_right = nichrome(67,8,55,{{right_turns}},12)
+  | mat("machined_steel",color=(0.68,0.69,0.7),metallic=0.8,roughness=0.3)
+  | group("shared_heaters")
+
+# Two water manometers. Each outer arm is sealed to its own jar via the
+# arch. The inner arm terminates open to atmosphere above the scale.
+def leg_path(s,a,b) = [(s*52,25,a)] + [
+    (s*(41+11*cos(pi*i/18)),25,108+11*sin(pi*i/18)) for i in range(19)
+   ] + [
+    (s*(20+10*cos(pi*i/18)),25,39-10*sin(pi*i/18)) for i in range(19)
+   ] + [(s*10,25,b)]
+def glass(s) = (
+   tube(leg_path(s,87.5,126),r=3.24,segs=16)
+     | cut(tube(leg_path(s,87.2,126.3),r=2.5,segs=16))
+  )
+glass_left = glass(-1)
+  | mat("jar_glass",color=(0.8,0.96,0.98),metallic=0,roughness=0.11)
+  | group("shared_glass")
+glass_right = glass(1)
+  | mat("jar_glass",color=(0.8,0.96,0.98),metallic=0,roughness=0.11)
+  | group("shared_glass")
+glass_lips = union([pipe(3.63,3.24,1.4,at=(x,25,125.3),segs=16) for x in [-10,10]])
+  | mat("jar_glass",color=(0.8,0.96,0.98),metallic=0,roughness=0.11)
+  | group("shared_glass")
+
+scale_foot = box(66,20,5,at=(0,31,15.5)) | bevel(vertical,3.5,segs=3) | bevel(top_rim,0.8,segs=2)
+  | add(box(57,7,8,at=(0,32,22)) | bevel(top_rim,0.6,segs=2))
+  | mat("bakelite_black",color=(0.08,0.08,0.08),metallic=0,roughness=0.34)
+  | group("shared_scale")
+scale_back = box(71,3,102,at=(0,31,77)) | bevel(all,0.75,segs=2)
+  | mat("machined_brass",color=(0.76,0.56,0.20),metallic=0.9,roughness=0.30)
+  | group("shared_scale")
+scale_card = box(69,0.5,98,at=(0,29.25,77)) | bevel(all,0.12,segs=1)
+  | mat("enamel_white",color=(0.92,0.94,0.93),metallic=0,roughness=0.4)
+  | group("shared_scale")
+scale_screws = union([slotted_screw(1.8,1.1,x,24,18.15,x*3+5) for x in [-26,26]])
+  | mat("silver_contact",color=(0.85,0.87,0.9),metallic=0.91,roughness=0.2)
+  | group("shared_scale")
+# Split retaining clips under each bight and near the upper ends of the tubes.
+def clip(x,z) = (
+  pipe(3.96,3.30,2.9,segs=24)
+   | add(box(6,1.6,2.9,at=(0,3.25,0)))
+   | cut(cyl(3.30,4,segs=24))
+   | cut(box(2.3,3,4,at=(0,-3.2,0)))
+   | move(x,25,z)
+  )
+scale_clips = union([clip(x,42.2) for x in [-30,-10,10,30]])
+  | add([clip(x,104.6) for x in [-30,30]])
+  | add([clip(x,119) for x in [-10,10]])
+  | mat("stamped_nickel",color=(0.81,0.83,0.85),metallic=0.92,roughness=0.28)
+  | group("shared_scale")
+
+# The water arms grow or shrink about the bend tangency, not about the
+# bench origin. Equal bores imply equal and opposite displacements.
+liquid_bends = union([tube([
+    (s*(20+10*cos(pi*i/18)),25,39-10*sin(pi*i/18)) for i in range(19)
+   ],r=2.35,segs=16) for s in [-1,1]])
+  | mat("dye_blue",color=(0.012,0.44,0.68),metallic=0,roughness=0.17)
+  | group("shared_scale")
+def water(x) = (
+    revolve([(0,0),(2.35,0),(2.35,39.4),(2.05,39.16),(1.6,39.04),(0,39)],segs=16)
+    | move(x,25,39)
+  )
+liquid_left_air = water(-30)
+  | mat("dye_blue",color=(0.012,0.44,0.68),metallic=0,roughness=0.17)
+  | group("moving_left_air",pivot=(-30,25,39))
+liquid_left_open = water(-10)
+  | mat("dye_blue",color=(0.012,0.44,0.68),metallic=0,roughness=0.17)
+  | group("moving_left_open",pivot=(-10,25,39))
+liquid_right_air = water(30)
+  | mat("dye_blue",color=(0.012,0.44,0.68),metallic=0,roughness=0.17)
+  | group("moving_right_air",pivot=(30,25,39))
+liquid_right_open = water(10)
+  | mat("dye_blue",color=(0.012,0.44,0.68),metallic=0,roughness=0.17)
+  | group("moving_right_open",pivot=(10,25,39))

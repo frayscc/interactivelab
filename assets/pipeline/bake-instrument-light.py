@@ -12,6 +12,7 @@ from mathutils import Vector
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'assets/shared'))
 from instrument_materials import enable_cycles_gpu_if_available
+from classroom_motion import EXCLUDED
 from light_atlas import glb_meshes, merge_for_bake
 
 exp = sys.argv[-1]
@@ -31,8 +32,7 @@ scene.cycles.max_bounces = 6
 bpy.ops.import_scene.gltf(filepath=str(source), merge_vertices=False)
 original = glb_meshes(source)
 static, excluded, arrays = {}, [], {}
-moving = ('moving_', 'switch_lever', 'reset_spring', 'lamp_green_bulb', 'lamp_red_bulb',
-          'magnet_assembly', 'conductor_rod', 'rheostat_wiper', 'battery_polarity_unit', 'schem')
+moving = (*EXCLUDED, 'schem')
 def moving_object(obj):
     while obj:
         if obj.name.startswith(moving):
@@ -45,7 +45,7 @@ for obj in list(scene.objects):
     name = obj.name
     assert name in original, name
     # The diffuse proxy would turn the transparent bearing ears opaque.
-    if moving_object(obj) or name == 'bearing_forks':
+    if moving_object(obj):
         excluded.append(name)
         bpy.data.objects.remove(obj, do_unlink=True)
         continue
@@ -61,7 +61,8 @@ for obj in list(scene.objects):
     arrays[name+'-position'] = np.ascontiguousarray((xyz @ np.array(obj.matrix_world,dtype='f')[:3,:3].T)*1000)
     arrays[name+'-index'] = idx
 assert set(static) | set(excluded) == set(original)
-assert 'switch_blade' in excluded and 'base_board' in static
+assert 'base_board' in static and excluded
+assert 'switch_blade' not in original or 'switch_blade' in excluded
 arrays['names'] = np.array(sorted(static))
 np.savez(folder / 'triangles.npz', **arrays)
 subprocess.run([python,str(ROOT/'scripts/rendering-spike/hybrid-atlas.py'),str(folder),str(size)],check=True)

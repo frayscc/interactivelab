@@ -10,6 +10,12 @@ const base = process.env.LAB_URL || 'http://localhost:5183';
 const ids = ['electric-bell', 'electromagnetic-relay', 'ampere-force', 'coil-in-magnetic-field'];
 const apple = process.platform === 'darwin' && process.arch === 'arm64';
 const fast = process.argv.includes('--cycle');
+if (fast && (process.argv.includes('--all') || process.argv.includes('--em'))) {
+  ids.push('dc-motor', 'loudspeaker', 'electromagnetic-induction', 'ac-generator', 'dynamic-microphone');
+}
+if (fast && process.argv.includes('--all')) {
+  ids.push('oersted', 'solenoid-field', 'ampere-rule', 'joule-resistance', 'joule-current', 'current-voltage', 'current-resistance');
+}
 const schematic = process.argv.includes('--schematic');
 const browser = await chromium.launch({ channel: 'chrome', args: apple ? ['--use-angle=metal'] : [] });
 const viewport = { width: 1920, height: 1080 };

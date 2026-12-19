@@ -1,0 +1,141 @@
+units("mm")
+smooth(30)
+# @use field-bench
+# @use fastener
+# @use classroom-board x=-6 y=-58
+# @use fluted-cap
+# @use posts
+# @use battery positive=left negative=right group=realistic_battery cell_group=battery_polarity_unit
+# @use battery-swap
+# @use battery-posts
+# @use compact-posts prefix=battery_posts group=realistic_battery
+# @use handle
+# @use switch-posts cap=bakelite_black
+# @use rotary-clamps
+# @use field-supply
+
+# A compass mounted centrally below a straight, north-south conductor.
+cy=12
+nz=41
+nl=27.8
+nw=4.5
+nh=0.72
+zc=52
+dial_foot=revolve([(0,13),(37,13),(38.5,14.5),(38.5,15.5),(37.5,16.5),(35,16.5),(35,19),(34,20),(0,20)],segs=72)
+  | move(0,cy,0)
+  | mat("bakelite_black",color=(0.06,0.06,0.07),roughness=0.36)
+  | group("realistic_dial")
+dial_rims=union([
+    pipe(35,33.9,1.9,segs=96,at=(0,cy,20.8)) | bevel(outer_rim,0.18,segs=1),
+    pipe(21,20.65,0.12,segs=72,at=(0,cy,21.45)),
+    pipe(26.7,26.25,0.12,segs=84,at=(0,cy,21.45))
+  ])
+  | mat("machined_brass",color=(0.76,0.58,0.22),metallic=0.92,roughness=0.28)
+  | group("realistic_dial")
+dial_face=cyl(33.9,1.4,segs=96,at=(0,cy,20.7))
+  | mat("enamel_white",color=(0.94,0.92,0.86),metallic=0.0,roughness=0.46)
+  | group("realistic_dial")
+dial_screws=union([slotted_screw(1.6,1.5,15*s,cy+10*t,22.1,12*s+24*t) for (s,t) in [(1,1),(-1,-1)]])
+  | mat("polished_chrome",color=(0.82,0.84,0.86),metallic=0.94,roughness=0.18)
+  | group("realistic_dial")
+dial_divisions=union([
+    box(0.36,1.9,0.10,at=(0,31.75,0)) | rot(0,0,i*5) | move(0,cy,21.45) for i in range(72)
+  ]+[
+    box(0.68,3.8,0.10,at=(0,30.8,0)) | rot(0,0,i*15) | move(0,cy,21.45) for i in range(24)
+  ])
+  | mat("bakelite_black",color=(0.06,0.06,0.07),roughness=0.38)
+  | group("realistic_dial")
+def mark(px,py,arr)=(extrude2d(arr,21.4,21.51) | move(px,cy+py,0))
+dial_north=mark(0,23.6,[(-1.6,-2),(-1.6,2),(-1,2),(0.94,-0.75),(0.94,2),(1.6,2),(1.6,-2),(1.0,-2),(-0.94,0.75),(-0.94,-2)])
+  | mat("pole_red",color=(0.84,0.18,0.18),metallic=0.12,roughness=0.36)
+  | group("realistic_dial")
+dial_other=union([
+    mark(0,-23.6,[(-1.52,-2),(1.5,-2),(1.5,0.33),(-0.82,0.33),(-0.82,1.31),(1.5,1.31),(1.5,2),(-1.5,2),(-1.5,-0.33),(0.82,-0.33),(0.82,-1.31),(-1.52,-1.31)]),
+    mark(23.6,0,[(-1.5,-2),(-1.5,2),(1.5,2),(1.5,1.3),(-0.8,1.3),(-0.8,0.35),(1.2,0.35),(1.2,-0.35),(-0.8,-0.35),(-0.8,-1.3),(1.5,-1.3),(1.5,-2)]),
+    mark(-23.6,0,[(-1.8,2),(-1.12,2),(-0.81,-0.68),(-0.32,1.36),(0.32,1.36),(0.81,-0.68),(1.12,2),(1.8,2),(1.24,-2),(0.52,-2),(0,0.02),(-0.52,-2),(-1.24,-2)])
+  ]+[
+    extrude2d([(-1.4,5),(0,19.7),(1.4,5)],21.4,21.51) | rot(0,0,i*90) | move(0,cy,0)
+    for i in range(4)
+  ]+[
+    extrude2d([(-0.75,5),(0,13),(0.75,5)],21.4,21.51) | rot(0,0,45+i*90) | move(0,cy,0)
+    for i in range(4)
+  ])
+  | mat("bakelite_black",color=(0.06,0.06,0.07),roughness=0.36)
+  | group("realistic_dial")
+needle_pin=revolve([(0,21.4),(6,21.4),(6,22.2),(5.4,22.8),(3,22.8),(3,24.2),
+    (1.7,25),(1.7,36.5),(1.3,37),(0.28,40),(0,40)],segs=32)
+  | move(0,cy,0)
+  | mat("machined_brass",color=(0.76,0.58,0.22),metallic=0.92,roughness=0.28)
+  | group("realistic_dial")
+# @use field-needle i=0 x=0 y=12
+
+# Two insulated feet and slotted, clamped brass supports.
+_ends=[-38,62]
+frame_foot=union([box(29,15,6,at=(0,q,16)) | bevel(vertical,2,segs=3) | bevel(top_rim,0.7,segs=2) for q in _ends])
+  | mat("bakelite_black",color=(0.06,0.06,0.07),roughness=0.38)
+  | group("realistic_frame")
+frame_screws=union([
+  slotted_screw(1.85,1.45,s*11,12+t*50,20,35*s+4*t) for (s,t) in [(-1,-1),(-1,1),(1,-1),(1,1)]])
+  | mat("machined_steel",color=(0.50,0.54,0.60),metallic=0.84,roughness=0.30)
+  | group("realistic_frame")
+frame_stands=union([
+  (revolve([(0,19),(6,19),(6,20),(5.3,20.7),(4.6,20.7),(4.6,23),(3,24),
+     (3,39),(4,39),(4,40),(5,40),(5,41),(0,41)],segs=32) | move(0,q,0))
+  for q in _ends])
+  | mat("machined_brass",color=(0.76,0.58,0.22),metallic=0.92,roughness=0.28)
+  | group("realistic_frame")
+post_brass=union([make_post_brass(0,q,41) for q in _ends])
+  | mat("machined_brass",color=(0.76,0.58,0.22),metallic=0.92,roughness=0.28)
+  | group("realistic_frame")
+post_caps=union([make_post_cap(0,q,41) for q in _ends])
+  | mat("bakelite_black",color=(0.06,0.06,0.07),roughness=0.38)
+  | group("realistic_frame")
+field_terminals=union([crimp(0,-38,47.5,180),crimp(0,62,47.5,0)])
+  | mat("stamped_nickel",color=(0.76,0.78,0.81),metallic=0.93,roughness=0.22)
+  | group("realistic_wiring")
+field_conductor=tube([(0,-31,47.5),(0,-29,48.1),(0,-26,51.4),(0,-24,52),
+    (0,48,52),(0,50,51.4),(0,53,48.1),(0,55,47.5)],r=1.2)
+  | mat("copper_cap",color=(0.78,0.38,0.14),metallic=0.90,roughness=0.24)
+  | group("shared_conductor")
+contact_lugs=union([crimp(0,-38,47.5,90),crimp(0,62,47.5,-90)])
+  | mat("machined_brass",color=(0.76,0.58,0.22),metallic=0.92,roughness=0.28)
+  | group("realistic_frame")
+field_source=tube(bezier([(-93.8,-83,17.6),(-124,-83,17.6),(-121,-10,15),(-83,-10,15)],segs=32)
+  +bezier([(-83,-10,15),(-46,-10,15),(-42,-38,47.5),(-7,-38,47.5)],segs=28),r=1.12)
+  | mat("wire_insulation_red",color=(0.68,0.09,0.09),roughness=0.32)
+  | group("realistic_wiring")
+field_sink=tube(bezier([(7,62,47.5),(46,62,47.5),(100,54,14.25),(111,17,14.25)],segs=34)
+  +bezier([(111,17,14.25),(120,-14,14.25),(126,-55.5,25.7),(95,-55.5,25.7)],segs=32),r=1.12)
+  | mat("wire_insulation_black",color=(0.05,0.05,0.06),roughness=0.54)
+  | group("realistic_wiring")
+schem_wires=union([
+  tube([(-87.5,-51,27),(-106,-51,27),(-106,-10,27),(-40,-10,27),(-40,-38,27),(-40,-38,47.5),(0,-38,47.5),(0,-31,47.5)],r=0.95),
+  tube([(0,55,47.5),(0,62,47.5),(110,62,47.5),(110,62,27),(110,-64,27),(88,-64,27)],r=0.95)
+  ])
+  | mat("schematic_wire",color=(0.18,0.22,0.28),metallic=0.16,roughness=0.40)
+  | group("schematic_only")
+# @use field-clearances
+clearance(field_source,dial_foot)
+clearance(field_source,dial_rims)
+clearance(field_source,field_conductor)
+clearance(field_source,frame_foot)
+clearance(field_source,post_brass)
+clearance(field_source,post_caps)
+clearance(field_source,frame_screws)
+clearance(field_source,frame_stands)
+clearance(field_sink,dial_foot)
+clearance(field_sink,dial_rims)
+clearance(field_sink,field_conductor)
+clearance(field_sink,frame_foot)
+clearance(field_sink,post_brass)
+clearance(field_sink,post_caps)
+clearance(field_sink,frame_screws)
+clearance(field_sink,frame_stands)
+clearance(field_conductor,needle_red_0)
+clearance(field_conductor,needle_blue_0)
+clearance(field_conductor,needle_cap_0)
+clearance(field_conductor,post_caps)
+clearance(field_conductor,frame_stands)
+clearance(needle_red_0,frame_stands)
+clearance(needle_blue_0,frame_stands)
+clearance(field_conductor,post_brass)

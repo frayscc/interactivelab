@@ -1,0 +1,83 @@
+# The coil's two handed configurations are reflections through its XZ plane.
+# Both ends lie on this plane at the very bottom. Neither the feedthroughs
+# nor the fixed terminals need to move when exchanging windings.
+cy={{y}}
+zc={{z}}
+py=cy-17.5
+axis_body=pipe(18.83,16,194,axis=x,segs=64,at=(0,cy,zc))
+  | mat("enamel_white",color=(0.94,0.92,0.86),metallic=0.0,roughness=0.46)
+  | group("realistic_frame")
+axis_cheeks=union([
+    pipe(23,18.83,4,segs=52,axis=x,at=(82*s,cy,zc))
+    for s in [-1,1]
+  ])
+  | mat("bakelite_black",color=(0.06,0.06,0.07),roughness=0.38)
+  | group("realistic_frame")
+axis_cuffs=union([
+    pipe(22.5,18.83,8,segs=52,axis=x,at=(92*s,cy,zc))
+    for s in [-1,1]
+  ])
+  | mat("machined_brass",color=(0.76,0.58,0.22),metallic=0.92,roughness=0.28)
+  | group("realistic_frame")
+winding=tube([
+    (-76+152*i/240,cy+20.5*sin(2*pi*i/24),zc-20.5*cos(2*pi*i/24))
+    for i in range(241)
+  ],r=1.5)
+  | mat("copper_cap",color=(0.78,0.38,0.14),metallic=0.90,roughness=0.24)
+  | group("moving_winding",pivot=(0,cy,zc))
+contact_collars=union([
+    cyl(1.95,6,segs=20,axis=z,at=(76*s,cy,zc-23.5)) | bevel(bottom_rim,0.35,segs=2)
+    for s in [-1,1]
+  ])
+  | mat("stamped_nickel",color=(0.76,0.78,0.81),metallic=0.93,roughness=0.22)
+  | group("shared_conductor")
+contact_tails=union([
+    tube([(76*s,cy,zc-26),(76*s,cy,zc-26.9),(76.5*s,cy,zc-27.7),(77.3*s,cy,zc-28.2),
+      (78.3*s,cy,zc-28.4),(89*s,cy,zc-28.4)],r=1.18)
+    for s in [-1,1]
+  ])
+  | mat("copper_cap",color=(0.78,0.38,0.14),metallic=0.90,roughness=0.24)
+  | group("shared_conductor")
+axis_columns=union([
+    revolve([(0,20),(5.1,20),(5.1,22),(4.3,22.6),(3.5,22.6),
+             (3.5,zc-26),(4.7,zc-25.2),(4.7,zc-23.7),(0,zc-23.7)],segs=28)
+      | move(92*s,cy,0) for s in [-1,1]
+  ])
+  | mat("machined_brass",color=(0.76,0.58,0.22),metallic=0.92,roughness=0.28)
+  | group("realistic_frame")
+axis_saddles=union([box(8,9.5,2.2,at=(92*s,cy,zc-22.6)) | bevel(vertical,1.25,segs=3) for s in [-1,1]])
+  | mat("bakelite_black",color=(0.06,0.06,0.07),roughness=0.38)
+  | group("realistic_frame")
+frame_foot=union([box(23,37,5.5,at=(92*s,cy-7.5,15.75)) | bevel(vertical,2,segs=3) | bevel(top_rim,0.6,segs=2) for s in [-1,1]])
+  | mat("bakelite_black",color=(0.06,0.06,0.07),roughness=0.38)
+  | group("realistic_frame")
+frame_screws=union([
+  slotted_screw(1.85,1.45,92*s+7*t,cy-7.5+14*t,19.3,35*s+4*t) for (s,t) in [(-1,-1),(-1,1),(1,-1),(1,1)]])
+  | mat("machined_steel",color=(0.50,0.54,0.60),metallic=0.84,roughness=0.30)
+  | group("realistic_frame")
+post_brass=union([
+    box(9.8,26,1.5,at=(92*s,cy-8.75,19.25)) | bevel(vertical,1.2,segs=2)
+    for s in [-1,1]
+  ]+[make_post_brass(92*s,py,20) for s in [-1,1]])
+  | mat("machined_brass",color=(0.76,0.58,0.22),metallic=0.92,roughness=0.28)
+  | group("realistic_frame")
+post_caps=union([make_post_cap(92*s,py,20) for s in [-1,1]])
+  | mat("bakelite_black",color=(0.06,0.06,0.07),roughness=0.38)
+  | group("realistic_frame")
+field_terminals=union([crimp(-92,py,26.5,180),crimp(92,py,26.5,0)])
+  | mat("stamped_nickel",color=(0.76,0.78,0.81),metallic=0.93,roughness=0.22)
+  | group("realistic_wiring")
+field_source=tube(bezier([(-93.8,-83,17.6),(-114,-83,17.6),(-117,-68,14.25),(-117,-54,14.25)],segs=19)
+  +bezier([(-117,-54,14.25),(-117,-33,14.25),(-121,py,26.5),(-99,py,26.5)],segs=28),r=1.12)
+  | mat("wire_insulation_red",color=(0.68,0.09,0.09),roughness=0.32)
+  | group("realistic_wiring")
+field_sink=tube(bezier([(99,py,26.5),(113,py,26.5),(118,py-8,14.25),(118,py-17,14.25)],segs=18)
+  +bezier([(118,py-17,14.25),(118,-49,14.25),(115,-55.5,25.7),(95,-55.5,25.7)],segs=22),r=1.12)
+  | mat("wire_insulation_black",color=(0.05,0.05,0.06),roughness=0.54)
+  | group("realistic_wiring")
+schem_wires=union([
+  tube([(-87.5,-51,27),(-113,-51,27),(-113,cy,27),(-92,cy,27),(-92,cy,zc-28.4),(-89,cy,zc-28.4)],r=0.95),
+  tube([(89,cy,zc-28.4),(92,cy,zc-28.4),(92,cy,27),(113,cy,27),(113,-64,27),(88,-64,27)],r=0.95)
+  ])
+  | mat("schematic_wire",color=(0.18,0.22,0.28),metallic=0.16,roughness=0.40)
+  | group("schematic_only")

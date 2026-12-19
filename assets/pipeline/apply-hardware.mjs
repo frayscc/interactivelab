@@ -87,10 +87,10 @@ function selectFinish(catalog, material, part) {
   if (material === 'crimson_bakelite') return catalog.get('crimson_bakelite.binding_posts_caps_red');
   if (
     material === 'bakelite_black' &&
-    /cap_black|caps_black|switch_post_caps|work_power_cap_neg/.test(part)
+    /cap_black|caps_black|switch_post_caps|work_power_cap_neg|^terminal_black$|^meter_neg$/.test(part)
   )
     return catalog.get('bakelite_black.binding_posts_caps_black');
-  if (material === 'machined_brass' && /binding_posts$|work_power_posts$/.test(part))
+  if (material === 'machined_brass' && /binding_posts$|work_power_posts$|^(rod|meter)_terminals$/.test(part))
     return catalog.get('machined_brass.binding_posts_brass');
   if (material === 'stamped_nickel' && part !== 'battery_cells_metal_ends')
     return catalog.get('nickel_steel'); // No circular die pattern on crimp sleeves.
@@ -132,24 +132,32 @@ async function verifyHardware() {
   const bell = await readFinishes();
   const catalog = catalogOf(bell);
   const io = gltfIO();
-  for (const id of ['electromagnetic-relay', 'ampere-force', 'coil-in-magnetic-field']) {
+  const benches = ['oersted', 'solenoid-field', 'ampere-rule', 'joule-resistance', 'joule-current',
+                   'current-voltage', 'current-resistance'];
+  for (const id of [...benches, 'electromagnetic-relay', 'ampere-force', 'coil-in-magnetic-field', 'dc-motor',
+                    'ac-generator', 'electromagnetic-induction', 'loudspeaker', 'dynamic-microphone']) {
     const model = await io.readBinary(await readFile(new URL('../' + id + '.glb', source)));
     const seen = new Set();
     const images = new Set();
-    const required = new Map([
-      ['battery_cell_left_body', id === 'ampere-force' ? 'battery_right_mat' : 'battery_left_mat'],
-      ['battery_cell_right_body', id === 'ampere-force' ? 'battery_left_mat' : 'battery_right_mat'],
+    const positiveRight = ['ampere-force', 'current-voltage', 'current-resistance'].includes(id);
+    const hasBattery = [...benches, 'electromagnetic-relay', 'ampere-force', 'coil-in-magnetic-field', 'dc-motor'].includes(id);
+    const hasKnife = !['loudspeaker', 'dynamic-microphone'].includes(id);
+    const required = new Map(hasBattery ? [
+      ['battery_cell_left_body', positiveRight ? 'battery_right_mat' : 'battery_left_mat'],
+      ['battery_cell_right_body', positiveRight ? 'battery_left_mat' : 'battery_right_mat'],
       ['battery_cells_metal_ends', 'stamped_nickel'],
       // Static crimps and springs share a material and parent on the coil.
       // verify-coil-leads checks both helices in this joined mesh.
-      [id === 'coil-in-magnetic-field' ? 'battery_crimps' : 'battery_neg_springs', 'nickel_steel'],
+      [['coil-in-magnetic-field', 'dc-motor', 'joule-current', 'joule-resistance'].includes(id) ? 'battery_crimps' : 'battery_neg_springs', 'nickel_steel'],
       ['battery_holder', 'bakelite_black.battery_holder'],
-      ['switch_base', 'bakelite_black'],
-      ['switch_blade', 'machined_brass.switch_blade'],
-      ['switch_contacts', 'machined_brass.switch_contacts'],
-      ['switch_handle', 'crimson_bakelite.switch_handle'],
-    ]);
-    if (id !== 'electromagnetic-relay') {
+    ] : []);
+    if (hasKnife) {
+      required.set('switch_base', 'bakelite_black');
+      required.set('switch_blade', 'machined_brass.switch_blade');
+      required.set('switch_contacts', 'machined_brass.switch_contacts');
+      required.set('switch_handle', 'crimson_bakelite.switch_handle');
+    }
+    if (hasBattery && id !== 'electromagnetic-relay') {
       required.set('battery_posts_brass', 'machined_brass.binding_posts_brass');
       required.set('battery_posts_caps_red', 'crimson_bakelite.binding_posts_caps_red');
       required.set('battery_posts_caps_black', 'bakelite_black.binding_posts_caps_black');

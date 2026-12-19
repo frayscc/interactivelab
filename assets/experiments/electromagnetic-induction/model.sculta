@@ -1,0 +1,278 @@
+# 感应电流的产生条件 · PEP 第20章 20.6-2
+# Centre-zero galvanometer. No source in the circuit. At positive vx with
+# north above the rod, vxB drives conventional current from a (-Y) to b (+Y).
+units("mm")
+smooth(40)
+
+z_board = 13.0
+z_sub = 19.0
+z_mid = 27.0
+x_rail_c = -54.0
+y_rail_c = 8.0
+z_mag_mid = 46.0
+
+# @use fastener
+# @use classroom-board x=-54.0 y=-67.0
+# @use fluted-cap
+# @use posts
+# @use induction-magnet
+
+# Two independent insulating guides carry ab. Each sleeve slides along X;
+# a friction bushing in its vertical slot permits Z travel parallel to B.
+# Both guides sit OUTSIDE the 32 mm air gap and are not part of the circuit.
+def guide(yc) = union([
+  cyl(1.7, 60, axis=x, segs=24, at=(-54, yc, 25)),
+  box(5.6, 6.5, 9.3, at=(-83, yc, 23.65)) | bevel(all, 0.6, segs=2),
+  box(5.6, 6.5, 9.3, at=(-25, yc, 23.65)) | bevel(all, 0.6, segs=2)
+])
+guide_bars = union([guide(-19), guide(35)])
+  | mat("polished_chrome", color=(0.82, 0.85, 0.88), metallic=0.92, roughness=0.26)
+  | group("realistic_rail_base")
+
+guide_bolts = union([
+  slotted_screw(1.6, 1.2, x, y, 28.5, x) for (x, y) in [(-83,-19),(-25,-19),(-83,35),(-25,35)]
+])
+  | mat("machined_brass", color=(0.76, 0.56, 0.2), metallic=0.9, roughness=0.3)
+  | group("realistic_rail_base")
+
+def carriage(yc) = (
+  box(10.2, 4.5, 36.8, at=(-54,yc,41.6))
+  | bevel(outer_rim, 0.7, segs=2)
+  | cut(box(6.2, 8, 26, at=(-54,yc,46)) | bevel(all, 0.6, segs=1))
+  | add(cyl(3.6, 12.4, axis=x, segs=24, at=(-54,yc,25)) | bevel(outer_rim,0.35,segs=2))
+  | cut(cyl(1.76, 13.0, axis=x, segs=24, at=(-54,yc,25)))
+)
+sliding_carriage = union([carriage(-19),carriage(35)])
+  | mat("machined_brass", color=(0.76, 0.56, 0.2), metallic=0.9, roughness=0.3)
+  | group("moving_carriage",pivot=(-54,8,25))
+
+rod_ab = cyl(2.18, 68, segs=40, axis=y, at=(-54,8,46))
+  | mat("copper_cap", color=(0.76,0.38,0.15), metallic=0.88, roughness=0.27)
+  | group("moving_rod",pivot=(-54,8,46))
+
+rod_bushings = union([
+  pipe(3.02,2.18,4.76,segs=32) | rot(90,0,0) | move(-54,yc,46) for yc in [-19,35]
+])
+  | add([pipe(4.0,2.18,1.56,segs=32) | rot(90,0,0) | move(-54,yc,46) for yc in [-22.1,-15.9,31.9,38.1]])
+  | mat("bakelite_black",color=(0.06,0.06,0.07), metallic=0.0, roughness=0.38)
+  | group("moving_rod")
+
+def ferrule() = revolve([(0,0),(2.3,0),(2.56,0.32),(2.56,1.9),(2.25,2.1),
+  (2.25,2.6),(2.56,2.8),(2.56,3.4),(1.68,4.3),(1.68,5.7),(1.54,6),(0,6)],segs=24)
+rod_ferrules = union([
+  ferrule() | rot(90,0,0) | move(-54,-24.8,46),
+  ferrule() | rot(-90,0,0) | move(-54,40.8,46)
+])
+  | mat("silver_contact",color=(0.88,0.9,0.92), metallic=0.88, roughness=0.22)
+  | group("moving_rod")
+
+# The two slack leads deform with ab. Their clamped ends remain fixed.
+# Both crimps on each post are captured by the shared washers.
+rod_terminals = union([make_post_brass(-9,yc,19) for yc in [-19,35]])
+  | add([crimp(-9,yc,25.5,0) for yc in [-19,35]])
+  | add(crimp(-9,-19,25.5,-90))
+  | add(crimp(-9,35,25.5,90))
+  | mat("machined_brass",color=(0.76,0.56,0.2), metallic=0.9, roughness=0.3)
+  | group("shared_terminals")
+terminal_red = make_post_cap(-9,35,19)
+  | mat("crimson_bakelite",color=(0.54,0.07,0.07), metallic=0, roughness=0.32)
+  | group("shared_terminals")
+terminal_black = make_post_cap(-9,-19,19)
+  | mat("bakelite_black",color=(0.06,0.06,0.07), metallic=0, roughness=0.38)
+  | group("shared_terminals")
+
+wire_flex_a = tube(bezier([(-54,-30.4,46),(-54,-62,46),(-9,-60,25.5),(-9,-26,25.5)],segs=40),r=1.05)
+  | mat("wire_insulation_black",color=(0.07,0.07,0.08), metallic=0, roughness=0.54)
+  | group("moving_flex",pivot=(-54,8,46))
+wire_flex_b = tube(bezier([(-54,46.4,46),(-54,78,46),(-9,76,25.5),(-9,42,25.5)],segs=40),r=1.05)
+  | mat("wire_insulation_red",color=(0.58,0.08,0.08), metallic=0, roughness=0.52)
+  | group("moving_flex")
+
+x_sw_c = 52.0
+y_sw_c = -56.0
+x_sw_h = 40.0
+x_sw_j = 60.0
+# @use handle
+# @use switch-posts cap=bakelite_black
+
+# Galvanometer on a bevelled Bakelite wedge. Dial-local +Y is uphill.
+gx = 62.0
+gy = 20.0
+gz = 52.0
+tilt = 32.0
+_co = cos(tilt*pi/180)
+_si = sin(tilt*pi/180)
+meter_base = box(104,90,6,at=(62,15,16))
+  | bevel(vertical,5,segs=4)
+  | bevel(top_rim,1.2,segs=2)
+  | mat("bakelite_black",color=(0.06,0.06,0.07), metallic=0, roughness=0.38)
+  | group("realistic_meter_case")
+meter_case = extrude2d([(-5,19),(53,19),(53,64),(20+32*_co+2*_si,52+32*_si-2*_co),
+  (20-32*_co+2*_si,52-32*_si-2*_co)],-44,44)
+  | rot(90,0,90)
+  | move(62,0,0)
+  | bevel(all,1.2,segs=3)
+  | mat("bakelite_black",color=(0.06,0.06,0.07), metallic=0, roughness=0.38)
+  | group("realistic_meter_case")
+meter_screws = union([slotted_screw(2.1,1.5,x,y,19.4,x+y) for (x,y) in [(16,-24),(108,-24),(16,54),(108,54)]])
+  | mat("machined_brass",color=(0.76,0.56,0.2), metallic=0.9, roughness=0.3)
+  | group("realistic_meter_case")
+
+meter_bezel = box(90,66,7,at=(0,0,1.5))
+  | bevel(vertical,4.5,segs=4)
+  | bevel(top_rim,1.4,segs=3)
+  | cut(box(79,55,12) | bevel(vertical,3.0,segs=4))
+  | rot(tilt,0,0) | move(gx,gy,gz)
+  | mat("bakelite_black",color=(0.06,0.06,0.07),metallic=0,roughness=0.38)
+  | group("shared_meter")
+meter_trim = box(81.0,57.0,0.42,at=(0,0,5.21))
+  | bevel(vertical,4.0,segs=4)
+  | cut(box(79.5,55.5,2,at=(0,0,5.2)) | bevel(vertical,3.25,segs=4))
+  | rot(tilt,0,0) | move(gx,gy,gz)
+  | mat("machined_brass",color=(0.76,0.56,0.20),metallic=0.9,roughness=0.3)
+  | group("shared_meter")
+
+meter_card = box(79,55,2,at=(0,0,-1))
+  | bevel(vertical,3.0,segs=4)
+  | rot(tilt,0,0) | move(gx,gy,gz)
+  | mat("enamel_white",color=(0.91,0.89,0.83),metallic=0.0,roughness=0.42)
+  | group("shared_meter")
+
+# Centre zero. Scale of 20 divisions either side and five longer ticks.
+def tick(w,l,i) = (
+  box(w,l,0.15,at=(0,36-l/2,0.075))
+  | rot(0,0,2.5*i)
+  | move(0,-17,0)
+)
+# Oval zero, G, black minimum and plus. All strokes are closed geometry.
+_meter_zero = pipe(2.2,1.55,0.15,segs=32) | scale(0.76,1,1) | move(0,22.5,0.075)
+_meter_g = pipe(4.65,3.42,0.15,segs=40) | cut(box(5,3.4,1,at=(2.65,1.15,0)))
+  | add(box(4,1.22,0.15,at=(2,-0.65,0)))
+  | move(-26,-12,0.075)
+meter_ticks = union([tick(0.38,2.6,i) for i in range(-20,21)])
+  | add([tick(0.66,5.0,i*5) for i in range(-4,5)])
+  | add([_meter_zero,_meter_g])
+  | add([box(5.2,0.9,0.15,at=(x,7.5,0.075)) for x in [-31,31]])
+  | add(box(0.9,5.2,0.15,at=(31,7.5,0.075)))
+  | rot(tilt,0,0) | move(gx,gy,gz)
+  | mat("bakelite_black",color=(0.06,0.06,0.07),metallic=0,roughness=0.38)
+  | group("shared_meter")
+
+meter_axle = union([
+  cyl(4.8,0.9,segs=40,at=(0,-17,0.45)) | bevel(top_rim,0.3,segs=2),
+  cyl(1.35,3.3,segs=24,at=(0,-17,1.65)),
+  cyl(3.2,1.35,segs=36,at=(0,-17,3.55)) | bevel(top_rim,0.4,segs=2),
+  slotted_screw(1.7,1.2,0,-17,4.55,-18)
+])
+  | rot(tilt,0,0) | move(gx,gy,gz)
+  | mat("machined_brass",color=(0.76,0.56,0.20),metallic=0.9,roughness=0.3)
+  | group("shared_meter")
+
+meter_needle = extrude2d([(-1.4,-7),(1.4,-7),(1.4,-4),(0.78,2),(0.44,34),(0,37),(-0.44,34),(-0.78,2),(-1.4,-4)],1.45,2.05)
+  | add(cyl(2.7,0.6,segs=32,at=(0,0,1.75)))
+  | cut(cyl(1.39,2.0,segs=24,at=(0,0,1.75)))
+  | move(0,-17,0)
+  | rot(tilt,0,0) | move(gx,gy,gz)
+  | mat("crimson_bakelite",color=(0.54,0.07,0.07),metallic=0,roughness=0.32)
+  | group("moving_pointer",pivot=(gx,gy-17*_co,gz-17*_si))
+
+meter_terminals = union([make_post_brass(x,-20,19) for x in [39,86]])
+  | add([crimp(39,-20,25.5,180),crimp(86,-20,25.5,-90)])
+  | mat("machined_brass",color=(0.76,0.56,0.20),metallic=0.9,roughness=0.3)
+  | group("shared_meter")
+meter_pos = make_post_cap(39,-20,19)
+  | mat("crimson_bakelite",color=(0.54,0.07,0.07),metallic=0,roughness=0.32)
+  | group("shared_meter")
+meter_neg = make_post_cap(86,-20,19)
+  | mat("bakelite_black",color=(0.06,0.06,0.07),metallic=0,roughness=0.38)
+  | group("shared_meter")
+meter_polarity = union([
+  box(4.2,0.9,0.18,at=(49,-20,19.09)),box(0.9,4.2,0.18,at=(49,-20,19.09)),
+  box(4.2,0.9,0.18,at=(76,-20,19.09))
+])
+  | mat("enamel_white",color=(0.91,0.89,0.83),metallic=0,roughness=0.42)
+  | group("realistic_meter_case")
+
+# Crimps on the switch, hinges sit 6.2 mm above z_board.
+wire_lugs = union([crimp(33.5,-56,25.7,180),crimp(60,-47.5,25.7,0)])
+  | mat("machined_brass",color=(0.76,0.56,0.20),metallic=0.9,roughness=0.3)
+  | group("realistic_wiring")
+wire_positive = tube(
+  bezier([(-2,35,25.5),(11,35,25.5),(9,15,21.2),(9,6,21.2)],segs=20)
+  + bezier([(9,6,21.2),(9,-9,21.2),(15,-20,25.5),(32,-20,25.5)],segs=20),
+  r=1.12)
+  | mat("wire_insulation_red",color=(0.58,0.08,0.08),metallic=0,roughness=0.52)
+  | group("realistic_wiring")
+wire_negative = tube(
+  bezier([(86,-27,25.5),(86,-37,25.5),(101,-50,15.2),(91,-51,15.2)],segs=20)
+  + bezier([(91,-51,15.2),(81,-52,15.2),(77,-47.5,25.7),(67,-47.5,25.7)],segs=20),
+  r=1.12)
+  | mat("wire_insulation_black",color=(0.07,0.07,0.08),metallic=0,roughness=0.54)
+  | group("realistic_wiring")
+wire_return = tube(
+  bezier([(-2,-19,25.5),(7,-19,25.5),(4,-34,21),(2,-42,17)],segs=18)
+  + bezier([(2,-42,17),(0,-50,13),(8,-56,25.7),(26.5,-56,25.7)],segs=18),
+  r=1.12)
+  | mat("wire_insulation_black",color=(0.07,0.07,0.08),metallic=0,roughness=0.54)
+  | group("realistic_wiring")
+
+# Retain the galvanometer, dynamic needle and terminals in schematic mode.
+schem_wires = union([
+  tube([(-9,35,25.5),(11,35,25.5),(11,-20,25.5),(39,-20,25.5)],r=0.94),
+  tube([(39,-20,25.5),(39,0,40),(86,0,40),(86,-20,25.5)],r=0.94),
+  tube([(86,-20,25.5),(86,-56,27),(60,-56,27)],r=0.94),
+  tube([(40,-56,27),(-9,-56,27),(-9,-19,25.5)],r=0.94)
+])
+  | mat("schematic_wire",color=(0.18,0.22,0.28),metallic=0.16,roughness=0.4)
+  | group("schematic_only")
+
+clearance(magnet_pole_n, rod_ab)
+clearance(magnet_pole_s, rod_ab)
+clearance(magnet_pole_n, sliding_carriage)
+clearance(magnet_pole_s, sliding_carriage)
+clearance(magnet_pole_s, guide_bars)
+clearance(guide_bars, sliding_carriage)
+clearance(rod_ab, sliding_carriage)
+clearance(rod_bushings, sliding_carriage)
+clearance(meter_bezel, meter_needle)
+clearance(meter_card, meter_needle)
+clearance(meter_axle, meter_needle)
+clearance(meter_ticks, meter_needle)
+clearance(meter_base, rail_sub_base)
+clearance(meter_base, switch_base)
+clearance(switch_blade, switch_contacts)
+clearance(wire_flex_a, base_board)
+clearance(wire_flex_a, rail_sub_base)
+clearance(wire_flex_a, nameplate)
+clearance(wire_flex_a, guide_bars)
+clearance(wire_flex_a, sliding_carriage)
+clearance(wire_flex_a, terminal_black)
+clearance(wire_flex_a, wire_return)
+clearance(wire_flex_b, base_board)
+clearance(wire_flex_b, rail_sub_base)
+clearance(wire_flex_b, guide_bars)
+clearance(wire_flex_b, sliding_carriage)
+clearance(wire_flex_b, terminal_red)
+clearance(wire_flex_b, wire_positive)
+clearance(wire_positive, wire_return)
+clearance(wire_positive, wire_negative)
+clearance(wire_positive, base_board)
+clearance(wire_positive, meter_base)
+clearance(wire_positive, rail_sub_base)
+clearance(wire_positive, meter_case)
+clearance(wire_positive, meter_pos)
+clearance(wire_positive, terminal_red)
+clearance(wire_negative, base_board)
+clearance(wire_negative, meter_base)
+clearance(wire_negative, meter_neg)
+clearance(wire_negative, switch_base)
+clearance(wire_negative, switch_handle)
+clearance(wire_negative, switch_contacts)
+clearance(wire_negative, switch_post_caps)
+clearance(wire_return, base_board)
+clearance(wire_return, meter_base)
+clearance(wire_return, rail_sub_base)
+clearance(wire_return, terminal_black)
+clearance(wire_return, switch_base)
+clearance(wire_return, switch_contacts)
+clearance(wire_return, switch_post_caps)

@@ -1,0 +1,51 @@
+# Series ammeter and rheostat, parallel voltmeter on the resistance coil.
+units("mm")
+smooth(40)
+z_board = 13.0
+z_mid = 27.0
+x_rh_c = 18.0
+y_rh_c = -48.0
+z_rh_coil = 26.5
+z_rh_rod = 38.0
+x_bat_c = 78.0
+y_bat_c = 38.0
+x_cell1 = 71.2
+x_cell2 = 84.8
+x_sw_c = 84.0
+y_sw_c = -22.0
+x_sw_h = 72.0
+x_sw_j = 92.0
+
+# @use fastener
+# @use classroom-board x=-83.0 y=-72.0
+# @use fluted-cap
+# @use posts
+# @use rheostat
+
+_bat_y = y_bat_c
+_bat_z = z_board
+_bat_pos = x_cell2
+_bat_neg = x_cell1
+_bat_px = x_bat_c
+_bat_py = y_bat_c
+_bat_pz = z_board + 11.8
+_spring_end = 18.406
+_spring_span = 5.292
+# @use battery positive=right negative=left group=realistic_battery cell_group=realistic_cells
+# @use battery-fixed
+# @use battery-posts
+# @use compact-posts prefix=battery_posts group=realistic_battery
+# @use handle
+# @use switch-posts cap=crimson_bakelite
+
+tilt = 27.0
+_co = cos(tilt*pi/180)
+_si = sin(tilt*pi/180)
+# @use ohm-meter x=-90 id=voltage
+# @use ohm-meter x=-6 id=current
+# @use ohm-load
+_r_wire = 1.12
+# @use ohm-wiring
+# @use ohm-source
+# @use ohm-diagram
+# @use ohm-checks

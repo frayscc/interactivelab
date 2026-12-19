@@ -1,0 +1,58 @@
+# Right front post to the switch clip. The crimp barrels face outwards.
+wire_bat_to_sw = tube(
+  bezier([(91.8, 6.0, 17.6), (98.0, 6.0, 17.6), (100.5, 6.0, 15.1), (104.0, 5.3, 15.1)], segs=12)
+  + bezier([(104.0, 5.3, 15.1), (116.5, 2.8, 15.1), (117.0, -13.5, 25.7), (99.0, -13.5, 25.7)], segs=28),
+  r=_r_wire)
+  | mat("wire_insulation_red", color=(0.58, 0.08, 0.08), metallic=0.0, roughness=0.52)
+  | group("realistic_wiring")
+
+# Hinge terminal to lower rheostat post B, around the outside of the stand.
+wire_sw_to_rh = tube(
+  bezier([(65.5, -29.0, 25.7), (65.5, -43.0, 25.7), (63.0, -47.0, 14.2), (60.0, -57.0, 14.2)], segs=16)
+  + bezier([(60.0, -57.0, 14.2), (57.3, -66.0, 14.2), (53.0, -73.0, 14.2), (47.0, -73.0, 16.0)], segs=12)
+  + bezier([(47.0, -73.0, 16.0), (41.0, -73.0, 17.8), (37.8, -72.0, 26.5), (37.8, -65.4, 26.5)], segs=14),
+  r=_r_wire)
+  | mat("wire_insulation_red", color=(0.58, 0.08, 0.08), metallic=0.0, roughness=0.52)
+  | group("realistic_wiring")
+
+wire_crimps = union([
+    crimp(92,-13.5,25.7,0),crimp(65.5,-22,25.7,-90),
+    crimp(37.8,-58.4,26.5,-90),crimp(0,0,0,90) | rot(0,90,0) | move(-11.2,-48,38),
+    crimp(-6,4,26.5,-90),crimp(-30,4,26.5,-90),
+    crimp(-57,-43,25.5,0),crimp(-109,-43,25.5,180),
+    crimp(-57,-43,25.5,90),crimp(-109,-43,25.5,90),
+    crimp(-90,4,26.5,-90),crimp(-114,4,26.5,-90)
+  ])
+  | mat("machined_brass",color=(0.76,0.58,0.22),metallic=0.92,roughness=0.28)
+  | group("realistic_wiring")
+wire_rh_to_a = tube(
+  bezier([(-11.2,-41,38),(-11.2,-29,38),(-9,-31,14.6),(-9,-21,14.6)],segs=14)
+  + bezier([(-9,-21,14.6),(-9,-13,14.6),(-6,-12,26.5),(-6,-3,26.5)],segs=14),
+  r=_r_wire)
+  | mat("wire_insulation_red",color=(0.58,0.08,0.08),metallic=0,roughness=0.52)
+  | group("realistic_wiring")
+wire_a_to_load = tube(
+  bezier([(-30,-3,26.5),(-30,-17,26.5),(-29,-20,14.5),(-31,-30,14.5)],segs=16)
+  + bezier([(-31,-30,14.5),(-33,-40,14.5),(-40,-43,25.5),(-50,-43,25.5)],segs=16),
+  r=_r_wire)
+  | mat("wire_insulation_red",color=(0.58,0.08,0.08),metallic=0,roughness=0.52)
+  | group("realistic_wiring")
+wire_volt_pos = tube(
+  bezier([(-57,-36,25.5),(-57,-13,25.5),(-90,-26,26.5),(-90,-3,26.5)],segs=28),
+  r=_r_wire)
+  | mat("wire_insulation_red",color=(0.58,0.08,0.08),metallic=0,roughness=0.52)
+  | group("realistic_wiring")
+wire_volt_neg = tube(
+  bezier([(-114,-3,26.5),(-114,-17,26.5),(-109,-23,25.5),(-109,-36,25.5)],segs=22),
+  r=_r_wire)
+  | mat("wire_insulation_black",color=(0.07,0.07,0.08),metallic=0,roughness=0.54)
+  | group("realistic_wiring")
+wire_return = tube(
+  bezier([(-116,-43,25.5),(-133,-43,25.5),(-134,-31,14.6),(-134,-13,14.6)],segs=20)
+  + bezier([(-134,-13,14.6),(-134,6,14.6),(-134,36,14.6),(-134,55,14.6)],segs=10)
+  + bezier([(-134,55,14.6),(-134,72,14.6),(-125,77,14.6),(-110,77,14.6)],segs=16)
+  + bezier([(-110,77,14.6),(-40,77,14.6),(-26,76,14.6),(18,76,14.6)],segs=12)
+  + bezier([(18,76,14.6),(66,76,14.6),(22,6,17.6),(64.2,6,17.6)],segs=36),
+  r=_r_wire)
+  | mat("wire_insulation_black",color=(0.07,0.07,0.08),metallic=0,roughness=0.54)
+  | group("realistic_wiring")

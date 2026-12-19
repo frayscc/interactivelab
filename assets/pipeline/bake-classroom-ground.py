@@ -15,7 +15,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 SIZE, SPAN, HEIGHT, RADIUS = 512, 0.38, -0.0036, 0.05
 SOURCES = ("base_board", "base_feet")
-EXPERIMENTS = ("electromagnetic-relay", "ampere-force", "coil-in-magnetic-field")
+EXPERIMENTS = sorted(p.parent.name for p in (ROOT / "assets/experiments").glob("*/model.sculta")
+                     if p.parent.name != "electric-bell")
 
 
 def static_geometry(exp):
@@ -108,13 +109,16 @@ out = ROOT / "docs/classroom/ground-ao.json"
 requested = sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []
 if requested and (len(requested)!=1 or requested[0] not in EXPERIMENTS):
     raise ValueError(requested)
+# Read the other experiments only after this bake completes. A second
+# process can finish a different board while Cycles is running.
+finished = {exp: bake(exp) for exp in (requested or EXPERIMENTS)}
 previous = json.loads(out.read_text())["experiments"] if requested and out.exists() else {}
 info = {
     "blender": bpy.app.version_string, "renderer": "Cycles CPU", "samples": 64, "aoSamples": 16,
     "resolution": [SIZE, SIZE], "spanMeters": SPAN, "centerThree": [0, HEIGHT, 0],
     "png": "linear visibility, white = open, right +X, down +Z",
     "radiusMeters": RADIUS, "occluders": SOURCES,
-    "experiments": {exp: previous[exp] if exp in previous and exp not in requested else bake(exp) for exp in EXPERIMENTS},
+    "experiments": dict(sorted({**previous, **finished}.items())),
 }
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8")

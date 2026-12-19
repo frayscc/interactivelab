@@ -1,14 +1,17 @@
 # InteractiveLab — 中学物理 3D 虚拟演示实验室
 
-[查看最新四台仪器的器材复用、28 组同机位对照及实机验收](docs/instruments/README.md)。
+运行 `npm run dev`，从左上角切换十六台实验。
 
-直流电铃、电磁继电器、通电导体棒和通电线圈共用 WebGL 2 课堂渲染管线。直接运行 `npm run dev`，从左上角切换实验。参阅[同机位对照、实机数据和新实验接入方法](docs/classroom/README.md)。
+- [磁场、右手握持、焦耳定律和欧姆定律](docs/electricity/README.md)提供七台新实验的课堂步骤、实物截图、数据表和拟合图。
+- [电动机、扬声器、感应电流、交流发电机和动圈式麦克风](docs/electromagnetism/README.md)包含声画同步、手动操作和方向验证。
+
+十六台实验沿用同一套 WebGL 2 课堂渲染管线。参阅[首批四台仪器的器材复用与 28 组同机位对照](docs/instruments/README.md)和[渲染性能与新实验接入方法](docs/classroom/README.md)。
 
 ## 核心亮点
 
-- **科学严谨的统一电路拓扑**：两节 1.5 V 干电池反向串联（3.0 V DC）、竖直平面上下合分闸刀开关 S、严格遵循安培右手螺旋定则的 U 形电磁铁（左极 N / 右极 S，磁动势叠加）、含线圈自感衰减与固连铆接接触片机制的物理状态机。
-- **AAA 做旧工业材质与浅色实木底板**：基于 **Sculta 参数化 CAD → Blender Cycles 烘焙 → glTF Transform（Meshopt + WebP）** 管线，浅色天然木纹底板搭配氧化拉丝黄铜、机加工钢材、做旧电木与 34 匝实体起伏绕组；内置流线型电流方向脉冲、按需渲染零空转与动态 DPR 稳帧。
-- **极简 Apple 工业风教学交互**：实物 / 透视 / 3D 原理平滑切换、双向联动 2D 电路原理图（快捷键 `D`）、点击任意 3D 零件自动聚焦、基于物理事件的 5 阶段单步演示、6 种典型故障探究模式与 16:9 课堂投影演示模式（`P`）。
+- **联动演示**。每台实验的物理状态同时驱动机械运动、方向箭头、原理图和阶段字幕。可对照观察电动机的两个半环和发电机的两个完整滑环。
+- **器材复用**。共用电池、接线柱、导线和底板等资产，通过 Sculta、Blender Cycles 和 glTF Transform 制作轻量模型。按需渲染配合动态分辨率控制，画面静止后停止提交帧。
+- **课堂操作**。切换实物、透视和 3D 原理，打开原理图或设置典型故障。空格播放或暂停，`S` 单步，`R` 复位，`P` 切换课堂演示，数字键选择对应的预设视角。
 
 ---
 
@@ -55,6 +58,8 @@ docker run -d --name interactivelab -p 8080:80 frayscc/interactivelab:local
 ```bash
 npm install
 npm run dev                                  # 本地开发（加 -- --host 0.0.0.0 可供局域网手机访问）
+npm test                                     # 物理、方向和渲染节奏回归
+npm run assets:check                         # 模型、器材复用和导线间隙校验
 npm run build                                # TypeScript 类型检查 + Vite 生产打包
 npm run assets:all -- --exp electric-bell    # 重建指定实验 3D 资产：Sculta -> Blender -> Meshopt+WebP GLB
 ```

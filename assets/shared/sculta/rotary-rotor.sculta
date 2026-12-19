@@ -1,0 +1,48 @@
+# The two tails pass through separate bores in the front sleeve. Smooth bends
+# replace the mitres of the old loop, retaining a 36 x 40 mm working envelope.
+_r_cu = 0.92
+_coil_front_l = bezier([
+    (x_coil_c - 4.0, -29.6, z_axis), (x_coil_c - 4.0, -26.6, z_axis),
+    (x_coil_c - 1.1, -28.5, z_axis), (x_coil_c - 1.1, -25.2, z_axis)
+  ], segs=10) + bezier([
+    (x_coil_c - 1.1, -13.7, z_axis), (x_coil_c - 1.1, -11.5, z_axis),
+    (x_coil_c - 2.3, y_coil_f, z_axis), (x_coil_c - 4.6, y_coil_f, z_axis)
+  ], segs=10)
+_coil_front_r = bezier([
+    (x_coil_c + 4.6, y_coil_f, z_axis), (x_coil_c + 2.3, y_coil_f, z_axis),
+    (x_coil_c + 1.1, -11.5, z_axis), (x_coil_c + 1.1, -13.7, z_axis)
+  ], segs=10) + bezier([
+    (x_coil_c + 1.1, -25.2, z_axis), (x_coil_c + 1.1, -28.5, z_axis),
+    (x_coil_c + 4.0, -26.6, z_axis), (x_coil_c + 4.0, -29.6, z_axis)
+  ], segs=10)
+def coil_bend(dx, dy, quadrant) = [
+    (x_coil_c + dx + 2.6 * cos((quadrant - i / 8) * pi / 2),
+     y_coil_c + dy + 2.6 * sin((quadrant - i / 8) * pi / 2), z_axis)
+    for i in range(9)
+  ]
+coil_winding = tube(_coil_front_l
+    + coil_bend(-15.4, -17.4, 3) + coil_bend(-15.4, 17.4, 2)
+    + coil_bend(15.4, 17.4, 1) + coil_bend(15.4, -17.4, 0)
+    + _coil_front_r, r=_r_cu)
+  | mat("copper_cap", color=(0.78, 0.38, 0.14), metallic=0.90, roughness=0.24)
+  | group("moving_coil", pivot=(x_coil_c, y_coil_c, z_axis))
+
+_front_sleeve = union([
+    cyl(2.40, 13.0, segs=32, axis=y, at=(x_coil_c, -18.7, z_axis)),
+    cyl(3.30, 0.9, segs=32, axis=y, at=(x_coil_c, -16.0, z_axis)) | bevel(outer_rim, 0.2, segs=2),
+    box(10.4, 5.9, 4.95, at=(x_coil_c, -10.3, z_axis)) | bevel(all, 0.65, segs=2)
+  ]) | cut(coil_winding)
+_rear_coupling = union([
+    box(8.4, 5.6, 4.95, at=(x_coil_c, 30.25, z_axis)) | bevel(all, 0.7, segs=2),
+    cyl(2.45, 2.2, segs=28, axis=y, at=(x_coil_c, 33.45, z_axis))
+  ]) | cut(cyl(0.96, 12.0, segs=24, axis=x, at=(x_coil_c, y_coil_b, z_axis)))
+coil_insulators = union([_front_sleeve, _rear_coupling])
+  | mat("clear_polycarbonate", color=(0.73, 0.89, 0.96), metallic=0.0, roughness=0.13)
+  | group("moving_coil")
+
+coil_shaft = union([
+    cyl(1.55, 15.55, segs=32, axis=y, at=(x_coil_c, 40.45, z_axis)),
+    cyl(2.55, 1.55, segs=28, axis=y, at=(x_coil_c, 48.1, z_axis)) | bevel(outer_rim, 0.25, segs=2)
+  ])
+  | mat("polished_chrome", color=(0.82, 0.84, 0.86), metallic=0.94, roughness=0.18)
+  | group("moving_coil")

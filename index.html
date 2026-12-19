@@ -55,12 +55,45 @@
     <div class="bar-right">
       <div class="cam-group" id="cam-group" role="group" aria-label="观察视角"></div>
       <div class="divider-v" aria-hidden="true"></div>
+      <button class="ghost-btn hidden" id="btn-notebook" aria-expanded="false" aria-controls="notebook">数据与作图</button>
+      <button class="ghost-btn hidden" id="btn-diagram" aria-expanded="false" aria-controls="diagram-card">原理图</button>
       <button class="ghost-btn icon-label-btn" id="btn-present" title="切换 16:9 课堂投影演示模式 (P)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
         <span>课堂演示</span>
       </button>
     </div>
   </header>
+
+  <aside id="notebook" class="surface-card hidden" aria-label="实验数据与作图">
+    <div class="schem-header">
+      <h2 class="schem-title">实验记录</h2>
+      <span id="record-constant"></span>
+      <button class="schem-close-btn" id="notebook-close" aria-label="关闭实验记录">×</button>
+    </div>
+    <div class="table-wrap">
+      <table aria-label="已记录的电阻、电压和电流">
+        <thead><tr><th>组次</th><th>R / Ω</th><th>U / V</th><th>I / A</th><th aria-label="操作"></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div id="reading-hint" role="status"></div>
+    <div class="reading-buttons">
+      <button id="record-reading" disabled>记录读数</button>
+      <button id="plot-readings" aria-controls="reading-chart" aria-expanded="false" disabled>作图</button>
+    </div>
+    <figure id="reading-chart" class="hidden">
+      <svg role="img" viewBox="0 0 320 174"></svg>
+      <figcaption></figcaption>
+    </figure>
+  </aside>
+
+  <aside id="diagram-card" class="surface-card hidden" aria-label="联动原理图">
+    <div class="schem-header">
+      <h2 class="schem-title" id="diagram-title"></h2>
+      <button class="schem-close-btn" id="diagram-close" aria-label="关闭原理图">×</button>
+    </div>
+    <svg id="schem-svg" role="img" aria-labelledby="diagram-title" viewBox="0 0 360 228"></svg>
+  </aside>
 
   <!-- Optional Throttled 3D Optical Magnifier (Default OFF for Zero Overhead) -->
   <aside id="pip-frame" class="hidden" aria-label="局部放大镜">
@@ -100,6 +133,10 @@
         <span>局部放大镜</span>
       </button>
     </div>
+    <label class="tray-fault-row hidden" id="fault-row">
+      <span class="tray-section-title">故障探究</span>
+      <select id="fault-select" class="apple-select"></select>
+    </label>
   </section>
 
   <!-- Bottom Unified Process + Core Experiment Control Dock -->
@@ -142,6 +179,7 @@
         <input type="range" id="slider-speed" min="0.05" max="2.0" step="0.05" value="1.0" aria-label="播放速度" />
         <span class="tabular-val speed-readout" id="val-speed">1.00×</span>
         <div class="speed-presets" role="group" aria-label="速度预设">
+          <button class="preset-btn" data-speed="0.05">0.05×</button>
           <button class="preset-btn" data-speed="0.10">0.1×</button>
           <button class="preset-btn" data-speed="0.20">0.2×</button>
           <button class="preset-btn active" data-speed="1.0">实时</button>

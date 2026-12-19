@@ -6,6 +6,7 @@ export interface CameraPose {
 }
 
 export interface CameraPresetSpec extends CameraPose {
+  morph?: number;
   id: string;
   label: string;
 }
@@ -44,6 +45,8 @@ export interface ExperimentSliderSpec {
   max: number;
   step: number;
   value: number;
+  /** The right end of the physical slide is the minimum. */
+  reversed?: boolean;
   title?: string;
 }
 
@@ -55,10 +58,15 @@ export interface ExperimentMeta {
   chapter: string;
   modelUrl: string;
   defaultSpeed: number;
+  /** Approximate vertical bounds of the apparatus in its unobstructed overview. */
+  overviewBounds?: readonly [number, number];
   cameraPresets: readonly CameraPresetSpec[];
   pipTargets: readonly PipTargetSpec[];
   stages: readonly StageStepSpec[];
   switchLabelPrefix?: string;
+  /** Labels for the inactive and active states of a non-electrical control. */
+  switchLabels?: readonly [string, string];
+  faults?: readonly { id: string; label: string }[];
   extraActions?: readonly ExperimentActionSpec[];
   extraSliders?: readonly ExperimentSliderSpec[];
 }
@@ -77,6 +85,7 @@ export interface ExperimentTelemetry {
   simSpeed: number;
   showPoleBadges: boolean;
   hasActiveVisuals: boolean;
+  faultId?: string;
   actionStates?: Record<string, { label: string; active: boolean }>;
   sliderStates?: Record<string, { value: number; readout: string }>;
 }
@@ -102,14 +111,25 @@ export interface StudioProfile {
   environmentIntensity: number;
 }
 
-export interface DragHandleSpec {
-  hitbox: THREE.Mesh;
-  axisOrigin: THREE.Vector3;
+interface TravelAxis {
   axisDir: THREE.Vector3;
   minCoord: number;
   maxCoord: number;
-  onChange: (t01: number) => void;
 }
+
+/** A slider, a plane with two orthogonal axes, or a rotating handle. */
+export type DragHandleSpec = {
+  componentId?: string;
+  hitbox: THREE.Mesh;
+  onStart?(ray: THREE.Ray, timeMs: number): void;
+  onEnd?(): void;
+} & ((TravelAxis & {
+  axisOrigin: THREE.Vector3;
+  secondaryAxis?: TravelAxis;
+  onChange(t01: number, t02?: number, timeMs?: number): void;
+}) | {
+  onMove(ray: THREE.Ray, timeMs: number): void;
+});
 
 export interface StageHostContext {
   scene: THREE.Scene;
@@ -120,7 +140,7 @@ export interface StageHostContext {
   useClassroomStudio(model: THREE.Group, dynamicRoots: (THREE.Object3D | null)[], receivers: string[]): void;
   requestRender(frames?: number): void;
   invalidateShadows(): void;
-  registerFadeBuckets(realisticRoots: THREE.Object3D[], schematicRoots: Array<THREE.Object3D | null>): void;
+  registerFadeBuckets(realisticRoots: THREE.Object3D[], schematicRoots: Array<THREE.Object3D | null>, dropMeters?: number): void;
   setSwitchHitbox(hitbox: THREE.Mesh | null): void;
   setDragHandle(spec: DragHandleSpec | null): void;
   setPickableMeshes(meshes: THREE.Mesh[], resolver: (mesh: THREE.Object3D) => string | null): void;
@@ -128,7 +148,16 @@ export interface StageHostContext {
   applyStudioProfile(create: (renderer: THREE.WebGLRenderer) => StudioProfile): () => void;
 }
 
+export interface ExperimentReading {
+  current: number;
+  voltage: number;
+  resistance: number;
+  /** Empty only once the meters settle and the controlled variable is correct. */
+  issue: string;
+}
+
 export interface ExperimentModule {
+  getReading?(): ExperimentReading;
   readonly meta: ExperimentMeta;
 
   mount(ctx: StageHostContext): Promise<void>;
@@ -141,6 +170,9 @@ export interface ExperimentModule {
   setPlaying(playing: boolean): void;
   toggleSwitch(): void;
   triggerAction?(actionId: string): void;
+  setFault?(id: string): void;
+  /** Draw a linked 360 × 228 schematic from the current simulation snapshot. */
+  syncDiagram?(svg: SVGSVGElement): void;
   setSliderValue?(sliderId: string, value: number): void;
   triggerSingleStep(): void;
   reset(): void;
@@ -150,6 +182,7 @@ export interface ExperimentModule {
   getAudioPitchMultiplier(speed: number): number;
 
   // Component interaction
+  onComponentClick?(id: string): void;
   getComponentFocusPose(compId: string): CameraPose | null;
   setHighlightedComponent(compId: string | null, isSelected: boolean): void;
 

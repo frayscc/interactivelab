@@ -2,57 +2,255 @@
   "sculta": "sculta 0.4.7",
   "validator": "2.0.0-dev.3.10",
   "experiments": {
+    "ac-generator": {
+      "cad": {
+        "sha256": "15c9f7ad5b6ae496bb8223f8bcefb7fe3e663d909b564d7914c79f2cd941ae31",
+        "watertightParts": 62,
+        "clearanceChecks": 68,
+        "contacts": [
+          "switch_blade, switch_contacts",
+          "bearing_forks, bearing_stands",
+          "collector_pins, coil_winding",
+          "track_e, brush_a",
+          "track_f, brush_b",
+          "crank_coupler, coil_shaft",
+          "lamp_centre_contact, lamp_green_bulb"
+        ]
+      },
+      "models": [
+        {
+          "path": "public/models/ac-generator.glb",
+          "sha256": "3e4a8dec58953e05dd67d766140c550791199dd4c964e7217674eda4509ebf76",
+          "bytes": 2617124,
+          "triangles": 49086,
+          "trianglesWithInstances": 49086,
+          "belowTargetRange": false,
+          "preservedNodes": 19,
+          "webpImages": 57,
+          "materials": 26,
+          "normalMapped": 21,
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "staticReceivers": 36
+    },
     "ampere-force": {
       "cad": {
-        "sha256": "3a7b509f0ed1c01a350adfc7a0d22040c1bdbe29f79d1e77b2bfb9c040613c8d",
-        "watertightParts": 56,
-        "clearanceChecks": 13,
-        "contacts": []
+        "sha256": "d4df9ad2a76ff9891dbbfacf4e392ffbfcb8f7494647f28399226361cea92652",
+        "watertightParts": 62,
+        "clearanceChecks": 46,
+        "contacts": [
+          "conductor_rod_body, metal_rails",
+          "switch_blade, switch_contacts",
+          "battery_pigtail_red, battery_series_contacts",
+          "battery_pigtail_black, battery_series_contacts",
+          "battery_contact_buttons, battery_series_contacts"
+        ]
       },
       "models": [
         {
           "path": "public/models/ampere-force.glb",
-          "sha256": "de640f3a7bc73df7e1cdb8c11a49cf7535ef24bc9e516da7c55c90163e568905",
-          "bytes": 1540812,
-          "triangles": 31944,
-          "trianglesWithInstances": 31944,
+          "sha256": "3d5505325b2a8ab9ec525f102784acb5a7d56dea9ee7330ea141474040c5cbb7",
+          "bytes": 3045352,
+          "triangles": 48984,
+          "trianglesWithInstances": 48984,
           "belowTargetRange": false,
           "preservedNodes": 15,
-          "webpImages": 28,
-          "materials": 18,
-          "normalMapped": 14,
+          "webpImages": 67,
+          "materials": 31,
+          "normalMapped": 23,
           "errors": 0,
           "warnings": 0
         }
-      ]
+      ],
+      "staticReceivers": 34
+    },
+    "ampere-rule": {
+      "cad": {
+        "sha256": "b2ee69fc7083ef5782e29eec7179c6d041ac89b83a9dde10a2a8ab9537e9a7d0",
+        "watertightParts": 48,
+        "clearanceChecks": 61,
+        "contacts": [
+          "battery_pigtail_red, battery_series_contacts",
+          "battery_pigtail_black, battery_series_contacts",
+          "battery_contact_buttons, battery_series_contacts",
+          "winding, axis_body"
+        ]
+      },
+      "models": [
+        {
+          "path": "public/models/ampere-rule.glb",
+          "sha256": "04fb5c8a7bc5b7aadf4a13201cb525e8ebb44ad6dc5bf428b09186bacb24c3cd",
+          "bytes": 2920740,
+          "triangles": 40744,
+          "trianglesWithInstances": 40744,
+          "belowTargetRange": false,
+          "preservedNodes": 17,
+          "webpImages": 58,
+          "materials": 25,
+          "normalMapped": 19,
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "path": "public/models/ampere-rule-hand.glb",
+          "sha256": "78391680278fa432d9f34cf055a125f5e30b7553abd100ec9da0a25cd6cf3bd8",
+          "bytes": 480732,
+          "triangles": 14584,
+          "trianglesWithInstances": 14584,
+          "belowTargetRange": true,
+          "preservedNodes": 1,
+          "webpImages": 1,
+          "materials": 2,
+          "normalMapped": 0,
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "staticReceivers": 26
     },
     "coil-in-magnetic-field": {
       "cad": {
-        "sha256": "e90d1d89b623f1f6420dd75f762811b8888c332f5423a8eb53bc6b5ae0e31eb9",
-        "watertightParts": 46,
-        "clearanceChecks": 14,
-        "contacts": []
+        "sha256": "a9eb6dd45eac2b7c0080387df1a3b447e306582468865aac9c721bc096351bf7",
+        "watertightParts": 61,
+        "clearanceChecks": 45,
+        "contacts": [
+          "switch_blade, switch_contacts",
+          "battery_pigtail_red, battery_series_contacts",
+          "battery_pigtail_black, battery_series_contacts",
+          "bearing_forks, bearing_stands"
+        ]
       },
       "models": [
         {
           "path": "public/models/coil-in-magnetic-field.glb",
-          "sha256": "ab92a38fd7451c99da238c957c44edd36d0b48c399bf7f65637d0e302e208326",
-          "bytes": 1295408,
-          "triangles": 22448,
-          "trianglesWithInstances": 22448,
-          "belowTargetRange": true,
-          "preservedNodes": 10,
-          "webpImages": 25,
-          "materials": 16,
-          "normalMapped": 12,
+          "sha256": "4de93442737fad315b0b3e827dee0ec6bc30022167f8a8edb5a1325b43d41704",
+          "bytes": 2947992,
+          "triangles": 46520,
+          "trianglesWithInstances": 47192,
+          "belowTargetRange": false,
+          "preservedNodes": 17,
+          "webpImages": 66,
+          "materials": 29,
+          "normalMapped": 22,
           "errors": 0,
           "warnings": 0
         }
-      ]
+      ],
+      "staticReceivers": 39
+    },
+    "current-resistance": {
+      "cad": {
+        "sha256": "62658de9ab014e7b24b5722228ce03373f94307fc7ad9c45845319fd46d300b4",
+        "watertightParts": 91,
+        "clearanceChecks": 70,
+        "contacts": []
+      },
+      "models": [
+        {
+          "path": "public/models/current-resistance.glb",
+          "sha256": "a3565df72b0cca8c9435c4489c6a1cb03b62b85f8472ea6485d0ae2d1b003090",
+          "bytes": 3310624,
+          "triangles": 70046,
+          "trianglesWithInstances": 71208,
+          "belowTargetRange": false,
+          "preservedNodes": 16,
+          "webpImages": 64,
+          "materials": 33,
+          "normalMapped": 20,
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "staticReceivers": 53
+    },
+    "current-voltage": {
+      "cad": {
+        "sha256": "62658de9ab014e7b24b5722228ce03373f94307fc7ad9c45845319fd46d300b4",
+        "watertightParts": 91,
+        "clearanceChecks": 70,
+        "contacts": []
+      },
+      "models": [
+        {
+          "path": "public/models/current-voltage.glb",
+          "sha256": "c002482ae2a2a6040ae4ce8eaeac45eeb1beb874c5ccdfe5734df42b4f69098a",
+          "bytes": 3310868,
+          "triangles": 70046,
+          "trianglesWithInstances": 71208,
+          "belowTargetRange": false,
+          "preservedNodes": 16,
+          "webpImages": 64,
+          "materials": 33,
+          "normalMapped": 20,
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "staticReceivers": 53
+    },
+    "dc-motor": {
+      "cad": {
+        "sha256": "0b73f258ec1da8564279825ce7a7ca6b49d36ded81e4f0417a09ea48d802163f",
+        "watertightParts": 63,
+        "clearanceChecks": 59,
+        "contacts": [
+          "switch_blade, switch_contacts",
+          "bearing_forks, bearing_stands",
+          "collector_pins, coil_winding",
+          "track_e, brush_a",
+          "track_f, brush_b",
+          "battery_pigtail_red, battery_series_contacts",
+          "battery_pigtail_black, battery_series_contacts"
+        ]
+      },
+      "models": [
+        {
+          "path": "public/models/dc-motor.glb",
+          "sha256": "5c862c57a53d7f4dec03811bab22d1c481a426626c636346a0fd6b1897903507",
+          "bytes": 2975956,
+          "triangles": 46280,
+          "trianglesWithInstances": 46280,
+          "belowTargetRange": false,
+          "preservedNodes": 16,
+          "webpImages": 67,
+          "materials": 30,
+          "normalMapped": 23,
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "staticReceivers": 40
+    },
+    "dynamic-microphone": {
+      "cad": {
+        "sha256": "107ed0876e9ad7159ffdfc9e9a2d6d0487b043f0c8b7ab665096cf78e6fc2c0c",
+        "watertightParts": 70,
+        "clearanceChecks": 77,
+        "contacts": []
+      },
+      "models": [
+        {
+          "path": "public/models/dynamic-microphone.glb",
+          "sha256": "7d29949a72aa6c99a845ef8aa701f2c6983b5fdcd97bed3e0cb90950461e6ab1",
+          "bytes": 3138992,
+          "triangles": 61768,
+          "trianglesWithInstances": 61768,
+          "belowTargetRange": false,
+          "preservedNodes": 19,
+          "webpImages": 57,
+          "materials": 24,
+          "normalMapped": 21,
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "staticReceivers": 42
     },
     "electric-bell": {
       "cad": {
-        "sha256": "46603e51f8e08c638e37bc08d2613850313ae6703827be93ed6f35f2a238d911",
+        "sha256": "6f800a59ab8a91f3826f8b5694dc5b0a2dbb15586e9dde734b203443a9745bb7",
         "watertightParts": 58,
         "clearanceChecks": 12,
         "contacts": [
@@ -62,8 +260,8 @@
       "models": [
         {
           "path": "public/models/electric-bell.glb",
-          "sha256": "0d9887b6be9c0d581f635e63cd28eac6e3db2b92a9f44caba878ef07120448b5",
-          "bytes": 3320108,
+          "sha256": "94a56284a88159e0cfa81d923f64d75b4f61d920ce79715afaa49e96cfce1dca",
+          "bytes": 3323360,
           "triangles": 79156,
           "trianglesWithInstances": 79156,
           "belowTargetRange": false,
@@ -76,8 +274,8 @@
         },
         {
           "path": "public/models/electric-bell/preview.glb",
-          "sha256": "8bd09a6e2ba532fddb9040802472720e875953552f992fc3d833a26be851d2fb",
-          "bytes": 2899552,
+          "sha256": "6c1f31e9a34399b0b93de08836f0c7542f01d32a727810eec7f5889f00ea4e35",
+          "bytes": 2904560,
           "triangles": 79156,
           "trianglesWithInstances": 79156,
           "belowTargetRange": false,
@@ -90,11 +288,38 @@
         }
       ]
     },
+    "electromagnetic-induction": {
+      "cad": {
+        "sha256": "618a60cc06743b0247ab9be2c9c30c2459491210b1cc6204814115a9b3dd66d3",
+        "watertightParts": 48,
+        "clearanceChecks": 50,
+        "contacts": [
+          "switch_blade, switch_contacts"
+        ]
+      },
+      "models": [
+        {
+          "path": "public/models/electromagnetic-induction.glb",
+          "sha256": "346016a03eb8645e7db3e9f658c44ed67b57130cec519ab7aa016b42f3263892",
+          "bytes": 2348772,
+          "triangles": 35334,
+          "trianglesWithInstances": 35334,
+          "belowTargetRange": false,
+          "preservedNodes": 14,
+          "webpImages": 53,
+          "materials": 22,
+          "normalMapped": 19,
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "staticReceivers": 26
+    },
     "electromagnetic-relay": {
       "cad": {
-        "sha256": "533f2033285fe3406acca9b3a2fe9093519dbf5d50471ec33ee94a6a1b374d77",
+        "sha256": "c131ded845243a0da4b923eae2b9b0af453940b396ce45c9c5b0a17ef389d372",
         "watertightParts": 66,
-        "clearanceChecks": 11,
+        "clearanceChecks": 16,
         "contacts": [
           "moving_contact_silver, contact_a_silver"
         ]
@@ -102,19 +327,168 @@
       "models": [
         {
           "path": "public/models/electromagnetic-relay.glb",
-          "sha256": "b1a9708603ddd45e4b70fe4f286614a4bdaaeb9eecda52a9d92cc6e598fb709a",
-          "bytes": 2109196,
-          "triangles": 49580,
-          "trianglesWithInstances": 49672,
+          "sha256": "5bab09320b693942ead5c73c56461cf1980c466504284946585d0c2b71ac0a57",
+          "bytes": 3470944,
+          "triangles": 68452,
+          "trianglesWithInstances": 68544,
           "belowTargetRange": false,
           "preservedNodes": 22,
-          "webpImages": 36,
-          "materials": 25,
-          "normalMapped": 17,
+          "webpImages": 70,
+          "materials": 34,
+          "normalMapped": 23,
           "errors": 0,
           "warnings": 0
         }
-      ]
+      ],
+      "staticReceivers": 43
+    },
+    "joule-current": {
+      "cad": {
+        "sha256": "ad960ee10396173cdc2a3d7964b1e0bd30dee981ffa5b9d3f6592e470290912d",
+        "watertightParts": 72,
+        "clearanceChecks": 101,
+        "contacts": [
+          "switch_blade, switch_contacts"
+        ]
+      },
+      "models": [
+        {
+          "path": "public/models/joule-current.glb",
+          "sha256": "fad56c3cd4090cd678e6b523658b119df9a49b8572182c297171b3fea034709d",
+          "bytes": 3137180,
+          "triangles": 65304,
+          "trianglesWithInstances": 65688,
+          "belowTargetRange": false,
+          "preservedNodes": 15,
+          "webpImages": 59,
+          "materials": 30,
+          "normalMapped": 18,
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "staticReceivers": 43
+    },
+    "joule-resistance": {
+      "cad": {
+        "sha256": "eed2841794198a871991f238f31bc727880828462d0958518aba1ce007a1e717",
+        "watertightParts": 63,
+        "clearanceChecks": 72,
+        "contacts": [
+          "switch_blade, switch_contacts"
+        ]
+      },
+      "models": [
+        {
+          "path": "public/models/joule-resistance.glb",
+          "sha256": "746703e89570ebcc7610e73110f50a88611604217663e2ef3c3b5e2a4cdff777",
+          "bytes": 2982432,
+          "triangles": 58116,
+          "trianglesWithInstances": 58500,
+          "belowTargetRange": false,
+          "preservedNodes": 14,
+          "webpImages": 60,
+          "materials": 30,
+          "normalMapped": 18,
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "staticReceivers": 38
+    },
+    "loudspeaker": {
+      "cad": {
+        "sha256": "e83138e94c4e53a4b4bf124e788ddbfd65673b1ca767c0d092493b2d81768005",
+        "watertightParts": 94,
+        "clearanceChecks": 102,
+        "contacts": [
+          "cassette_jack, cassette_socket",
+          "audio_button, audio_button_ring",
+          "cassette_hinge_knuckles, cassette_case",
+          "cassette_left_hub, cassette_left_pack",
+          "cassette_right_hub, cassette_right_pack",
+          "cassette_right_pack, cassette_tape",
+          "cassette_guides, cassette_tape",
+          "cassette_plug, patch_line",
+          "patch_connector, patch_line"
+        ]
+      },
+      "models": [
+        {
+          "path": "public/models/loudspeaker.glb",
+          "sha256": "16b1200bd94571f5341f5b7b6a7f0ee1470edd11b097a000b2816c6ac07c2706",
+          "bytes": 3040180,
+          "triangles": 52944,
+          "trianglesWithInstances": 53196,
+          "belowTargetRange": false,
+          "preservedNodes": 20,
+          "webpImages": 54,
+          "materials": 24,
+          "normalMapped": 20,
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "staticReceivers": 41
+    },
+    "oersted": {
+      "cad": {
+        "sha256": "68a1aedde5aeb260ec54d281f45fcfc880fb573087cb23edaf4422f45a48657e",
+        "watertightParts": 54,
+        "clearanceChecks": 57,
+        "contacts": [
+          "battery_pigtail_red, battery_series_contacts",
+          "battery_pigtail_black, battery_series_contacts",
+          "battery_contact_buttons, battery_series_contacts"
+        ]
+      },
+      "models": [
+        {
+          "path": "public/models/oersted.glb",
+          "sha256": "1e23eb17935b1dd2d0df831ee48431bc1f4f8111a81e1054dc16d3e4a4a867fc",
+          "bytes": 2885932,
+          "triangles": 41020,
+          "trianglesWithInstances": 41020,
+          "belowTargetRange": false,
+          "preservedNodes": 18,
+          "webpImages": 60,
+          "materials": 26,
+          "normalMapped": 20,
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "staticReceivers": 29
+    },
+    "solenoid-field": {
+      "cad": {
+        "sha256": "d3c7bbd3b93ae348160f28c65f33925a13683f5308bab067ad976d786dcf39e9",
+        "watertightParts": 83,
+        "clearanceChecks": 77,
+        "contacts": [
+          "battery_pigtail_red, battery_series_contacts",
+          "battery_pigtail_black, battery_series_contacts",
+          "battery_contact_buttons, battery_series_contacts",
+          "winding, axis_body"
+        ]
+      },
+      "models": [
+        {
+          "path": "public/models/solenoid-field.glb",
+          "sha256": "b39085b822aad6b211cdc552799eeb13d5d089e156aefb0e26ff84d5f2041a18",
+          "bytes": 3173552,
+          "triangles": 50064,
+          "trianglesWithInstances": 51220,
+          "belowTargetRange": false,
+          "preservedNodes": 28,
+          "webpImages": 61,
+          "materials": 26,
+          "normalMapped": 20,
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "staticReceivers": 31
     }
   }
 }

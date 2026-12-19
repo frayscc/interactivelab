@@ -32,9 +32,9 @@ const COIL_EXPERIMENT_META: ExperimentMeta = {
   defaultSpeed: 1.0,
   switchLabelPrefix: '开关 S',
   extraActions: [
-    { id: 'preset-jia', label: '甲：水平位置', title: '将线圈置于图甲水平位置（0°），闭合开关观察顺时针转动与惯性越过平衡位置' },
+    { id: 'preset-jia', label: '甲：水平位置', title: '将线圈置于图甲水平位置（0°），闭合开关观察逆时针转动与惯性越过平衡位置' },
     { id: 'preset-yi', label: '乙：平衡位置', title: '将线圈置于图乙竖直平衡位置（90°），闭合开关观察上下受力平衡、静止不动' },
-    { id: 'preset-bing', label: '丙：过平衡位', title: '将线圈置于图丙越过平衡位置（155°），闭合开关观察逆时针阻碍力矩' },
+    { id: 'preset-bing', label: '丙：过平衡位', title: '将线圈置于图丙越过平衡位置（155°），闭合开关观察顺时针回复力矩' },
   ],
   cameraPresets: [
     { id: 'overview', label: '全景', pos: [0.024, 0.268, 0.295], target: [-0.004, 0.022, -0.006] },
@@ -48,10 +48,10 @@ const COIL_EXPERIMENT_META: ExperimentMeta = {
     { id: 'switch', tabLabel: '闸刀', title: 'J2352 铰链与刀片', zoom: '3.2×', pos: [0.104, 0.072, 0.082], target: [0.074, 0.026, 0.034] },
   ],
   stages: [
-    { index: 0, label: '1. 断开静止' },
-    { index: 1, label: '2. 顺时针转' },
-    { index: 2, label: '3. 惯性过衡', isHighlightStrike: true },
-    { index: 3, label: '4. 反向阻碍' },
+    { index: 0, label: '1. 未通电' },
+    { index: 1, label: '2. 逆时针力矩' },
+    { index: 2, label: '3. 平衡位置附近', isHighlightStrike: true },
+    { index: 3, label: '4. 顺时针力矩' },
   ],
 };
 
@@ -234,10 +234,10 @@ export class CoilInMagneticFieldExperiment implements ExperimentModule {
   }
 
   public syncVisuals(dtRealSec: number, opts: VisualSyncOptions): boolean {
-    // 1. Rotate rectangular coil around Y (Sculta +Y = Three.js -Z => rotation.z = -theta)
+    // 1. Positive torque points toward the front bearing (CAD -Y, Three.js +Z).
     const coilMoved = this.physics.theta !== this.lastShadowTheta;
     if (coilMoved) {
-      if (this.movingCoilNode) this.movingCoilNode.rotation.z = -this.physics.theta;
+      if (this.movingCoilNode) this.movingCoilNode.rotation.z = this.physics.theta;
       for (const wire of this.leads) wire.update(this.physics.theta);
       this.syncCoilLabels();
     }
@@ -273,13 +273,13 @@ export class CoilInMagneticFieldExperiment implements ExperimentModule {
     let torqueDot: '' | 'on-contact' | 'on-current' | 'on-magnet' = '';
     if (hasI) {
       if (Math.abs(p.torqueNorm) < 0.06) {
-        torqueText = '平衡位置（力矩 0）';
+        torqueText = '力矩接近零';
         torqueDot = 'on-magnet';
       } else if (p.torqueNorm > 0) {
-        torqueText = '受力：顺时针转';
+        torqueText = '力矩：逆时针';
         torqueDot = 'on-contact';
       } else {
-        torqueText = '受力：逆时针阻碍';
+        torqueText = '力矩：顺时针';
         torqueDot = 'on-current';
       }
     }

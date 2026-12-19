@@ -1,0 +1,32 @@
+# --- Master Layout Dimensions (mm) — 1:1 synced with topology.ts ---
+z_board   = 13.0
+z_sub     = 19.0
+z_mid     = 27.0
+
+# Left Zone: Curved Magnet Poles & Rotating Rectangular Coil abcd
+x_coil_c  = -42.0
+y_coil_c  =  10.0
+z_axis    =  54.0   # Horizontal rotation axis (parallel to Y)
+r_coil    =  18.0   # Half-width of rectangular coil (ab at x=-60, cd at x=-24)
+y_coil_f  = -10.0   # Front end of coil active sides
+y_coil_b  =  30.0   # Rear end of coil active sides (bc bar)
+y_brg_f   = -21.0   # Front U-clevis bearing stand center Y
+y_brg_b   =  43.0   # Rear U-clevis bearing stand center Y
+y_lead_e  = -33.0   # Rotating strain relief Y (in front of front bearing)
+x_post_a  = -52.0   # Fixed front binding post A (left, connects to coil lead a)
+x_post_d  = -32.0   # Fixed front binding post D (right, connects to coil lead d)
+y_posts   = -37.0
+
+# Back-Right Zone: 3V Series Battery Pack (Left = +, Right = -)
+x_bat_c   =  76.0
+y_bat_c   =  36.0
+x_cell1   =  69.2
+x_cell2   =  82.8
+
+# Front-Right Zone: J2352 Knife Switch S (Oriented along X, axial handle -> +X)
+x_sw_c    =  74.0
+y_sw_c    = -34.0
+x_sw_h    =  62.0   # Hinge pin X
+x_sw_j    =  82.0   # Jaw clip X
+
+# -----------------------------------------------------------------------------

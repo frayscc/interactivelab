@@ -1,0 +1,34 @@
+{
+  "browser": "159.0.8154.58",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "errors": [],
+  "loudspeaker": {
+    "n": 42,
+    "maxErrorMmVsNearestPCM": 0.019668227986449655,
+    "maxSourceErrorMmVsNearestPCM": 0,
+    "peakMm": 0.34948123902867057,
+    "sampleRate": 24000,
+    "duration": 8,
+    "timeRatio": 1.0081074966891062,
+    "analyserRms": 0.1614614282501409,
+    "pausedRms": 0,
+    "tone220": 220.0053922890267,
+    "tone440": 440.0305576776165
+  },
+  "dynamic-microphone": {
+    "n": 42,
+    "maxErrorMmVsNearestPCM": 0.006173017239656783,
+    "maxSourceErrorMmVsNearestPCM": 0.00685890804406078,
+    "peakMm": 0.19240015266832125,
+    "sampleRate": 24000,
+    "duration": 8,
+    "timeRatio": 1.0020844939823028,
+    "analyserRms": 0.23411158301863313,
+    "pausedRms": 0,
+    "tone220": 220.0053922890267,
+    "tone440": 440.0305576776165
+  }
+}

@@ -1,0 +1,99 @@
+# Common magnet, locating cradle and plinth. Requires z_board, z_sub, x_rail_c, y_rail_c, z_mag_mid and fastener.
+rail_sub_base = box(116.0, 88.0, 6.0, at=(x_rail_c, y_rail_c, z_board + 3.0))
+  | bevel(vertical, 4.5, segs=3)
+  | bevel(top_rim, 1.2, segs=2)
+  | mat("bakelite_black", color=(0.07, 0.07, 0.08), metallic=0.0, roughness=0.38)
+  | group("realistic_rail_base")
+
+rail_sub_screws = union([
+    slotted_screw(2.2, 1.6, x_rail_c - 51.0, y_rail_c - 37.0, z_sub + 0.4, 18),
+    slotted_screw(2.2, 1.6, x_rail_c + 51.0, y_rail_c - 37.0, z_sub + 0.4, -27),
+    slotted_screw(2.2, 1.6, x_rail_c - 51.0, y_rail_c + 37.0, z_sub + 0.4, 41),
+    slotted_screw(2.2, 1.6, x_rail_c + 51.0, y_rail_c + 37.0, z_sub + 0.4, -12)
+  ])
+  | mat("machined_brass", color=(0.74, 0.54, 0.20), metallic=0.90, roughness=0.30)
+  | group("realistic_rail_base")
+
+magnet_cradle_pad = union([
+    box(40.0, 32.0, 2.0, at=(-60.0, y_rail_c, z_sub + 1.0)) | bevel(top_rim, 0.35, segs=1),
+    box(22.0, 2.0, 3.0, at=(-55.0, y_rail_c - 17.6, z_sub + 1.5)) | bevel(all, 0.3, segs=1),
+    box(22.0, 2.0, 3.0, at=(-55.0, y_rail_c + 17.6, z_sub + 1.5)) | bevel(all, 0.3, segs=1)
+  ])
+  | mat("machined_brass", color=(0.74, 0.54, 0.20), metallic=0.90, roughness=0.32)
+  | group("realistic_rail_base")
+
+# -----------------------------------------------------------------------------
+# 3. REVERSIBLE HORSESHOE MAGNET (Pivot at (-54.0, 8.0, 46.0))
+# -----------------------------------------------------------------------------
+_mag_cx = -86.0
+_mag_r_in = 15.0
+_mag_r_out = 25.0
+_mag_w = 32.0
+_n_arc = 18
+
+_arc_top_outer = [
+  (_mag_cx + _mag_r_out * cos(pi / 2 + (pi / 2) * i / _n_arc),
+   z_mag_mid + _mag_r_out * sin(pi / 2 + (pi / 2) * i / _n_arc))
+  for i in range(_n_arc + 1)
+]
+_arc_top_inner = [
+  (_mag_cx + _mag_r_in * cos(pi - (pi / 2) * i / _n_arc),
+   z_mag_mid + _mag_r_in * sin(pi - (pi / 2) * i / _n_arc))
+  for i in range(_n_arc + 1)
+]
+_mag_top_poly = [(-24.0, z_mag_mid + _mag_r_out)] + _arc_top_outer + _arc_top_inner + [(-24.0, z_mag_mid + _mag_r_in)]
+
+magnet_pole_n = extrude2d(_mag_top_poly, -_mag_w / 2, _mag_w / 2)
+  | rot(90, 0, 0)
+  | move(0.0, y_rail_c, 0.0)
+  | mat("pole_red", color=(0.78, 0.14, 0.13), metallic=0.14, roughness=0.34)
+  | group("magnet_assembly", pivot=(x_rail_c, y_rail_c, z_mag_mid))
+
+_arc_bot_outer = [
+  (_mag_cx + _mag_r_out * cos(pi + (pi / 2) * i / _n_arc),
+   z_mag_mid + _mag_r_out * sin(pi + (pi / 2) * i / _n_arc))
+  for i in range(_n_arc + 1)
+]
+_arc_bot_inner = [
+  (_mag_cx + _mag_r_in * cos(1.5 * pi - (pi / 2) * i / _n_arc),
+   z_mag_mid + _mag_r_in * sin(1.5 * pi - (pi / 2) * i / _n_arc))
+  for i in range(_n_arc + 1)
+]
+_mag_bot_poly = [(-24.0, z_mag_mid - _mag_r_in)] + _arc_bot_inner + _arc_bot_outer + [(-24.0, z_mag_mid - _mag_r_out)]
+
+magnet_pole_s = extrude2d(_mag_bot_poly, -_mag_w / 2, _mag_w / 2)
+  | rot(90, 0, 0)
+  | move(0.0, y_rail_c, 0.0)
+  | mat("pole_blue", color=(0.12, 0.36, 0.84), metallic=0.14, roughness=0.34)
+  | group("magnet_assembly")
+
+# White stencil at the nose of each limb. Thin paint sits on the face.
+# The S faces upright after a half-turn around the longitudinal axis.
+_n_mark_top = extrude2d([
+    (-3.30, -4.0), (-1.90, -4.0), (-1.90, 1.65),
+    ( 1.94, -4.0), ( 3.30, -4.0), ( 3.30, 4.0), ( 1.90, 4.0),
+    ( 1.90, -1.65), (-1.94, 4.0), (-3.30, 4.0)
+  ], 0.0, 0.08) | move(-31.2, y_rail_c, 71.0)
+_s_mark_bot = extrude2d([
+    (2.85, 2.45), (1.6, 1.95), (1.1, 2.56), (0.2, 2.83),
+    (-0.7, 2.81), (-1.43, 2.55), (-1.66, 2.06), (-1.5, 1.51),
+    (-0.87, 1.23), (0.81, 0.79), (2.04, 0.34), (2.75, -0.25),
+    (3.13, -1.15), (3.1, -2.07), (2.72, -2.96), (2.01, -3.58),
+    (0.91, -3.97), (-0.38, -4.00), (-1.65, -3.81), (-2.67, -3.15),
+    (-3.26, -2.02), (-1.79, -1.59), (-1.61, -2.12), (-0.94, -2.53),
+    (-0.03, -2.72), (0.85, -2.61), (1.48, -2.30), (1.68, -1.74),
+    (1.6, -1.20), (1.13, -0.86), (-0.72, -0.36), (-1.93, 0.06),
+    (-2.65, 0.58), (-3.01, 1.31), (-3.07, 2.18), (-2.75, 3.01),
+    (-2.0, 3.65), (-0.9, 4.0), (0.74, 4.0), (1.91, 3.62)
+  ], 0.0, 0.08) | rot(180, 0, 0) | move(-31.2, y_rail_c, 21.0)
+magnet_stencils = union([_n_mark_top, _s_mark_bot])
+  | mat("enamel_white", color=(0.92, 0.90, 0.85), metallic=0.0, roughness=0.40)
+  | group("magnet_assembly")
+
+# A narrow nickel collar around the return yoke, with a hollow core.
+magnet_trim_and_marks = (
+    box(11.1, _mag_w + 1.2, 3.2, at=(-106.0, y_rail_c, z_mag_mid)) | bevel(all, 0.32, segs=2)
+  )
+  | cut(box(10.2, _mag_w, 4.0, at=(-105.95, y_rail_c, z_mag_mid)))
+  | mat("silver_contact", color=(0.88, 0.90, 0.92), metallic=0.88, roughness=0.22)
+  | group("magnet_assembly")

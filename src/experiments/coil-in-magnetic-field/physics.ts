@@ -7,16 +7,16 @@
  * Physics Model (PEP Junior-High Physics Fig. 20.4-3):
  *   - Magnetic field B points horizontally from Right (N) -> Left (S).
  *   - Current in coil: d -> c -> b -> a (NO commutator, fixed direction in coil).
- *     * Side ab: current flows out of page (-Y) -> F_ab ALWAYS points UP (+Z).
- *     * Side cd: current flows into page (+Y)   -> F_cd ALWAYS points DOWN (-Z).
- *   - Magnetic torque around +Y (clockwise from front):
+ *     * Side ab: current flows out of page (-Y) -> F_ab points DOWN (-Z).
+ *     * Side cd: current flows into page (+Y)   -> F_cd points UP (+Z).
+ *   - Magnetic torque around -Y (counterclockwise from front):
  *       tau_mag(theta) = TAU_MAX * I_norm * cos(theta)
  *     where:
- *       theta = 0°      (Figure 甲): cos(0°) = +1  -> Max CW torque, accelerates CW!
+ *       theta = 0°      (Figure 甲): cos(0°) = +1  -> Max counterclockwise torque
  *       theta = 90°     (Figure 乙): cos(90°) = 0  -> Balance position (zero torque);
  *                                                     if moving, overshoots by inertia;
  *                                                     if released at rest, stays still!
- *       theta = 155°    (Figure 丙): cos(155°) < 0 -> CCW restoring torque opposes CW
+ *       theta = 155°    (Figure 丙): cos(155°) < 0 -> CW restoring torque opposes CCW
  *                                                     rotation, reverses coil back!
  *   - Under moderate viscous + subtle lead-twist damping, coil oscillates 2–3 times
  *     around theta = 90° and settles cleanly at the vertical balance position!
@@ -52,7 +52,7 @@ const MAX_THETA = 202 * DEG2RAD;
 
 export class CoilPhysics {
   public theta = 0;            // radians: 0 = 甲(0°), π/2 = 乙(90°), ~2.705 = 丙(155°)
-  public omega = 0;            // rad/s (+ = clockwise from front)
+  public omega = 0;            // rad/s (+ = counterclockwise from front)
   public currentNorm = 0;      // 0..1
   public torqueNorm = 0;       // -1..+1 (cos(theta) * currentNorm)
 
@@ -320,27 +320,23 @@ export class CoilPhysics {
   public getCaption(): string {
     const deg = Math.round(this.thetaDeg);
     if (!this.switchClosed) {
-      if (this.activePreset === 'yi') {
-        return `开关断开，线圈静止在图乙竖直平衡位置（${deg}°）— 闭合开关观察上下受力平衡。`;
-      }
-      if (this.activePreset === 'bing') {
-        return `开关断开，线圈静止在图丙越过平衡位置处（${deg}°）— 闭合开关观察逆时针阻碍力矩。`;
-      }
-      return `开关断开，线圈静止在图甲水平位置（${deg}°）— 闭合开关 S 开始通电转动实验。`;
+      if (Math.abs(this.omega) > 0.02) return '开关已断开，线圈靠惯性转动，随后逐渐停下。';
+      if (deg === 90) return '图乙中线圈竖直，合闸后观察两边的受力和力矩。';
+      if (deg > 90) return `线圈已越过平衡位置（${deg}°），合闸后观察它往哪个方向转。`;
+      return `当前转角 ${deg}°。合上开关，从接线柱一侧观察线圈的起转方向。`;
     }
-
-    if (this.settledAtBalance || (Math.abs(deg - 90) <= 2 && Math.abs(this.omega) < 0.05)) {
+    if (this.currentNorm < 0.08) return '等待闸刀与触点接通。';
+    if (this.settledAtBalance || (deg === 90 && Math.abs(this.omega) < 0.05)) {
       return this.activePreset === 'yi' && !this.hasOvershotOnce
-        ? '图乙（平衡位置 90°）：ab 边受力向上、cd 边受力向下，二力平衡合力矩为零，线圈静止不动！'
-        : '经往复摆动后，线圈最终停在竖直平衡位置（90°），说明无换向器时通电线圈不能连续转动。';
+        ? '图乙中 ab 边受力向下，cd 边受力向上。两力的作用线都通过转轴，线圈不能自行起转。'
+        : '线圈摆动后停在竖直平衡位置。没有换向器，线圈不能持续同向转动。';
     }
-
     if (deg < 84) {
-      return `图甲区域（${deg}°）：ab 边受向上磁场力、cd 边受向下磁场力，合力矩驱动线圈顺时针转动。`;
+      return `图甲附近（${deg}°），ab 边受力向下，cd 边受力向上。从接线柱一侧看，力矩沿逆时针方向。`;
     }
     if (deg <= 96) {
-      return `经过图乙平衡位置（${deg}°）：此时力臂为零，但线圈由于惯性继续越过平衡位置！`;
+      return `转角 ${deg}°。在 90° 处磁力矩为零，运动中的线圈可凭惯性越过平衡位置。`;
     }
-    return `图丙区域（${deg}°）：无换向器电流方向不变，ab 仍向上、cd 仍向下，产生逆时针力矩阻碍继续顺转！`;
+    return `图丙附近（${deg}°），电流没有换向，ab 仍受力向下、cd 仍受力向上。力矩变为顺时针，线圈将转回平衡位置。`;
   }
 }

@@ -1,0 +1,6 @@
+[
+  "magnet_assembly", "moving_carriage", "moving_rod", "moving_flex", "moving_pointer",
+  "switch_lever", "realistic_baseboard", "realistic_rail_base", "realistic_switch",
+  "realistic_meter_case", "realistic_wiring", "shared_meter", "shared_terminals",
+  "schematic_only"
+]

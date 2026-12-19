@@ -1,0 +1,21 @@
+[
+  "realistic_baseboard",
+  "realistic_stand",
+  "realistic_grille",
+  "realistic_handle",
+  "realistic_magnet_cover",
+  "shared_magnet",
+  "shared_wiring",
+  "shared_terminals",
+  "shared_console",
+  "moving_coil",
+  "moving_flex",
+  "moving_suspension",
+  "moving_screen",
+  "moving_key",
+  "moving_gain",
+  "voice_winding",
+  "audio_display",
+  "moving_source_cone",
+  "shared_source"
+]

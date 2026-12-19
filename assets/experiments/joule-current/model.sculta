@@ -1,0 +1,103 @@
+# 电热与电流的关系 · R1 = 5 Ω in series with two 5 Ω branches.
+units("mm")
+smooth(36)
+z_board = 13
+z_mid = 27
+x_bat_c = -92
+_bat_y = -40
+y_bat_c = _bat_y
+x_cell1 = -98.8
+x_cell2 = -85.2
+_bat_z = z_board
+_bat_pos = x_cell1
+_bat_neg = x_cell2
+_bat_px = 0
+_bat_py = 0
+_bat_pz = 0
+_spring_end = 18.9
+_spring_span = 6.45
+x_sw_c = 98
+x_sw_h = 86
+x_sw_j = 106
+y_sw_c = -61
+# @use fastener
+# @use classroom-board x=-19 y=-66
+# @use fluted-cap
+# @use posts
+# @use battery positive=left negative=right group=realistic_battery cell_group=realistic_battery
+# @use battery-fixed
+# @use battery-posts
+# @use compact-posts prefix=battery_posts group=realistic_battery
+# @use rotary-dc-symbol
+# @use handle
+# @use switch-posts cap=bakelite_black
+# @use rotary-clamps
+# @use joule-bench right_turns=7
+# @use joule-wires
+
+# The third 5 Ω resistance sits in free air in front of the right jar.
+# Insulated supports and separate clamp tongues connect it across R2 only.
+shunt_foot = box(46,18,4,at=(68,-33,15))
+  | bevel(vertical,2,segs=3) | bevel(top_rim,0.6,segs=2)
+  | mat("bakelite_black",color=(0.07,0.07,0.07),metallic=0,roughness=0.35)
+  | group("shared_shunt")
+shunt_insulators = union([cyl(4.5,8,at=(x,-33,21),segs=24) | bevel(outer_rim,0.5,segs=2) for x in [51,85]])
+  | add([cyl(5.6,2,at=(x,-33,18),segs=24) | bevel(top_rim,0.45,segs=2) for x in [51,85]])
+  | mat("porcelain_ceramic",color=(0.79,0.76,0.7),metallic=0,roughness=0.35)
+  | group("shared_shunt")
+shunt_studs = union([make_post_brass(x,-33,25) for x in [51,85]])
+  | add([crimp(xc,-33,31.5,90) for xc in [51,85]])
+  | add([crimp(xc,8,100.5,-90) for xc in [55,79]])
+  | mat("machined_brass",color=(0.76,0.56,0.20),metallic=0.9,roughness=0.30)
+  | group("shared_shunt")
+shunt_caps = union([make_post_cap(x,-33,25) for x in [51,85]])
+  | mat("crimson_bakelite",color=(0.59,0.07,0.07),metallic=0,roughness=0.33)
+  | group("shared_shunt")
+shunt_coil = nichrome(68,-33,26.45,7,17)
+  | mat("machined_steel",color=(0.68,0.69,0.7),metallic=0.8,roughness=0.3)
+  | group("shared_shunt")
+shunt_tag = box(16,1,7,at=(68,-42.2,16.5)) | bevel(all,0.24,segs=1)
+  | mat("enamel_white",color=(0.92,0.94,0.93),metallic=0,roughness=0.4)
+  | group("shared_shunt")
+wire_parallel_red = tube(bezier([(55,1,100.5),(55,-26,100.5),(47,-10,31.5),(51,-26,31.5)],segs=32),r=1.12,segs=10)
+  | mat("wire_insulation_red",color=(0.62,0.07,0.07),metallic=0,roughness=0.46)
+  | group("realistic_wiring")
+wire_parallel_black = tube(bezier([(79,1,100.5),(79,-26,100.5),(89,-10,31.5),(85,-26,31.5)],segs=32),r=1.12,segs=10)
+  | mat("wire_insulation_black",color=(0.07,0.07,0.08),metallic=0,roughness=0.5)
+  | group("realistic_wiring")
+schem_parallel = union([
+    tube([(55,8,100.5),(55,-20,100.5),(51,-20,100.5),(51,-20,31.5),(51,-33,31.5)],r=1,segs=10),
+    tube([(79,8,100.5),(79,-20,100.5),(85,-20,100.5),(85,-20,31.5),(85,-33,31.5)],r=1,segs=10)
+  ])
+  | mat("schematic_wire",color=(0.17,0.22,0.28),metallic=0.12,roughness=0.4)
+  | group("schematic_only")
+# @use joule-checks
+clearance(shunt_foot,switch_base)
+clearance(shunt_foot,jar_base)
+clearance(shunt_studs,jar_base)
+clearance(shunt_insulators,shunt_coil)
+clearance(shunt_foot,shunt_coil)
+clearance(shunt_foot,wire_return)
+clearance(shunt_tag,wire_return)
+clearance(shunt_studs,wire_return)
+clearance(shunt_caps,wire_return)
+clearance(wire_parallel_red,jar_lids)
+clearance(wire_parallel_red,jar_caps)
+clearance(wire_parallel_red,jar_walls)
+clearance(wire_parallel_red,jar_base)
+clearance(wire_parallel_red,wire_join)
+clearance(wire_parallel_red,shunt_caps)
+clearance(wire_parallel_red,shunt_coil)
+clearance(wire_parallel_red,wire_parallel_black)
+clearance(wire_parallel_black,jar_lids)
+clearance(wire_parallel_black,jar_caps)
+clearance(wire_parallel_black,jar_walls)
+clearance(wire_parallel_black,jar_base)
+clearance(wire_parallel_black,wire_out)
+clearance(wire_parallel_black,shunt_caps)
+clearance(wire_parallel_black,shunt_coil)
+clearance(schem_parallel,jar_walls)
+clearance(schem_parallel,jar_lids)
+clearance(shunt_foot,switch_contacts)
+clearance(shunt_tag,switch_post_caps)
+clearance(shunt_tag,switch_base)

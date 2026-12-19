@@ -1,0 +1,144 @@
+# A moving-coil microphone on a desktop cradle. The mesh cap and clamp
+# dissolve to reveal the working diaphragm, winding and radial magnetic gap.
+units("mm")
+smooth(40)
+z_board = 13.0
+cx = -16
+# @use fastener
+# @use classroom-board x=-90 y=-69
+# @use fluted-cap
+# @use posts
+# @use acoustic-bench
+# @use mini-speaker
+# @use acoustic-driver
+
+# Sealed woven-wire grille on an equatorial retaining ring. 26 mm radius
+# sphere, centred 4 mm ahead of the gap. End rolled over inside the cap.
+def grille_profile(rg,lo,hi) = [(rg*cos((lo+(hi-lo)*i/16)*pi/180),4+rg*sin((lo+(hi-lo)*i/16)*pi/180)) for i in range(17)]
+mic_grille_front = axial([(0,30)] + grille_profile(26,86,5) + grille_profile(25.4,5,86) + [(0,29.4)])
+  | mat("woven_grille",color=(0.48,0.50,0.52),metallic=0.83,roughness=0.48)
+  | group("realistic_grille")
+mic_grille_back = axial(grille_profile(26,-5,-43) + grille_profile(25.4,-43,-5)
+  + [(26*cos(-5*pi/180),4+26*sin(-5*pi/180))])
+  | mat("woven_grille",color=(0.48,0.50,0.52),metallic=0.83,roughness=0.48)
+  | group("realistic_grille")
+mic_equator = axial([(24.4,1.5),(26.3,1.5),(26.8,2),(26.8,6),(26.3,6.5),(24.4,6.5),(24.4,1.5)])
+  | mat("machined_steel",color=(0.66,0.69,0.73),metallic=0.78,roughness=0.29)
+  | group("realistic_grille")
+mic_equator_inlay = axial([(26.8,3.4),(26.95,3.4),(26.95,4.6),(26.8,4.6),(26.8,3.4)])
+  | mat("black_oxide_steel",color=(0.12,0.13,0.14),metallic=0.74,roughness=0.44)
+  | group("realistic_grille")
+mic_neck_band = axial([(17.5,-17.6),(18.8,-17.6),(20.5,-14.2),(20.5,-13.7),(17.5,-13.7),(17.5,-17.6)])
+  | mat("polished_chrome",color=(0.85,0.88,0.9),metallic=0.94,roughness=0.19)
+  | group("realistic_grille")
+# Annular frame bonded to the magnet front supports a compliant surround.
+mic_carrier = axial([(17.5,6.88),(18.4,6.88),(18.4,8.6),(20.3,10.5),(20.3,14.3),
+    (18.5,14.3),(18.5,11.5),(16.8,9.8),(16.8,6.88),(17.5,6.88)])
+  | mat("black_oxide_steel",color=(0.13,0.14,0.16),metallic=0.74,roughness=0.44)
+  | group("realistic_grille")
+mic_diaphragm = axial([(0,15.9),(3.6,15.64),(7.5,14.37),(9.6,12.9),(10.5,12.85),(11.84,13.15),(12.86,13.5),
+    (12.86,14.05),(11.84,13.75),(10.5,13.4),(9.85,13.5),(7.82,14.95),(4,16.18),(0,16.58)])
+  | mat("stamped_nickel",color=(0.75,0.77,0.8),metallic=0.9,roughness=0.27)
+  | group("moving_coil")
+mic_diaphragm_seam = torus(10.24,0.36,segs=48,rings=8) | rot(0,90,0) | move(cx+13.42,cy,cz)
+  | mat("machined_brass",color=(0.74,0.54,0.20),metallic=0.9,roughness=0.32)
+  | group("moving_coil")
+mic_surround = axial([(12.85,13.5),(13.3,13.5),(14,12.6),(14.6,12.6),(15.5,14.2),(16.3,12.6),(17,12.6),
+    (17.6,13.5),(18.5,13.5),(18.5,14.1),(17.25,14.1),(16.65,13.25),(15.8,14.9),(15.1,14.9),
+    (14.2,13.25),(13.6,14.1),(12.85,14.1),(12.85,13.5)])
+  | mat("matte_rubber",color=(0.08,0.08,0.08),roughness=0.8)
+  | group("moving_suspension")
+
+# Tapered zinc alloy body with a bored strain relief and ferrule.
+mic_handle = axial([(3.3,-98),(10.6,-98),(11.4,-97.2),(11.4,-92),(12.7,-90),(16.5,-29),
+    (17.7,-23),(17.7,-14),(14.6,-14),(14.6,-23),(3.3,-32),(3.3,-98)])
+  | mat("black_oxide_steel",color=(0.13,0.14,0.16),metallic=0.74,roughness=0.44)
+  | group("realistic_handle")
+mic_handle_trim = axial([(17.7,-21),(18,-21),(18.32,-20.7),(18.32,-18),(18,-17.7),(17.7,-17.7),(17.7,-21)])
+  | mat("machined_brass",color=(0.74,0.54,0.20),metallic=0.9,roughness=0.32)
+  | group("realistic_handle")
+mic_relief = axial([(2.38,-108),(5.3,-108),(5.8,-107.5),(5.8,-106.2),(5.1,-105.9),(5.1,-105.2),
+    (6.2,-104.9),(6.4,-103.5),(5.7,-103.2),(5.7,-102.6),(6.8,-102.2),(7,-101.2),(7,-99),(2.38,-99),(2.38,-108)])
+  | mat("matte_rubber",color=(0.08,0.08,0.08),roughness=0.8)
+  | group("realistic_handle")
+mic_ferrule = axial([(2.38,-99),(10.4,-99),(10.7,-98.7),(10.7,-98),(2.38,-98),(2.38,-99)])
+  | mat("machined_steel",color=(0.66,0.69,0.73),metallic=0.78,roughness=0.29)
+  | group("realistic_handle")
+
+# Swivel clamp with two trunnions, tapered post, weighted desk foot.
+mic_clamp = axial([(13.82,-72),(16.5,-72),(17.36,-71.14),(18.42,-54),(17.6,-53),(15.04,-53),(13.82,-72)])
+  | mat("bakelite_black",color=(0.11,0.12,0.14),roughness=0.42)
+  | group("realistic_stand")
+mic_stand_clevis = union([
+    box(18,44,5,at=(-79,13,55)) | bevel(vertical,1.5,segs=3),
+    box(18,4,23,at=(-79,-7,67)) | bevel(vertical,1,segs=2),
+    box(18,4,23,at=(-79,33,67)) | bevel(vertical,1,segs=2),
+    cyl(9,4,axis=y,at=(-79,-7,78)), cyl(9,4,axis=y,at=(-79,33,78))
+  ]) | mat("black_oxide_steel",color=(0.13,0.14,0.16),metallic=0.74,roughness=0.44)
+  | group("realistic_stand")
+mic_hinge_caps = union([
+    slotted_screw(5.4,5,0,0,4.1,27) | rot(90,0,0) | move(-79,-9,78),
+    slotted_screw(5.4,5,0,0,4.1,-17) | rot(-90,0,0) | move(-79,35,78)
+  ]) | mat("machined_brass",color=(0.74,0.54,0.20),metallic=0.9,roughness=0.32)
+  | group("realistic_stand")
+mic_post = revolve([(0,23),(10,23),(10,25),(6.3,28),(6.3,47),(8,48.7),(8,52.5),(0,52.5)],segs=36) | move(-79,13,0)
+  | mat("machined_steel",color=(0.66,0.69,0.73),metallic=0.78,roughness=0.29)
+  | group("realistic_stand")
+mic_foot = revolve([(0,14.8),(32,14.8),(32,17.8),(31,19.3),(28,20.35),(17,21.84),(12,23.3),(0,23.3)],segs=56) | move(-79,13,0)
+  | mat("bakelite_black",color=(0.11,0.12,0.14),roughness=0.42)
+  | group("realistic_stand")
+mic_foot_band = pipe(32.1,31.6,0.68,segs=56,at=(-79,13,16))
+  | mat("machined_steel",color=(0.66,0.69,0.73),metallic=0.78,roughness=0.29)
+  | group("realistic_stand")
+mic_foot_pad = cyl(31.8,1.8,segs=56,at=(-79,13,13.9))
+  | mat("matte_rubber",color=(0.08,0.08,0.08),roughness=0.8)
+  | group("realistic_stand")
+
+# Tapered pair through the hollow grip. Stop the PVC where the crimp starts.
+mic_line_red = tube(bezier([(-30,11,66),(-38,11,66),(-35,11.9,78),(-46,11.9,78)],segs=12)
+   + bezier([(-124,11.9,78),(-140,11.9,78),(-134,-21,15.3),(-100,-21,15.3)],segs=25)
+   + bezier([(-100,-21,15.3),(-72,-21,15.3),(-41,-13,25.5),(-41,-32,25.5)],segs=18),r=0.92)
+  | mat("wire_insulation_red",color=(0.58,0.08,0.08),roughness=0.52)
+  | group("shared_wiring")
+mic_line_black = tube(bezier([(-30,15,66),(-38,15,66),(-35,14.1,78),(-46,14.1,78)],segs=12)
+   + bezier([(-124,14.1,78),(-154,14.1,78),(-140,-25,15.3),(-100,-25,15.3)],segs=25)
+   + bezier([(-100,-25,15.3),(-83,-25,15.3),(-61,-22,25.5),(-61,-32,25.5)],segs=18),r=0.92)
+  | mat("wire_insulation_black",color=(0.07,0.07,0.08),roughness=0.54)
+  | group("shared_wiring")
+
+clearance(mic_line_red,mic_line_black)
+clearance(mic_line_red,mic_handle)
+clearance(mic_line_black,mic_handle)
+clearance(mic_line_red,mic_relief)
+clearance(mic_line_black,mic_relief)
+clearance(mic_line_red,mic_foot)
+clearance(mic_line_black,mic_foot)
+clearance(mic_line_red,mic_foot_pad)
+clearance(mic_line_black,mic_foot_pad)
+clearance(mic_line_red,wire_set_red)
+clearance(mic_line_black,wire_set_black)
+clearance(mic_line_red,base_board)
+clearance(mic_line_black,base_board)
+clearance(mic_line_red,audio_post_caps_red)
+clearance(mic_line_black,audio_post_caps_black)
+clearance(mic_line_red,mic_stand_clevis)
+clearance(mic_line_black,mic_stand_clevis)
+clearance(mic_diaphragm,mic_grille_front)
+clearance(mic_surround,mic_grille_front)
+clearance(mic_diaphragm,audio_s_pole)
+clearance(mic_surround,audio_n_pole)
+clearance(mic_diaphragm,mic_carrier)
+clearance(voice_winding,mic_grille_front)
+clearance(voice_winding,mic_grille_back)
+clearance(voice_winding,mic_carrier)
+clearance(voice_former,mic_carrier)
+clearance(mic_grille_back,audio_n_pole)
+clearance(mic_grille_back,audio_yoke)
+clearance(mic_grille_front,audio_n_pole)
+
+clearance(source_case,mic_grille_front)
+clearance(source_baffle,mic_grille_front)
+clearance(source_case,audio_console_case)
+clearance(source_case,audio_display)
+clearance(source_case,wire_set_red)
+clearance(source_case,wire_set_black)

@@ -160,7 +160,7 @@ try {
       const c = buildFlexLeadCurve(side, theta);
       const sign = side === 'a' ? -1 : 1;
       const socket = new T.Vector3(-0.042 + sign * 0.010, 0.0305, 0.0306);
-      const tip = new T.Vector3(sign * 0.004, 0, 0.033).applyAxisAngle(new T.Vector3(0, 0, 1), -theta)
+      const tip = new T.Vector3(sign * 0.004, 0, 0.033).applyAxisAngle(new T.Vector3(0, 0, 1), theta)
         .add(new T.Vector3(-0.042, 0.054, 0));
       assert.ok(socket.distanceTo(c.v0) < 1e-8 && tip.distanceTo(c.v3) < 1e-8);
       maxLengthChange = Math.max(maxLengthChange, Math.abs(c.getLengths(600).at(-1) - length));

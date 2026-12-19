@@ -1,0 +1,68 @@
+# Single-turn demonstration motor. Mechanical dimensions in mm, Z up.
+# Same stator, winding, power and knife switch as the direct-feed coil.
+units("mm")
+smooth(40)
+# @use rotary-layout
+# @use fastener
+# @use classroom-board x=-62.0 y=-68.5
+# @use fluted-cap
+# @use posts
+# @use rotary-stator
+# @use rotary-rotor
+# @use rotary-brushes left=-36.5 right=-36.5
+# @use rotary-collar a=-32.7 d=-32.7
+
+# Commutator. Cut a 2.4 mm slot through both sides at exact right angles
+# to sides ab and cd. The exposed dark insulating hub separates the two arcs.
+_drum = pipe(_brush_r, 6.6, 13.4, segs=64, axis=y, at=(x_coil_c, -36.9, z_axis))
+    | bevel(outer_rim, 0.26, segs=2)
+def half_ring(side) = (
+    _drum | cut(box(12.4, 16.0, 22.0, at=(x_coil_c - side*5, -36.9, z_axis)))
+  )
+track_e = half_ring(-1)
+  | mat("copper_cap", color=(0.78, 0.38, 0.14), metallic=0.90, roughness=0.24)
+  | group("moving_collector")
+track_f = half_ring(1)
+  | mat("copper_cap", color=(0.78, 0.38, 0.14), metallic=0.90, roughness=0.24)
+  | group("moving_collector")
+
+# Dark E/F enamel on the exposed copper end faces, moving with the commutator.
+_e = [(-0.95,-1.7),(-0.95,1.7),(0.95,1.7),(0.95,1.17),(-0.4,1.17),(-0.4,0.28),(0.73,0.28),
+      (0.73,-0.23),(-0.4,-0.23),(-0.4,-1.17),(0.95,-1.17),(0.95,-1.7)]
+_f = [(-0.95,-1.7),(-0.95,1.7),(0.95,1.7),(0.95,1.17),(-0.4,1.17),(-0.4,0.28),(0.73,0.28),
+      (0.73,-0.23),(-0.4,-0.23),(-0.4,-1.7)]
+track_marks = union([
+    extrude2d(_e,0,0.05) | rot(90,0,0) | move(x_coil_c - 7.9,-43.6,z_axis),
+    extrude2d(_f,0,0.05) | rot(90,0,0) | move(x_coil_c + 7.9,-43.6,z_axis)
+  ])
+  | mat("bakelite_black", color=(0.07, 0.07, 0.08), metallic=0.0, roughness=0.38)
+  | group("moving_collector")
+
+_bat_y = y_bat_c
+_bat_z = z_board
+_bat_pos = x_cell1
+_bat_neg = x_cell2
+_bat_px = 0.0
+_bat_py = 0.0
+_bat_pz = 0.0
+_spring_end = 18.9
+_spring_span = 6.45
+# @use battery positive=left negative=right group=realistic_battery cell_group=realistic_battery
+# @use battery-fixed
+# @use battery-posts
+# @use compact-posts prefix=battery_posts group=realistic_battery
+# @use rotary-dc-symbol
+# @use handle
+# @use switch-posts cap=bakelite_black
+# @use rotary-clamps
+# @use rotary-loop
+
+# @use rotary-clearances
+clearance(wire_bat_pos_to_coil_d, battery_holder)
+clearance(wire_sw_to_bat_neg, battery_holder)
+clearance(wire_bat_pos_to_coil_d, battery_posts_caps_red)
+clearance(wire_sw_to_bat_neg, battery_posts_caps_black)
+clearance(battery_pigtail_red, battery_series_contacts)
+clearance(battery_pigtail_black, battery_series_contacts)
+clearance(battery_pigtail_red, battery_posts_caps_red)
+clearance(battery_pigtail_black, battery_posts_caps_black)

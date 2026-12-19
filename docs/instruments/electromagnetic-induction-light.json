@@ -1,0 +1,167 @@
+{
+  "staticTriangles": 26496,
+  "materials": 14,
+  "noSourceUV": [
+    "meter_card",
+    "meter_polarity"
+  ],
+  "size": 1536,
+  "samples": 128,
+  "seed": 21,
+  "excluded": [
+    "magnet_pole_n",
+    "magnet_pole_s",
+    "magnet_stencils",
+    "magnet_trim_and_marks",
+    "meter_needle",
+    "rod_ab",
+    "rod_bushings",
+    "rod_ferrules",
+    "schem_switch_nodes",
+    "schem_wires",
+    "sliding_carriage",
+    "switch_blade",
+    "switch_handle",
+    "wire_flex_a",
+    "wire_flex_b"
+  ],
+  "device": "CPU",
+  "env": 0.42,
+  "indirectMax": 1.8463741540908813,
+  "skyMax": 0.6061990261077881,
+  "meshes": [
+    [
+      "base_board",
+      1872,
+      1509156435
+    ],
+    [
+      "base_corner_screws",
+      2460,
+      1045608136
+    ],
+    [
+      "base_corner_washers",
+      5088,
+      448855034
+    ],
+    [
+      "base_feet",
+      1728,
+      835283074
+    ],
+    [
+      "nameplate",
+      84,
+      1991831906
+    ],
+    [
+      "meter_base",
+      1056,
+      -162902142
+    ],
+    [
+      "meter_polarity",
+      192,
+      -155540378
+    ],
+    [
+      "meter_screws",
+      2460,
+      -1068023158
+    ],
+    [
+      "guide_bars",
+      1704,
+      1553436245
+    ],
+    [
+      "guide_bolts",
+      5268,
+      -1383000252
+    ],
+    [
+      "rail_sub_base",
+      372,
+      1419351461
+    ],
+    [
+      "switch_base",
+      180,
+      677232247
+    ],
+    [
+      "switch_contacts",
+      6780,
+      51303405
+    ],
+    [
+      "switch_post_caps",
+      6432,
+      -712560889
+    ],
+    [
+      "wire_lugs",
+      1464,
+      1818906948
+    ],
+    [
+      "wire_negative",
+      5592,
+      -1981189223
+    ],
+    [
+      "wire_positive",
+      2940,
+      1100770290
+    ],
+    [
+      "meter_axle",
+      3072,
+      2012485773
+    ],
+    [
+      "meter_bezel",
+      4956,
+      -1451163345
+    ],
+    [
+      "meter_card",
+      228,
+      423448156
+    ],
+    [
+      "meter_neg",
+      3216,
+      1010254427
+    ],
+    [
+      "meter_pos",
+      3216,
+      -434883634
+    ],
+    [
+      "meter_terminals",
+      5568,
+      1793273025
+    ],
+    [
+      "rod_terminals",
+      7128,
+      -310640093
+    ],
+    [
+      "terminal_black",
+      3216,
+      1922805888
+    ],
+    [
+      "terminal_red",
+      3216,
+      1067770781
+    ]
+  ],
+  "glb": "346016a03eb8645e7db3e9f658c44ed67b57130cec519ab7aa016b42f3263892",
+  "sha256": "4ba4db04f3be63581071f7a41758f65579f6a3685d781b75e4a0b591d6f3f182",
+  "bytes": 789676
+}

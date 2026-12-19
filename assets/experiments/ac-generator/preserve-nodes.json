@@ -1,0 +1,21 @@
+[
+  "moving_coil",
+  "coil_insulators",
+  "bearing_forks",
+  "bearing_stands",
+  "coil_winding",
+  "moving_collector",
+  "shared_brushes",
+  "switch_lever",
+  "realistic_baseboard",
+  "realistic_coil_base",
+  "moving_crank",
+  "realistic_lamp",
+  "lamp_green_bulb",
+  "schem_load",
+  "realistic_switch",
+  "realistic_wiring",
+  "shared_magnets",
+  "shared_coil_frame",
+  "schematic_only"
+]

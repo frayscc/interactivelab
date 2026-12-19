@@ -1,0 +1,80 @@
+units("mm")
+smooth(30)
+# @use field-bench
+# @use fastener
+# @use classroom-board x=-6 y=-54
+# @use fluted-cap
+# @use posts
+# @use battery positive=left negative=right group=realistic_battery cell_group=battery_polarity_unit
+# @use battery-swap
+# @use battery-posts
+# @use compact-posts prefix=battery_posts group=realistic_battery
+# @use handle
+# @use switch-posts cap=bakelite_black
+# @use rotary-clamps
+# @use field-supply
+# @use field-solenoid y=15 z=55
+
+# The soft iron rod increases the field. Show the winding separately in
+# principle mode. The ten indicators are held in the horizontal axis plane.
+field_core=cyl(16,200,segs=56,axis=x,at=(0,cy,zc))
+  | bevel(outer_rim,0.7,segs=2)
+  | mat("soft_iron",color=(0.36,0.39,0.43),metallic=0.86,roughness=0.34)
+  | group("realistic_frame")
+
+_compasses=[(-120,15),(-94,56),(-50,67),(0,69),(50,67),(94,56),(120,15),(50,-27),(0,-27),(-50,-27)]
+nz=55
+nl=9
+nw=1.73
+nh=0.38
+indicator_feet=union([
+    revolve([(0,13),(8,13),(8,14),(7,15),(4,15),(4,17),(0,17)],segs=20) | move(q,r,0)
+    for (q,r) in _compasses
+  ])
+  | mat("bakelite_black",color=(0.06,0.06,0.07),roughness=0.38)
+  | group("realistic_dial")
+indicator_stands=union([
+    revolve([(0,17),(3,17),(3,18),(1.6,19),(1.6,47.2),(4.3,48),(4.3,49.5),
+      (10.8,49.5),(10.8,51.2),(10.4,51.6),(0,51.6)],segs=24) | move(q,r,0)
+    for (q,r) in _compasses
+  ])
+  | mat("machined_brass",color=(0.76,0.58,0.22),metallic=0.92,roughness=0.28)
+  | group("realistic_dial")
+indicator_dials=union([cyl(10,0.46,segs=28,at=(q,r,51.83)) for (q,r) in _compasses])
+  | mat("enamel_white",color=(0.94,0.92,0.86),metallic=0.0,roughness=0.46)
+  | group("realistic_dial")
+indicator_jewels=union([
+    revolve([(0,52.06),(1.65,52.06),(1.65,52.64),(0.4,54.47),(0,54.47)],segs=12) | move(q,r,0)
+    for (q,r) in _compasses
+  ])
+  | mat("machined_steel",color=(0.50,0.54,0.60),metallic=0.84,roughness=0.30)
+  | group("realistic_dial")
+# @use field-needle i=0 x=-120 y=15
+# @use field-needle i=1 x=-94 y=56
+# @use field-needle i=2 x=-50 y=67
+# @use field-needle i=3 x=0 y=69
+# @use field-needle i=4 x=50 y=67
+# @use field-needle i=5 x=94 y=56
+# @use field-needle i=6 x=120 y=15
+# @use field-needle i=7 x=50 y=-27
+# @use field-needle i=8 x=0 y=-27
+# @use field-needle i=9 x=-50 y=-27
+
+# @use field-clearances
+# @use field-solenoid-clearances
+clearance(indicator_feet,battery_holder)
+clearance(indicator_feet,frame_foot)
+clearance(indicator_feet,nameplate)
+clearance(indicator_feet,field_source)
+clearance(indicator_feet,field_sink)
+clearance(indicator_stands,field_source)
+clearance(indicator_stands,field_sink)
+clearance(indicator_stands,winding)
+clearance(indicator_stands,axis_cuffs)
+clearance(indicator_stands,field_core)
+clearance(indicator_stands,switch_handle)
+clearance(winding,field_core)
+clearance(winding,needle_red_8)
+clearance(winding,needle_blue_3)
+clearance(needle_red_0,field_core)
+clearance(needle_red_6,field_core)

@@ -1148,3 +1148,57 @@ body.presentation-mode .live-pill {
 .exp-menu-item.active .exp-item-meta {
   color: var(--accent-blue-ink);
 }
+
+/* Classroom diagrams stay clear of the magnifier and the dock. */
+#diagram-card {
+  left: 20px;
+  right: auto;
+  width: clamp(298px, 26vw, 400px);
+  background: #fff;
+  z-index: 17;
+}
+#schem-svg { font-variant-numeric: tabular-nums; }
+#diagram-close { cursor: pointer; }
+#btn-diagram { white-space: nowrap; }
+.exp-menu-list {
+  max-height: calc(100dvh - 135px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.exp-menu-item { flex-shrink: 0; }
+#fault-select { min-width: 0; }
+#secondary-tray {
+  max-height: calc(100dvh - 250px);
+  overflow-y: auto;
+}
+#bottom-dock:has(#extra-actions-group:not(:empty)) {
+  width: min(1240px, calc(100vw - 32px));
+}
+#extra-actions-group .secondary-btn { padding-inline: 10px; }
+#bottom-dock:has(#extra-actions-group:not(:empty)) .speed-group { gap: 6px; }
+@media (max-width: 1365px) {
+  .bar-right, .bar-left, #top-bar { gap: 6px; }
+  #top-bar .ghost-btn { padding-inline: 7px; }
+  .live-pill { gap: 4px; padding-inline: 7px; font-size: 12px; }
+  .controls-row, .ctrl-group { gap: 5px; }
+  .controls-row :is(.secondary-btn, .primary-btn, .switch-btn) { padding-inline: 8px; }
+}
+@media (max-width: 1210px) {
+  #btn-present span, .controls-row .ctrl-label { display: none; }
+  #top-bar .seg-btn { padding-inline: 8px; }
+  .cam-group { gap: 0; }
+  #extra-actions-group .secondary-btn { padding-inline: 6px; }
+}
+@media (max-width: 1130px) {
+  #top-bar { grid-template-columns: 1fr auto auto; }
+  #top-bar .live-pill { display: none; }
+  .controls-row > .divider-v { display: none; }
+  .speed-group { flex: 1 1 230px; }
+}
+@media (max-width: 900px) {
+  #top-bar, #bottom-dock { padding: 6px 10px; }
+  #top-bar { left: 8px; right: 8px; }
+  .controls-row > .ctrl-group { flex-wrap: wrap; }
+  .stage-track { grid-template-columns: repeat(auto-fit, minmax(98px, 1fr)); }
+  .params-row { flex-wrap: wrap; }
+}

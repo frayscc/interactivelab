@@ -1,0 +1,37 @@
+# 电热与电阻的关系 · R1 = 5 Ω and R2 = 10 Ω in series.
+units("mm")
+smooth(36)
+z_board = 13
+z_mid = 27
+x_bat_c = -92
+_bat_y = -40
+y_bat_c = _bat_y
+x_cell1 = -98.8
+x_cell2 = -85.2
+_bat_z = z_board
+_bat_pos = x_cell1
+_bat_neg = x_cell2
+_bat_px = 0
+_bat_py = 0
+_bat_pz = 0
+_spring_end = 18.9
+_spring_span = 6.45
+x_sw_c = 98
+x_sw_h = 86
+x_sw_j = 106
+y_sw_c = -61
+# @use fastener
+# @use classroom-board x=-19 y=-66
+# @use fluted-cap
+# @use posts
+# @use battery positive=left negative=right group=realistic_battery cell_group=realistic_battery
+# @use battery-fixed
+# @use battery-posts
+# @use compact-posts prefix=battery_posts group=realistic_battery
+# @use rotary-dc-symbol
+# @use handle
+# @use switch-posts cap=bakelite_black
+# @use rotary-clamps
+# @use joule-bench right_turns=14
+# @use joule-wires
+# @use joule-checks

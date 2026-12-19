@@ -15,11 +15,12 @@ const run = (file) =>
 run('build-sculta.mjs');
 run('run-blender.mjs');
 run('optimize-glb.mjs');
+if (ctx.expId === 'ampere-rule') run('build-right-hand.mjs');
 if (ctx.expId === 'electric-bell') {
   // The original E atlas is valid only for the benchmark triangle order.
   // Asset changes beyond the plate require the separate D+ delivery bake.
   run('refresh-bell-plate.mjs');
-} else if (['ampere-force', 'coil-in-magnetic-field', 'electromagnetic-relay'].includes(ctx.expId)) {
+} else {
   run('bake-instrument-light.mjs');
   execFileSync(
     process.env.BLENDER_BIN || 'blender',

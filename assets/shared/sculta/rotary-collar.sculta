@@ -1,0 +1,23 @@
+# Two insulated wires through the rotor feedthrough. Each conductor lands
+# inside its own copper track. Bore the opaque collar around the conductors.
+def radial_feed(side, yg) = union([
+    cyl(0.92, -29.697 - yg, segs=20, axis=y, at=(x_coil_c + side * 4.0, (-29.697 + yg)/2, z_axis)),
+    sphere(0.92, segs=18, rings=10, at=(x_coil_c + side * 4.0, yg, z_axis)),
+    cyl(0.92, 2.6, segs=20, axis=x, at=(x_coil_c + side * 5.3, yg, z_axis))
+  ])
+_collector_pins = union([radial_feed(-1, {{a}}), radial_feed(1, {{d}})])
+collector_pins = _collector_pins | cut(coil_winding)
+  | mat("phosphor_bronze", color=(0.76, 0.56, 0.26), metallic=0.90, roughness=0.25)
+  | group("moving_collector", pivot=(x_coil_c, y_coil_c, z_axis))
+collector_core = cyl(6.6, 15.4, segs=64, axis=y, at=(x_coil_c, -36.9, z_axis))
+  | bevel(outer_rim, 0.3, segs=2)
+  | cut(_collector_pins)
+  | cut(coil_winding)
+  | mat("bakelite_black", color=(0.07, 0.07, 0.08), metallic=0.0, roughness=0.38)
+  | group("moving_collector")
+collector_cap = union([
+    cyl(3.4, 0.75, segs=32, axis=y, at=(x_coil_c,-44.95,z_axis)) | bevel(outer_rim, 0.14, segs=1),
+    slotted_screw(2.3, 1.45, 0, 0, 1.45, 36) | rot(90,0,0) | move(x_coil_c, -45.3, z_axis)
+  ])
+  | mat("stamped_nickel", color=(0.76, 0.78, 0.81), metallic=0.93, roughness=0.22)
+  | group("moving_collector")

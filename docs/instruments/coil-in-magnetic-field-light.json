@@ -24,10 +24,10 @@
     "switch_blade",
     "switch_handle"
   ],
-  "device": "CPU",
+  "device": "GPU",
   "env": 0.42,
-  "indirectMax": 1.7951889038085938,
-  "skyMax": 0.617205023765564,
+  "indirectMax": 1.7951265573501587,
+  "skyMax": 0.6178625226020813,
   "meshes": [
     [
       "base_board",
@@ -217,7 +217,7 @@
     [
       "magnet_pole_n",
       1668,
-      988309265
+      -837976881
     ],
     [
       "magnet_pole_s",
@@ -225,7 +225,7 @@
       864227983
     ]
   ],
-  "glb": "3de7f8f3d2f2b7ddf7c31590f9e787673b4c81343543173c6876e59d3f5c6dd0",
-  "sha256": "7a16e638c5d78cec29a1a38384e937dc95ebc774e2b93f25bad133571c45363d",
-  "bytes": 976564
+  "glb": "4de93442737fad315b0b3e827dee0ec6bc30022167f8a8edb5a1325b43d41704",
+  "sha256": "311ce08c3d9a114c17b69b7bfa6c22ee2affcc6f41cd3e2bda5c4ae2ae85f74b",
+  "bytes": 976578
 }

@@ -1,0 +1,36 @@
+# Fixed brushes A/B. Brass arms run from the back of each binding stud
+# to an adjustable brush box. The arms clear the outward-facing crimp lugs.
+_brush_pts = [(-1, {{left}}), (1, {{right}})]
+_brush_r = 9.5
+_brush_x = 20.5
+def arm(dx, yg) = union([
+    cyl(3.1, 2.2, segs=24, at=(dx, -28.0, z_sub + 1.1)) | bevel(top_rim, 0.3, segs=2),
+    cyl(2.0, 30.0, segs=24, at=(dx, -28.0, z_sub + 16.0)),
+    box(4.2, 2.8, 27.0, at=(dx, -28.0, 38.0)) | bevel(vertical, 0.35, segs=2),
+    box(3.4, -26.5 - yg, 5.2, at=(dx, (-26.5 + yg)/2, z_axis)) | bevel(all, 0.26, segs=2),
+    box(8.0, 6.2, 5.2, at=(dx - 2.6 * dx / _brush_x, yg, z_axis)) | bevel(all, 0.36, segs=2),
+    box(2.4, 7.0, 0.92, at=(dx * 10 / _brush_x, -31.3, 25.5)),
+    box(11.7, 2.4, 0.92, at=(dx * 15.25 / _brush_x, -28.5, 25.5))
+  ])
+brush_arms = union([arm(side * _brush_x, yg) | move(x_coil_c, 0, 0) for (side, yg) in _brush_pts])
+  | mat("machined_brass", color=(0.76, 0.56, 0.20), metallic=0.90, roughness=0.30)
+  | group("shared_brushes")
+brush_screws = union([
+    slotted_screw(1.66, 1.1, x_coil_c + side * 17.9, yg, z_axis + 3.63, side * 27)
+    for (side, yg) in _brush_pts
+  ])
+  | mat("machined_steel", color=(0.44, 0.45, 0.44), metallic=0.86, roughness=0.33)
+  | group("shared_brushes")
+
+# Carbon contact faces are tangent to the indicated radius. They touch but
+# never bridge the two segments. The DC insulating slot is wider than the tip.
+def brush(side, yg) = (
+    box(4.4, 3.8, 1.6, at=(x_coil_c + side * (_brush_r + 2.2), yg, z_axis))
+    | bevel(all, 0.12, segs=1)
+  )
+brush_a = brush(-1, {{left}})
+  | mat("bakelite_black", color=(0.06, 0.06, 0.07), metallic=0.0, roughness=0.46)
+  | group("shared_brushes")
+brush_b = brush(1, {{right}})
+  | mat("bakelite_black", color=(0.06, 0.06, 0.07), metallic=0.0, roughness=0.46)
+  | group("shared_brushes")

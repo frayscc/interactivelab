@@ -1,0 +1,6 @@
+[
+  "realistic_baseboard", "realistic_battery", "realistic_wiring", "realistic_switch",
+  "switch_lever", "shared_heaters", "shared_glass", "shared_jars", "shared_scale",
+  "moving_left_air", "moving_left_open", "moving_right_air", "moving_right_open",
+  "schematic_only"
+]

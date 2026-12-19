@@ -1,0 +1,109 @@
+{
+  "browser": "159.0.8154.58",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "scenes": {
+    "oersted": {
+      "1024": {
+        "colliding": [],
+        "clearHeight": 546.609375
+      },
+      "1280": {
+        "colliding": [],
+        "clearHeight": 497.15625
+      },
+      "1366": {
+        "colliding": [],
+        "clearHeight": 545.15625
+      }
+    },
+    "solenoid-field": {
+      "1024": {
+        "colliding": [],
+        "clearHeight": 546.609375
+      },
+      "1280": {
+        "colliding": [],
+        "clearHeight": 497.15625
+      },
+      "1366": {
+        "colliding": [],
+        "clearHeight": 545.15625
+      }
+    },
+    "ampere-rule": {
+      "1024": {
+        "colliding": [],
+        "clearHeight": 526.765625
+      },
+      "1280": {
+        "colliding": [],
+        "clearHeight": 497.15625
+      },
+      "1366": {
+        "colliding": [],
+        "clearHeight": 525.3125
+      }
+    },
+    "joule-resistance": {
+      "1024": {
+        "colliding": [],
+        "clearHeight": 546.609375
+      },
+      "1280": {
+        "colliding": [],
+        "clearHeight": 497.15625
+      },
+      "1366": {
+        "colliding": [],
+        "clearHeight": 545.15625
+      }
+    },
+    "joule-current": {
+      "1024": {
+        "colliding": [],
+        "clearHeight": 546.609375
+      },
+      "1280": {
+        "colliding": [],
+        "clearHeight": 497.15625
+      },
+      "1366": {
+        "colliding": [],
+        "clearHeight": 545.15625
+      }
+    },
+    "current-voltage": {
+      "1024": {
+        "colliding": [],
+        "clearHeight": 507.765625
+      },
+      "1280": {
+        "colliding": [],
+        "clearHeight": 458.3125
+      },
+      "1366": {
+        "colliding": [],
+        "clearHeight": 506.3125
+      }
+    },
+    "current-resistance": {
+      "1024": {
+        "colliding": [],
+        "clearHeight": 487.921875
+      },
+      "1280": {
+        "colliding": [],
+        "clearHeight": 458.3125
+      },
+      "1366": {
+        "colliding": [],
+        "clearHeight": 506.3125
+      }
+    }
+  },
+  "errors": [],
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)"
+}

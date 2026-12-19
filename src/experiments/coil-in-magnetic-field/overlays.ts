@@ -20,7 +20,7 @@ const FLUX_CHEVRONS_PER_LINE = 2;
  * 3D Physics Overlays for `coil-in-magnetic-field`:
  *  1. Sleek InstancedMesh V-shaped current chevrons (follow rotating coil abcd & flex leads!)
  *  2. Horizontal magnetic field lines (Right N -> Left S) + sleek V-chevrons (InstancedMesh)
- *  3. Dual 3D Ampere Force Arrows on sides ab (ALWAYS UP) & cd (ALWAYS DOWN)
+ *  3. Dual 3D Ampere Force Arrows on sides ab (down) & cd (up)
  */
 export class CoilOverlays {
   public readonly root = new THREE.Group();
@@ -41,7 +41,7 @@ export class CoilOverlays {
   private fluxChevronMat: THREE.MeshBasicMaterial;
   private fluxOffset = 0;
 
-  // 3. Dual 3D Force Arrows (ab = UP, cd = DOWN)
+  // 3. Dual 3D Force Arrows (ab down, cd up)
   private forceAbGroup = new THREE.Group();
   private forceCdGroup = new THREE.Group();
   private forceMat: THREE.MeshStandardMaterial;
@@ -118,7 +118,7 @@ export class CoilOverlays {
     this.fluxGroup.add(this.fluxInstanced);
     this.root.add(this.fluxGroup);
 
-    // 3. Dual 3D Force Arrows (Emerald Green #10b981): ab points UP (+Y), cd points DOWN (-Y)
+    // 3. Dual 3D Force Arrows (Emerald Green #10b981): ab down (-Y), cd up (+Y)
     this.forceMat = new THREE.MeshStandardMaterial({
       color: 0x10b981,
       emissive: 0x059669,
@@ -142,8 +142,8 @@ export class CoilOverlays {
       return g;
     };
 
-    this.forceAbGroup = makeVerticalArrow(true);
-    this.forceCdGroup = makeVerticalArrow(false);
+    this.forceAbGroup = makeVerticalArrow(false);
+    this.forceCdGroup = makeVerticalArrow(true);
     this.root.add(this.forceAbGroup, this.forceCdGroup);
   }
 
@@ -196,7 +196,7 @@ export class CoilOverlays {
       );
     }
 
-    // 3. Dual 3D Force Arrows on sides ab (ALWAYS UP) and cd (ALWAYS DOWN)
+    // 3. Dual 3D Force Arrows on sides ab (down) and cd (up)
     const showForce = showMagnet && physics.currentNorm > 0.08;
     this.forceAbGroup.visible = showForce;
     this.forceCdGroup.visible = showForce;

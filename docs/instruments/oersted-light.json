@@ -1,0 +1,182 @@
+{
+  "staticTriangles": 32848,
+  "materials": 19,
+  "noSourceUV": [
+    "dial_face",
+    "dial_north"
+  ],
+  "size": 1536,
+  "samples": 128,
+  "seed": 21,
+  "excluded": [
+    "battery_cell_left_body",
+    "battery_cell_right_body",
+    "battery_cells_metal_ends",
+    "battery_contact_buttons",
+    "battery_neg_springs",
+    "needle_blue_0",
+    "needle_cap_0",
+    "needle_red_0",
+    "schem_battery_link",
+    "schem_battery_neg",
+    "schem_battery_pos",
+    "schem_return",
+    "schem_switch_nodes",
+    "switch_blade",
+    "switch_handle"
+  ],
+  "device": "GPU",
+  "env": 0.42,
+  "indirectMax": 1.4529850482940674,
+  "skyMax": 0.5955088138580322,
+  "meshes": [
+    [
+      "base_board",
+      1872,
+      1821576921
+    ],
+    [
+      "base_corner_screws",
+      2460,
+      1045608136
+    ],
+    [
+      "base_corner_washers",
+      5088,
+      -1059803714
+    ],
+    [
+      "base_feet",
+      1728,
+      1672880181
+    ],
+    [
+      "nameplate",
+      84,
+      -1975025550
+    ],
+    [
+      "battery_crimps",
+      1464,
+      566990493
+    ],
+    [
+      "battery_holder",
+      876,
+      579979667
+    ],
+    [
+      "battery_pigtail_black",
+      1284,
+      -1681589754
+    ],
+    [
+      "battery_pigtail_red",
+      1284,
+      -1681589754
+    ],
+    [
+      "battery_posts_brass",
+      5928,
+      -352886588
+    ],
+    [
+      "battery_posts_caps_black",
+      3216,
+      399438208
+    ],
+    [
+      "battery_posts_caps_red",
+      3216,
+      -74264623
+    ],
+    [
+      "battery_posts_insulators",
+      1704,
+      167050607
+    ],
+    [
+      "battery_series_contacts",
+      276,
+      -1005511606
+    ],
+    [
+      "dial_divisions",
+      8232,
+      1720476370
+    ],
+    [
+      "dial_face",
+      1140,
+      -479316111
+    ],
+    [
+      "dial_north",
+      108,
+      -1592025125
+    ],
+    [
+      "dial_rims",
+      8928,
+      -1911026074
+    ],
+    [
+      "dial_screws",
+      1224,
+      1038200128
+    ],
+    [
+      "contact_lugs",
+      9696,
+      618815883
+    ],
+    [
+      "frame_foot",
+      7176,
+      1982610553
+    ],
+    [
+      "frame_screws",
+      2472,
+      -1427342884
+    ],
+    [
+      "switch_base",
+      180,
+      -1002055299
+    ],
+    [
+      "switch_contacts",
+      6780,
+      1719286689
+    ],
+    [
+      "switch_post_caps",
+      6432,
+      -608689452
+    ],
+    [
+      "field_return",
+      7824,
+      -133288332
+    ],
+    [
+      "field_source",
+      4380,
+      -993253527
+    ],
+    [
+      "field_terminals",
+      2928,
+      1139372401
+    ],
+    [
+      "field_conductor",
+      564,
+      782140899
+    ]
+  ],
+  "glb": "1e23eb17935b1dd2d0df831ee48431bc1f4f8111a81e1054dc16d3e4a4a867fc",
+  "sha256": "1ff022edf4757a24679a22e2c8b3ba159fa4d54bb76212e3d04d342728dc8047",
+  "bytes": 908872
+}

@@ -1,0 +1,46 @@
+# Requires z_board and the shared slotted screw. x/y position the plate centre.
+_foot_pts   = [(-122, -74), (122, -74), (-122, 74), (122, 74)]
+_corner_pts = [(-127, -77), (127, -77), (-127, 77), (127, 77)]
+
+base_board = box(276, 176, z_board, at=(0, 0, z_board / 2))
+  | bevel(vertical, 6.5, segs=4)
+  | bevel(top_rim, 2.0, segs=3)
+  | bevel(bottom_rim, 0.8, segs=1)
+  | cut(cyl(3.8, 2.8, segs=24), at=[(x, y, z_board - 0.8) for (x, y) in _corner_pts])
+  | mat("walnut_wood", color=(0.78, 0.66, 0.50), metallic=0.0, roughness=0.45)
+  | group("realistic_baseboard")
+
+_foot_prof = [(0.0, -3.5), (6.2, -3.5), (7.6, -2.5), (8.0, 0.0), (0.0, 0.0)]
+base_feet = union([revolve(_foot_prof, segs=24) | move(x, y, 0.0) for (x, y) in _foot_pts])
+  | mat("matte_rubber", color=(0.06, 0.06, 0.07), metallic=0.0, roughness=0.86)
+  | group("realistic_baseboard")
+
+base_corner_washers = union([
+    pipe(3.5, 2.3, 1.0, at=(x, y, z_board - 1.0)) for (x, y) in _corner_pts
+  ])
+  | mat("machined_brass", color=(0.74, 0.54, 0.20), metallic=0.90, roughness=0.32)
+  | group("realistic_baseboard")
+
+_corner_screw_defs = [(-127, -77, 22), (127, -77, 39), (-127, 77, -15), (127, 77, 54)]
+base_corner_screws = union([
+    slotted_screw(2.5, 1.9, x, y, z_board - 0.05, ang)
+    for (x, y, ang) in _corner_screw_defs
+  ])
+  | mat("machined_brass", color=(0.74, 0.54, 0.20), metallic=0.90, roughness=0.30)
+  | group("realistic_baseboard")
+
+# Etched experiment title
+_np_x = {{x}}
+_np_y = {{y}}
+nameplate = box(64.0, 16.0, 1.2, at=(_np_x, _np_y, z_board + 0.6))
+  | bevel(top_rim, 0.35, segs=2)
+  | mat("engraved_brass", color=(0.74, 0.56, 0.22), metallic=0.84, roughness=0.34)
+  | group("realistic_baseboard")
+
+_np_rivet_pts = [(-29.0, -5.4), (29.0, -5.4), (-29.0, 5.4), (29.0, 5.4)]
+nameplate_rivets = union([
+    sphere(0.9, segs=12, rings=8, at=(_np_x + dx, _np_y + dy, z_board + 1.2))
+    for (dx, dy) in _np_rivet_pts
+  ])
+  | mat("machined_brass", color=(0.74, 0.54, 0.20), metallic=0.90, roughness=0.30)
+  | group("realistic_baseboard")

@@ -1,0 +1,154 @@
+#notebook {
+  left: 18px;
+  right: auto;
+  z-index: 17;
+  width: clamp(312px, 25vw, 380px);
+  max-width: calc(100vw - 36px);
+  background: #fff;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#notebook > * {
+  flex-shrink: 0;
+}
+#record-constant {
+  color: var(--ink-secondary);
+  margin-left: auto;
+  padding-right: 10px;
+  font-size: 12px;
+}
+#notebook button {
+  cursor: pointer;
+}
+#notebook .table-wrap {
+  max-height: 192px;
+  overflow-y: auto;
+  margin: 10px 12px 0;
+}
+#notebook table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: center;
+}
+#notebook thead {
+  position: sticky;
+  top: 0;
+  background: #f5f6f9;
+  color: var(--ink-secondary);
+}
+#notebook th {
+  font-size: 12px;
+  height: 30px;
+  font-weight: 600;
+}
+#notebook td {
+  height: 30px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+#notebook tbody button {
+  background: transparent;
+  border: 0;
+  color: var(--ink-tertiary);
+  font-size: 16px;
+  width: 28px;
+  height: 28px;
+}
+#notebook tbody button:hover {
+  color: var(--semantic-off);
+}
+#notebook .empty-row {
+  height: 62px;
+  color: var(--ink-tertiary);
+  font-size: 12px;
+}
+#notebook tr.matched {
+  background: var(--accent-blue-tint);
+}
+#notebook circle {
+  fill: #ec7a23;
+  stroke: white;
+  stroke-width: 1.4;
+}
+#notebook circle.matched {
+  stroke: #94420d;
+  stroke-width: 2px;
+}
+#reading-hint {
+  color: var(--ink-secondary);
+  padding: 10px 14px 7px;
+  text-align: center;
+}
+#notebook .reading-buttons {
+  display: flex;
+  margin: 0 14px 12px;
+  gap: 10px;
+}
+#notebook .reading-buttons button {
+  border-radius: 9px;
+  border: none;
+  padding: 8px;
+  flex: 1;
+  color: var(--accent-blue-ink);
+  font-size: inherit;
+  font-weight: 600;
+  background: var(--accent-blue-tint);
+}
+#notebook .reading-buttons #record-reading {
+  background: var(--accent-blue);
+  color: #fff;
+}
+#notebook .reading-buttons button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+#reading-chart {
+  padding: 5px 12px 12px;
+  text-align: center;
+}
+#reading-chart svg {
+  display: block;
+  width: 100%;
+  max-height: 220px;
+}
+#reading-chart figcaption {
+  color: var(--accent-blue-ink);
+  font-weight: 500;
+  margin-top: 6px;
+}
+#btn-notebook {
+  white-space: nowrap;
+}
+@media (max-height: 820px) {
+  #notebook .schem-header {
+    padding-block: 4px;
+  }
+  #notebook .table-wrap {
+    margin-top: 4px;
+    max-height: 146px;
+  }
+  #reading-hint {
+    padding: 6px 8px 5px;
+  }
+  #notebook .reading-buttons {
+    margin-bottom: 4px;
+  }
+  #notebook .reading-buttons button {
+    padding-block: 6px;
+  }
+  #reading-chart {
+    padding-block: 4px 6px;
+  }
+  #reading-chart figcaption {
+    margin-top: 2px;
+  }
+  #notebook th,
+  #notebook td,
+  #notebook tbody button {
+    height: 24px;
+  }
+  #reading-chart svg {
+    max-height: clamp(142px, 100dvh - 568px, 156px);
+  }
+}

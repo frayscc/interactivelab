@@ -1,0 +1,47 @@
+# PEP 20.4-6 and 20.6-10. A common radial field gap, enlarged to see the winding.
+# X points outwards to the listener. The two N half-shells meet on the XZ
+# plane. Fading the viewer half exposes the same moving coil and S pole.
+cy = 13
+cz = 78
+def axial(profile) = revolve(profile,segs=56) | rot(0,90,0) | move(cx,cy,cz)
+audio_yoke = axial([(0,-14),(16.6,-14),(17.4,-13.2),(17.4,-10.25),(0,-10.25)])
+  | cut([cyl(0.94,6,axis=x,segs=16,at=(cx-12,yp,66)) for yp in [11,15]])
+  | mat("cast_iron_core",color=(0.25,0.26,0.28),metallic=0.67,roughness=0.56)
+  | group("shared_magnet")
+audio_s_pole = axial([(0,-10.25),(7.45,-10.25),(7.45,7.1),(7.15,7.4),(0,7.4)])
+  | mat("pole_blue",color=(0.16,0.42,0.86),metallic=0.15,roughness=0.38)
+  | group("shared_magnet")
+_n = axial([(14,-10.25),(17.4,-10.25),(18,-9.65),(18,6.3),(17.4,6.9),(14.3,6.9),(14,6.6),(14,-10.25)])
+audio_n_pole = _n | cut(box(50,26,46,at=(cx,0,cz)))
+  | mat("pole_red",color=(0.8,0.15,0.15),metallic=0.15,roughness=0.38)
+  | group("shared_magnet")
+audio_n_casing = _n | cut(box(50,26,46,at=(cx,26,cz)))
+  | mat("pole_red",color=(0.8,0.15,0.15),metallic=0.15,roughness=0.38)
+  | group("realistic_magnet_cover")
+# Eight visible turns in series. Positive conventional current follows this
+# helix from its rear terminal: I along -Y above the axis, force along +X.
+voice_winding = tube([(cx-5+10*i/248,cy+10.35*sin(2*pi*i/31),cz-10.35*cos(2*pi*i/31)) for i in range(249)],r=0.56)
+  | mat("copper_cap",color=(0.78,0.38,0.14),metallic=0.90,roughness=0.24)
+  | group("moving_coil",pivot=(cx,cy,cz))
+voice_former = pipe(9.8,9.32,19.5,segs=48,axis=x,at=(cx+3.65,cy,cz))
+  | mat("phosphor_bronze",color=(0.75,0.49,0.19),metallic=0.72,roughness=0.32)
+  | group("moving_coil")
+# Fine tinsel leads flex with the former. Both run through insulated holes
+# in the back plate. The fixed cable takes over at x = cx - 14.
+voice_tinsel_red = tube(bezier([(cx-5,13,67.65),(cx-5,10.5,67.65),(cx-6,11,66),(cx-9,11,66)],segs=10)+[(cx-14,11,66)],r=0.35)
+  | mat("wire_insulation_red",color=(0.58,0.08,0.08),roughness=0.52)
+  | group("moving_flex")
+voice_tinsel_black = tube(bezier([(cx+5,13,67.65),(cx+5,15.5,67.65),(cx+5,15,66),(cx+2,15,66)],segs=10)+[(cx-14,15,66)],r=0.35)
+  | mat("wire_insulation_black",color=(0.07,0.07,0.08),roughness=0.54)
+  | group("moving_flex")
+clearance(voice_winding,audio_n_pole)
+clearance(voice_winding,audio_n_casing)
+clearance(voice_winding,audio_s_pole)
+clearance(voice_winding,audio_yoke)
+clearance(voice_former,audio_s_pole)
+clearance(voice_former,audio_yoke)
+clearance(voice_tinsel_red,voice_tinsel_black)
+clearance(voice_tinsel_red,audio_yoke)
+clearance(voice_tinsel_black,audio_yoke)
+clearance(voice_tinsel_red,audio_n_casing)
+clearance(voice_tinsel_black,audio_n_pole)

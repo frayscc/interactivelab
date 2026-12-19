@@ -1,0 +1,164 @@
+{
+  "staticTriangles": 27052,
+  "materials": 17,
+  "noSourceUV": [
+    "axis_body"
+  ],
+  "size": 1536,
+  "samples": 128,
+  "seed": 21,
+  "excluded": [
+    "battery_cell_left_body",
+    "battery_cell_right_body",
+    "battery_cells_metal_ends",
+    "battery_contact_buttons",
+    "battery_neg_springs",
+    "schem_battery_link",
+    "schem_battery_neg",
+    "schem_battery_pos",
+    "schem_return",
+    "schem_switch_nodes",
+    "switch_blade",
+    "switch_handle",
+    "winding"
+  ],
+  "device": "GPU",
+  "env": 0.42,
+  "indirectMax": 2.2825393676757812,
+  "skyMax": 0.5745915770530701,
+  "meshes": [
+    [
+      "base_board",
+      1872,
+      1821576921
+    ],
+    [
+      "base_corner_screws",
+      2460,
+      1045608136
+    ],
+    [
+      "base_corner_washers",
+      5088,
+      -350297193
+    ],
+    [
+      "base_feet",
+      1728,
+      1672880181
+    ],
+    [
+      "nameplate",
+      84,
+      1822382897
+    ],
+    [
+      "battery_crimps",
+      1464,
+      566990493
+    ],
+    [
+      "battery_holder",
+      876,
+      579979667
+    ],
+    [
+      "battery_pigtail_black",
+      1284,
+      -1681589754
+    ],
+    [
+      "battery_pigtail_red",
+      1284,
+      -1681589754
+    ],
+    [
+      "battery_posts_brass",
+      5928,
+      -352886588
+    ],
+    [
+      "battery_posts_caps_black",
+      3216,
+      399438208
+    ],
+    [
+      "battery_posts_caps_red",
+      3216,
+      -74264623
+    ],
+    [
+      "battery_posts_insulators",
+      1704,
+      167050607
+    ],
+    [
+      "battery_series_contacts",
+      276,
+      -1005511606
+    ],
+    [
+      "axis_body",
+      1536,
+      263025218
+    ],
+    [
+      "axis_cheeks",
+      10032,
+      -1094188445
+    ],
+    [
+      "axis_columns",
+      9144,
+      2034162283
+    ],
+    [
+      "frame_screws",
+      2472,
+      1052405147
+    ],
+    [
+      "switch_base",
+      180,
+      -1002055299
+    ],
+    [
+      "switch_contacts",
+      6780,
+      1719286689
+    ],
+    [
+      "switch_post_caps",
+      6432,
+      -608689452
+    ],
+    [
+      "field_return",
+      5952,
+      452231473
+    ],
+    [
+      "field_source",
+      3444,
+      -1796187267
+    ],
+    [
+      "field_terminals",
+      2928,
+      -462208831
+    ],
+    [
+      "contact_collars",
+      936,
+      -1017247493
+    ],
+    [
+      "contact_tails",
+      840,
+      -213386476
+    ]
+  ],
+  "glb": "04fb5c8a7bc5b7aadf4a13201cb525e8ebb44ad6dc5bf428b09186bacb24c3cd",
+  "sha256": "9a494e96765283ed455852ebe790f53c82ea854bf8fe2005ef52e59aa55f3237",
+  "bytes": 930040
+}

@@ -1,0 +1,6 @@
+[
+  "moving_current", "moving_voltage", "rheostat_wiper", "switch_lever",
+  "realistic_baseboard", "realistic_current", "realistic_voltage", "realistic_load",
+  "realistic_wiring", "realistic_cells", "realistic_battery", "realistic_rheostat",
+  "realistic_switch", "schem_bat_polarity", "schem_rheostat_wiper", "schematic_only"
+]

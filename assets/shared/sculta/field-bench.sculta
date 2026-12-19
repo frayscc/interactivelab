@@ -1,0 +1,21 @@
+# Common field bench. With the positive cell on the left, conventional current
+# enters the near (straight conductor) or left (solenoid) end.
+z_board=13
+z_mid=27
+x_sw_c=80
+x_sw_h=68
+x_sw_j=88
+y_sw_c=-64
+x_bat_c=-80
+y_bat_c=-51
+x_cell1=x_bat_c-6.8
+x_cell2=x_bat_c+6.8
+_bat_y=y_bat_c
+_bat_z=z_board
+_bat_pos=x_cell1
+_bat_neg=x_cell2
+_bat_px=x_bat_c
+_bat_py=y_bat_c
+_bat_pz=z_board+11.8
+_spring_end=18.406
+_spring_span=5.292

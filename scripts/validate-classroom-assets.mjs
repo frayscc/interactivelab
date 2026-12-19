@@ -31,7 +31,26 @@ function checkCad(id, path) {
     else assert.equal(result, 'CLEAR', id + ' ' + pair);
   }
   const frontTabs = ['battery_pigtail_red, battery_series_contacts', 'battery_pigtail_black, battery_series_contacts'];
+  const rotorContacts = [
+    'switch_blade, switch_contacts', 'bearing_forks, bearing_stands',
+    'collector_pins, coil_winding', 'track_e, brush_a', 'track_f, brush_b',
+  ];
+  const fieldContacts = [...frontTabs, 'battery_contact_buttons, battery_series_contacts'];
   const expected = {
+    'oersted': fieldContacts,
+    'solenoid-field': [...fieldContacts, 'winding, axis_body'],
+    'ampere-rule': [...fieldContacts, 'winding, axis_body'],
+    'joule-current': ['switch_blade, switch_contacts'],
+    'joule-resistance': ['switch_blade, switch_contacts'],
+    'loudspeaker': [
+      'cassette_jack, cassette_socket', 'audio_button, audio_button_ring', 'cassette_hinge_knuckles, cassette_case',
+      'cassette_left_hub, cassette_left_pack', 'cassette_right_hub, cassette_right_pack',
+      'cassette_right_pack, cassette_tape', 'cassette_guides, cassette_tape',
+      'cassette_plug, patch_line', 'patch_connector, patch_line',
+    ],
+    'dc-motor': [...rotorContacts, ...frontTabs],
+    'ac-generator': [...rotorContacts, 'crank_coupler, coil_shaft', 'lamp_centre_contact, lamp_green_bulb'],
+    'electromagnetic-induction': ['switch_blade, switch_contacts'],
     'ampere-force': ['conductor_rod_body, metal_rails', 'switch_blade, switch_contacts', ...frontTabs, 'battery_contact_buttons, battery_series_contacts'],
     'coil-in-magnetic-field': ['switch_blade, switch_contacts', ...frontTabs, 'bearing_forks, bearing_stands'],
     'electric-bell': ['contact_screw, contact_pad'],
@@ -39,6 +58,26 @@ function checkCad(id, path) {
   };
   assert.deepEqual(contacts, expected[id] ?? [], id);
   return { sha256: sha(src), watertightParts: parts, clearanceChecks: queries.length, contacts };
+}
+
+// Walk the *shipped* hierarchy. The optimizer can coalesce many CAD parts
+// into a single mesh. Checking only pre-join names would miss moving solder
+// joints, the deforming surround, the crank, or the second collector track.
+function checkReceivers(path, field) {
+  const bytes = readFileSync(path);
+  const gltf = JSON.parse(bytes.toString('utf8', 20, 20 + bytes.readUInt32LE(12)));
+  const excluded = new Set(field.excluded);
+  const received = new Set(field.meshes.map(([name]) => name));
+  function visit(index, moving = false) {
+    const node = gltf.nodes[index];
+    const dynamic = moving || /^(moving_|switch_lever|schem|magnet_assembly|conductor_rod|rheostat_wiper|battery_polarity_unit|reset_spring|lamp_\w+_bulb|bearing_forks|shared_glass)/.test(node.name);
+    if (node.mesh != null) {
+      assert.equal(excluded.has(node.name), dynamic, path + ' / ' + node.name);
+      assert.equal(received.has(node.name.replaceAll('.', '')), !dynamic, path + ' / ' + node.name);
+    }
+    for (const child of node.children ?? []) visit(child, dynamic);
+  }
+  for (const root of gltf.scenes[gltf.scene ?? 0].nodes) visit(root);
 }
 
 async function checkGlb(path, expectedNames) {
@@ -50,6 +89,9 @@ async function checkGlb(path, expectedNames) {
   const nodes = new Set(gltf.nodes.map(n => n.name));
   for (const name of expectedNames) assert.ok(nodes.has(name), path + ' missing ' + name);
   assert.ok(gltf.extensionsUsed.includes('EXT_meshopt_compression'), path);
+  if (path.endsWith('-hand.glb')) {
+    assert(gltf.meshes[0].primitives.every(p => p.attributes.COLOR_0 != null && p.targets.length === 10));
+  }
   assert.ok(gltf.images.length && gltf.images.every(i => i.mimeType === 'image/webp'), path);
   const counts = gltf.meshes.map(mesh => mesh.primitives.reduce((sum, primitive) => {
     assert.equal(primitive.mode ?? 4, 4, path);
@@ -63,7 +105,7 @@ async function checkGlb(path, expectedNames) {
   return {
     path, sha256: sha(bytes), bytes: bytes.length, triangles, trianglesWithInstances: instanced,
     belowTargetRange: bytes.length < 1000000 || triangles < 30000,
-    preservedNodes: expectedNames.length, webpImages: gltf.images.length,
+    preservedNodes: expectedNames.length, webpImages: gltf.images?.length ?? 0,
     materials: gltf.materials.length, normalMapped: gltf.materials.filter(m => m.normalTexture).length,
     errors: issues.numErrors, warnings: issues.numWarnings,
   };
@@ -78,15 +120,23 @@ for (const id of readdirSync('assets/experiments').sort()) {
   const paths = ['public/models/' + id + '.glb'];
   if (id === 'electric-bell') paths.push('public/models/electric-bell/preview.glb');
   const models = await Promise.all(paths.map(path => checkGlb(path, names)));
+  if (id === 'ampere-rule') {
+    models.push(await checkGlb('public/models/ampere-rule-hand.glb', ['moving_right_hand']));
+    assert(models.reduce((n, m) => n + m.trianglesWithInstances, 0) <= 80000, id);
+    assert(models.reduce((n, m) => n + m.bytes, 0) <= 3500000, id);
+  }
   report.experiments[id] = { cad, models };
   const manifest = 'docs/instruments/' + id + '-light.json';
-  if (id !== 'electric-bell' && (existsSync(manifest) || existsSync('public/models/' + id + '-light.bin'))) {
+  if (id !== 'electric-bell') {
     const field = JSON.parse(readFileSync(manifest,'utf8'));
     const payload = readFileSync('public/models/' + id + '-light.bin');
     assert.equal(field.sha256, sha(payload), 'Light field payload ' + id);
     assert.equal(field.glb, models[0].sha256, 'Rebake light field ' + id);
     assert.deepEqual(field.meshes, JSON.parse(payload.subarray(4,4+payload.readUInt32LE(0))), id);
-    assert(field.excluded.includes('switch_blade') && field.excluded.includes('switch_handle'));
+    checkReceivers(paths[0], field);
+    if (names.includes('switch_lever')) {
+      assert(field.excluded.includes('switch_blade') && field.excluded.includes('switch_handle'));
+    }
     if (id === 'coil-in-magnetic-field') {
       for (const part of ['coil_winding', 'coil_insulators', 'bearing_forks']) {
         assert.ok(field.excluded.includes(part), 'Static shadow on ' + part);
@@ -106,6 +156,7 @@ for (const id of readdirSync('assets/experiments').sort()) {
 assert.ok(Object.keys(report.experiments).length > 0);
 
 const ground = JSON.parse(readFileSync('docs/classroom/ground-ao.json', 'utf8'));
+assert.deepEqual(Object.keys(ground.experiments).sort(), Object.keys(report.experiments).filter(id => id !== 'electric-bell'));
 assert.deepEqual(ground.occluders, ['base_board', 'base_feet']);
 assert.deepEqual(ground.centerThree, [0, -0.0036, 0]);
 assert.equal(ground.spanMeters, 0.38);

@@ -1,0 +1,90 @@
+# Portable school DC moving-coil meter. Dial local origin at the centre of
+# the printed card. Rotation and scale are shared by both ranges.
+{{id}}_shoe = box(80,80,6,at=({{x}},30,16))
+  | bevel(vertical,3.4,segs=3)
+  | bevel(top_rim,0.9,segs=2)
+  | bevel(bottom_rim,0.4,segs=1)
+  | mat("bakelite_black",color=(0.06,0.06,0.07),metallic=0,roughness=0.38)
+  | group("realistic_{{id}}")
+
+{{id}}_housing = extrude2d([(15,19),(68,19),(68,49),(41+26*_co+2*_si,43+26*_si-2*_co),
+  (41-26*_co+2*_si,43-26*_si-2*_co)],-37,37)
+  | rot(90,0,90)
+  | move({{x}},0,0)
+  | bevel(all,1.2,segs=3)
+  | mat("bakelite_black",color=(0.06,0.06,0.07),metallic=0,roughness=0.35)
+  | group("realistic_{{id}}")
+
+{{id}}_bezel = box(76,55,6.8,at=(0,0,1.4))
+  | bevel(vertical,3.8,segs=4)
+  | bevel(top_rim,1.1,segs=3)
+  | cut(box(69,48,10,at=(0,0,1)) | bevel(vertical,2.6,segs=3))
+  | rot(tilt,0,0) | move({{x}},41,43)
+  | mat("bakelite_black",color=(0.06,0.06,0.07),metallic=0,roughness=0.32)
+  | group("realistic_{{id}}")
+
+{{id}}_card = box(69,48,2,at=(0,0,-1))
+  | bevel(vertical,2.6,segs=3)
+  | rot(tilt,0,0) | move({{x}},41,43)
+  | mat("enamel_white",color=(0.94,0.94,0.91),metallic=0,roughness=0.48)
+  | group("realistic_{{id}}")
+
+{{id}}_pane = box(69,48,0.5,at=(0,0,4.25))
+  | bevel(vertical,2.6,segs=3)
+  | rot(tilt,0,0) | move({{x}},41,43)
+  | mat("meter_window",color=(0.72,0.85,0.96),metallic=0,roughness=0.17)
+  | group("realistic_{{id}}")
+
+{{id}}_trim = box(70.5,49.5,0.40,at=(0,0,5.0))
+  | bevel(vertical,3.35,segs=4)
+  | cut(box(69.35,48.35,2,at=(0,0,5.0)) | bevel(vertical,2.75,segs=4))
+  | rot(tilt,0,0) | move({{x}},41,43)
+  | mat("nickel_steel",color=(0.7,0.72,0.73),metallic=0.91,roughness=0.28)
+  | group("realistic_{{id}}")
+
+{{id}}_zero = union([
+    cyl(4.9,0.7,segs=32,at=(0,-17,0.35)) | bevel(top_rim,0.24,segs=1),
+    cyl(2.8,1.0,segs=32,at=(0,-17,2.7)) | bevel(top_rim,0.30,segs=2)
+  ])
+  | rot(tilt,0,0) | move({{x}},41,43)
+  | mat("bakelite_black",color=(0.06,0.06,0.07),metallic=0,roughness=0.35)
+  | group("realistic_{{id}}")
+
+{{id}}_post = union([
+    cyl(1.18,2.35,segs=24,at=(0,-17,1.18)),
+    slotted_screw(1.63,1.0,0,-17,3.66,-24),
+    slotted_screw(1.80,0.8,-30,-20,0.80,55),
+    slotted_screw(1.80,0.8,30,-20,0.80,-12)
+  ])
+  | rot(tilt,0,0) | move({{x}},41,43)
+  | mat("machined_steel",color=(0.68,0.71,0.74),metallic=0.86,roughness=0.28)
+  | group("realistic_{{id}}")
+
+# At rest the enamelled lancet lies on the left zero mark (-46°).
+{{id}}_pointer = extrude2d([(-0.36,0),(-0.30,29),(-0.24,35.8),(0,36.6),
+    (0.24,35.8),(0.30,29),(0.36,0)],-0.16,0.16)
+  | add(pipe(1.88,1.20,0.84,segs=22))
+  | cut(cyl(1.20,1.4,segs=22))
+  | rot(0,0,46)
+  | move(0,-17,1.44)
+  | rot(tilt,0,0) | move({{x}},41,43)
+  | mat("needle_lacquer",color=(0.70,0.017,0.01),metallic=0.1,roughness=0.38)
+  | group("moving_{{id}}",pivot=({{x}},41-17*_co-1.44*_si,43-17*_si+1.44*_co))
+
+# Soft green range strip with engraved terminal labels, three recessed wells.
+{{id}}_strip = box(72,22,1,at=({{x}},2,19.5))
+  | bevel(vertical,1.7,segs=2)
+  | mat("range_card",color=(0.17,0.37,0.25),metallic=0,roughness=0.45)
+  | group("realistic_{{id}}")
+{{id}}_feet = union([make_post_insulator({{x}}+xx,4,20) for xx in [-24,0,24]])
+  | mat("bakelite_black",color=(0.06,0.06,0.07),metallic=0,roughness=0.38)
+  | group("realistic_{{id}}")
+{{id}}_terminals = union([make_post_brass({{x}}+xx,4,20) for xx in [-24,0,24]])
+  | mat("machined_brass",color=(0.76,0.56,0.20),metallic=0.92,roughness=0.28)
+  | group("realistic_{{id}}")
+{{id}}_red = union([make_post_cap({{x}}+xx,4,20) for xx in [0,24]])
+  | mat("crimson_bakelite",color=(0.64,0.08,0.08),metallic=0,roughness=0.26)
+  | group("realistic_{{id}}")
+{{id}}_black = make_post_cap({{x}}-24,4,20)
+  | mat("bakelite_black",color=(0.06,0.06,0.07),metallic=0,roughness=0.38)
+  | group("realistic_{{id}}")

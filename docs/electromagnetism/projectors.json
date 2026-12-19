@@ -1,0 +1,96 @@
+{
+  "browser": "159.0.8154.58",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "scenes": {
+    "dc-motor": {
+      "1024": {
+        "colliding": [],
+        "clearHeight": 526.765625
+      },
+      "1280": {
+        "colliding": [],
+        "clearHeight": 497.15625
+      },
+      "1366": {
+        "colliding": [],
+        "clearHeight": 545.15625
+      },
+      "runDown": "idle"
+    },
+    "loudspeaker": {
+      "1024": {
+        "colliding": [],
+        "clearHeight": 526.765625
+      },
+      "1280": {
+        "colliding": [],
+        "clearHeight": 497.15625
+      },
+      "1366": {
+        "colliding": [],
+        "clearHeight": 545.15625
+      }
+    },
+    "electromagnetic-induction": {
+      "1024": {
+        "colliding": [],
+        "clearHeight": 487.921875
+      },
+      "1280": {
+        "colliding": [],
+        "clearHeight": 458.3125
+      },
+      "1366": {
+        "colliding": [],
+        "clearHeight": 486.46875
+      }
+    },
+    "ac-generator": {
+      "1024": {
+        "colliding": [],
+        "clearHeight": 526.765625
+      },
+      "1280": {
+        "colliding": [],
+        "clearHeight": 497.15625
+      },
+      "1366": {
+        "colliding": [],
+        "clearHeight": 525.3125
+      }
+    },
+    "dynamic-microphone": {
+      "1024": {
+        "colliding": [],
+        "clearHeight": 546.609375
+      },
+      "1280": {
+        "colliding": [],
+        "clearHeight": 497.15625
+      },
+      "1366": {
+        "colliding": [],
+        "clearHeight": 545.15625
+      }
+    },
+    "coil-in-magnetic-field": {
+      "1024": {
+        "colliding": [],
+        "clearHeight": 526.765625
+      },
+      "1280": {
+        "colliding": [],
+        "clearHeight": 497.15625
+      },
+      "1366": {
+        "colliding": [],
+        "clearHeight": 525.3125
+      }
+    }
+  },
+  "errors": [],
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)"
+}

@@ -1,0 +1,35 @@
+# Shared battery and switch loom. Positive, bridge, outgoing and return.
+wire_live = tube(
+  bezier([(-105.8,-72,17.6),(-126,-72,17.6),(-116,-46,15),(-116,-35,22)],segs=16)
+   + bezier([(-116,-35,22),(-116,-13,36),(-123,8,100.5),(-86,8,100.5)],segs=20),r=1.12,segs=10)
+  | mat("wire_insulation_red",color=(0.62,0.07,0.07),metallic=0,roughness=0.46)
+  | group("realistic_wiring")
+wire_join = tube(
+  bezier([(-48,8,100.5),(-26,8,100.5),(-32,-15,33),(-18,-15,28)],segs=18)
+   + bezier([(-18,-15,28),(-4,-15,23),(4,-15,23),(18,-15,28)],segs=12)
+   + bezier([(18,-15,28),(32,-15,33),(26,8,100.5),(48,8,100.5)],segs=18),r=1.12,segs=10)
+  | mat("wire_insulation_red",color=(0.62,0.07,0.07),metallic=0,roughness=0.46)
+  | group("realistic_wiring")
+wire_out = tube(
+  bezier([(86,8,100.5),(119,8,100.5),(122,-12,69),(126,-23,43)],segs=20)
+   + bezier([(126,-23,43),(128,-28.5,30),(129,-52.5,25.7),(113,-52.5,25.7)],segs=12),r=1.12,segs=10)
+  | mat("wire_insulation_black",color=(0.07,0.07,0.08),metallic=0,roughness=0.5)
+  | group("realistic_wiring")
+wire_return = tube(
+  bezier([(72.5,-61,25.7),(60,-61,25.7),(77,-80,14.6),(35,-80,14.6)],segs=20)
+   + bezier([(35,-80,14.6),(-63,-80,14.6),(-49,-72,17.6),(-78.2,-72,17.6)],segs=32),r=1.12,segs=10)
+  | mat("wire_insulation_black",color=(0.07,0.07,0.08),metallic=0,roughness=0.5)
+  | group("realistic_wiring")
+
+schem_live = tube([(-99.5,-40,27),(-109,-40,27),(-109,8,27),(-109,8,100.5),(-79,8,100.5)],r=1,segs=10)
+  | mat("schematic_wire",color=(0.17,0.22,0.28),metallic=0.12,roughness=0.4)
+  | group("schematic_only")
+schem_join = tube([(-55,8,100.5),(-39,8,100.5),(-39,8,28),(39,8,28),(39,8,100.5),(55,8,100.5)],r=1,segs=10)
+  | mat("schematic_wire",color=(0.17,0.22,0.28),metallic=0.12,roughness=0.4)
+  | group("schematic_only")
+schem_out = tube([(79,8,100.5),(115,8,100.5),(115,8,27),(115,-61,27),(106,-61,27)],r=1,segs=10)
+  | mat("schematic_wire",color=(0.17,0.22,0.28),metallic=0.12,roughness=0.4)
+  | group("schematic_only")
+schem_return = tube([(86,-61,27),(74,-61,27),(74,-66,27),(-69,-66,27),(-69,-40,27),(-83.5,-40,27)],r=1,segs=10)
+  | mat("schematic_wire",color=(0.17,0.22,0.28),metallic=0.12,roughness=0.4)
+  | group("schematic_only")

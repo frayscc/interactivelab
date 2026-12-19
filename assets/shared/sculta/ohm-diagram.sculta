@@ -1,0 +1,28 @@
+# The R branch and V branch share exactly two nodes. A is in series.
+schem_instruments = union([
+    pipe(13,11.6,2.8,segs=48,at=(xx,35,27)) for xx in [-90,-6]
+  ])
+  | add(box(29,9,4.2,at=(-83,-43,27)) | bevel(all,0.5,segs=2))
+  | mat("machined_steel",color=(0.48,0.52,0.58),metallic=0.80,roughness=0.34)
+  | group("schematic_only")
+schem_letters = union([
+    tube([(-95,41,27),(-90,29,27),(-85,41,27)],r=1.1),
+    tube([(-11,29,27),(-6,41,27),(-1,29,27)],r=1.1),
+    tube([(-8.6,34,27),(-3.4,34,27)],r=1.1)
+  ])
+  | mat("pole_blue",color=(0.12,0.20,0.70),metallic=0.14,roughness=0.36)
+  | group("schematic_only")
+schem_wires = union([
+    tube([(85.5,38,27),(110,38,27),(110,-22,27),(92,-22,27)],r=0.95),
+    tube([(72,-22,27),(54,-22,27),(54,-48,27),(36,-48,27)],r=0.95),
+    tube([(36,-48,39),(-6,-48,39),(-6,-48,27),(-6,22,27)],r=0.95),
+    tube([(-6,48,27),(-6,56,27),(-32,56,27),(-32,-43,27),(-68.5,-43,27)],r=0.95),
+    tube([(-97.5,-43,27),(-120,-43,27),(-120,70,27),(44,70,27),(44,38,27),(70.5,38,27)],r=0.95),
+    tube([(-120,35,27),(-103,35,27)],r=0.95),
+    tube([(-77,35,27),(-54,35,27),(-54,-43,27)],r=0.95)
+  ])
+  | mat("schematic_wire",color=(0.18,0.22,0.28),metallic=0.16,roughness=0.40)
+  | group("schematic_only")
+schem_knots = union([sphere(2.1,segs=16,rings=8,at=(x,y,27)) for (x,y) in [(-120,35),(-54,-43)]])
+  | mat("schematic_wire",color=(0.18,0.22,0.28),metallic=0.16,roughness=0.40)
+  | group("schematic_only")

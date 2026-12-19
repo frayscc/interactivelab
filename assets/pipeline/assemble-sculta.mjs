@@ -16,12 +16,17 @@ export function assembleSculta(ctx) {
       if (!match || args.has(match[1])) throw Error('Invalid part parameter ' + token);
       args.set(match[1], match[2]);
     }
+    // Inline preserves byte-for-byte provenance of an existing CAD bake when
+    // its components are moved to the shared library.
+    const inline = args.get('inline') === 'true';
+    if (inline) args.delete('inline');
     const body = src.replace(/\{\{([a-z_]+)\}\}/g, (_, key) => {
       if (!args.has(key)) throw Error(id + ': missing ' + key);
       return args.get(key);
     });
     for (const key of args.keys())
       if (!src.includes('{{' + key + '}}')) throw Error(id + ': unused ' + key);
+    if (inline) return body.trimEnd();
     return '# BEGIN ' + id + '\n' + body.trimEnd() + '\n# END ' + id;
   });
   if (expanded.includes('# @use') || expanded.includes('{{')) throw Error('Unresolved shared part');

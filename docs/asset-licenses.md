@@ -11,3 +11,7 @@
 | `rubber_tiles` | PBR 贴图集 (1K) | 橡胶底座脚垫、绝缘电木与导线外皮微观颗粒法线/粗糙度细节 | **CC0 1.0 Universal (Poly Haven)** | https://polyhaven.com/a/rubber_tiles |
 
 所有贴图均由自动化脚本 `assets/scripts/fetch-pbr-assets.mjs` 下载并缓存于 `assets/source/pbr/`，并在 Blender Headless 中经过色彩空间校准、法线烘焙与 ORM 通道打包后导出至生产 GLB。
+
+## 安培定则的右手
+
+使用 MakeHuman 项目发布的 [基础网格](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/3dobjs/base.obj)、[骨架](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/rigs/default.mhskel)和[权重](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/rigs/default_weights.mhw)。三个文件自身均标注 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。原始作者为 Data Collection AB、Joel Palmius 与 Jonas Hauquier。仅保留右手至腕部的四边面、关节和局部权重。握姿、运指、袖口、肤色和导出脚本由本项目制作。重建步骤和下载校验值见[右手资产说明](../assets/experiments/ampere-rule/grip/SOURCE.md)。

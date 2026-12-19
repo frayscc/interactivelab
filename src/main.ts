@@ -15,6 +15,8 @@ async function bootstrap(): Promise<void> {
     document.getElementById('top-bar')!,
     document.getElementById('bottom-dock')!,
     document.getElementById('secondary-tray')!,
+    document.getElementById('diagram-card')!,
+    document.getElementById('notebook')!,
     pipFrame,
   ];
 
@@ -26,7 +28,10 @@ async function bootstrap(): Promise<void> {
 
   const rig = new CameraRig(host, canvas, {
     onSwitchClick: () => shell.toggleSwitch(),
-    onComponentSelect: compId => shell.selectComponent(compId, false),
+    onComponentSelect: compId => {
+      if (compId) activeExp?.onComponentClick?.(compId);
+      shell.selectComponent(compId, false);
+    },
     onComponentHover: compId => shell.hoverComponent(compId),
     onPresetChanged: presetId => shell.setActiveCameraBtn(presetId),
   });
@@ -53,6 +58,7 @@ async function bootstrap(): Promise<void> {
   async function mountExperiment(expId: string): Promise<void> {
     loaderOverlay.classList.remove('done');
     if (activeExp) {
+      rig.cancelDrag();
       activeExp.dispose();
       host.clearExperimentBindings();
       labels.clear();
@@ -77,6 +83,10 @@ async function bootstrap(): Promise<void> {
     (window as unknown as Record<string, unknown>).__INTERACTIVE_LAB = {
       experimentId: exp.meta.id,
       getDiagnostics: () => host.getDiagnostics(),
+      project(x: number, y: number, z: number) {
+        const pos = host.camera.position.clone().set(x, y, z).project(host.camera);
+        return { x: (pos.x + 1) * canvas.clientWidth / 2, y: (1 - pos.y) * canvas.clientHeight / 2 };
+      },
       setMorph: (m: number) => host.setMorph(m),
       flyTo: (presetId: string) => rig.flyToPreset(presetId),
       ...exp.getDebugApi(),
@@ -134,7 +144,7 @@ async function bootstrap(): Promise<void> {
       labels.update(host.camera, shell.showLabels, shell.showMagnet && tel.showPoleBadges);
     }
 
-    shell.syncTelemetry(now, tel);
+    shell.syncTelemetry(now, tel, didRender);
   }
 
   requestAnimationFrame(frame);

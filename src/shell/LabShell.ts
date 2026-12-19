@@ -1,7 +1,8 @@
 import type { StageHost } from '../core/StageHost';
 import type { CameraRig } from '../core/CameraRig';
 import type { LabelProjector } from '../core/LabelProjector';
-import type { ExperimentModule, ExperimentTelemetry } from '../core/types';
+import type { CameraPresetSpec, ExperimentModule, ExperimentTelemetry } from '../core/types';
+import { Notebook } from '../experiments/ohm/notebook';
 import { EXPERIMENT_CATALOG } from '../core/ExperimentRegistry';
 
 /**
@@ -69,6 +70,15 @@ export class LabShell {
   private elPipTabs = document.getElementById('pip-tabs')!;
   private elPipTitle = document.getElementById('pip-target-name')!;
   private elPipZoom = document.getElementById('pip-zoom-badge')!;
+  private diagram = document.querySelector<SVGSVGElement>('#schem-svg')!;
+  private diagramBtn = document.getElementById('btn-diagram')!;
+  private diagramCard = document.getElementById('diagram-card')!;
+  private notebook = new Notebook(() => this.setDiagramOpen(false), () => this.frameApparatus());
+  private notebookCard = document.getElementById('notebook')!;
+  private diagramOpen = false;
+  private diagramDirty = false;
+  private lastDiagramMs = 0;
+  private faultSelect = document.querySelector<HTMLSelectElement>('#fault-select')!;
 
   private host: StageHost;
   private rig: CameraRig;
@@ -86,6 +96,40 @@ export class LabShell {
     this.labels = labels;
     this.onSelectExperiment = onSelectExperiment;
     this.bindStaticEvents();
+    const observer = new ResizeObserver(() => this.frameApparatus());
+    observer.observe(document.getElementById('top-bar')!);
+    observer.observe(document.getElementById('bottom-dock')!);
+    observer.observe(this.notebookCard);
+    window.addEventListener('resize', () => this.frameApparatus());
+  }
+
+  // Keep the orbit pivot on the physical mechanism. Offset the projection
+  // to allow for both the fixed header and the variable-height control dock.
+  private frameApparatus(): void {
+    const camera = this.host.camera;
+    const bounds = this.activeExperiment?.meta.overviewBounds;
+    const top = document.getElementById('top-bar')!.getBoundingClientRect().bottom;
+    const bottom = document.getElementById('bottom-dock')!.getBoundingClientRect().top;
+    this.elTray.style.bottom = (window.innerHeight - bottom + 10) + 'px';
+    const recording = !this.notebookCard.classList.contains('hidden');
+    if (recording) {
+      this.notebookCard.style.top = (top + 10) + 'px';
+      this.notebookCard.style.maxHeight = (bottom - top - 20) + 'px';
+    }
+    if (bounds || recording) {
+      const w = window.innerWidth, h = window.innerHeight;
+      const [start, end] = bounds ?? [0.16, 0.84];
+      const inset = recording ? this.notebookCard.offsetWidth + 20 : 0;
+      const available = Math.max(h * 0.35, bottom - top - 30);
+      camera.zoom = Math.min(1, available / ((end - start) * h), (w - inset) / (1.46 * h));
+      const shift = ((start + end - 1) * camera.zoom * h + h - top - bottom) / 2;
+      camera.setViewOffset(w, h, -inset / 2, shift, w, h);
+    } else if (camera.view?.enabled) {
+      camera.zoom = 1;
+      camera.clearViewOffset();
+    }
+    this.labels.invalidateLayoutCache();
+    this.host.requestRender(3);
   }
 
   // Prepare sound before the model download. A gesture on the loading screen
@@ -109,6 +153,17 @@ export class LabShell {
     document.title = `${meta.title} · 3D 物理实验室`;
     this.elAppTitle.textContent = meta.title;
     this.renderExperimentSwitcher(meta.id);
+    this.notebook.bind(exp);
+    document.getElementById('toggle-magnet')!.classList.toggle('hidden', !!exp.getReading || meta.id.startsWith('joule-'));
+    this.setDiagramOpen(false);
+    this.diagram.replaceChildren();
+    this.diagramBtn.classList.toggle('hidden', !exp.syncDiagram);
+    document.getElementById('diagram-title')!.textContent = meta.title + ' · 原理图';
+    const faults = meta.faults ?? [];
+    this.faultSelect.replaceChildren(...faults.map(f => new Option(f.label, f.id)));
+    document.getElementById('fault-row')!.classList.toggle('hidden', !faults.length);
+    this.elBtnTray.querySelector('span')!.textContent = faults.length ? '显示与故障' : '显示设置';
+    this.elBtnSwitch.title = meta.switchLabels ? meta.switchLabels.join(' / ') : '闭合或断开开关（也可点击 3D 闸刀）';
 
     // 1. Dynamic Camera Presets
     this.rig.setPresets(meta.cameraPresets);
@@ -119,8 +174,7 @@ export class LabShell {
       btn.dataset.cam = preset.id;
       btn.textContent = preset.label;
       btn.addEventListener('click', () => {
-        this.rig.flyToPreset(preset.id);
-        this.setActiveCameraBtn(preset.id);
+        this.selectPreset(preset);
       });
       this.elCamGroup.appendChild(btn);
     });
@@ -203,6 +257,7 @@ export class LabShell {
       input.step = String(sl.step);
       input.value = String(sl.value);
       input.dataset.slider = sl.id;
+      if (sl.reversed) input.dir = 'rtl';
       input.setAttribute('aria-label', sl.label);
 
       const readout = document.createElement('span');
@@ -225,6 +280,7 @@ export class LabShell {
     this.syncPlayUI(tel.playing);
     this.syncSwitchUI(tel.switchClosed);
     this.syncMorphUI(this.host.getMorph());
+    this.frameApparatus();
   }
 
   private renderExperimentSwitcher(activeId: string): void {
@@ -252,7 +308,24 @@ export class LabShell {
     });
   }
 
+  private setDiagramOpen(open: boolean): void {
+    if (open) this.notebook.close();
+    this.diagramOpen = open;
+    this.diagramBtn.classList.toggle('active', open);
+    this.diagramBtn.setAttribute('aria-expanded', String(open));
+    this.diagramCard.classList.toggle('hidden', !open);
+    if (open) this.activeExperiment?.syncDiagram?.(this.diagram);
+    this.labels.invalidateLayoutCache();
+    this.host.requestRender(2);
+  }
+
   private bindStaticEvents(): void {
+    this.diagramBtn.addEventListener('click', () => this.setDiagramOpen(!this.diagramOpen));
+    document.getElementById('diagram-close')!.addEventListener('click', () => this.setDiagramOpen(false));
+    this.faultSelect.addEventListener('change', () => {
+      this.activeExperiment?.setFault?.(this.faultSelect.value);
+      this.host.requestRender(12);
+    });
     // Mouse activation occurs on press, touch/pen activation on release.
     // Keep these listeners for interruptions and devices that reject autoplay.
     const resume = () => {
@@ -368,8 +441,7 @@ export class LabShell {
         const idx = parseInt(e.key, 10) - 1;
         const preset = this.activeExperiment.meta.cameraPresets[idx];
         if (preset) {
-          this.rig.flyToPreset(preset.id);
-          this.setActiveCameraBtn(preset.id);
+          this.selectPreset(preset);
         }
       }
     });
@@ -394,6 +466,7 @@ export class LabShell {
   public triggerFullReset(): void {
     if (!this.activeExperiment) return;
     this.activeExperiment.reset();
+    this.syncSpeedUI(this.activeExperiment.getTelemetry().simSpeed);
     this.stepNotice = null;
     this.selectComponent(null);
     const tel = this.activeExperiment.getTelemetry();
@@ -401,8 +474,7 @@ export class LabShell {
     this.syncPlayUI(tel.playing);
     const firstPreset = this.activeExperiment.meta.cameraPresets[0];
     if (firstPreset) {
-      this.rig.flyToPreset(firstPreset.id);
-      this.setActiveCameraBtn(firstPreset.id);
+      this.selectPreset(firstPreset);
     }
     this.host.requestRender(8);
   }
@@ -456,6 +528,12 @@ export class LabShell {
     requestAnimationFrame(() => this.labels.invalidateLayoutCache());
   }
 
+  private selectPreset(preset: CameraPresetSpec): void {
+    this.rig.flyToPreset(preset.id);
+    this.setActiveCameraBtn(preset.id);
+    if (preset.morph !== undefined) this.animateMorphTo(preset.morph);
+  }
+
   public setActiveCameraBtn(presetId: string | null): void {
     this.elCamGroup.querySelectorAll<HTMLButtonElement>('[data-cam]').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.cam === presetId);
@@ -466,6 +544,7 @@ export class LabShell {
     if (!this.activeExperiment) return;
     this.activeExperiment.setSpeed(val);
     this.syncSpeedUI(this.activeExperiment.getTelemetry().simSpeed);
+    this.host.requestRender(2);
   }
 
   public animateMorphTo(target: number): void {
@@ -504,7 +583,8 @@ export class LabShell {
     this.lastSwitch = closed;
     const prefix = this.activeExperiment?.meta.switchLabelPrefix ?? '开关 S';
     this.elBtnSwitch.classList.toggle('off', !closed);
-    this.elSwitchLabel.textContent = closed ? `${prefix}：闭合` : `${prefix}：断开`;
+    this.elSwitchLabel.textContent = this.activeExperiment?.meta.switchLabels?.[closed ? 1 : 0]
+      ?? (closed ? `${prefix}：闭合` : `${prefix}：断开`);
   }
 
   private syncSpeedUI(speed: number): void {
@@ -512,9 +592,9 @@ export class LabShell {
     this.elValSpeed.textContent = `${speed.toFixed(2)}×`;
     const pitch = this.activeExperiment?.getAudioPitchMultiplier(speed) ?? 1.0;
     this.elPitchReadout.textContent =
-      speed > 1.02
+      pitch > 1.02
         ? `音调 ${pitch.toFixed(2)}× (倍速变调)`
-        : speed >= 0.98
+        : pitch >= 0.98
           ? '音调 1.00× (原声)'
           : `音调 ${pitch.toFixed(2)}× (慢放变调)`;
 
@@ -538,12 +618,24 @@ export class LabShell {
     elS.setAttribute('aria-selected', String(isSchem));
   }
 
-  public syncTelemetry(nowMs: number, tel: ExperimentTelemetry): void {
+  public syncTelemetry(nowMs: number, tel: ExperimentTelemetry, rendered: boolean): void {
     this.syncPlayUI(tel.playing);
     this.syncSwitchUI(tel.switchClosed);
+    if (this.diagramOpen) {
+      this.diagramDirty ||= rendered;
+      if (this.diagramDirty && (nowMs - this.lastDiagramMs >= 48 || !tel.playing)) {
+        this.activeExperiment?.syncDiagram?.(this.diagram);
+        this.lastDiagramMs = nowMs;
+        this.diagramDirty = false;
+      }
+    }
 
-    if (nowMs - this.lastUiSyncMs < 65 && tel.activeStage === this.lastStage) return;
+    const manualMove = !tel.playing && tel.hasActiveVisuals && rendered;
+    if (!manualMove && nowMs - this.lastUiSyncMs < 65 && tel.activeStage === this.lastStage) return;
     this.lastUiSyncMs = nowMs;
+    this.notebook.sync();
+    if (tel.faultId && this.faultSelect.value !== tel.faultId) this.faultSelect.value = tel.faultId;
+    if (Number(this.elSliderSpeed.value) !== tel.simSpeed) this.syncSpeedUI(tel.simSpeed);
 
     for (let i = 0; i < 3; i++) {
       const pill = tel.pills[i];

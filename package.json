@@ -8,12 +8,16 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "test": "node scripts/verify-electric-bell.mjs && node scripts/verify-classroom-experiments.mjs && node scripts/test-rotary.mjs && node scripts/test-induction.mjs && node scripts/test-acoustics.mjs && node scripts/test-music.mjs && node scripts/verify-classroom-pacing.mjs && node scripts/test-magnetics.mjs && node scripts/test-joule.mjs && node scripts/test-ohm.mjs && node scripts/test-grip-notebook.mjs",
+    "test:electromagnetism:web": "node scripts/rendering-spike/check-electromagnetism.mjs",
+    "test:electromagnetism:controls": "node scripts/rendering-spike/check-direct-controls.mjs && node scripts/rendering-spike/check-sound-sources.mjs",
     "assets:fetch-pbr": "node assets/pipeline/fetch-pbr-assets.mjs",
     "assets:sculta": "node assets/pipeline/build-sculta.mjs",
     "assets:blender": "node assets/pipeline/run-blender.mjs",
     "assets:optimize": "node assets/pipeline/optimize-glb.mjs",
     "assets:all": "node assets/pipeline/build-instrument.mjs",
-    "assets:check": "node scripts/validate-classroom-assets.mjs && node assets/pipeline/apply-hardware.mjs --verify && node scripts/verify-ampere-assembly.mjs && node scripts/verify-coil-leads.mjs"
+    "assets:check": "node scripts/validate-classroom-assets.mjs && node assets/pipeline/apply-hardware.mjs --verify && node scripts/verify-ampere-assembly.mjs && node scripts/verify-coil-leads.mjs",
+    "test:electricity:web": "node scripts/rendering-spike/check-electromagnetism.mjs --electricity"
   },
   "dependencies": {
     "meshoptimizer": "^0.22.0",

@@ -34,9 +34,10 @@ def load_cjk_font(size: int):
 
 def experiment_title(exp_id: str) -> str:
     """Use the UI title as the only inscription on the brass plate."""
-    src = Path(__file__).resolve().parents[2] / "src" / "experiments" / exp_id / "index.ts"
+    # The catalogue is also available while a new module is being built.
+    src = Path(__file__).resolve().parents[2] / "src" / "core" / "ExperimentRegistry.ts"
     text = src.read_text(encoding="utf-8")
-    match = re.search(r"""const\s+\w+\s*:\s*ExperimentMeta\s*=\s*\{[^}]*?\btitle:\s*['"]([^'"]+)['"]""", text)
+    match = re.search(r"""\bid:\s*['"]""" + re.escape(exp_id) + r"""['"],\s*title:\s*['"]([^'"]+)['"]""", text)
     if not match:
         raise ValueError(f"Cannot find experiment title in {src}")
     return match.group(1)

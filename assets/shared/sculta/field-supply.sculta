@@ -1,0 +1,32 @@
+# The returning lead runs across the front of the board. The two interchangeable
+# half-cell contacts and their leads stay seated at both polarities.
+field_return = tube(bezier([
+  (-66.2,-83,17.6),(-50,-83,17.6),(-47,-79,14.25),(-24,-79,14.25)
+  ],segs=15)+bezier([
+  (-24,-79,14.25),(16,-79,14.25),(34,-64,25.7),(54.5,-64,25.7)
+  ],segs=26),r=1.12)
+  | mat("wire_insulation_black",color=(0.05,0.05,0.06),roughness=0.54)
+  | group("realistic_wiring")
+
+# Symmetric contacts are a precise fit after reversing the polarity.
+schem_battery_pos=union([
+  box(1.5,24,5.4,at=(x_bat_c-7.5,y_bat_c,z_mid)) | bevel(all,0.25,segs=1),
+  box(1.5,24,5.4,at=(x_bat_c+2.5,y_bat_c,z_mid)) | bevel(all,0.25,segs=1),
+  box(4.6,1.2,2,at=(x_bat_c-15,y_bat_c-12.5,z_mid+1.5)),
+  box(1.2,4.6,2,at=(x_bat_c-15,y_bat_c-12.5,z_mid+1.5))
+  ])
+  | mat("pole_red",color=(0.86,0.20,0.19),metallic=0.14,roughness=0.36)
+  | group("schem_bat_polarity",pivot=(x_bat_c,y_bat_c,z_mid))
+schem_battery_neg=union([
+  box(2.6,12,5.4,at=(x_bat_c+7.5,y_bat_c,z_mid)) | bevel(all,0.25,segs=1),
+  box(2.6,12,5.4,at=(x_bat_c-2.5,y_bat_c,z_mid)) | bevel(all,0.25,segs=1),
+  box(4.6,1.2,2,at=(x_bat_c+15,y_bat_c-12.5,z_mid+1.5))
+  ])
+  | mat("pole_blue",color=(0.14,0.42,0.90),metallic=0.14,roughness=0.36)
+  | group("schem_bat_polarity")
+schem_battery_link=tube([(x_bat_c-2.5,y_bat_c,z_mid),(x_bat_c+2.5,y_bat_c,z_mid)],r=0.95)
+  | mat("schematic_wire",color=(0.18,0.22,0.28),metallic=0.16,roughness=0.40)
+  | group("schem_bat_polarity")
+schem_return=tube([(-72.5,-51,27),(-50,-51,27),(-50,-68,27),(46,-68,27),(46,-64,27),(68,-64,27)],r=0.95)
+  | mat("schematic_wire",color=(0.18,0.22,0.28),metallic=0.16,roughness=0.40)
+  | group("schematic_only")

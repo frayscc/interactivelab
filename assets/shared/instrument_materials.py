@@ -30,13 +30,16 @@ def hidden_for_bake(objects):
 def prepare_instrument(sculta_glb, tex_dir, exp_id, moving):
     """Apply shared materials. All moving roots and schematic nodes stay out of static AO."""
     labels = os.path.join(os.path.dirname(__file__), "label_utils.py")
-    subprocess.run(["python3", labels, tex_dir, exp_id], check=True)
     enable_cycles_gpu_if_available(samples=48)
     bm.import_sculta_glb(sculta_glb)
+    has_cells = bm.find_mesh_by_prefix("battery_cell_") is not None
+    subprocess.run(["python3", labels, tex_dir, exp_id] + ([] if has_cells else ["--plate-only"]), check=True)
     hidden = [obj for root in (*moving, "schem") for obj in bm.get_objects_under_ancestor(root)]
     assign_benchmark_material_library(tex_dir)
     bake_benchmark_plywood_baseboard(bm.find_mesh_by_prefix("base_board"), hidden, tex_dir)
     apply_etched_nameplate(bm.find_mesh_by_prefix("nameplate"), tex_dir)
+    if not has_cells:
+        return hidden
     cells = [bm.find_mesh_by_prefix(f"battery_cell_{side}_body") for side in ("left", "right")]
     # CAD carries polarity. The reversible cells start with the positive-end-forward
     # jacket in its right bay, so relying on the side here would swap labels.
@@ -56,6 +59,11 @@ def srgb_tuple_to_lin(rgb):
 def enable_cycles_gpu_if_available(samples: int = 48):
     bm.reset_cycles_scene(samples=samples)
     scene = bpy.context.scene
+    if os.environ.get("LAB_CPU_BAKE"):
+        scene.cycles.device = "CPU"
+        scene.cycles.use_auto_tile = True
+        scene.cycles.tile_size = 256
+        return
     try:
         prefs = bpy.context.preferences.addons["cycles"].preferences
         for backend in ("METAL", "CUDA", "OPTIX", "HIP"):
@@ -669,6 +677,25 @@ def assign_benchmark_material_library(tex_dir):
             if slot is None:
                 continue
             key = slot.name.split(".")[0]
+            if key == "source_wood":
+                from acoustic_finishes import cabinet
+                cabinet(obj, tex_dir)
+                break
+            if obj.name.startswith("cassette_window"):
+                from acoustic_finishes import glazing
+                glazing(obj)
+                break
+            if obj.name.startswith("cassette_") and key == "pole_blue":
+                key = "deck_enamel"
+                if key not in library:
+                    library[key] = bm.make_gltf_pbr_material(
+                        key, base_color=srgb_tuple_to_lin((0.115, 0.315, 0.515)),
+                        orm_img=img_orm_phenolic, normal_img=nrm_mold, normal_strength=0.22,
+                        uv_scale=(2.0, 2.0))
+            if key in ("woven_grille", "paper_cone"):
+                from acoustic_finishes import finish
+                finish(obj, key, tex_dir, library)
+                break
             if obj.name in ("magnet_pole_n", "magnet_pole_s"):
                 from magnet_enamel import finish_pole
                 finish_pole(obj, tex_dir, key)

@@ -1,6 +1,7 @@
 // SSR regression of the three classroom experiments that share the studio.
 // For real WebGL, see the separate browser tests. No display or GPU here.
 import assert from 'node:assert/strict';
+import { Group, Vector3 } from 'three';
 import { createServer } from 'vite';
 
 const vite = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' });
@@ -92,6 +93,42 @@ try {
   // Drive the same solver and overlay code as main.ts without mounting a GPU.
   const { createAmpereForceExperiment } = await load('ampere-force', 'index');
   const { createCoilInMagneticFieldExperiment } = await load('coil-in-magnetic-field', 'index');
+  // Check the actual displayed directions. A scalar angular acceleration
+  // alone cannot detect a mirrored rotor, reversed current arrows or labels.
+  const { COIL_DIMENSIONS: D, s2t } = await load('coil-in-magnetic-field', 'topology');
+  const direct = createCoilInMagneticFieldExperiment();
+  const rotor = direct.movingCoilNode = new Group();
+  const center = s2t(D.xCoilC, D.yCoilC, D.zAxis);
+  const overlay = direct.overlays;
+  const B = overlay.fluxCurves[0].getTangent(0);
+  assert.ok(B.x < -0.999);
+  for (const morphValue of [0, 1]) {
+    for (const [preset, torque] of [['jia', 1], ['yi', 0], ['bing', -1]]) {
+      direct.triggerAction('preset-' + preset);
+      direct.toggleSwitch();
+      run(0.2, h => direct.updatePhysics(h));
+      direct.syncVisuals(dt, { morphValue, showMagnet: true, showCurrent: true });
+      const path = morphValue ? overlay.cachedSchemLoop : overlay.cachedRealLoop;
+      for (const [arrow, side] of [[overlay.forceAbGroup, -1], [overlay.forceCdGroup, 1]]) {
+        const radius = new Vector3(side * D.rCoil / 1000, 0, 0).applyQuaternion(rotor.quaternion);
+        const mid = center.clone().add(radius);
+        assert(arrow.visible && mid.distanceTo(arrow.position) < 1e-7);
+        const segment = path.curves.find(c => c.getPoint(0.5).distanceTo(mid) < 1e-7);
+        assert(segment, 'missing active side through rotor midpoint');
+        const current = segment.getTangent(0.5);
+        assert(current.z * side < -0.999, 'expected d → c → b → a');
+        const force = current.cross(B);
+        assert(force.y * side > 0.999, 'ab down, cd up');
+        assert(arrow.children[1].position.dot(force) > 0, 'arrow opposes I × B');
+        const moment = radius.cross(force).z;
+        assert.equal(Math.abs(moment) < 1e-8 ? 0 : Math.sign(moment), torque);
+      }
+      assert.equal(Math.sign(direct.physics.omega), torque);
+      if (preset === 'jia') assert(rotor.rotation.z > 0 && direct.labelD.y > direct.labelA.y);
+    }
+  }
+  direct.dispose();
+  console.log('Coil mesh, labels, field, I × B, torque and both current paths agree');
   for (const exp of [createAmpereForceExperiment(), createCoilInMagneticFieldExperiment()]) {
     const tick = (show = true) => {
       const moved = exp.updatePhysics(dt);

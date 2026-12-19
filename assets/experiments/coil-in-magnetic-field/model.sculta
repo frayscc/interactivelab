@@ -16,338 +16,22 @@
 units("mm")
 smooth(40)
 
-# --- Master Layout Dimensions (mm) — 1:1 synced with topology.ts ---
-z_board   = 13.0
-z_sub     = 19.0
-z_mid     = 27.0
-
-# Left Zone: Curved Magnet Poles & Rotating Rectangular Coil abcd
-x_coil_c  = -42.0
-y_coil_c  =  10.0
-z_axis    =  54.0   # Horizontal rotation axis (parallel to Y)
-r_coil    =  18.0   # Half-width of rectangular coil (ab at x=-60, cd at x=-24)
-y_coil_f  = -10.0   # Front end of coil active sides
-y_coil_b  =  30.0   # Rear end of coil active sides (bc bar)
-y_brg_f   = -21.0   # Front U-clevis bearing stand center Y
-y_brg_b   =  43.0   # Rear U-clevis bearing stand center Y
-y_lead_e  = -33.0   # Rotating strain relief Y (in front of front bearing)
-x_post_a  = -52.0   # Fixed front binding post A (left, connects to coil lead a)
-x_post_d  = -32.0   # Fixed front binding post D (right, connects to coil lead d)
-y_posts   = -37.0
-
-# Back-Right Zone: 3V Series Battery Pack (Left = +, Right = -)
-x_bat_c   =  76.0
-y_bat_c   =  36.0
-x_cell1   =  69.2
-x_cell2   =  82.8
-
-# Front-Right Zone: J2352 Knife Switch S (Oriented along X, axial handle -> +X)
-x_sw_c    =  74.0
-y_sw_c    = -34.0
-x_sw_h    =  62.0   # Hinge pin X
-x_sw_j    =  82.0   # Jaw clip X
-
-# -----------------------------------------------------------------------------
+# @use rotary-layout
 # 1. LIGHT BEECH/OAK BASEBOARD (276 x 176 x 13 mm), RUBBER FEET & NAMEPLATE
 # -----------------------------------------------------------------------------
-_foot_pts   = [(-122, -74), (122, -74), (-122, 74), (122, 74)]
-_corner_pts = [(-127, -77), (127, -77), (-127, 77), (127, 77)]
-
-base_board = box(276, 176, z_board, at=(0, 0, z_board / 2))
-  | bevel(vertical, 6.5, segs=4)
-  | bevel(top_rim, 2.0, segs=3)
-  | bevel(bottom_rim, 0.8, segs=1)
-  | cut(cyl(3.8, 2.8, segs=24), at=[(x, y, z_board - 0.8) for (x, y) in _corner_pts])
-  | mat("walnut_wood", color=(0.78, 0.66, 0.50), metallic=0.0, roughness=0.45)
-  | group("realistic_baseboard")
-
-_foot_prof = [(0.0, -3.5), (6.2, -3.5), (7.6, -2.5), (8.0, 0.0), (0.0, 0.0)]
-base_feet = union([revolve(_foot_prof, segs=24) | move(x, y, 0.0) for (x, y) in _foot_pts])
-  | mat("matte_rubber", color=(0.06, 0.06, 0.07), metallic=0.0, roughness=0.86)
-  | group("realistic_baseboard")
-
 # @use fastener
-
-base_corner_washers = union([
-    pipe(3.5, 2.3, 1.0, at=(x, y, z_board - 1.0)) for (x, y) in _corner_pts
-  ])
-  | mat("machined_brass", color=(0.74, 0.54, 0.20), metallic=0.90, roughness=0.32)
-  | group("realistic_baseboard")
-
-_corner_screw_defs = [(-127, -77, 22), (127, -77, 39), (-127, 77, -15), (127, 77, 54)]
-base_corner_screws = union([
-    slotted_screw(2.5, 1.9, x, y, z_board - 0.05, ang)
-    for (x, y, ang) in _corner_screw_defs
-  ])
-  | mat("machined_brass", color=(0.74, 0.54, 0.20), metallic=0.90, roughness=0.30)
-  | group("realistic_baseboard")
-
-# Etched experiment title
-_np_x = -62.0
-_np_y = -68.5
-nameplate = box(64.0, 16.0, 1.2, at=(_np_x, _np_y, z_board + 0.6))
-  | bevel(top_rim, 0.35, segs=2)
-  | mat("engraved_brass", color=(0.74, 0.56, 0.22), metallic=0.84, roughness=0.34)
-  | group("realistic_baseboard")
-
-_np_rivet_pts = [(-29.0, -5.4), (29.0, -5.4), (-29.0, 5.4), (29.0, 5.4)]
-nameplate_rivets = union([
-    sphere(0.9, segs=12, rings=8, at=(_np_x + dx, _np_y + dy, z_board + 1.2))
-    for (dx, dy) in _np_rivet_pts
-  ])
-  | mat("machined_brass", color=(0.74, 0.54, 0.20), metallic=0.90, roughness=0.30)
-  | group("realistic_baseboard")
+# @use classroom-board x=-62.0 y=-68.5
 
 # Shared bench hardware
 # @use fluted-cap
 # @use posts
 
 # -----------------------------------------------------------------------------
-# 2. LEFT ZONE: INSULATED SUB-BASE, MAGNET CRADLES & FRONT BINDING POSTS
-# -----------------------------------------------------------------------------
-coil_sub_base = box(132.0, 102.0, 6.0, at=(x_coil_c, 6.0, z_board + 3.0))
-  | bevel(vertical, 4.5, segs=3)
-  | bevel(top_rim, 1.2, segs=2)
-  | mat("bakelite_black", color=(0.07, 0.07, 0.08), metallic=0.0, roughness=0.38)
-  | group("realistic_coil_base")
-
-coil_sub_screws = union([
-    slotted_screw(2.2, 1.6, x_coil_c - 58.0, -38.0, z_sub + 0.4, 18),
-    slotted_screw(2.2, 1.6, x_coil_c + 58.0, -38.0, z_sub + 0.4, -27),
-    slotted_screw(2.2, 1.6, x_coil_c - 58.0,  50.0, z_sub + 0.4, 41),
-    slotted_screw(2.2, 1.6, x_coil_c + 58.0,  50.0, z_sub + 0.4, -12)
-  ])
-  | mat("machined_brass", color=(0.74, 0.54, 0.20), metallic=0.90, roughness=0.30)
-  | group("realistic_coil_base")
-
-# Steel mounting pedestals under Left S Pole & Right N Pole (zero floating!)
-magnet_pedestals = union([
-    box(20.0, 50.0, 13.0, at=(x_coil_c - 36.5, y_coil_c, z_sub + 6.5)) | bevel(top_rim, 0.6, segs=2),
-    box(20.0, 50.0, 13.0, at=(x_coil_c + 36.5, y_coil_c, z_sub + 6.5)) | bevel(top_rim, 0.6, segs=2),
-    # Low-profile iron magnetic yoke plate connecting the two pole pedestals underneath
-    box(92.0, 32.0, 3.0, at=(x_coil_c, y_coil_c, z_sub + 1.5)) | bevel(top_rim, 0.5, segs=1)
-  ])
-  | mat("machined_steel", color=(0.36, 0.39, 0.43), metallic=0.86, roughness=0.34)
-  | group("realistic_coil_base")
-
-# Front Insulated Binding Posts A (left = Black) & D (right = Red) — Unified V6 Standard
-coil_binding_posts_ins = union([
-    make_post_insulator(x_post_a, y_posts, z_sub),
-    make_post_insulator(x_post_d, y_posts, z_sub)
-  ])
-  | mat("bakelite_black", color=(0.08, 0.08, 0.08), metallic=0.0, roughness=0.40)
-  | group("shared_coil_frame")
-
-coil_binding_posts = union([
-    make_post_brass(x_post_a, y_posts, z_sub),
-    make_post_brass(x_post_d, y_posts, z_sub)
-  ])
-  | mat("machined_brass", color=(0.76, 0.56, 0.20), metallic=0.90, roughness=0.30)
-  | group("shared_coil_frame")
-
-coil_binding_post_cap_red = make_post_cap(x_post_d, y_posts, z_sub)
-  | mat("crimson_bakelite", color=(0.54, 0.07, 0.07), metallic=0.0, roughness=0.32)
-  | group("shared_coil_frame")
-
-coil_binding_post_cap_black = make_post_cap(x_post_a, y_posts, z_sub)
-  | mat("bakelite_black", color=(0.08, 0.08, 0.08), metallic=0.0, roughness=0.36)
-  | group("shared_coil_frame")
-
-# -----------------------------------------------------------------------------
-# 3. SYMMETRIC CURVED PERMANENT MAGNET POLES (Left S = Blue, Right N = Red)
-#    Exact replica of PEP Figure 20.4-3 pole geometry!
-# -----------------------------------------------------------------------------
-_pole_r_in = 28.0
-_pole_w_y  = 48.0   # y from -14 to +34
-_n_pole    = 18
-
-# Left S Pole: inner concave arc facing +X around (x_coil_c, z_axis), angles 135..225 deg
-_s_inner_arc = [
-  (x_coil_c + _pole_r_in * cos(0.75 * pi + 0.5 * pi * i / _n_pole),
-   z_axis   + _pole_r_in * sin(0.75 * pi + 0.5 * pi * i / _n_pole))
-  for i in range(_n_pole + 1)
-]
-_s_poly = [
-  (x_coil_c - 44.5, z_axis + 22.0),
-  (x_coil_c - 22.0, z_axis + 22.0)
-] + _s_inner_arc + [
-  (x_coil_c - 22.0, z_axis - 22.0),
-  (x_coil_c - 44.5, z_axis - 22.0)
-]
-
-magnet_pole_s = extrude2d(_s_poly, -_pole_w_y / 2, _pole_w_y / 2)
-  | rot(90, 0, 0)
-  | move(0.0, y_coil_c, 0.0)
-  | mat("pole_blue", color=(0.12, 0.36, 0.84), metallic=0.14, roughness=0.34)
-  | group("shared_magnets")
-
-# Right N Pole: mirror-symmetric inner concave arc facing -X, angles -45..+45 deg
-_n_inner_arc = [
-  (x_coil_c + _pole_r_in * cos(-0.25 * pi + 0.5 * pi * i / _n_pole),
-   z_axis   + _pole_r_in * sin(-0.25 * pi + 0.5 * pi * i / _n_pole))
-  for i in range(_n_pole + 1)
-]
-_n_poly = [
-  (x_coil_c + 44.5, z_axis - 22.0),
-  (x_coil_c + 22.0, z_axis - 22.0)
-] + _n_inner_arc + [
-  (x_coil_c + 22.0, z_axis + 22.0),
-  (x_coil_c + 44.5, z_axis + 22.0)
-]
-
-magnet_pole_n = extrude2d(_n_poly, -_pole_w_y / 2, _pole_w_y / 2)
-  | rot(90, 0, 0)
-  | move(0.0, y_coil_c, 0.0)
-  | mat("pole_red", color=(0.78, 0.14, 0.13), metallic=0.14, roughness=0.34)
-  | group("shared_magnets")
-
-# Thin enamel markings on the front faces. The shallow depth preserves the
-# silhouette of the pole without the reflective edges of thick cast lettering.
-_s_mark = [
-   (3.40, 2.46), (1.73, 2.23), (1.52, 2.84), (1.08, 3.27), (0.45, 3.47),
-   (-0.25, 3.51), (-0.96, 3.39), (-1.46, 3.13), (-1.74, 2.83), (-1.85, 2.45),
-   (-1.77, 2.06), (-1.54, 1.77), (-1.08, 1.51), (-0.32, 1.26), (1.34, 0.84),
-   (2.35, 0.45), (3.00, 0.02), (3.43, -0.55), (3.66, -1.16), (3.72, -1.85),
-   (3.60, -2.64), (3.31, -3.33), (2.75, -3.99), (1.93, -4.44), (1.03, -4.72),
-   (-0.12, -4.80), (-1.08, -4.71), (-2.00, -4.42), (-2.71, -3.95), (-3.26, -3.28),
-   (-3.59, -2.56), (-3.73, -1.71), (-1.98, -1.54), (-1.74, -2.23), (-1.34, -2.76),
-   (-0.74, -3.08), (0.05, -3.19), (0.78, -3.13), (1.46, -2.92), (1.84, -2.57),
-   (2.01, -2.12), (1.96, -1.64), (1.72, -1.29), (1.34, -1.02), (0.49, -0.75),
-   (-1.27, -0.26), (-2.21, 0.10), (-2.95, 0.6), (-3.37, 1.22), (-3.56, 1.88),
-   (-3.57, 2.51), (-3.44, 3.19), (-3.07, 3.85), (-2.46, 4.39), (-1.79, 4.72),
-   (-0.86, 4.94), (0.16, 4.99), (1.18, 4.89), (2.10, 4.58), (2.72, 4.14),
-   (3.12, 3.54)
-  ]
-_n_mark = [
-    (-3.64, -4.72), (-3.64, 4.86), (-1.80, 4.86), (1.88, -1.66),
-    (1.88, 4.86), (3.64, 4.86), (3.64, -4.72), (1.78, -4.72),
-    (-1.88, 1.76), (-1.88, -4.72)
-  ]
-magnet_pole_letters = union([
-    extrude2d(_s_mark, 0, 0.085) | rot(90, 0, 0) | move(x_coil_c - 36.5, -14.0, z_axis),
-    extrude2d(_n_mark, 0, 0.085) | rot(90, 0, 0) | move(x_coil_c + 36.5, -14.0, z_axis)
-  ])
-  | mat("enamel_white", color=(0.94, 0.92, 0.86), metallic=0.0, roughness=0.46)
-  | group("shared_magnets")
-
-_pole_fixings = [(-78.5, -6, 33), (-78.5, 26, -17), (-5.5, -6, 71), (-5.5, 26, -39)]
-magnet_mount_washers = union([
-    pipe(2.96, 1.32, 0.38, segs=32, at=(xp, yp, 76.19)) for (xp, yp, ang) in _pole_fixings
-  ])
-  | mat("machined_steel", color=(0.36, 0.39, 0.43), metallic=0.86, roughness=0.34)
-  | group("shared_magnets")
-magnet_mount_screws = union([
-    slotted_screw(2.35, 1.45, xp, yp, 77.83, ang) for (xp, yp, ang) in _pole_fixings
-  ])
-  | mat("polished_chrome", color=(0.82, 0.84, 0.86), metallic=0.94, roughness=0.18)
-  | group("shared_magnets")
-
-# -----------------------------------------------------------------------------
-# 4. FRONT & REAR U-CLEVIS BEARING STANDS (TRUE DOUBLE-EAR + THROUGH-HOLE!)
-# -----------------------------------------------------------------------------
-# Rear bearing stand at y_brg_b = 43.0 (supports rear steel shaft r=1.55 inside bore r=1.68)
-_rear_clevis = union([
-    box(14.0, 12.0, 3.0, at=(x_coil_c, y_brg_b, z_sub + 1.5)) | bevel(top_rim, 0.4, segs=1),
-    box(6.0, 6.4, z_axis - z_sub - 7.5, at=(x_coil_c, y_brg_b, z_sub + 3.0 + (z_axis - z_sub - 7.5) / 2)) | bevel(vertical, 0.6, segs=1),
-    box(9.6, 8.2, 3.0, at=(x_coil_c, y_brg_b, z_axis - 5.2)) | bevel(all, 0.3, segs=1)
-  ])
-
-# Front bearing stand at y_brg_f = -21.0 (supports front insulated sleeve r=2.40 inside bore r=2.53)
-_front_clevis = union([
-    box(14.0, 11.0, 3.0, at=(x_coil_c, y_brg_f, z_sub + 1.5)) | bevel(top_rim, 0.4, segs=1),
-    box(6.4, 6.0, z_axis - z_sub - 8.2, at=(x_coil_c, y_brg_f, z_sub + 3.0 + (z_axis - z_sub - 8.2) / 2)) | bevel(vertical, 0.6, segs=1),
-    box(10.8, 7.6, 3.0, at=(x_coil_c, y_brg_f, z_axis - 5.8)) | bevel(all, 0.3, segs=1)
-  ])
-
-bearing_stands = union([_rear_clevis, _front_clevis])
-  | mat("machined_brass", color=(0.76, 0.56, 0.20), metallic=0.90, roughness=0.28)
-  | group("shared_coil_frame")
-
-# -----------------------------------------------------------------------------
-# Clear bearing ears seat on the brass saddles. The bores retain their
-# working clearance for the front two-wire sleeve and rear steel spindle.
-_front_fork = union([
-    box(10.8, 2.0, 10.7, at=(x_coil_c, y_brg_f + side * 2.6, z_axis + 1.05))
-      | bevel(top_rim, 0.5, segs=3) | bevel(vertical, 0.18, segs=2)
-    for side in [-1, 1]
-  ]) | cut(cyl(2.53, 14.0, segs=32, axis=y, at=(x_coil_c, y_brg_f, z_axis)))
-
-_rear_fork = union([
-    box(9.6, 2.2, 9.7, at=(x_coil_c, y_brg_b + side * 2.9, z_axis + 1.15))
-      | bevel(top_rim, 0.5, segs=3) | bevel(vertical, 0.18, segs=2)
-    for side in [-1, 1]
-  ]) | cut(cyl(1.68, 14.0, segs=32, axis=y, at=(x_coil_c, y_brg_b, z_axis)))
-
-bearing_forks = union([_front_fork, _rear_fork])
-  | mat("clear_polycarbonate", color=(0.73, 0.89, 0.96), metallic=0.0, roughness=0.13)
-  | group("shared_coil_frame")
-
-# Thin stationary bush flanges and paired foot screws on each clevis.
-bearing_bushes = union([
-    pipe(3.72, 2.53, 0.42, segs=32, axis=y, at=(x_coil_c, -24.81, z_axis)),
-    pipe(3.72, 2.53, 0.42, segs=32, axis=y, at=(x_coil_c, -17.19, z_axis)),
-    pipe(2.80, 1.68, 0.28, segs=32, axis=y, at=(x_coil_c, 38.86, z_axis)),
-    pipe(2.80, 1.68, 0.28, segs=32, axis=y, at=(x_coil_c, 47.14, z_axis))
-  ])
-  | mat("machined_steel", color=(0.44, 0.45, 0.44), metallic=0.86, roughness=0.33)
-  | group("shared_coil_frame")
-bearing_foot_screws = union([
-    slotted_screw(1.43, 1.2, x_coil_c + dx, yp, z_sub + 4.2, ang)
-    for (dx, yp, ang) in [(-4.87, -21, 29), (4.87, -21, -18), (-4.87, 43, 58), (4.87, 43, 11)]
-  ])
-  | mat("machined_steel", color=(0.44, 0.45, 0.44), metallic=0.86, roughness=0.33)
-  | group("shared_coil_frame")
+# @use rotary-stator
 
 # 5. SINGLE-TURN ROTOR, INSULATED SPLIT FEEDTHROUGH AND FLEXIBLE LEADS
 # -----------------------------------------------------------------------------
-# The two tails pass through separate bores in the front sleeve. Smooth bends
-# replace the mitres of the old loop, retaining a 36 x 40 mm working envelope.
-_r_cu = 0.92
-_coil_front_l = bezier([
-    (x_coil_c - 4.0, -29.6, z_axis), (x_coil_c - 4.0, -26.6, z_axis),
-    (x_coil_c - 1.1, -28.5, z_axis), (x_coil_c - 1.1, -25.2, z_axis)
-  ], segs=10) + bezier([
-    (x_coil_c - 1.1, -13.7, z_axis), (x_coil_c - 1.1, -11.5, z_axis),
-    (x_coil_c - 2.3, y_coil_f, z_axis), (x_coil_c - 4.6, y_coil_f, z_axis)
-  ], segs=10)
-_coil_front_r = bezier([
-    (x_coil_c + 4.6, y_coil_f, z_axis), (x_coil_c + 2.3, y_coil_f, z_axis),
-    (x_coil_c + 1.1, -11.5, z_axis), (x_coil_c + 1.1, -13.7, z_axis)
-  ], segs=10) + bezier([
-    (x_coil_c + 1.1, -25.2, z_axis), (x_coil_c + 1.1, -28.5, z_axis),
-    (x_coil_c + 4.0, -26.6, z_axis), (x_coil_c + 4.0, -29.6, z_axis)
-  ], segs=10)
-def coil_bend(dx, dy, quadrant) = [
-    (x_coil_c + dx + 2.6 * cos((quadrant - i / 8) * pi / 2),
-     y_coil_c + dy + 2.6 * sin((quadrant - i / 8) * pi / 2), z_axis)
-    for i in range(9)
-  ]
-coil_winding = tube(_coil_front_l
-    + coil_bend(-15.4, -17.4, 3) + coil_bend(-15.4, 17.4, 2)
-    + coil_bend(15.4, 17.4, 1) + coil_bend(15.4, -17.4, 0)
-    + _coil_front_r, r=_r_cu)
-  | mat("copper_cap", color=(0.78, 0.38, 0.14), metallic=0.90, roughness=0.24)
-  | group("moving_coil", pivot=(x_coil_c, y_coil_c, z_axis))
-
-_front_sleeve = union([
-    cyl(2.40, 13.0, segs=32, axis=y, at=(x_coil_c, -18.7, z_axis)),
-    cyl(3.30, 0.9, segs=32, axis=y, at=(x_coil_c, -16.0, z_axis)) | bevel(outer_rim, 0.2, segs=2),
-    box(10.4, 5.9, 4.95, at=(x_coil_c, -10.3, z_axis)) | bevel(all, 0.65, segs=2)
-  ]) | cut(coil_winding)
-_rear_coupling = union([
-    box(8.4, 5.6, 4.95, at=(x_coil_c, 30.25, z_axis)) | bevel(all, 0.7, segs=2),
-    cyl(2.45, 2.2, segs=28, axis=y, at=(x_coil_c, 33.45, z_axis))
-  ]) | cut(cyl(0.96, 12.0, segs=24, axis=x, at=(x_coil_c, y_coil_b, z_axis)))
-coil_insulators = union([_front_sleeve, _rear_coupling])
-  | mat("clear_polycarbonate", color=(0.73, 0.89, 0.96), metallic=0.0, roughness=0.13)
-  | group("moving_coil")
-
-coil_shaft = union([
-    cyl(1.55, 15.55, segs=32, axis=y, at=(x_coil_c, 40.45, z_axis)),
-    cyl(2.55, 1.55, segs=28, axis=y, at=(x_coil_c, 48.1, z_axis)) | bevel(outer_rim, 0.25, segs=2)
-  ])
-  | mat("polished_chrome", color=(0.82, 0.84, 0.86), metallic=0.94, roughness=0.18)
-  | group("moving_coil")
+# @use rotary-rotor
 
 # A short copper connection enters the back of each solder cup. The opposite
 # ends have tapered strain relief matching the thinner flexible wires.
@@ -386,17 +70,17 @@ coil_socket_d = boot() | move(x_post_d, -30.6, 28.7)
   | group("shared_coil_frame")
 
 # Neutral shape of both stranded leads. Restore these very same vertex rings
-# each frame using the length-constrained curves in topology.ts. The black lead
+# each frame using the length-constrained curves in topology.ts. The red lead
 # takes a longer outer loop so the two leads pass without rubbing after 90°.
 coil_flex_a = tube(bezier([
     (x_post_a, -30.6, 30.5), (x_post_a, -30.6, 39.5),
-    (x_coil_c - 4.0, y_lead_e - 29.0, z_axis), (x_coil_c - 4.0, y_lead_e, z_axis)
+    (x_coil_c - 4.0, y_lead_e - 16.0, z_axis), (x_coil_c - 4.0, y_lead_e, z_axis)
   ], segs=48), r=0.72)
   | mat("wire_insulation_black", color=(0.07, 0.07, 0.08), metallic=0.0, roughness=0.54)
   | group("moving_flex")
 coil_flex_d = tube(bezier([
     (x_post_d, -30.6, 30.5), (x_post_d, -30.6, 39.5),
-    (x_coil_c + 4.0, y_lead_e - 16.0, z_axis), (x_coil_c + 4.0, y_lead_e, z_axis)
+    (x_coil_c + 4.0, y_lead_e - 29.0, z_axis), (x_coil_c + 4.0, y_lead_e, z_axis)
   ], segs=48), r=0.72)
   | mat("wire_insulation_red", color=(0.58, 0.08, 0.08), metallic=0.0, roughness=0.52)
   | group("moving_flex")
@@ -418,36 +102,9 @@ _spring_span = 6.45
 # @use battery-posts
 # @use compact-posts prefix=battery_posts group=realistic_battery
 
-wire_power_crimps = union([
-    crimp(x_sw_h - 6.5, y_sw_c, z_board + 12.7, 180),
-    crimp(x_sw_j, y_sw_c + 8.5, z_board + 12.7, 0)
-  ])
-  | mat("stamped_nickel", color=(0.76, 0.78, 0.81), metallic=0.93, roughness=0.22)
-  | group("realistic_wiring")
+# @use rotary-clamps
 
-# 3D Schematic Battery Symbol (Left Long Red +, Right Short Blue -)
-schem_battery_pos = union([
-    box(1.5, 24.0, 5.4, at=(x_bat_c - 7.5, y_bat_c, z_mid)) | bevel(all, 0.25, segs=1),
-    box(1.5, 24.0, 5.4, at=(x_bat_c + 3.0, y_bat_c, z_mid)) | bevel(all, 0.25, segs=1),
-    box(4.6, 1.2, 2.0,  at=(x_bat_c - 15.0, y_bat_c - 12.5, z_mid + 1.5)),
-    box(1.2, 4.6, 2.0,  at=(x_bat_c - 15.0, y_bat_c - 12.5, z_mid + 1.5))
-  ])
-  | mat("pole_red", color=(0.86, 0.20, 0.19), metallic=0.14, roughness=0.36)
-  | group("schematic_only")
-
-schem_battery_neg = union([
-    box(2.6, 12.0, 5.4, at=(x_bat_c - 2.0, y_bat_c, z_mid)) | bevel(all, 0.3, segs=1),
-    box(2.6, 12.0, 5.4, at=(x_bat_c + 8.5, y_bat_c, z_mid)) | bevel(all, 0.3, segs=1),
-    box(4.6, 1.2, 2.0,  at=(x_bat_c + 15.0, y_bat_c - 12.5, z_mid + 1.5))
-  ])
-  | mat("pole_blue", color=(0.14, 0.42, 0.90), metallic=0.14, roughness=0.36)
-  | group("schematic_only")
-
-schem_battery_link = tube([(x_bat_c - 2.0, y_bat_c, z_mid), (x_bat_c + 3.0, y_bat_c, z_mid)], r=0.95)
-  | mat("schematic_wire", color=(0.18, 0.22, 0.28), metallic=0.16, roughness=0.40)
-  | group("schematic_only")
-
-# -----------------------------------------------------------------------------
+# @use rotary-dc-symbol
 # 7. FRONT-RIGHT ZONE: J2352 LABORATORY KNIFE SWITCH S (x_sw_c=74, y_sw_c=-34)
 #    True U-clevis hinge + through-hole + pin; axial horizontal red handle -> +X
 # -----------------------------------------------------------------------------
@@ -455,58 +112,7 @@ schem_battery_link = tube([(x_bat_c - 2.0, y_bat_c, z_mid), (x_bat_c + 3.0, y_ba
 # @use switch-posts cap=bakelite_black
 
 # -----------------------------------------------------------------------------
-# 8. SERIES WIRING. The insulated portions terminate inside the crimp barrels.
-# -----------------------------------------------------------------------------
-coil_crimps = union([
-    crimp(x_post_d, y_posts, z_sub + 6.5, 0),
-    crimp(x_post_a, y_posts, z_sub + 6.5, -90)
-  ])
-  | mat("stamped_nickel", color=(0.76, 0.78, 0.81), metallic=0.93, roughness=0.22)
-  | group("realistic_wiring")
-
-wire_bat_pos_to_coil_d = tube(bezier([
-    (x_cell1 - 7.0, _bat_post_y, z_post_clamp), (52.2, _bat_post_y, z_post_clamp), (48.5, -2.0, 14.35), (43.0, -6.0, 14.35)
-  ], segs=20) + bezier([
-    (43.0, -6.0, 14.35), (32.0, -14.0, 14.35), (29.0, -30.0, 25.4), (16.0, -34.0, 25.4)
-  ], segs=20) + bezier([
-    (16.0, -34.0, 25.4), (3.0, -38.0, 25.4), (-16.0, -37.0, 25.5), (-25.0, -37.0, 25.5)
-  ], segs=16), r=1.12)
-  | mat("wire_insulation_red", color=(0.58, 0.08, 0.08), metallic=0.0, roughness=0.52)
-  | group("realistic_wiring")
-
-wire_coil_a_to_sw = tube(bezier([
-    (-52.0, -44.0, 25.5), (-52.0, -54.0, 25.5), (-43.0, -54.0, 14.35), (-24.0, -54.0, 14.35)
-  ], segs=18) + bezier([
-    (-24.0, -54.0, 14.35), (-10.0, -54.0, 14.35), (8.0, -56.0, 14.35), (20.0, -53.0, 14.35)
-  ], segs=14) + bezier([
-    (20.0, -53.0, 14.35), (36.0, -49.0, 14.35), (32.0, -34.0, 25.7), (48.5, -34.0, 25.7)
-  ], segs=20), r=1.12)
-  | mat("wire_insulation_black", color=(0.07, 0.07, 0.08), metallic=0.0, roughness=0.54)
-  | group("realistic_wiring")
-
-wire_sw_to_bat_neg = tube(bezier([
-    (89.0, -25.5, 25.7), (104.0, -25.5, 25.7), (112.0, -21.6, 14.35), (112.0, -10.0, 14.35)
-  ], segs=22) + bezier([
-    (112.0, -10.0, 14.35), (112.0, 1.6, 14.35), (99.0, _bat_post_y, z_post_clamp), (x_cell2 + 7.0, _bat_post_y, z_post_clamp)
-  ], segs=22), r=1.12)
-  | mat("wire_insulation_black", color=(0.07, 0.07, 0.08), metallic=0.0, roughness=0.54)
-  | group("realistic_wiring")
-
-# -----------------------------------------------------------------------------
-# 9. 3D SCHEMATIC CIRCUIT WIRES (Clean Orthogonal Loop at z = z_mid = 27.0)
-# -----------------------------------------------------------------------------
-schem_wires = union([
-    # Battery Left (+) -> Coil Post D (-32, -37, 27)
-    tube([(x_bat_c - 7.5, y_bat_c, z_mid), (28.0, y_bat_c, z_mid), (28.0, y_posts, z_mid), (x_post_d, y_posts, z_mid)], r=0.95),
-    # Coil Post A (-52, -37, 27) -> Switch Hinge Node (62, -34, 27)
-    tube([(x_post_a, y_posts, z_mid), (x_post_a, -54.0, z_mid), (48.0, -54.0, z_mid), (48.0, y_sw_c, z_mid), (x_sw_h, y_sw_c, z_mid)], r=0.95),
-    # Switch Clip Node (82, -34, 27) -> Battery Right (-)
-    tube([(x_sw_j, y_sw_c, z_mid), (108.0, y_sw_c, z_mid), (108.0, y_bat_c, z_mid), (x_bat_c + 8.5, y_bat_c, z_mid)], r=0.95)
-  ])
-  | mat("schematic_wire", color=(0.18, 0.22, 0.28), metallic=0.16, roughness=0.40)
-  | group("schematic_only")
-
-# -----------------------------------------------------------------------------
+# @use rotary-loop
 # 10. MANDATORY CLEARANCE & NON-CLIPPING VERIFICATION (AGENTS.md Gate 1)
 # -----------------------------------------------------------------------------
 clearance(coil_winding, magnet_pole_s)

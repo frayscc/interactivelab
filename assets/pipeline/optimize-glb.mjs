@@ -96,17 +96,17 @@ async function compressTexturesToWebP(doc) {
     const maxDim = boardColor ? 1536 : plywood ? 2048 : 1024;
     const q = boardColor ? 81 : plywood ? (isDataMap ? 79 : 83) : (isDataMap ? 92 : 88);
 
-    const webpBytes = await sharp(Buffer.from(raw))
-      .resize(maxDim, maxDim, { fit: 'inside', withoutEnlargement: true })
-      .webp({ quality: q, effort: 5 })
-      .toBuffer();
-
-    if (webpBytes.byteLength < raw.byteLength) {
-      savedBytes += raw.byteLength - webpBytes.byteLength;
-      tex.setImage(new Uint8Array(webpBytes));
-      tex.setMimeType('image/webp');
-      converted++;
-    }
+    const pixels = sharp(Buffer.from(raw))
+      .resize(maxDim, maxDim, { fit: 'inside', withoutEnlargement: true });
+    // Tiny periodic patterns (e.g. the woven grille) pack better losslessly
+    // and must also be WebP for the classroom texture pipeline.
+    let webpBytes = await pixels.clone().webp({ quality: q, effort: 5 }).toBuffer();
+    if (webpBytes.byteLength >= raw.byteLength)
+      webpBytes = await pixels.webp({ lossless: true, effort: 5 }).toBuffer();
+    savedBytes += raw.byteLength - webpBytes.byteLength;
+    tex.setImage(new Uint8Array(webpBytes));
+    tex.setMimeType('image/webp');
+    converted++;
   }
 
   console.log(`Compressed ${converted}/${textures.length} PBR textures to WebP via sharp (saved ${(savedBytes / 1024).toFixed(1)} KB)`);

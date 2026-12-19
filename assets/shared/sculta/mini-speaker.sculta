@@ -1,0 +1,116 @@
+# Portable music source. The front of this self-powered enclosure faces
+# the microphone along -X. Cabinet, driver and controls use mm, Z up.
+source_feet = union([cyl(4.8,3,segs=16,at=(u,v,14.5)) for (u,v) in [(67,-12),(111,-12),(67,38),(111,38)]])
+  | mat("matte_rubber",color=(0.08,0.08,0.08),roughness=0.8)
+  | group("shared_source")
+source_case = box(62,72,97,at=(91,13,64.5))
+  | bevel(vertical,4.2,segs=5) | bevel(top_rim,2,segs=3) | bevel(bottom_rim,1.8,segs=2)
+  | cut(cyl(26,22,axis=x,segs=48,at=(63,13,78)))
+  | cut(cyl(7.6,31,axis=x,segs=32,at=(68,13,32)))
+  | cut(cyl(3,2.7,segs=20,at=(80,2,112.75)))
+  | mat("source_wood",color=(0.62,0.39,0.23),roughness=0.48)
+  | group("shared_source")
+source_baffle = box(93,65,3.8)
+  | bevel(vertical,4.2,segs=4) | bevel(top_rim,1.2,segs=3)
+  | rot(0,-90,0) | move(58.1,13,64.5)
+  | cut(cyl(26,7,axis=x,segs=48,at=(58,13,78)))
+  | cut(cyl(7.6,7,axis=x,segs=32,at=(58,13,32)))
+  | mat("black_oxide_steel",color=(0.14,0.14,0.15),metallic=0.72,roughness=0.44)
+  | group("shared_source")
+source_baffle_screws = union([
+    slotted_screw(1.65,1.1,0,0,1.1,a) | rot(0,-90,0) | move(56.2,u,v)
+    for (u,v,a) in [(-14,23,21),(-14,105,67),(40,23,-15),(40,105,39)]
+  ]) | mat("machined_steel",color=(0.66,0.69,0.73),metallic=0.78,roughness=0.29)
+  | group("shared_source")
+
+# Flared reflex port below the paper cone. Recessed dark lining.
+source_port = revolve([(0,80),(6.0,80),(6.0,58.5),(6.2,57.0),(6.8,55.9),(7.6,55.3),
+    (8.8,55.3),(9.2,55.7),(9.2,56.2),(7.45,56.2),(7.45,81),(0,81)],segs=32)
+  | rot(0,90,0) | move(0,13,32)
+  | mat("bakelite_black",color=(0.11,0.12,0.14),roughness=0.42)
+  | group("shared_source")
+
+# Rotational profiles share the microphone's acoustic axis (13,78).
+def source_axis(profile) = revolve(profile,segs=48) | rot(0,90,0) | move(0,13,78)
+_driver_fixings = [(-7,58,11),(-7,98,36),(33,58,59),(33,98,-16)]
+source_frame = source_axis([(25.6,54.9),(26.3,54.2),(30.2,54.2),(30.2,54.85),
+    (31.3,54.85),(31.6,55.15),(31.6,56.2),(25.6,56.2),(25.6,54.9)])
+  | cut([cyl(1.86,3.4,axis=x,segs=20,at=(53.8,u,v)) for (u,v,a) in _driver_fixings])
+  | mat("bakelite_black",color=(0.11,0.12,0.14),roughness=0.42)
+  | group("shared_source")
+source_trim = source_axis([(30.2,54.85),(30.2,54.1),(30.32,54),(30.98,54),(31.18,54.2),(31.18,54.85),(30.2,54.85)])
+  | mat("machined_brass",color=(0.74,0.54,0.20),metallic=0.9,roughness=0.32)
+  | group("shared_source")
+source_frame_screws = union([
+    slotted_screw(1.56,1.3,0,0,1.3,a) | rot(0,-90,0) | move(55.5,u,v)
+    for (u,v,a) in _driver_fixings
+  ]) | mat("machined_steel",color=(0.66,0.69,0.73),metallic=0.78,roughness=0.29)
+  | group("shared_source")
+# The rolled surround has a 2.5 mm deep inner landing. The 0.6 mm paper
+# edge remains seated throughout the displayed +/-0.4 mm excursion.
+source_surround = source_axis([(25.6,56.2),(25.6,55.5),(25.25,54.98),(24.7,54.6),
+    (24,54.32),(23.35,54.3),(22.6,54.49),(21.92,55),(21.52,55.7),(21.3,56.3),
+    (21.3,58.8),(21.95,58.8),(22.2,56.35),(23.6,55.4),(25.6,56.2)])
+  | mat("matte_rubber",color=(0.08,0.08,0.08),roughness=0.8)
+  | group("shared_source")
+source_cone = source_axis([(21.3,56.95),(19.8,57.3),(17.5,57.98),(17.04,57.89),
+    (16.6,58.25),(14.8,59.02),(14.36,58.97),(13.86,59.45),(11.3,61.1),
+    (8.0,64.1),(8.0,64.9),(11.7,61.64),(14.3,59.96),(17.3,58.72),(21.3,57.55),(21.3,56.95)])
+  | mat("paper_cone",color=(0.26,0.24,0.23),roughness=0.82)
+  | group("moving_source_cone",pivot=(57,13,78))
+source_cap = source_axis([(0,60),(2.25,60.2),(4.1,60.7),(5.9,61.75),(7.4,63.1),
+    (8,64.1),(8,64.9),(6.45,63.4),(4.5,61.95),(2.5,61.15),(0,60.9)])
+  | mat("black_oxide_steel",color=(0.14,0.14,0.15),metallic=0.72,roughness=0.44)
+  | group("moving_source_cone")
+
+# Top control strip. Key bottoms flush with the wood when depressed by 1 mm.
+source_panel = box(43,48,1,at=(90,13,113.5))
+  | bevel(vertical,4,segs=4) | bevel(top_rim,0.42,segs=2)
+  | cut(cyl(6.65,3,at=(80,2,113.5),segs=32))
+  | mat("black_oxide_steel",color=(0.14,0.14,0.15),metallic=0.72,roughness=0.44)
+  | group("shared_source")
+audio_button_ring = pipe(8.15,6.65,1.6,at=(80,2,114.8),segs=32)
+  | bevel(top_rim,0.38,segs=2)
+  | mat("polished_chrome",color=(0.85,0.88,0.9),metallic=0.94,roughness=0.19)
+  | group("shared_source")
+audio_button = cyl(6.4,3.8,at=(80,2,115.9),segs=32)
+  | bevel(top_rim,0.7,segs=3)
+  | add(cyl(3,1.6,at=(80,2,113.3),segs=20))
+  | mat("crimson_bakelite",color=(0.64,0.05,0.05),roughness=0.3)
+  | group("moving_key",pivot=(80,2,114))
+audio_button_legend = extrude2d([(78.5,-1.2),(83.8,2),(78.5,5.2)],117.8,117.9)
+  | mat("enamel_white",color=(0.96,0.94,0.9),roughness=0.4)
+  | group("moving_key")
+audio_gain_bushing = cyl(9.5,1.4,at=(99,22,114.7),segs=32)
+  | bevel(top_rim,0.38,segs=2)
+  | mat("machined_brass",color=(0.74,0.54,0.20),metallic=0.9,roughness=0.32)
+  | group("shared_source")
+audio_gain_knob = cyl(8.5,8.6,at=(99,22,119.7),segs=48)
+  | bevel(top_rim,0.8,segs=2)
+  | cut([cyl(0.71,9,segs=8,at=(99+8.6*cos(pi*k/12),22+8.6*sin(pi*k/12),119.7)) for k in range(24)])
+  | mat("bakelite_black",color=(0.11,0.12,0.14),roughness=0.42)
+  | group("moving_gain",pivot=(99,22,114))
+audio_gain_stripe = box(0.8,5.1,0.12,at=(99,26.1,124.06))
+  | mat("enamel_white",color=(0.96,0.94,0.9),roughness=0.4)
+  | group("moving_gain")
+source_ticks = union([box(0.4,1.6,0.1,at=(0,10.9,0)) | rot(0,0,17.2*i) | move(99,22,114.05) for i in range(-4,5)])
+  | mat("enamel_white",color=(0.96,0.94,0.9),roughness=0.4)
+  | group("shared_source")
+
+clearance(source_case,base_board)
+clearance(source_baffle,base_board)
+clearance(source_feet,source_baffle)
+clearance(source_port,source_case)
+clearance(source_port,source_trim)
+clearance(source_frame,source_port)
+clearance(source_cone,source_frame)
+clearance(source_cone,source_case)
+clearance(source_cone,source_baffle)
+clearance(source_cap,source_case)
+clearance(source_cap,source_baffle)
+clearance(source_frame_screws,source_trim)
+clearance(audio_button,audio_button_ring)
+clearance(audio_button,source_panel)
+clearance(audio_button,audio_gain_knob)
+clearance(audio_gain_knob,source_ticks)
+clearance(audio_gain_knob,source_panel)

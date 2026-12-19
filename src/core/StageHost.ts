@@ -96,6 +96,7 @@ export class StageHost {
   private realisticFadeMats: FadeMaterialEntry[] = [];
   private schematicFadeMats: FadeMaterialEntry[] = [];
   private morphValue = 0;
+  private fadeDrop = 0.006;
   private lastMorph = -1;
 
   public switchHitbox: THREE.Mesh | null = null;
@@ -252,7 +253,8 @@ export class StageHost {
       invalidateShadows: () => {
         this.renderer.shadowMap.needsUpdate = true;
       },
-      registerFadeBuckets: (realisticRoots, schematicRoots) => {
+      registerFadeBuckets: (realisticRoots, schematicRoots, dropMeters = 0.006) => {
+        this.fadeDrop = dropMeters;
         this.registerFadeBuckets(realisticRoots, schematicRoots);
       },
       setSwitchHitbox: hitbox => {
@@ -398,7 +400,7 @@ export class StageHost {
     for (const grp of this.realisticGroups) {
       grp.visible = realVis;
       const baseY = this.realisticGroupBaseY.get(grp) ?? 0;
-      grp.position.y = baseY - m * 0.006;
+      grp.position.y = baseY - m * this.fadeDrop;
     }
     const realTransparent = realAlpha < 0.995;
     for (const entry of this.realisticFadeMats) {
