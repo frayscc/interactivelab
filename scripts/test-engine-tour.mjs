@@ -95,6 +95,7 @@ try {
     assert.equal(exp.getTelemetry().activeStage, i);
     checkLayer(car, outer);
     checkLayer(block, inner);
+    for (const name of ['damper', 'pump', 'alt']) checkLayer('moving_accessory_' + name, inner);
     checkLayer('moving_section_window', i === 5 ? 'ghost' : 'hidden');
     checkLayer('moving_engine_piston_1', 'solid');
     checkLayer('moving_engine_piston_2', i === 5 ? 'hidden' : 'solid');
@@ -110,6 +111,11 @@ try {
   for (let step = 0; step <= 1440; step++) {
     tour.seek((5.3 + (7.7 * step) / 1440) / 15);
     sync();
+    const crank = get('crank').rotation.x;
+    const spin = (id) => scene.getObjectByName('moving_accessory_' + id).rotation.x;
+    near(spin('pump'), crank);
+    near(spin('damper'), crank);
+    near(spin('alt') * 32, 55 * crank);
     const heights = cylinders.map(({ shaft, rod, piston, pin }) => {
       aligned(shaft.localToWorld(pin.clone()), origin(rod));
       aligned(rod.localToWorld(new Vector3(0, 0.135, 0)), origin(piston));

@@ -1,5 +1,5 @@
 {
-  "browser": "159.0.8154.58",
+  "browser": "159.0.8154.110",
   "shots": [
     {
       "name": "01-car",
@@ -168,6 +168,23 @@
       "exhaust": 0
     },
     {
+      "name": "transition-435",
+      "angle": 0,
+      "stage": 0,
+      "firing": true,
+      "playing": false,
+      "tour": {
+        "index": 2,
+        "seconds": 6.525,
+        "angle": 114.54545454545459
+      },
+      "spark": false,
+      "injecting": false,
+      "pinZ": 132,
+      "inlet": 0,
+      "exhaust": 0
+    },
+    {
       "name": "transition-570",
       "angle": 0,
       "stage": 0,
@@ -266,57 +283,11 @@
       4,
       5
     ],
-    "durationMs": 15049,
+    "durationMs": 15046.9,
     "frames": 450,
     "fps": 29.9,
     "p95ms": 33.4,
     "maxIntervalMs": 83.3,
     "over50ms": 1
-  },
-  "replays": [
-    {
-      "device": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
-      "width": 1920,
-      "height": 1080,
-      "dpr": [
-        1
-      ],
-      "stops": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "durationMs": 15017.5,
-      "frames": 451,
-      "fps": 30,
-      "p95ms": 33.4,
-      "maxIntervalMs": 33.5,
-      "over50ms": 0
-    },
-    {
-      "device": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
-      "width": 1920,
-      "height": 1080,
-      "dpr": [
-        1
-      ],
-      "stops": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "durationMs": 15017.9,
-      "frames": 451,
-      "fps": 30,
-      "p95ms": 33.4,
-      "maxIntervalMs": 33.4,
-      "over50ms": 0
-    }
-  ]
+  }
 }

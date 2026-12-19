@@ -65,7 +65,7 @@ try {
       el.value = v;
       el.dispatchEvent(new Event('input', { bubbles: true }));
     }, String(n));
-  for (const value of [122, 255, 413, 570, 768, 914, 943]) {
+  for (const value of [122, 255, 413, 435, 570, 768, 914, 943]) {
     await seek(value);
     await snap('transition-' + value);
   }
@@ -233,3 +233,23 @@ await sharp({ create: { width: 4 * w + 3 * gap, height: 2 * h + gap, channels: 3
   .composite(tiles)
   .webp({ quality: 95 })
   .toFile(join(dir, 'overview.webp'));
+
+// Align identical inspection stops from the original and revised models.
+if (dir === 'docs/engine-tour') {
+  for (const name of ['03-engine', '05-four']) {
+    const pair = await Promise.all(
+      ['previous', ''].map(async (from, i) => ({
+        input: await sharp(join(dir, from, name + '.webp'))
+          .extract({ left: 435, top: 85, width: 1050, height: 795 })
+          .resize(840, 636)
+          .toBuffer(),
+        left: i * 846,
+        top: 0,
+      })),
+    );
+    await sharp({ create: { width: 1686, height: 636, channels: 3, background: 'white' } })
+      .composite(pair)
+      .webp({ quality: 96 })
+      .toFile(join(dir, 'compare-' + name + '.webp'));
+  }
+}

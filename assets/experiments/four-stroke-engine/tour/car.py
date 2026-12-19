@@ -35,8 +35,13 @@ def loft(axis, profiles):
     rot = {'x':'90,0,90','y':'90,0,0','z':''}[axis]
     return 'loft('+data(sorted(profiles))+',exact=true)' + (f' | rot({rot})' if rot else '')
 
-def tube(path,r=3,segs=6):
-    return f'tube({data(path)},r={r},segs={segs})'
+def tube(path,r=3,segs=4):
+    if segs == 4 and path[-1] != path[0]:
+        # Thin pressed strips have flat faces. Use a rectangular section
+        # with a similar projected width to the older rounded lip.
+        d = .8 * r
+        return f'sweep({data([(-d,-d),(d,-d),(d,d),(-d,d)])},{data(path)})'
+    return f'tube({data(path)},r={r},segs={max(6,segs)})'
 
 def symmetric(xz):
     return xz + [(-x,z) for x,z in reversed(xz)]
@@ -121,7 +126,10 @@ def band(sign, desc):
     sections=[]
     for y,low,high in desc:
         section=interp(cabin,y)
-        line=[profile(*section,low+j*(high-low)/4,sign,9) for j in range(5)]
+        # Window curvature has breaks at 0.69 and 0.88. Keep a single
+        # intermediate station at the shoulder instead of oversampling it.
+        mid=next((level for level in (.69,.88) if low<level<high),(low+high)/2)
+        line=[profile(*section,level,sign,9) for level in (low,mid,high)]
         inside=[(x-22*sign,z) for x,z in reversed(line)]
         sections.append((y,line+inside))
     return loft('y',sections)
@@ -150,13 +158,13 @@ for tag,s in both():
             if key=='rear':
                 y=min(y,1320-(max(0,387**2-(z-336)**2))**.5-20)
             pts.append((s*side_x(y,z),y,z))
-        part(key+'door_'+tag,tube(pts,r=4,segs=5),'trim')
+        part(key+'door_'+tag,tube(pts,r=4),'trim')
     for key,y in [('front',16),('rear',891)]:
         z=interp(skin,y)[1]-116
         x=s*(side_x(y,z)-2)
-        part('latch_'+key+tag,f'box(31,184,29,at={data((x,y,z))}) | bevel(all,12,segs=2)','trim')
-        part('handle_'+key+tag,f'box(31,159,20,at={data((x+6*s,y,z+5))}) | bevel(all,8,segs=2)','alloy')
-    part('stalk_'+tag,tube([(s*760,-707,953),(s*834,-709,974),(s*904,-741,1031)],r=24,segs=8),'trim')
+        part('latch_'+key+tag,f'box(31,184,29,at={data((x,y,z))}) | bevel(all,12,segs=1)','trim')
+        part('handle_'+key+tag,f'box(31,159,20,at={data((x+6*s,y,z+5))}) | bevel(all,8,segs=1)','alloy')
+    part('stalk_'+tag,tube([(s*760,-707,953),(s*834,-709,974),(s*904,-741,1031)],r=24,segs=6),'trim')
     part('mirror_'+tag,loft('y',[(y,[(s*(946+rx*cos(i*pi/6)),1055+rz*sin(i*pi/6)) for i in range(12)])
            for y,rx,rz in [(-794,55,29),(-761,99,50),(-705,117,62),(-685,115,60),(-675,105,54)]]),'paint','body')
     part('mirror_face_'+tag,loft('y',[(y,[(s*(946+rx*cos(i*pi/6)),1055+rz*sin(i*pi/6)) for i in range(12)])
@@ -175,22 +183,27 @@ for tag,s in both():
             q=y+378*cos(phi)
             z=336+378*sin(phi)
             path.append((s*(side_x(q,z)-1),q,z))
-        part('arch_'+k,tube(path,15,7),'trim')
-        tire=[(230,-94),(244,-105),(292,-112),(317,-109),(331,-99),(336,-85),
-              (336,85),(331,99),(317,109),(292,112),(244,105),(230,94),(230,-94)]
-        part('tire_'+k,f'revolve({data(tire)},segs=46) | rot(0,90,0) | move{center}','tire','wheels')
-        rim=[(200,69),(230,69),(235,99),(226,107),(203,107),(200,69)]
+        part('arch_'+k,tube(path,15),'trim')
         orient = f' | rot(0,{90*s},0) | move{center}'
+        # Preserve radial tessellation and the tyre's outside shoulder.
+        # Turn the simplified inner bead toward the axle on both sides.
+        tire=[(230,-94),(317,-109),(336,-85),(336,85),(331,99),
+              (317,109),(292,112),(230,94),(230,-94)]
+        part('tire_'+k,f'revolve({data(tire)},segs=46)'+orient,'tire','wheels')
+        # Flat inner flange seats inside the bead below the visible lip.
+        rim=[(210,69),(235,99),(226,107),(203,107),(210,69)]
         part('rim_'+k,f'revolve({data(rim)},segs=40)'+orient,'alloy','wheels')
-        part('disc_'+k,'cyl(196,24,segs=32,at=(0,0,16))'+orient,'steel','wheels')
-        part('brake_'+k,'box(55,151,25,at=(-149,0,40)) | bevel(vertical,17,segs=2)'+orient,'caliper','wheels')
-        spoke=[(-26,32),(27,32),(24,90),(73,207),(48,210),(4,125),(-17,210),(-41,204),(-22,98)]
+        part('disc_'+k,'cyl(196,24,segs=24,at=(0,0,16))'+orient,'steel','wheels')
+        part('brake_'+k,'box(55,151,25,at=(-149,0,40)) | bevel(vertical,17,segs=1)'+orient,'caliper','wheels')
+        # End the spoke roots inside the 62 mm boss, without intersecting
+        # adjacent spokes inside it.
+        spoke=[(-25,46),(26,46),(24,90),(73,207),(48,210),(4,125),(-17,210),(-41,204),(-22,98)]
         shape='union([extrude2d('+data(spoke)+',70,98) | rot(0,0,i*72) for i in range(5)])'
         part('spoke_'+k,shape+orient,'alloy','wheels')
-        part('hub_'+k,'cyl(62,87,segs=22,at=(0,0,60))'+orient,'alloy','wheels')
-        part('cap_'+k,'cyl(31,11,segs=22,at=(0,0,105))'+orient,'trim','wheels')
+        part('hub_'+k,'cyl(62,87,segs=16,at=(0,0,60))'+orient,'alloy','wheels')
+        part('cap_'+k,'cyl(31,11,segs=12,at=(0,0,105))'+orient,'trim','wheels')
         part('lugs_'+k,'union([cyl(8,9,segs=6,at=(45*cos(2*pi*i/5),45*sin(2*pi*i/5),106)) for i in range(5)])'+orient,'steel','wheels')
-        part('knuckle_'+k,'cyl(52,246,segs=14,at=(0,0,-93))'+orient,'steel','wheels')
+        part('knuckle_'+k,'cyl(52,246,segs=8,at=(0,0,-93))'+orient,'steel','wheels')
         source.append(f'clearance(car_brake_{k},car_rim_{k})')
         source.append(f'clearance(car_brake_{k},car_spoke_{k})')
         source.append(f'clearance(car_tire_{k},car_shell)')
@@ -210,7 +223,7 @@ for k,s in both():
     belt=[(s*(w+1),y,h-95) for y,w,h,_ in skin[5:-3]]
     part('shoulder_'+k,tube(belt,4),'paint','body')
     rail=[(s*(r-39),y,z+h*.956+11) for y,w,z,h,r in cabin[5:12]]
-    part('rail_'+k,tube(rail,12,8),'alloy')
+    part('rail_'+k,tube(rail,12),'alloy')
 part('roof_spoiler',loft('y',[(1510,symmetric([(653,1399),(653,1426),(365,1447)])),
     (1682,symmetric([(657,1360),(663,1402),(367,1425)])),
     (1845,symmetric([(600,1359),(607,1370),(362,1391)]))]),'paint','body')
@@ -223,13 +236,13 @@ def nose(xz, front, back):
 
 grille=symmetric([(288,316),(346,355),(424,591),(388,646),(274,658)])
 part('intake',nose(grille,-2252,-2201),'trim')
-part('grille_rim',tube([(x,-2257,z) for x,z in grille+[grille[0]]],9,7),'alloy')
+part('grille_rim',tube([(x,-2257,z) for x,z in grille+[grille[0]]],9),'alloy')
 for j in range(9):
     z=354+j*33
     w=min(327+11*j,392-(14 if j==8 else 0))
     part(f'slat_{j}',loft('x',[(x,[(-2258,z-3),(-2242,z-3),(-2243,z+8),(-2260,z+6)])
                                for x in [-w,w]]),'steel')
-part('crossbar','box(774,32,27,at=(0,-2252,591)) | bevel(all,7,segs=2)','alloy')
+part('crossbar','box(774,32,27,at=(0,-2252,591)) | bevel(all,7,segs=1)','alloy')
 part('crest',nose(symmetric([(19,518),(58,560),(63,616),(49,630)]),-2275,-2253),'alloy')
 part('crest_inset',nose(symmetric([(12,531),(49,569),(50,610),(42,619)]),-2278,-2274),'glass','greenhouse')
 part('lower_slot',nose(symmetric([(518,249),(536,310),(517,327)]),-2249,-2184),'trim')
@@ -246,7 +259,7 @@ for k,s in both():
         return loft('x',[(s*x,[(y-6*flip,a+13),(y+76*flip,a),(y+76*flip,b-2),
                    (y+2*flip,b),(y-9*flip,b-7)]) for x,y,a,b in shape])
     part('optic_'+k,lens(corners),'trim','lights')
-    part('drl_'+k,tube([(s*x,y-14,b-18) for x,y,a,b in corners],10,8),'lamp','lights')
+    part('drl_'+k,tube([(s*x,y-14,b-18) for x,y,a,b in corners],10),'lamp','lights')
     part('lamp_blade_'+k,tube([(s*x,y-11,a+26) for x,y,a,b in corners[1:5]],6),'alloy')
     for j in range(3):
         x=487+84*j
@@ -255,7 +268,7 @@ for k,s in both():
             y,a,b=interp(corners,xx)
             pts.append((xx,y-6,b-99,b-52))
         part(f'projector_{k}{j}',lens(pts),'glass','lights')
-        part(f'led_{k}{j}',tube([(s*x,y-12,b-23) for x,y,_,b in pts],12,7),'lamp','lights')
+        part(f'led_{k}{j}',tube([(s*x,y-12,b-23) for x,y,_,b in pts],12),'lamp','lights')
     slots=[(516,-2250,290,449),(576,-2241,304,469),(664,-2219,317,487),
         (750,-2162,348,502),(769,-2144,411,499)]
     part('airdam_'+k,lens(slots),'trim')
@@ -270,12 +283,12 @@ for k,s in both():
     part('rear_brake_'+k,tube([(s*x,y+12,a+26) for x,y,a,b in rear[:-1]],11),'red','lights')
     part('rear_reverse_'+k,tube([(s*x,y+13,b-65) for x,y,a,b in rear[1:-1]],7),'lamp','lights')
 part('tail_strip',tube([(-277,2248,823),(0,2248,823),(277,2248,823)],8),'red','lights')
-part('tail_panel','box(534,32,159,at=(0,2236,606)) | bevel(all,12,segs=2)','trim')
-part('tail_hatch','box(451,36,31,at=(0,2237,722)) | bevel(all,8,segs=2)','alloy')
+part('tail_panel','box(534,32,159,at=(0,2236,606)) | bevel(all,12,segs=1)','trim')
+part('tail_hatch','box(451,36,31,at=(0,2237,722)) | bevel(all,8,segs=1)','alloy')
 part('rear_valance',loft('x',[(x,[(y-67,240),(y-3,283),(y,386),(y-120,422),(y-145,270)])
     for x,y in [(-823,2150),(-711,2217),(-540,2244),(540,2244),(711,2217),(823,2150)]]),'trim')
 for k,s in both():
-    part('exhaust_'+k,f'pipe(48,40,104,segs=20,axis=y,at=({580*s},2204,310))','alloy')
+    part('exhaust_'+k,f'pipe(48,40,104,segs=12,axis=y,at=({580*s},2204,310))','alloy')
     part('rear_reflector_'+k,tube([(s*605,2239,403),(s*700,2224,423),(s*800,2183,460)],10),'red','lights')
 
 # Two parked wipers follow the curvature at the base of the windscreen.

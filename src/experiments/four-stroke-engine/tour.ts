@@ -150,6 +150,7 @@ export class EngineTour extends TourClock {
   private readonly teaching = new Layer();
   private readonly cylinders: { rod: T.Object3D; piston: T.Object3D; liner: T.Object3D; sign: number }[];
   private readonly shafts: T.Object3D[];
+  private readonly alternator: T.Object3D;
   private lastDraw = -1;
   private lastRevision = -1;
   private lastLabel = -1;
@@ -190,7 +191,13 @@ export class EngineTour extends TourClock {
     };
     this.section = part('moving_section_window');
     this.seated = this.section.position.clone();
-    this.shafts = ['moving_engine_crank', 'moving_engine_throw_1'].map(part);
+    this.shafts = [
+      'moving_engine_crank',
+      'moving_engine_throw_1',
+      'moving_accessory_damper',
+      'moving_accessory_pump',
+    ].map(part);
+    this.alternator = part('moving_accessory_alt');
     this.cylinders = Array.from({ length: 4 }, (_, i) => ({
       rod: part('moving_engine_rod_' + (i + 1)),
       piston: part('moving_engine_piston_' + (i + 1)),
@@ -203,7 +210,7 @@ export class EngineTour extends TourClock {
           ? this.frontWall
           : node.name.startsWith('realistic_car_')
             ? this.car
-            : node.name.startsWith('realistic_engine_')
+            : node.name.startsWith('realistic_engine_') || node.name.startsWith('moving_accessory_')
               ? this.casing
               : node.name.endsWith('_1')
                 ? this.first
@@ -219,6 +226,8 @@ export class EngineTour extends TourClock {
   private moveMechanism(yaw: number) {
     const theta = (this.angle * Math.PI) / 180;
     for (const shaft of this.shafts) shaft.rotation.x = theta;
+    // Equal belt speed at the pitch circles of the open (uncrossed) drive.
+    this.alternator.rotation.x = theta * (55 / 32);
     for (const { rod, piston, liner, sign } of this.cylinders) {
       const offset = sign * 0.045 * Math.sin(theta);
       rod.position.y = 0.32 + sign * 0.045 * Math.cos(theta);
@@ -250,12 +259,15 @@ export class EngineTour extends TourClock {
 
     const reveal = smoothstep(t, 0.75, 2.42);
     const close = smoothstep(t, 2.9, 5.25);
-    const open = smoothstep(t, 5.8, 7.48);
+    // Pass the drive side while the casing is still opaque, then expose
+    // the shared crankshaft. The normal front stop stays at 5.3 seconds.
+    const swing = smoothstep(t, 5.3, 6.92) * (1 - smoothstep(t, 7.02, 9.8));
+    const open = smoothstep(t, 6.55, 7.48);
     const row = smoothstep(t, 7.9, 9.8);
     const select = smoothstep(t, 10.6, 12.95);
     const match = smoothstep(t, 13.35, 14.8);
     const hand = smoothstep(t, 13.96, 14.86);
-    const yaw = -0.94 + 0.18 * reveal + 0.34 * close + 0.42 * row + Math.PI * 0.5 * select;
+    const yaw = -0.94 + 0.18 * reveal + 0.34 * close + 0.42 * row + 0.99 * swing + Math.PI * 0.5 * select;
     const scale = 0.076 + 0.27 * close + 0.054 * row;
     // Track a point on the car as it turns, keeping the chosen cylinder in frame.
     const x = -0.144 * select;
@@ -268,7 +280,7 @@ export class EngineTour extends TourClock {
     this.moveMechanism(yaw);
 
     this.car.opacity((1 - 0.86 * reveal) * (1 - smoothstep(t, 3, 4.5)));
-    this.casing.opacity((1 - 0.89 * open) * (1 - row));
+    this.casing.opacity((1 - 0.925 * open) * (1 - row));
     this.neighbours.opacity(1 - smoothstep(t, 10.6, 12.35));
     // Lift the cut half forward beyond the outer radius (46 mm) before
     // translating across the open section. Both moves reverse on rewind.
@@ -282,7 +294,7 @@ export class EngineTour extends TourClock {
     this.first.opacity(1 - hand);
     this.root.visible = hand < 1;
     this.accent.visible = this.root.visible;
-    this.accent.intensity = (1 - hand) * (1.12 + 0.26 * open);
+    this.accent.intensity = (1 - hand) * (1.12 + 0.26 * open + 0.26 * close * (1 - open));
     this.bench.visible = hand > 0;
     if (hand > 0 && !this.handover) {
       // Snapshot only after the studio and the physical mechanism have been mounted.
@@ -292,7 +304,8 @@ export class EngineTour extends TourClock {
     if (this.handover) this.teaching.opacity(hand);
     const height = lerp(0.052, 0.098, close) + 0.014 * row;
     const length = 0.5 - 0.033 * reveal + 0.105 * close - 0.157 * row - 0.057 * select;
-    const elevation = 0.3 + 0.16 * reveal - 0.14 * close - 0.18 * row - 0.045 * select;
+    const elevation =
+      0.3 + 0.16 * reveal - 0.14 * close - 0.18 * row - 0.045 * select + 0.235 * swing * (1 - open);
     this.target.set(0, height, 0);
     this.pathCam.set(0, height + length * Math.sin(elevation), length * Math.cos(elevation));
     this.pathCam.lerp(this.focus.fromArray(this.overview.pos), match);

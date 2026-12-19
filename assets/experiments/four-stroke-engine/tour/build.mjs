@@ -27,7 +27,11 @@ function buildCad() {
   const source = [
     'units("mm")',
     'smooth(36)',
-    ...['car', 'engine'].map((name) => readFileSync(path(here, name + '.sculta'), 'utf8')),
+    ...['car', 'engine'].map((name) =>
+      readFileSync(path(here, name + '.sculta'), 'utf8').replace(/^# INCLUDE (\w+\.sculta)$/gm, (_, file) =>
+        readFileSync(path(here, file), 'utf8'),
+      ),
+    ),
   ].join('\n');
   writeFileSync(input, source);
   const log = execFileSync(
@@ -94,6 +98,13 @@ async function verify(buffer, { parts, checks, groups, sourceSha256 }) {
   }
   assert(file.extensionsUsed.includes('EXT_meshopt_compression'));
   assert(file.images.length && file.images.every((i) => i.mimeType === 'image/webp'));
+  const engineSurfaces = file.meshes
+    .flatMap((mesh) => mesh.primitives)
+    .filter((p) => file.materials[p.material].name.startsWith('engine_'));
+  assert(
+    engineSurfaces.length && engineSurfaces.every((p) => p.attributes.COLOR_0 != null),
+    'Missing baked metal finish on the engine',
+  );
   const countTriangles = (file) => {
     const meshes = file.meshes.map((m) =>
       m.primitives.reduce((n, p) => n + file.accessors[p.indices ?? p.attributes.POSITION].count / 3, 0),

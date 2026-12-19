@@ -1,0 +1,97 @@
+# One cast DOHC cover with a low centre valley for four plug-top coils.
+# Each cam gallery narrows above the gasket. The wider end covers the drive.
+def i4crown(s)=(
+    loft([
+      (622,[(-206,40),(-194,32),(175,32),(193,38),(201,54),(201,73),(188,89),(161,92),(-154,92),(-186,99),(-201,95),(-206,88)]),
+      (653,[(-203,40),(-191,33),(171,33),(191,40),(198,54),(198,72),(185,84),(157,87),(-149,87),(-183,96),(-199,90),(-203,85)]),
+      (677,[(-200,43),(-189,35),(169,35),(184,39),(195,55),(195,70),(181,76),(157,78),(-146,78),(-178,90),(-194,87),(-200,80)]),
+      (682,[(-198,47),(-187,38),(167,38),(181,42),(192,55),(192,68),(179,73),(157,75),(-146,75),(-178,87),(-191,84),(-198,78)]),
+      (684,[(-193,50),(-185,42),(165,42),(179,46),(188,55),(188,65),(178,69),(157,71),(-146,71),(-177,83),(-189,81),(-193,76)])
+    ]) | scale(1,s,1) | move(0,_i4y,0)
+  )
+_i4boss = [(-104,-96),(-10,-96),(86,-96),(166,-96),(-104,96),(-10,96),(86,96),(166,96)]
+i4_cam = i4cast(416,205,613,624,11)
+  | add([i4crown(s) for s in _i4s])
+  | add(box(26,96,49,at=(-191,_i4y,647)) | bevel(top_rim,8,segs=2))
+  | add([cyl(9,31,segs=9,at=(xx,_i4y+dy,638.5)) for (xx,dy) in _i4boss])
+  | add(cyl(31,16,segs=20,at=(-155,_i4y-61,680)))
+  | cut(cyl(19.5,14,segs=16,at=(-155,_i4y-61,686)))
+  | cut([cyl(12,20,segs=12,at=(xx,_i4y,620)) for xx in _i4x])
+  | mat("engine_red",color=(0.605,0.072,0.046),metallic=0.18,roughness=0.45)
+  | group("realistic_engine_cover")
+
+# Milled ribs and recessed mounting lands along the outer gasket rail.
+i4_stripes = union([box(263,4,2.5,at=(24,_i4y+dy,685.25)) for dy in [-65,-56,-47,51,61]])
+  | mat("engine_alloy",color=(0.78,0.79,0.8),metallic=0.72,roughness=0.24)
+  | group("realistic_engine_cover")
+i4_washers = union([cyl(7.6,2,segs=8,at=(xx,_i4y+dy,655)) for (xx,dy) in _i4boss])
+  | add([cyl(7,2,segs=8,at=(xx-26,_i4y,636)) for xx in _i4x])
+  | mat("engine_iron",color=(0.25,0.29,0.32),metallic=0.74,roughness=0.35)
+  | group("realistic_engine_cover")
+i4_bolts = union([cyl(6.5,7,segs=6,at=(xx,_i4y+dy,659.5)) for (xx,dy) in _i4boss])
+  | add([cyl(6,6,segs=6,at=(xx-26,_i4y,640)) for xx in _i4x])
+  | mat("engine_steel",color=(0.65,0.68,0.71),metallic=0.81,roughness=0.25)
+  | group("realistic_engine_cover")
+
+# The coils extend through the head gasket and down to the ceramic terminals.
+i4_seats = union([pipe(17,12,2,segs=8,at=(xx,_i4y,625)) for xx in _i4x])
+  | mat("engine_rubber",color=(0.056,0.062,0.065),metallic=0,roughness=0.57)
+  | group("realistic_engine_cover")
+i4_coils = union([box(38,36,36,at=(xx,_i4y,644)) | bevel(vertical,8,segs=2) | bevel(top_rim,4,segs=1) for xx in _i4x])
+  | add([box(18,17,9,at=(xx-24,_i4y,630.5)) | bevel(vertical,5,segs=1) for xx in _i4x])
+  | add([cyl(11,43,segs=10,at=(xx,_i4y,604.5)) for xx in _i4x])
+  | mat("engine_black",color=(0.11,0.12,0.14),metallic=0.07,roughness=0.36)
+  | group("realistic_engine_cover")
+i4_sockets = union([box(20,21,18,at=(xx+29,_i4y,649)) | bevel(vertical,2,segs=1) for xx in _i4x])
+  | mat("engine_iron",color=(0.25,0.29,0.32),metallic=0.74,roughness=0.35)
+  | group("realistic_engine_cover")
+i4_clips = union([box(11,11,3,at=(xx+29,_i4y,659.5)) for xx in _i4x])
+  | mat("engine_latch",color=(0.79,0.34,0.085),metallic=0,roughness=0.52)
+  | group("realistic_engine_cover")
+i4_feed = box(21,30,20,at=(-188,_i4y+16,681.5)) | bevel(vertical,3,segs=1)
+  | mat("engine_black",color=(0.11,0.12,0.14),metallic=0.07,roughness=0.36)
+  | group("realistic_engine_cover")
+i4_loom = tube([(-177.5,_i4y+16,681),(-165,_i4y+16,681),(-139,_i4y+22,676),
+  (79,_i4y+22,676),(182,_i4y+22,678),(191,_i4y+21,676),(195,_i4y+18,668),
+  (193,_i4y+8,655),(188,_i4y,649),(183,_i4y,649)],r=6.5,segs=8)
+  | add([tube([(xx+39,_i4y,649),(xx+46,_i4y,649),(xx+51,_i4y+4,655),
+    (xx+51,_i4y+12,667),(xx+47,_i4y+21,675)],r=4.1,segs=6) for xx in [-144,-48,48]])
+  | mat("engine_rubber",color=(0.056,0.062,0.065),metallic=0,roughness=0.57)
+  | group("realistic_engine_cover")
+
+# Two cable clamps secured to the rear gallery keep the trunk above the coil wells.
+i4_loom_clips = union([pipe(8.5,7.25,9,segs=10,axis=x,at=(xx,_i4y+22,676)) for xx in [-69,30]])
+  | add([extrude2d([(-674,29.7),(-674,34.75),(-677,35),(-677,29.7)],-4.5,4.5) | rot(0,90,0) | move(xx,_i4y,0) for xx in [-69,30]])
+  | mat("engine_iron",color=(0.25,0.29,0.32),metallic=0.74,roughness=0.35)
+  | group("realistic_engine_cover")
+
+# Fluted polymer cap and its high-contrast oil-can symbol.
+i4_oil = extrude2d([((26+2.25*cos(i*pi/2))*cos(i*pi/18),(26+2.25*cos(i*pi/2))*sin(i*pi/18)) for i in range(36)],692,707)
+  | add(cyl(19,13,segs=16,at=(0,0,685.5)))
+  | add(cyl(21,2,segs=16,at=(0,0,708)))
+  | move(-155,_i4y-61,0)
+  | mat("engine_black",color=(0.11,0.12,0.14),metallic=0.07,roughness=0.36)
+  | group("realistic_engine_cover")
+i4_oil_mark = extrude2d([(-13,1),(-9,4),(-3,4),(-3,6),(-7,6),(-7,8),(3,8),
+  (3,6),(-1,6),(-1,4),(4,4),(5,1),(14,5),(18,2),(14,3),(5,-5),(4,-7),(-8,-7),(-8,-5),(-13,-1)],709,709.6)
+  | add(cyl(1.55,0.6,segs=6,at=(16,-2,709.3)))
+  | move(-155,_i4y-61,0)
+  | mat("engine_oil",color=(0.99,0.64,0.05),metallic=0.08,roughness=0.36)
+  | group("realistic_engine_cover")
+
+clearance(i4_loom,i4_coils)
+clearance(i4_loom,i4_clips)
+clearance(i4_loom,i4_oil)
+clearance(i4_bolts,i4_coils)
+clearance(i4_bolts,i4_loom)
+clearance(i4_sockets,i4_cam)
+clearance(i4_coils,i4_cam)
+clearance(i4_coils,i4_cap)
+clearance(i4_coils,i4_seals)
+clearance(i4_loom,i4_loom_clips)
+clearance(i4_loom_clips,i4_coils)
+clearance(i4_loom,i4_cam)
+clearance(i4_cam,i4_bolts)
+clearance(i4_loom,i4_stripes)
+clearance(i4_cam,car_shell)
+clearance(i4_oil,car_shell)
