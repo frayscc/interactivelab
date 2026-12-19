@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>直流电铃 · 材质压缩对照</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        background: #f7f7f5;
+        color: #222724;
+        --green: #154c3f;
+        font:
+          14px/1.5 system-ui,
+          "PingFang SC",
+          sans-serif;
+      }
+      main {
+        width: min(95vw, 1340px, max(755px, calc(160svh - 360px)));
+        margin: 14px auto;
+      }
+      header,
+      nav,
+      section,
+      footer,
+      footer div,
+      #zoom {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      header,
+      section,
+      footer {
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      header,
+      section,
+      footer,
+      #views {
+        margin: 11px 0;
+      }
+      h1 {
+        font-size: clamp(20px, 2vw, 28px);
+        font-weight: 650;
+        letter-spacing: -0.025em;
+        margin: 0;
+      }
+      a {
+        color: var(--green);
+        text-underline-offset: 3px;
+      }
+      button,
+      .live {
+        background: white;
+        border: 1px solid #d6d8d6;
+        border-radius: 7px;
+        color: inherit;
+        font: inherit;
+        padding: 7px 11px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .live {
+        text-decoration: none;
+        color: var(--green);
+        border-color: #9bb7ab;
+        font-weight: 600;
+      }
+      button:enabled:hover,
+      .live:hover {
+        border-color: var(--green);
+      }
+      button[aria-pressed="true"] {
+        background: var(--green);
+        border-color: var(--green);
+        color: white;
+      }
+      button:disabled {
+        color: #969b98;
+        cursor: default;
+      }
+      :focus-visible {
+        outline: 3px solid #387f69;
+        outline-offset: 2px;
+      }
+      #views {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      #zoom {
+        gap: 0;
+      }
+      #zoom button {
+        min-width: 38px;
+        border-radius: 0;
+        padding-inline: 6px;
+      }
+      #zoom button:first-child {
+        border-radius: 7px 0 0 7px;
+      }
+      #zoom button:last-child {
+        border-radius: 0 7px 7px 0;
+      }
+      #zoom button:hover {
+        z-index: 1;
+      }
+      #reset {
+        width: 63px;
+        font-variant-numeric: tabular-nums;
+        margin-inline: -1px;
+      }
+
+      figure {
+        --cut: 50%;
+        position: relative;
+        isolation: isolate;
+        display: grid;
+        grid-template-columns: 1fr;
+        width: min(100%, 132svh);
+        margin: 0 auto;
+        overflow: hidden;
+        border-radius: 10px;
+        user-select: none;
+        -webkit-user-select: none;
+        cursor: ew-resize;
+        touch-action: none;
+      }
+      .layer {
+        position: relative;
+        grid-area: 1/1;
+        aspect-ratio: 8/5;
+        background: #e6e6e2;
+        overflow: hidden;
+        border-radius: 10px;
+      }
+      .layer img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        transform-origin: 0 0;
+        transform: var(--transform);
+      }
+      .tag {
+        position: absolute;
+        top: 2%;
+        left: 1.5%;
+        padding: 4px 10px;
+        color: white;
+        background: #161a17ba;
+        border-radius: 6px;
+        font-weight: 550;
+        font-size: clamp(11px, 1.2vw, 15px);
+        pointer-events: none;
+      }
+      main:not(.triptych) #left {
+        clip-path: inset(0 calc(100% - var(--cut)) 0 0);
+        z-index: 1;
+      }
+      main:not(.triptych) #right .tag {
+        left: auto;
+        right: 1.5%;
+      }
+      #middle {
+        display: none;
+      }
+      .triptych figure {
+        width: min(96vw, 2050px);
+        margin-left: calc((100% - min(96vw, 2050px)) / 2);
+        grid-template-columns: repeat(3, 1fr);
+        gap: 9px;
+        cursor: zoom-in;
+      }
+      .triptych .layer {
+        grid-area: auto;
+      }
+      .triptych #middle {
+        display: block;
+      }
+      .triptych #line {
+        display: none;
+      }
+      figure[data-zoomed] {
+        cursor: grab;
+      }
+      figure[data-zoomed]:active {
+        cursor: grabbing;
+      }
+      #line {
+        position: absolute;
+        inset: 0 auto 0 var(--cut);
+        width: 48px;
+        transform: translateX(-50%);
+        cursor: ew-resize;
+        outline: none;
+        z-index: 2;
+        overflow: visible;
+      }
+      #line::before {
+        content: "";
+        position: absolute;
+        inset: 0 23px;
+        background: white;
+        box-shadow: 0 0 4px #0003;
+      }
+      #line::after {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        content: "‹  ›";
+        white-space: pre;
+        font: 600 21px/38px system-ui;
+        text-align: center;
+        width: 38px;
+        border-radius: 100%;
+        background: white;
+        box-shadow: 0 2px 6px #0002;
+      }
+      #line:focus-visible::after {
+        outline: 3px solid #387f69;
+      }
+      #status:not(:empty) {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: #e6e6e2;
+        border-radius: 10px;
+        z-index: 3;
+      }
+      #resolution,
+      footer {
+        color: #58605d;
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+      }
+      #resolution {
+        margin-left: auto;
+        margin-right: 10px;
+      }
+      footer {
+        border-top: 1px solid #dadeda;
+        padding-top: 12px;
+      }
+      footer div {
+        gap: 14px;
+      }
+      #views button {
+        padding-inline: clamp(6px, 1vw, 13px);
+      }
+      @media (min-width: 761px) and (max-height: 824px) {
+        #views {
+          gap: 5px;
+        }
+        #views button {
+          padding-inline: 6px;
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 880px), (max-height: 800px) {
+        #pairs button {
+          padding-inline: 7px;
+        }
+        #views button {
+          padding-inline: 5px;
+        }
+      }
+      @media (max-width: 880px) {
+        body {
+          font-size: 13px;
+        }
+        main {
+          margin: 10px auto;
+        }
+        button,
+        .live {
+          padding: 7px 8px;
+        }
+        header,
+        section,
+        footer,
+        #views {
+          margin: 9px 0;
+        }
+        footer {
+          justify-content: center;
+          font-size: 12px;
+          text-align: center;
+        }
+        .tag {
+          padding: 3px 6px;
+        }
+        #line::after {
+          width: 32px;
+          line-height: 32px;
+        }
+        #views {
+          display: grid;
+          grid-template-columns: repeat(6, 1fr);
+          gap: 5px;
+        }
+        #views button {
+          padding-inline: 0;
+        }
+        #resolution {
+          margin-right: 0;
+        }
+      }
+      @media (min-width: 571px) and (max-width: 880px) {
+        #views button:last-child {
+          grid-column: span 2;
+        }
+      }
+      @media (max-width: 715px) {
+        h1 {
+          font-size: 18px;
+        }
+        nav {
+          gap: 5px;
+        }
+        #pairs {
+          width: 100%;
+        }
+        #pairs button {
+          flex-grow: 1;
+          padding-inline: 3px;
+        }
+        #resolution {
+          margin-left: 0;
+          padding-left: 3px;
+        }
+        .triptych figure {
+          grid-template-columns: 1fr;
+          width: min(100%, max(310px, calc((100svh - 240px) * 0.53)));
+          gap: 6px;
+          margin: auto;
+        }
+        .triptych figure:not([data-zoomed]) {
+          touch-action: pan-y;
+        }
+        .triptych section {
+          position: sticky;
+          top: 0;
+          background: #f7f7f5;
+          z-index: 4;
+          padding-block: 4px;
+        }
+      }
+      @media (max-width: 570px) {
+        header nav {
+          gap: 5px;
+        }
+        header .live {
+          font-size: 12px;
+          padding-inline: 5px;
+        }
+        #pairs {
+          display: grid;
+          grid-template-columns: repeat(6, 1fr);
+        }
+        #pairs button {
+          grid-column: span 2;
+        }
+        #pairs button:nth-last-child(-n + 2) {
+          grid-column: span 3;
+        }
+        #views {
+          grid-template-columns: repeat(4, 1fr);
+        }
+        #views button:last-child {
+          grid-column: span 2;
+        }
+        .triptych section {
+          position: static;
+        }
+      }
+      @media (max-width: 369px) {
+        h1 {
+          font-size: 16px;
+        }
+        .live,
+        #pairs button,
+        #views button {
+          font-size: 12px;
+        }
+        .live {
+          padding-inline: 4px;
+        }
+        #pairs {
+          gap: 3px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>直流电铃 · 压缩对照</h1>
+        <nav aria-label="实时交互">
+          <a
+            class="live"
+            id="live-compact"
+            target="_blank"
+            rel="noopener"
+            href="http://localhost:5178/?exp=electric-bell&amp;wear=D&amp;hybrid=D&amp;optics=1&amp;oldSun&amp;delivery=compact"
+            >紧凑版交互 ↗</a
+          >
+          <a
+            class="live"
+            id="live-quality"
+            target="_blank"
+            rel="noopener"
+            href="http://localhost:5178/?exp=electric-bell&amp;wear=D&amp;hybrid=D&amp;optics=1&amp;oldSun&amp;delivery=quality"
+            >保真版交互 ↗</a
+          >
+        </nav>
+      </header>
+      <section aria-label="对照方式与缩放">
+        <nav id="pairs" aria-label="对照方式">
+          <button data-pair="old,compact">旧版与紧凑</button>
+          <button data-pair="old,quality">旧版与保真</button>
+          <button data-pair="quality,compact">保真与紧凑</button>
+          <button data-pair="preview,compact">首屏与紧凑</button>
+          <button data-pair="all">三图并排</button>
+        </nav>
+        <span id="resolution"></span>
+        <div id="zoom" role="group" aria-label="同步缩放">
+          <button id="minus" aria-label="缩小">−</button>
+          <button id="reset" title="恢复全图" aria-label="恢复全图">
+            100%
+          </button>
+          <button id="plus" aria-label="放大">＋</button>
+        </div>
+      </section>
+      <figure aria-label="同机位渲染对照">
+        <div class="layer" id="left"></div>
+        <div class="layer" id="middle"></div>
+        <div class="layer" id="right"></div>
+        <div
+          id="line"
+          role="slider"
+          tabindex="0"
+          aria-label="左图占比"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="50"
+        ></div>
+        <div id="status" role="status">正在载入对照图…</div>
+      </figure>
+      <nav id="views" aria-label="选择机位"></nav>
+      <footer>
+        <span id="hint"></span>
+        <div id="originals" aria-label="原尺寸图片"></div>
+      </footer>
+    </main>
+    <script>
+      const $ = (s) => document.querySelector(s);
+      const modes = {
+        old: "旧 D+ 流畅",
+        quality: "保真压缩",
+        compact: "紧凑压缩",
+        preview: "首屏",
+      };
+      const views = {
+        hero: "斜侧全景",
+        overview: "教学全景",
+        brass: "黄铜铃罩",
+        magnet: "线圈铁芯",
+        hammer: "击锤",
+        contact: "触点",
+        battery: "电池底板",
+        lever: "闸刀开关",
+        open: "闸刀抬起",
+        strike: "击锤碰铃",
+        reverse: "铃罩背面",
+      };
+      const frame = $("figure"),
+        line = $("#line"),
+        left = $("#left"),
+        right = $("#right"),
+        middle = $("#middle");
+      const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+      let cut = 50,
+        scale = 1,
+        x = 0,
+        y = 0,
+        view,
+        mode,
+        revision = 0;
+      function split(value) {
+        cut = clamp(value, 0, 100);
+        frame.style.setProperty("--cut", cut + "%");
+        line.setAttribute("aria-valuenow", cut.toFixed(1));
+        line.setAttribute("aria-valuetext", Math.round(cut) + "%");
+        for (const [layer, fraction] of [
+          [left, cut / 100],
+          [right, 1 - cut / 100],
+        ]) {
+          const tag = layer.querySelector(".tag");
+          if (tag)
+            tag.style.visibility =
+              mode !== "all" &&
+              (fraction - 0.015) * frame.clientWidth < tag.offsetWidth + 4
+                ? "hidden"
+                : "";
+        }
+      }
+      new ResizeObserver(() => split(cut)).observe(frame);
+      line.onkeydown = (e) => {
+        const delta = e.shiftKey ? 10 : 1;
+        const keys = {
+          ArrowLeft: cut - delta,
+          ArrowRight: cut + delta,
+          Home: 0,
+          End: 100,
+        };
+        if (!Object.hasOwn(keys, e.key)) return;
+        e.preventDefault();
+        split(keys[e.key]);
+      };
+      // All images share the same normalised crop. Clipping stays in screen space.
+      function position() {
+        x = clamp(x, 1 - scale, 0);
+        y = clamp(y, 1 - scale, 0);
+        frame.style.setProperty(
+          "--transform",
+          "translate(" + x * 100 + "%," + y * 100 + "%) scale(" + scale + ")",
+        );
+        frame.toggleAttribute("data-zoomed", scale > 1);
+        $("#reset").textContent = Math.round(scale * 100) + "%";
+        $("#minus").disabled = scale === 1;
+        $("#plus").disabled = scale === 6;
+      }
+      function zoom(value, u = 0.5, v = 0.5) {
+        const next = clamp(value, 1, 6);
+        x = u - ((u - x) * next) / scale;
+        y = v - ((v - y) * next) / scale;
+        scale = next;
+        position();
+      }
+      $("#minus").onclick = () => zoom(scale / 1.5);
+      $("#plus").onclick = () => zoom(scale * 1.5);
+      $("#reset").onclick = () => zoom(1);
+      function point(e, layer = e.target.closest(".layer") ?? left) {
+        const box = layer.getBoundingClientRect();
+        return [
+          (e.clientX - box.left) / box.width,
+          (e.clientY - box.top) / box.height,
+        ];
+      }
+      frame.ondblclick = (e) => {
+        e.preventDefault();
+        // Pointer capture retargets clicks to the frame. Keep the selected
+        // image as the coordinate origin even in the middle and right columns.
+        zoom(scale > 1 ? 1 : 2, ...point(e, origin));
+      };
+      frame.onwheel = (e) => {
+        if (!e.ctrlKey) return;
+        e.preventDefault();
+        zoom(scale * Math.exp(-e.deltaY * 0.01), ...point(e));
+      };
+      const pointers = new Map();
+      let drag, origin;
+      function pinch() {
+        const [[u1, v1], [u2, v2]] = pointers.values();
+        return {
+          u: (u1 + u2) / 2,
+          v: (v1 + v2) / 2,
+          distance: Math.max(0.001, Math.hypot(u2 - u1, ((v2 - v1) * 5) / 8)),
+        };
+      }
+      frame.onpointerdown = (e) => {
+        if (e.button !== 0 || pointers.size >= 2) return;
+        if (!pointers.size) origin = e.target.closest(".layer") ?? left;
+        frame.setPointerCapture(e.pointerId);
+        const [u, v] = point(e, origin);
+        pointers.set(e.pointerId, [u, v]);
+        if (pointers.size === 2) {
+          drag = { ...pinch(), scale, x, y };
+          return;
+        }
+        const divider = mode !== "all" && (e.target === line || scale === 1);
+        drag = {
+          divider,
+          u,
+          v,
+          x,
+          y,
+          offset: e.target === line ? cut - u * 100 : 0,
+        };
+        if (divider) line.focus({ preventScroll: true });
+      };
+      frame.onpointermove = (e) => {
+        if (!pointers.has(e.pointerId)) return;
+        const [u, v] = point(e, origin);
+        pointers.set(e.pointerId, [u, v]);
+        if (pointers.size === 2) {
+          const current = pinch();
+          scale = clamp((drag.scale * current.distance) / drag.distance, 1, 6);
+          x = current.u - ((drag.u - drag.x) * scale) / drag.scale;
+          y = current.v - ((drag.v - drag.y) * scale) / drag.scale;
+          position();
+        } else if (drag.divider) split(u * 100 + drag.offset);
+        else {
+          x = drag.x + u - drag.u;
+          y = drag.y + v - drag.v;
+          position();
+        }
+      };
+      frame.onlostpointercapture = (e) => {
+        pointers.delete(e.pointerId);
+        if (pointers.size === 1) {
+          const [[u, v]] = pointers.values();
+          drag = { u, v, x, y };
+        }
+      };
+      async function load(ids, camera) {
+        return Promise.all(
+          ids.map(async (id) => {
+            const image = new Image();
+            image.src = id + "-" + camera + ".webp";
+            image.alt = modes[id] + " · " + views[camera];
+            await image.decode();
+            return image;
+          }),
+        );
+      }
+      async function show() {
+        const current = ++revision,
+          camera = view,
+          all = mode === "all";
+        const ids = all ? ["old", "quality", "compact"] : mode.split(",");
+        $("main").classList.toggle("triptych", all);
+        for (const b of document.querySelectorAll("[data-pair]"))
+          b.setAttribute("aria-pressed", b.dataset.pair === mode);
+        for (const b of document.querySelectorAll("[data-view]"))
+          b.setAttribute("aria-pressed", b.dataset.view === view);
+        const hash = "#" + mode + "," + camera;
+        if (location.hash !== hash) history.replaceState(null, "", hash);
+        $("#status").textContent = "正在载入对照图…";
+        $("#resolution").textContent = "";
+        $("#originals").replaceChildren();
+        $("#hint").textContent = all
+          ? "双击任一张图同步放大，拖动查看同一处细节。"
+          : "拖动分界线或用左右键微调。双击放大，拖动查看细节。";
+        try {
+          const images = await load(ids, camera);
+          if (revision !== current) return;
+          const { naturalWidth: w, naturalHeight: h } = images[0];
+          if (
+            images.some(
+              (i) => i.naturalWidth !== 1440 || i.naturalHeight !== 900,
+            )
+          )
+            throw Error("Image dimensions differ");
+          $("#resolution").textContent = w + " × " + h;
+          $("#originals").append("原图");
+          const layers = all ? [left, middle, right] : [left, right];
+          if (!all) middle.replaceChildren();
+          images.forEach((image, i) => {
+            const tag = document.createElement("span");
+            tag.className = "tag";
+            tag.textContent = modes[ids[i]];
+            layers[i].replaceChildren(image, tag);
+            const link = document.createElement("a");
+            link.href = image.src;
+            link.target = "_blank";
+            link.rel = "noopener";
+            link.textContent = modes[ids[i]];
+            link.setAttribute("aria-label", image.alt + "原尺寸");
+            $("#originals").append(link);
+          });
+          $("#status").textContent = "";
+          split(cut);
+        } catch {
+          if (revision === current)
+            $("#status").textContent =
+              "这组图片暂时无法对照，请切换机位或版本。";
+        }
+      }
+      const pairs = Array.from(document.querySelectorAll("[data-pair]"));
+      for (const b of pairs)
+        b.onclick = () => {
+          mode = b.dataset.pair;
+          split(50);
+          show();
+        };
+      for (const [id, label] of Object.entries(views)) {
+        const b = document.createElement("button");
+        b.textContent = label;
+        b.dataset.view = id;
+        b.onclick = () => {
+          if (view !== id) zoom(1);
+          view = id;
+          show();
+        };
+        $("#views").append(b);
+      }
+      function openComparison() {
+        const hash = location.hash.slice(1).split(",");
+        const camera = hash.pop(),
+          pair = hash.join(",");
+        mode = pairs.some((b) => b.dataset.pair === pair)
+          ? pair
+          : "old,compact";
+        view = Object.hasOwn(views, camera) ? camera : "hero";
+        zoom(1);
+        split(50);
+        show();
+      }
+      window.addEventListener("hashchange", openComparison);
+      openComparison();
+    </script>
+  </body>
+</html>

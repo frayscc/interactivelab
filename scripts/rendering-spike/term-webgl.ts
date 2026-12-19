@@ -1,11 +1,13 @@
 import * as THREE from "three";
+import { delivery, deliveryModel, directory } from "./delivery";
 import { RGBELoader } from "three/addons/loaders/RGBELoader.js";
 
 // This module is injected only by the isolated experiment Vite server.
 const mode = new URLSearchParams(location.search).get("wear");
 const variant = mode === "D" ? "C" : mode;
-export const termAsset =
-  variant && /^[ABC]$/.test(variant)
+export const termAsset = delivery
+  ? deliveryModel
+  : variant && /^[ABC]$/.test(variant)
     ? "./assets/experiments/electric-bell/build/rendering-spike/wear-" +
       variant +
       ".glb"
@@ -26,14 +28,16 @@ export const termRig: Rig | null =
   mode === "D"
     ? await fetch("/scripts/rendering-spike/term.json").then((r) => r.json())
     : null;
-export const termSky = termRig
-  ? await new RGBELoader().loadAsync(termRig.hdr)
-  : null;
-if (termSky) termSky.mapping = THREE.EquirectangularReflectionMapping;
+const skyDownload = termRig ? new RGBELoader().loadAsync(termRig.hdr) : null;
 
-export const paper = termRig
-  ? await new THREE.TextureLoader().loadAsync(termRig.paper)
+if (!delivery) await skyDownload;
+const paperDownload = termRig
+  ? new THREE.TextureLoader().loadAsync(
+      delivery ? directory + "paper.webp" : termRig.paper,
+    )
   : null;
+export const [termSky, paper] = await Promise.all([skyDownload, paperDownload]);
+if (termSky) termSky.mapping = THREE.EquirectangularReflectionMapping;
 if (paper && termRig) {
   paper.colorSpace = THREE.SRGBColorSpace;
   paper.repeat.setScalar(1.8 / termRig.paperSize);

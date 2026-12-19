@@ -4,7 +4,9 @@
 
 基线 `f107ff5`（V8），实验分支 `experiment/rendering-fidelity-spike`，验证日期 2026-12-18 至 12-19。范围为直流电铃。现有产品源代码、UI/UX、物理状态机、其他实验与生产 GLB 均沿用基线。
 
-**最新结果见第 13 节。** [D、D+、Cycles 三列对照](http://localhost:5176/docs/rendering-evidence/optics/#all,hero) · [最高画质交互](http://localhost:5176/?exp=electric-bell&wear=D&hybrid=D&optics=1) · [16 点交互](http://localhost:5176/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun) · [离线审阅](rendering-evidence/optics/index.html)。建议以 D+ 的近场反射作为下一步候选。最高画质不适合当前公网首屏，原因和实测数据见 13.5、13.6。
+**最新结果见第 14 节。** [紧凑交互](http://localhost:5178/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=compact) · [模拟公网冷启动](http://localhost:5179/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=compact) · [保真交互](http://localhost:5178/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=quality) · [压缩前后三列对比](http://localhost:5178/docs/rendering-evidence/delivery/#all,hero) · [离线审阅](rendering-evidence/delivery/index.html)。建议优先看紧凑渐进版的首屏与高清切换。
+
+**上一轮金属反射实验见第 13 节。** [D、D+、Cycles 三列对照](http://localhost:5176/docs/rendering-evidence/optics/#all,hero) · [最高画质交互](http://localhost:5176/?exp=electric-bell&wear=D&hybrid=D&optics=1) · [16 点交互](http://localhost:5176/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun) · [离线审阅](rendering-evidence/optics/index.html)。建议以 D+ 的近场反射作为下一步候选。最高画质不适合当前公网首屏，原因和实测数据见 13.5、13.6。
 
 **上一轮五组烘焙实验见第 12 节。** [直接操控 D 组电铃](http://localhost:5176/?exp=electric-bell&wear=D&hybrid=D) · [五组实渲拖动对照](http://localhost:5176/docs/rendering-evidence/hybrid/#D,E,hero) · [离线审阅页](rendering-evidence/hybrid/index.html) · [运动历史差异](rendering-evidence/hybrid/motion-refresh.webp)。保留现有 Three.js，建议优先审阅 Cycles 静态烘焙与实时反射、阴影结合的 D 组。
 
@@ -760,3 +762,113 @@ OPTICS=1 OLD_SUN=1 node "$s/hybrid-motion.mjs" D
 ```
 
 [14 张新环境的 Three.js 回读](rendering-evidence/optics/probe-check.json)检查文件哈希、数值、方向校准和动态件排除记录。大型 EXR、实验 GLB 和 PNG 保留在本地忽略目录。去掉 `optics=1` 和可选的 `oldSun` 即回到 D。去掉全部增强参数回到默认电铃。**等待人工审阅，正式架构迁移和公网部署仍暂停。**
+
+## 14. D+ 流畅版的资源压缩与公网加载实验
+
+**建议把紧凑渐进版作为公网默认候选，保真渐进版留给金属与触点特写。** 在 20 Mbps、50 ms 的模拟条件下，首屏必需传输量从 99.40 MB 变为 4.42 MB，紧凑版在 2.65 秒看到电铃，6.12 秒显示最终画质。保真版同样很快可以开始操作，但放大看铃罩时要等到约 12.50 秒才有完整细节。如果已在局域网或有热缓存，紧凑直载的高清完成时间更短，也避免了从低清到高清的切换。
+
+[打开紧凑交互](http://localhost:5178/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=compact) · [打开保真交互](http://localhost:5178/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=quality) · [原 D+ 流畅版](http://localhost:5178/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun) · [同步拖动查看差异](http://localhost:5178/docs/rendering-evidence/delivery/#old,compact,hero) · [三列看黄铜](http://localhost:5178/docs/rendering-evidence/delivery/#all,brass) · [离线看图](rendering-evidence/delivery/index.html)。实时预览使用本地 5178 服务，无人为限速。触发开关、单步或旋转都沿用课堂页面原操作。对照页的图像是固定机位浏览器截图。
+
+### 14.1 同一模型，分别减少传输量和等待时间
+
+基线为第 13 节流畅配置 `oldSun`，沿用 C 组做旧、D 组摄影棚、16 点直接光、D+ 近场反射、AgX 和实时双阴影。Apple Mac mini M4、16 GB、Chrome 159.0.8154.58、ANGLE Metal、WebGL 2，1440 × 900、DPR 1。保留 45 个实物网格、72,224 个可见三角形、231 个访问器和全部关节，几何缓冲 4,063,384 字节前后相同。只转换已有电铃资源，来源及许可沿用第 11 至 13 节。
+
+| 文件内容，十进制 MB，未加 HTTP 压缩 | 原 D+ | 保真直载 | 紧凑直载 | 渐进首屏共用 |
+| --- | ---: | ---: | ---: | ---: |
+| 完整几何及 PBR 材质 GLB | 45.50 | 20.38 | 9.65 | 4.68 |
+| 19 张静态反射及 2 张光照贴图 | 50.65 | 6.81 | 1.91 | 0.18 |
+| 首屏之后追加的纯材质包 | — | — | — | 保真 16.23，紧凑 5.51 |
+
+- **PBR 纹理**。保真版保留全部分辨率，铃罩、漆包线、铁芯的主法线与金属粗糙度数据逐像素无损，颜色图有损。紧凑版保留铃罩、绕组的 1024² 主纹理，法线、金属粗糙度的单通道误差最多 1 级，主法线平均偏差分别约 0.29°、0.28°。次要零件降采样，铜件、铸铁等辅助贴图的微观细节会减少。[各贴图编码、分辨率及校验](rendering-evidence/delivery/glb.json)
+- **光照和反射**。原始 EXR 中的运动件仍全部剔除。对环境辐射亮度用对数编码，对漫反射用平方根编码。保真档用亮度、色差量化后再无损 WebP 封装，紧凑档用 Q92 WebP。两档都在采样前还原成线性半精度纹理，保持原始光照图和探针分辨率，再生成 PMREM。21 张场的最差单张积分能量偏差分别为 0.0304% 和 0.2558%，极小区域的高亮仍会有损。量化后的保真档也有误差。[Chrome 中逐张解码与源 EXR 回读](rendering-evidence/delivery/fields.json)
+- **首屏与升级**。首屏传一个有真实物理和动态反射的完整模型，附低分辨率光照图集。UV2 保持 Float32，AgX 半精度表采用可逆差分，桌面纸张转 WebP，HDRI 只取一次。开始显示后再拉取同档的 88 张纹理组成的单个增量包和 21 张高清场，复用原几何、相机和求解器。直载只请求同档完整 GLB 和对应场。首屏文件大小及增量不应与直载 GLB 相加。[增量包与哈希](rendering-evidence/delivery/pack.json)
+- **分帧上传**。利用 19 张 PMREM 的准备阶段，按纹理像素数把上传工作分配到 19 帧。准备过程只写临时纹理与离屏目标。提交时一次替换材质来源、光照和静态反射，并用当前姿态更新动态反射和阴影。实际切换没有替换场景或复位实验。该优化用更多瞬时显存换取较短的停顿，显存峰值未实测。
+
+### 14.2 同机位画质
+
+![从左到右为原 D+ 流畅、保真和紧凑。包含全景、黄铜、击锤与铜线实渲](rendering-evidence/delivery/compare.webp)
+
+[放大查看临时首屏到紧凑高清](http://localhost:5178/docs/rendering-evidence/delivery/#preview,compact,brass) · [原版与保真](http://localhost:5178/docs/rendering-evidence/delivery/#old,quality,brass) · [触点](http://localhost:5178/docs/rendering-evidence/delivery/#old,compact,contact) · [背面](http://localhost:5178/docs/rendering-evidence/delivery/#all,reverse)
+
+![同机位首屏与高清的实际变化](rendering-evidence/delivery/progress.webp)
+
+| 对照原 D+ 流畅版 | RGB 平均绝对误差，0–255 | PSNR，dB | 亮度 SSIM | 最大通道差 >5 的像素 | 对第 13 节 Cycles 的 RGB 平均绝对误差 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 原 D+ | 0 | — | 1 | 0 | 10.217 |
+| 保真 | 0.415 | 51.30 | 0.9981 | 0.0084% | 10.227 |
+| 紧凑 | 0.935 | 44.93 | 0.9892 | 1.556% | 10.264 |
+| 临时首屏 | 2.869 | 35.44 | 0.9218 | 20.509% | 10.826 |
+
+测量原始浏览器 PNG，沿用第 13 节八个机位的固定区域，每个机位等权。相机视场角 34°，机位、姿态、直接光和曝光一致。另测开闸、击锤动作及背面留出机位，不计入八图均值。SSIM 使用亮度、11 × 11 高斯窗口、σ 1.5。审阅用的 WebP 只用于展示。两档渐进高清与各自直载的 11 个机位原始 RGB 都逐像素一致。[计算口径和分区域指标](rendering-evidence/delivery/difference.json) · [保真直载验证](rendering-evidence/delivery/quality-direct.json) · [紧凑直载验证](rendering-evidence/delivery/compact-direct.json) · [55 种对照页面组合检查](rendering-evidence/delivery/viewer.json)
+
+全景保住了木板、接触阴影和高光的大体形态。铃罩车纹最容易看到差别，其特写的 SSIM 在临时首屏为 0.7776，紧凑为 0.9873，保真为 0.9979。紧凑档还会轻微软化触点边缘和细碎纹理，背面整帧 SSIM 为 0.9866。建议把首屏仅用于尽早操作。压缩带来的画面变化小于现有 D+ 和 Cycles 之间的距离，不能把 SSIM 直接解释为真实感百分比。
+
+### 14.3 实际传输与模拟公网
+
+**[打开 20 Mbps 限速的紧凑版](http://localhost:5179/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=compact) · [打开限速保真版](http://localhost:5179/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=quality)**。可在黄铜铃罩清晰前开闸、合闸、转动视角。5179 专用于人工体验，页面每次重新下载，各标签共享约 20 Mbps，每个请求额外等待约 50 ms。请一次只打开一个限速页面。下面的计时使用 Chrome 独立限速访问 5178，避免双重限速。[限速预览操作记录](rendering-evidence/delivery/link.json)
+
+| 版本 | 首屏必需 MB | 合计 MB | 模拟公网冷启动，可见 / 高清 s | 模拟公网缓存重访，可见 / 高清 s | 本机冷启动，可见 / 高清 s |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [原 D+ 流畅版](rendering-evidence/delivery/load-old-20mbps.json) | 99.40 | 99.40 | 42.61 / 42.90 | 2.18 / 2.46 | [2.25 / 2.53](rendering-evidence/delivery/load-old.json) |
+| [保真直载](rendering-evidence/delivery/load-quality-direct-20mbps.json) | 26.75 | 26.75 | 11.85 / 12.14 | 1.09 / 1.38 | [1.13 / 1.41](rendering-evidence/delivery/load-quality-direct.json) |
+| [保真渐进](rendering-evidence/delivery/load-quality-20mbps.json) | 4.42 | 27.46 | 2.67 / 12.50 | 0.86 / 1.39 | [0.90 / 1.51](rendering-evidence/delivery/load-quality.json) |
+| [紧凑直载](rendering-evidence/delivery/load-compact-direct-20mbps.json) | 11.08 | 11.08 | 5.44 / 5.72 | 0.96 / 1.24 | [1.00 / 1.29](rendering-evidence/delivery/load-compact-direct.json) |
+| [紧凑渐进](rendering-evidence/delivery/load-compact-20mbps.json) | 4.42 | 11.84 | 2.65 / 6.12 | 0.86 / 1.36 | [0.90 / 1.40](rendering-evidence/delivery/load-compact.json) |
+
+这里的 MB 按 1,000,000 字节计。五组在同一独立 Vite 构建上使用相同的 HTTP 服务，按文件择优 Brotli 5，HTML 通过 ETag 重新验证，其他运行资源私有缓存一小时。统计整页含代码、模型和图像的 HTTP 响应传输字节，包括响应头。使用 CDP `loadingFinished.encodedDataLength`，不重复统计内存缓存和 blob。第 13 节 110.51 MB 对应开发服务器，当前以相同构建、压缩和请求口径的 99.40 MB 为参照。磁盘上的烘焙源文件、审阅图和并存的其他实验档位不随页面下载。
+
+- 每方案模拟 20 Mbps 下载、50 ms 延迟，各一次干净配置冷启动和一次同配置新标签重访。本机无网络限速的冷启动为三次中位数。共 25 次。模拟只覆盖客户端带宽、延迟、真实解码和渲染，未覆盖真实公网路由、DNS、TLS、丢包、学校并发、CDN 和 Windows 终端。
+- 从导航开始，读取浏览器合成器 480 × 300 帧。在电池、铁芯和铃罩三个区域同时达到相关性 0.8、对比度达到最终图的 10% 时计为可见。高清要求最终资源提交后连续两帧相关性至少 0.95、对比度偏差不超过 5%，电池和铁芯 RGB 平均绝对误差不超过 1 级，振动铃罩不超过 3 级，取第一帧时间。直载两列时间的差距含原界面的淡入。合成器可能跳帧，首次可见也不等同于完整的输入延迟。
+- 紧凑渐进版比旧版节省约 88.08% 的总下载量，保真渐进版节省 72.37%。两档首屏必需字节都减少 95.56%。首屏可见时高清请求可能已传来少量数据，原始记录分开保留了两个数值。五次缓存重访都只收到 278 B 的 HTML 校验响应，但仍需要重新解码、初始化 WebGL 和生成反射。
+- 与同档直载相比，紧凑与保真渐进版分别多传 0.77 MB 和 0.72 MB，高清分别晚 0.40 秒和 0.37 秒。模拟公网下分别提前 2.79 秒和 9.18 秒看到电铃。网络足够快时可以直接选 [紧凑直载](http://localhost:5178/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=compact&direct) 或 [保真直载](http://localhost:5178/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=quality&direct)。
+
+### 14.4 升级瞬间、动态稳定性与降级行为
+
+1. **从首屏就能操作**。在另一次 20 Mbps 的实物界面测试中，紧凑和保真分别在导航后 2.74 秒和 2.58 秒观察到开关断开，2.87 秒和 2.79 秒刀片已抬起超过 0.9 弧度。重新合闸后，升级完成时的击铃计数分别从 1 到 23、1 到 78。该计时不等于点击本身耗时。还检查了控制面板、原理模式及复位回到静止。[分闸](rendering-evidence/delivery/ui-compact-open.webp) · [响铃](rendering-evidence/delivery/ui-compact-playing.webp) · [控制面板](rendering-evidence/delivery/ui-compact-controls.webp) · [原理模式](rendering-evidence/delivery/ui-compact-schematic.webp) · [复位](rendering-evidence/delivery/ui-compact-reset.webp)
+2. **第一张高清帧**。两档分别在开闸、击锤碰铃和连续运行中释放暂扣的高清包。六次均只切换一次，模型与求解器保持同一实例，11 个运动部件的变换连续，7 组动态反射全部更新。首张高清帧与按相同姿态强制重建后的 RGB 完全相同。两个固定动作还与直载结果逐像素一致。[切换与交互记录](rendering-evidence/delivery/transition.json)
+3. **运动残影检测**。静态光照图只覆盖 34 个静物。首屏、紧凑、保真各测 48 个状态，含开关、击锤、衔铁、接触片、弹簧、铃罩振动、慢放、单步、故障、模式切换及复位。每档 11 个运动件均实际发生位移，姿态哈希与第 13 节流畅版全部对应。比较当前帧和同姿态强制刷新，画面、4096² 主阴影、2048² 补光阴影差异均为零。40 个启用反射的状态逐面回读 7 组 192² 六面图，每档 61,931,520 个反射纹素差异为零。每档另做 20 对不同运动历史回到同姿态的复验，均无差异。在这些样本中未发现旧姿态残留，未穷尽任意设备与时序。[首屏记录](rendering-evidence/delivery/motion-preview/motion-D.json) · [紧凑记录](rendering-evidence/delivery/motion-compact/motion-D.json) · [保真记录](rendering-evidence/delivery/motion-quality/motion-D.json) · [运动对照图](rendering-evidence/delivery/motion-compact/motion-D.webp)
+4. **网络故障**。将紧凑档的材质补丁和保真档的天空光贴图分别截断。两次都记录了解码失败，均未进行部分替换，低清首屏可继续开闸、合闸并至少再敲击五次。首屏本身加载失败、自动重试、不同版本资源混载和显存不足仍待验证。
+
+| M4 完成升级后，实测 5 秒 | 响铃 FPS / P95 帧间隔 ms | 响铃 CPU 提交 / GPU 平均 ms | 旋转 FPS / P95 帧间隔 ms |
+| --- | ---: | ---: | ---: |
+| 原 D+ | 60.0 / 16.7 | 2.34 / 15.66 | 60.0 / 16.8 |
+| 紧凑 | 60.0 / 16.7 | 2.62 / 15.54 | 60.0 / 16.7 |
+| 保真 | 60.0 / 16.7 | 2.47 / 15.60 | 60.0 / 16.8 |
+
+相同测试场景预热一秒，响铃各记录 42 次敲击。GPU 使用 WebGL 计时查询，CPU 包含同步与提交，两者可能重叠。在单独的限速响铃实验中，用 `&burst` 一次性上传时，紧凑与保真的最长帧间隔为 50.0 和 116.7 ms。分帧上传后为 33.4 和 33.3 ms，P95 均为 16.8 ms。每种各一次，统计从预览就绪到高清后半秒的浏览器动画回调间隔，仍有偶发跳帧。交互预览默认使用分帧上传。[帧时间、故障和集中上传对照](rendering-evidence/delivery/activity.json)
+
+### 14.5 复现、回退与上线边界
+
+保留原实验分支，上一版为 `c434759`。仅使用独立实验构建和本地预览，未接入正式 UI、其他实验、生产 GLB 或部署流程。去掉 `delivery` 和可选的 `direct`、`burst` 回到原 D+ 流畅版。去掉全部验证参数回到默认电铃。
+
+先按第 11 至 13 节准备 C 组 GLB、摄影棚、光照、反射和 Cycles 对照 PNG。以下命令从仓库根目录执行。大体积 GLB、EXR、增量包、缓存与测量 PNG 留在本地忽略目录，保留脚本、压缩审阅图及数值记录。
+
+```bash
+s=scripts/rendering-spike
+node "$s/delivery-glb.mjs"
+node "$s/delivery-fields.mjs"
+node "$s/delivery-pack.mjs"
+node "$s/delivery-server.mjs"
+```
+
+5178 服务保持运行。需要人工限速预览时，另开终端运行 `node scripts/rendering-spike/delivery-link.mjs`。可在第三个终端依次复验。
+
+```bash
+s=scripts/rendering-spike
+node "$s/delivery-capture.mjs"
+node "$s/delivery-report.mjs"
+node "$s/check-delivery-viewer.mjs"
+node "$s/delivery-load.mjs" compact quality compact-direct quality-direct old --slow --revisit
+node "$s/delivery-load.mjs" compact quality compact-direct quality-direct old --runs=3
+node "$s/delivery-activity.mjs"
+node "$s/delivery-transition.mjs"
+node "$s/delivery-transition.mjs" --link
+for tier in compact preview quality; do
+  DELIVERY="$tier" node "$s/hybrid-motion.mjs" D
+done
+node "$s/check-delivery-evidence.mjs"
+```
+
+最后一条命令也可单独离线运行，交叉核对已保存的画面哈希、运动历史、升级与网络记录。本轮三份实验 GLB 均通过 glTF 校验，0 错误、0 警告。电铃物理回归、实验 TypeScript 检查和生产构建通过，原有 Three.js 分包超过 500 kB 的构建提示仍在。
+
+**建议先审阅紧凑版的黄铜、触点和铁芯，再决定默认档位。** 正式上线前需要版本化资源清单与一致性检查、可控重试、真实公网和低显存终端的复测。实验 GLB 仍超过常规生产体积预算，显存峰值尚待验收，未推送或发布。正式架构迁移继续暂停。

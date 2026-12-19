@@ -1,0 +1,2434 @@
+{
+  "id": "quality",
+  "tier": "quality",
+  "direct": false,
+  "url": "http://localhost:5178/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=quality",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "network": "unthrottled localhost",
+  "scope": "Local preview server. Fresh regular Chrome profile per cold run, optional second navigation in another tab in the same context. HTTP caching enabled, service workers blocked. Not a production or physical display test.",
+  "bytes": "CDP HTTP response bytes including headers. A 304 counts only the revalidation response. Cached bodies, blob URLs and WebSocket traffic are excluded. First screen uses response bytes observed by firstVisible, bounded by completed and started requests. Effective Mbps covers first request to last completion, including gaps. Use wireBytes for transfer totals. It uses CDP loadingFinished.encodedDataLength for network responses. decodedBytes only sums available dataReceived.dataLength events. Missing events yield zero, including WebP consumed as a Blob, so decodedBytes totals may be incomplete and cannot measure transfer size.",
+  "time": "Milliseconds from navigation. mounted is the loader.done DOM mutation. ready and hd use deliveryAudit, or mounted for old. firstVisible requires correlation >=0.8 and contrast >=10% over each crop. hdVisible requires two consecutive matches after the hd signal, reporting the first. Stable-region RGB MAE <=1/255 for battery and yoke, <=3/255 for vibrating gong, correlation >=0.95 and contrast within 5% of the same final compositor image. Screencast samples can skip frames. visiblePreviewWait only counts an observed progressive preview before hd; firstToHd also includes fade-in on direct loads.",
+  "compositor": {
+    "width": 480,
+    "height": 300,
+    "crops": {
+      "battery": [
+        64,
+        151,
+        124,
+        193
+      ],
+      "yoke": [
+        169,
+        167,
+        279,
+        209
+      ],
+      "gong": [
+        306,
+        143,
+        390,
+        198
+      ]
+    },
+    "format": "JPEG quality 92"
+  },
+  "median": {
+    "count": 3,
+    "timesMs": {
+      "mounted": 273,
+      "ready": 806.3,
+      "firstVisible": 896.2,
+      "hd": 1434.4,
+      "hdVisible": 1512.9,
+      "visiblePreviewWait": 616.6,
+      "firstToHd": 616.6,
+      "overlayHidden": 1153.6,
+      "lastHttpEnd": 941.2,
+      "observedUntil": 2403.5
+    },
+    "firstScreenBytes": 19619325,
+    "startupBytes": 4415843,
+    "upgradeBytes": 23048623,
+    "wireBytes": 27464466,
+    "effectiveMbps": 233.5166
+  },
+  "samples": [
+    {
+      "browser": "Chrome/159.0.8154.58",
+      "device": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "cold": true,
+      "timesMs": {
+        "mounted": 263.9,
+        "ready": 799.1,
+        "firstVisible": 886.1,
+        "hd": 1444.8,
+        "hdVisible": 1469.4,
+        "visiblePreviewWait": 583.3,
+        "firstToHd": 583.3,
+        "overlayHidden": 1153.6,
+        "lastHttpEnd": 941.2,
+        "observedUntil": 2406
+      },
+      "previewShown": true,
+      "audit": {
+        "tier": "quality",
+        "direct": false,
+        "readyMs": 799.1000000238419,
+        "hdMs": 1444.800000011921,
+        "downloadStart": 822.1999999880791,
+        "assetsMs": 1067,
+        "commitMs": 1424.4000000357628,
+        "commitCPU": 18.19999998807907,
+        "upgraded": 139,
+        "swaps": 1,
+        "previewFrames": 34,
+        "error": null
+      },
+      "diagnostics": {
+        "drawCalls": 52,
+        "triangles": 72802,
+        "geometries": 61,
+        "textures": 128,
+        "dpr": 1,
+        "isIdle": false,
+        "pipEnabled": false
+      },
+      "visual": {
+        "stablePixels": {
+          "battery": 2501,
+          "yoke": 4620,
+          "gong": 3466
+        },
+        "samples": 141,
+        "alreadyCloseBeforeHd": false,
+        "evidence": [
+          {
+            "ms": 869.4,
+            "scores": {
+              "battery": {
+                "correlation": 0.965,
+                "contrast": 0.088,
+                "rgbMae": 143.252
+              },
+              "yoke": {
+                "correlation": 0.986,
+                "contrast": 0.088,
+                "rgbMae": 138.699
+              },
+              "gong": {
+                "correlation": 0.989,
+                "contrast": 0.089,
+                "rgbMae": 115.713
+              }
+            },
+            "visible": false,
+            "close": false
+          },
+          {
+            "ms": 886.1,
+            "scores": {
+              "battery": {
+                "correlation": 0.98,
+                "contrast": 0.17,
+                "rgbMae": 129.917
+              },
+              "yoke": {
+                "correlation": 0.992,
+                "contrast": 0.171,
+                "rgbMae": 126.013
+              },
+              "gong": {
+                "correlation": 0.994,
+                "contrast": 0.17,
+                "rgbMae": 105.254
+              }
+            },
+            "visible": true,
+            "close": false
+          },
+          {
+            "ms": 902.7,
+            "scores": {
+              "battery": {
+                "correlation": 0.986,
+                "contrast": 0.273,
+                "rgbMae": 113.651
+              },
+              "yoke": {
+                "correlation": 0.995,
+                "contrast": 0.277,
+                "rgbMae": 110.448
+              },
+              "gong": {
+                "correlation": 0.996,
+                "contrast": 0.276,
+                "rgbMae": 91.964
+              }
+            },
+            "visible": true,
+            "close": false
+          },
+          {
+            "ms": 1436,
+            "scores": {
+              "battery": {
+                "correlation": 0.997,
+                "contrast": 0.993,
+                "rgbMae": 3.207
+              },
+              "yoke": {
+                "correlation": 0.999,
+                "contrast": 1.002,
+                "rgbMae": 1.783
+              },
+              "gong": {
+                "correlation": 0.997,
+                "contrast": 1.004,
+                "rgbMae": 3.23
+              }
+            },
+            "visible": true,
+            "close": false
+          },
+          {
+            "ms": 1452.7,
+            "scores": {
+              "battery": {
+                "correlation": 0.997,
+                "contrast": 0.993,
+                "rgbMae": 3.207
+              },
+              "yoke": {
+                "correlation": 0.999,
+                "contrast": 1.002,
+                "rgbMae": 1.785
+              },
+              "gong": {
+                "correlation": 0.998,
+                "contrast": 1.006,
+                "rgbMae": 2.963
+              }
+            },
+            "visible": true,
+            "close": false
+          },
+          {
+            "ms": 1469.4,
+            "scores": {
+              "battery": {
+                "correlation": 1,
+                "contrast": 1,
+                "rgbMae": 0
+              },
+              "yoke": {
+                "correlation": 1,
+                "contrast": 1,
+                "rgbMae": 0.057
+              },
+              "gong": {
+                "correlation": 0.999,
+                "contrast": 0.998,
+                "rgbMae": 2.362
+              }
+            },
+            "visible": true,
+            "close": true
+          },
+          {
+            "ms": 1486,
+            "scores": {
+              "battery": {
+                "correlation": 1,
+                "contrast": 1,
+                "rgbMae": 0
+              },
+              "yoke": {
+                "correlation": 1,
+                "contrast": 1,
+                "rgbMae": 0.059
+              },
+              "gong": {
+                "correlation": 1,
+                "contrast": 0.999,
+                "rgbMae": 1.24
+              }
+            },
+            "visible": true,
+            "close": true
+          },
+          {
+            "ms": 2369.3,
+            "scores": {
+              "battery": {
+                "correlation": 1,
+                "contrast": 1,
+                "rgbMae": 0
+              },
+              "yoke": {
+                "correlation": 1,
+                "contrast": 1,
+                "rgbMae": 0
+              },
+              "gong": {
+                "correlation": 1,
+                "contrast": 1,
+                "rgbMae": 0
+              }
+            },
+            "visible": true,
+            "close": true
+          }
+        ]
+      },
+      "network": {
+        "overall": {
+          "count": 35,
+          "wireBytes": 27464466,
+          "decodedBytes": 27332225
+        },
+        "startup": {
+          "count": 13,
+          "wireBytes": 4415843,
+          "decodedBytes": 11098476
+        },
+        "upgrade": {
+          "count": 22,
+          "wireBytes": 23048623,
+          "decodedBytes": 16233749
+        },
+        "byKind": {
+          "glb": {
+            "count": 1,
+            "wireBytes": 1725658,
+            "decodedBytes": 4680452
+          },
+          "asset": {
+            "count": 30,
+            "wireBytes": 25488057,
+            "decodedBytes": 21687244
+          },
+          "app": {
+            "count": 4,
+            "wireBytes": 250751,
+            "decodedBytes": 964529
+          }
+        },
+        "bySource": {
+          "network": {
+            "count": 35,
+            "wireBytes": 27464466,
+            "decodedBytes": 27332225
+          },
+          "revalidated": {
+            "count": 0,
+            "wireBytes": 0,
+            "decodedBytes": 0
+          },
+          "disk": {
+            "count": 0,
+            "wireBytes": 0,
+            "decodedBytes": 0
+          },
+          "memory": {
+            "count": 0,
+            "wireBytes": 0,
+            "decodedBytes": 0
+          }
+        },
+        "firstScreen": {
+          "complete": {
+            "count": 34,
+            "wireBytes": 11230413,
+            "decodedBytes": 11098476
+          },
+          "inFlight": 1,
+          "observedBytes": 19619325,
+          "upperBoundBytes": 27464466
+        },
+        "lastHttpEnd": 941.2,
+        "bytesAtHdVisible": 27464466,
+        "effectiveMbps": 233.5166,
+        "excludedNonHttp": 89,
+        "resources": [
+          {
+            "path": "/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=quality",
+            "kind": "app",
+            "startMs": 0.3,
+            "endMs": 1.2,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "no-cache",
+            "encoding": "br",
+            "decodedBytes": 9173,
+            "wireBytes": 2956,
+            "bytesAtFirstVisible": 2956,
+            "bytesAtHdVisible": 2956
+          },
+          {
+            "path": "/assets/lab-D9hdBCeK.js",
+            "kind": "app",
+            "startMs": 2.5,
+            "endMs": 6.1,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "br",
+            "decodedBytes": 115057,
+            "wireBytes": 30963,
+            "bytesAtFirstVisible": 30963,
+            "bytesAtHdVisible": 30963
+          },
+          {
+            "path": "/assets/index-DpwMiokE.js",
+            "kind": "app",
+            "startMs": 2.6,
+            "endMs": 8.4,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "br",
+            "decodedBytes": 822132,
+            "wireBytes": 212625,
+            "bytesAtFirstVisible": 212625,
+            "bytesAtHdVisible": 212625
+          },
+          {
+            "path": "/assets/lab-D8NWCiYA.css",
+            "kind": "app",
+            "startMs": 2.7,
+            "endMs": 7.1,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "br",
+            "decodedBytes": 18167,
+            "wireBytes": 4207,
+            "bytesAtFirstVisible": 4207,
+            "bytesAtHdVisible": 4207
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/preview.glb",
+            "kind": "glb",
+            "startMs": 33.4,
+            "endMs": 75,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "br",
+            "decodedBytes": 4680452,
+            "wireBytes": 1725658,
+            "bytesAtFirstVisible": 1725658,
+            "bytesAtHdVisible": 1725658
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/layout.json",
+            "kind": "asset",
+            "startMs": 33.6,
+            "endMs": 40.3,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "br",
+            "decodedBytes": 8524,
+            "wireBytes": 1514,
+            "bytesAtFirstVisible": 1514,
+            "bytesAtHdVisible": 1514
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/uv.f32",
+            "kind": "asset",
+            "startMs": 33.7,
+            "endMs": 62.9,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "br",
+            "decodedBytes": 1142064,
+            "wireBytes": 322537,
+            "bytesAtFirstVisible": 322537,
+            "bytesAtHdVisible": 322537
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/color.bin",
+            "kind": "asset",
+            "startMs": 33.8,
+            "endMs": 67,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "br",
+            "decodedBytes": 2197000,
+            "wireBytes": 293806,
+            "bytesAtFirstVisible": 293806,
+            "bytesAtHdVisible": 293806
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/first.webp",
+            "kind": "asset",
+            "startMs": 33.8,
+            "endMs": 53.3,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 182276,
+            "bytesAtFirstVisible": 182276,
+            "bytesAtHdVisible": 182276
+          },
+          {
+            "path": "/scripts/rendering-spike/term.json",
+            "kind": "asset",
+            "startMs": 35.9,
+            "endMs": 44,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "br",
+            "decodedBytes": 749,
+            "wireBytes": 674,
+            "bytesAtFirstVisible": 674,
+            "bytesAtHdVisible": 674
+          },
+          {
+            "path": "/assets/shared/pbr/studio_small_09_1k.hdr",
+            "kind": "asset",
+            "startMs": 44.5,
+            "endMs": 72.2,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "br",
+            "decodedBytes": 1615248,
+            "wireBytes": 1148143,
+            "bytesAtFirstVisible": 1148143,
+            "bytesAtHdVisible": 1148143
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/paper.webp",
+            "kind": "asset",
+            "startMs": 44.7,
+            "endMs": 63.9,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 447028,
+            "wireBytes": 447316,
+            "bytesAtFirstVisible": 447316,
+            "bytesAtHdVisible": 447316
+          },
+          {
+            "path": "/scripts/rendering-spike/ground-ao.png",
+            "kind": "asset",
+            "startMs": 152.6,
+            "endMs": 153.9,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 42882,
+            "wireBytes": 43168,
+            "bytesAtFirstVisible": 43168,
+            "bytesAtHdVisible": 43168
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality.patch",
+            "kind": "asset",
+            "startMs": 822.5,
+            "endMs": 941.2,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 16233749,
+            "wireBytes": 16234053,
+            "bytesAtFirstVisible": 8388912,
+            "bytesAtHdVisible": 16234053
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/indirect.webp",
+            "kind": "asset",
+            "startMs": 822.7,
+            "endMs": 838.3,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 2500675,
+            "bytesAtFirstVisible": 2500675,
+            "bytesAtHdVisible": 2500675
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/sky.webp",
+            "kind": "asset",
+            "startMs": 822.7,
+            "endMs": 828.6,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 1090557,
+            "bytesAtFirstVisible": 1090557,
+            "bytesAtHdVisible": 1090557
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-coilL.webp",
+            "kind": "asset",
+            "startMs": 822.8,
+            "endMs": 826.2,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 194374,
+            "bytesAtFirstVisible": 194374,
+            "bytesAtHdVisible": 194374
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-coilR.webp",
+            "kind": "asset",
+            "startMs": 822.8,
+            "endMs": 826.5,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 191672,
+            "bytesAtFirstVisible": 191672,
+            "bytesAtHdVisible": 191672
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-flangeL.webp",
+            "kind": "asset",
+            "startMs": 822.8,
+            "endMs": 827.5,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 199568,
+            "bytesAtFirstVisible": 199568,
+            "bytesAtHdVisible": 199568
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-flangeR.webp",
+            "kind": "asset",
+            "startMs": 822.9,
+            "endMs": 829.9,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 194152,
+            "bytesAtFirstVisible": 194152,
+            "bytesAtHdVisible": 194152
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-core.webp",
+            "kind": "asset",
+            "startMs": 822.9,
+            "endMs": 830.6,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 172272,
+            "bytesAtFirstVisible": 172272,
+            "bytesAtHdVisible": 172272
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-strap.webp",
+            "kind": "asset",
+            "startMs": 822.9,
+            "endMs": 831.4,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 153928,
+            "bytesAtFirstVisible": 153928,
+            "bytesAtHdVisible": 153928
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-spring.webp",
+            "kind": "asset",
+            "startMs": 822.9,
+            "endMs": 831.9,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 187058,
+            "bytesAtFirstVisible": 187058,
+            "bytesAtHdVisible": 187058
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-rod.webp",
+            "kind": "asset",
+            "startMs": 823,
+            "endMs": 834.1,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 176532,
+            "bytesAtFirstVisible": 176532,
+            "bytesAtHdVisible": 176532
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-armature.webp",
+            "kind": "asset",
+            "startMs": 823,
+            "endMs": 834.6,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 176486,
+            "bytesAtFirstVisible": 176486,
+            "bytesAtHdVisible": 176486
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-cap.webp",
+            "kind": "asset",
+            "startMs": 823,
+            "endMs": 833.5,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 162046,
+            "bytesAtFirstVisible": 162046,
+            "bytesAtHdVisible": 162046
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-flangeLF.webp",
+            "kind": "asset",
+            "startMs": 823.1,
+            "endMs": 835,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 150280,
+            "bytesAtFirstVisible": 150280,
+            "bytesAtHdVisible": 150280
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-flangeRF.webp",
+            "kind": "asset",
+            "startMs": 823.1,
+            "endMs": 837.7,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 153764,
+            "bytesAtFirstVisible": 153764,
+            "bytesAtHdVisible": 153764
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-flangeLB.webp",
+            "kind": "asset",
+            "startMs": 823.1,
+            "endMs": 838.5,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 146304,
+            "bytesAtFirstVisible": 146304,
+            "bytesAtHdVisible": 146304
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-flangeRB.webp",
+            "kind": "asset",
+            "startMs": 823.1,
+            "endMs": 838,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 145850,
+            "bytesAtFirstVisible": 145850,
+            "bytesAtHdVisible": 145850
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-dome.webp",
+            "kind": "asset",
+            "startMs": 823.2,
+            "endMs": 839.5,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 172380,
+            "bytesAtFirstVisible": 172380,
+            "bytesAtHdVisible": 172380
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-hammer.webp",
+            "kind": "asset",
+            "startMs": 823.2,
+            "endMs": 840.8,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 173084,
+            "bytesAtFirstVisible": 173084,
+            "bytesAtHdVisible": 173084
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-contact.webp",
+            "kind": "asset",
+            "startMs": 823.2,
+            "endMs": 841.7,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 167506,
+            "bytesAtFirstVisible": 167506,
+            "bytesAtHdVisible": 167506
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-switch.webp",
+            "kind": "asset",
+            "startMs": 823.3,
+            "endMs": 842.1,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 174784,
+            "bytesAtFirstVisible": 174784,
+            "bytesAtHdVisible": 174784
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-battery.webp",
+            "kind": "asset",
+            "startMs": 823.3,
+            "endMs": 842,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 131298,
+            "bytesAtFirstVisible": 131298,
+            "bytesAtHdVisible": 131298
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "browser": "Chrome/159.0.8154.58",
+      "device": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "cold": true,
+      "timesMs": {
+        "mounted": 273,
+        "ready": 806.3,
+        "firstVisible": 897,
+        "hd": 1434.4,
+        "hdVisible": 1513.6,
+        "visiblePreviewWait": 616.6,
+        "firstToHd": 616.6,
+        "overlayHidden": 1149.3,
+        "lastHttpEnd": 946.2,
+        "observedUntil": 2403.5
+      },
+      "previewShown": true,
+      "audit": {
+        "tier": "quality",
+        "direct": false,
+        "readyMs": 806.3000000119209,
+        "hdMs": 1434.4000000357628,
+        "downloadStart": 834.4000000357628,
+        "assetsMs": 1058.199999988079,
+        "commitMs": 1417.1000000238419,
+        "commitCPU": 6.300000011920929,
+        "upgraded": 139,
+        "swaps": 1,
+        "previewFrames": 33,
+        "error": null
+      },
+      "diagnostics": {
+        "drawCalls": 52,
+        "triangles": 72802,
+        "geometries": 61,
+        "textures": 128,
+        "dpr": 1,
+        "isIdle": false,
+        "pipEnabled": false
+      },
+      "visual": {
+        "stablePixels": {
+          "battery": 2515,
+          "yoke": 4620,
+          "gong": 3544
+        },
+        "samples": 143,
+        "alreadyCloseBeforeHd": false,
+        "evidence": [
+          {
+            "ms": 880.3,
+            "scores": {
+              "battery": {
+                "correlation": 0.965,
+                "contrast": 0.088,
+                "rgbMae": 143.272
+              },
+              "yoke": {
+                "correlation": 0.986,
+                "contrast": 0.088,
+                "rgbMae": 138.695
+              },
+              "gong": {
+                "correlation": 0.989,
+                "contrast": 0.089,
+                "rgbMae": 115.227
+              }
+            },
+            "visible": false,
+            "close": false
+          },
+          {
+            "ms": 897,
+            "scores": {
+              "battery": {
+                "correlation": 0.98,
+                "contrast": 0.17,
+                "rgbMae": 129.939
+              },
+              "yoke": {
+                "correlation": 0.992,
+                "contrast": 0.171,
+                "rgbMae": 126.008
+              },
+              "gong": {
+                "correlation": 0.994,
+                "contrast": 0.17,
+                "rgbMae": 104.784
+              }
+            },
+            "visible": true,
+            "close": false
+          },
+          {
+            "ms": 913.6,
+            "scores": {
+              "battery": {
+                "correlation": 0.986,
+                "contrast": 0.273,
+                "rgbMae": 113.668
+              },
+              "yoke": {
+                "correlation": 0.995,
+                "contrast": 0.277,
+                "rgbMae": 110.443
+              },
+              "gong": {
+                "correlation": 0.996,
+                "contrast": 0.276,
+                "rgbMae": 91.538
+              }
+            },
+            "visible": true,
+            "close": false
+          },
+          {
+            "ms": 1430.3,
+            "scores": {
+              "battery": {
+                "correlation": 0.996,
+                "contrast": 0.993,
+                "rgbMae": 3.24
+              },
+              "yoke": {
+                "correlation": 0.999,
+                "contrast": 1.002,
+                "rgbMae": 1.783
+              },
+              "gong": {
+                "correlation": 0.998,
+                "contrast": 1.006,
+                "rgbMae": 2.979
+              }
+            },
+            "visible": true,
+            "close": false
+          },
+          {
+            "ms": 1496.9,
+            "scores": {
+              "battery": {
+                "correlation": 0.997,
+                "contrast": 0.993,
+                "rgbMae": 3.2
+              },
+              "yoke": {
+                "correlation": 0.999,
+                "contrast": 1.002,
+                "rgbMae": 1.794
+              },
+              "gong": {
+                "correlation": 0.998,
+                "contrast": 1.006,
+                "rgbMae": 3.025
+              }
+            },
+            "visible": true,
+            "close": false
+          },
+          {
+            "ms": 1513.6,
+            "scores": {
+              "battery": {
+                "correlation": 1,
+                "contrast": 1,
+                "rgbMae": 0
+              },
+              "yoke": {
+                "correlation": 1,
+                "contrast": 1,
+                "rgbMae": 0.05
+              },
+              "gong": {
+                "correlation": 1,
+                "contrast": 1.001,
+                "rgbMae": 1.391
+              }
+            },
+            "visible": true,
+            "close": true
+          },
+          {
+            "ms": 1530.3,
+            "scores": {
+              "battery": {
+                "correlation": 1,
+                "contrast": 1,
+                "rgbMae": 0
+              },
+              "yoke": {
+                "correlation": 1,
+                "contrast": 1,
+                "rgbMae": 0.06
+              },
+              "gong": {
+                "correlation": 0.999,
+                "contrast": 0.998,
+                "rgbMae": 1.672
+              }
+            },
+            "visible": true,
+            "close": true
+          },
+          {
+            "ms": 2413.6,
+            "scores": {
+              "battery": {
+                "correlation": 1,
+                "contrast": 1,
+                "rgbMae": 0
+              },
+              "yoke": {
+                "correlation": 1,
+                "contrast": 1,
+                "rgbMae": 0
+              },
+              "gong": {
+                "correlation": 1,
+                "contrast": 1,
+                "rgbMae": 0
+              }
+            },
+            "visible": true,
+            "close": true
+          }
+        ]
+      },
+      "network": {
+        "overall": {
+          "count": 35,
+          "wireBytes": 27464466,
+          "decodedBytes": 27332225
+        },
+        "startup": {
+          "count": 13,
+          "wireBytes": 4415843,
+          "decodedBytes": 11098476
+        },
+        "upgrade": {
+          "count": 22,
+          "wireBytes": 23048623,
+          "decodedBytes": 16233749
+        },
+        "byKind": {
+          "glb": {
+            "count": 1,
+            "wireBytes": 1725658,
+            "decodedBytes": 4680452
+          },
+          "asset": {
+            "count": 30,
+            "wireBytes": 25488057,
+            "decodedBytes": 21687244
+          },
+          "app": {
+            "count": 4,
+            "wireBytes": 250751,
+            "decodedBytes": 964529
+          }
+        },
+        "bySource": {
+          "network": {
+            "count": 35,
+            "wireBytes": 27464466,
+            "decodedBytes": 27332225
+          },
+          "revalidated": {
+            "count": 0,
+            "wireBytes": 0,
+            "decodedBytes": 0
+          },
+          "disk": {
+            "count": 0,
+            "wireBytes": 0,
+            "decodedBytes": 0
+          },
+          "memory": {
+            "count": 0,
+            "wireBytes": 0,
+            "decodedBytes": 0
+          }
+        },
+        "firstScreen": {
+          "complete": {
+            "count": 34,
+            "wireBytes": 11230413,
+            "decodedBytes": 11098476
+          },
+          "inFlight": 1,
+          "observedBytes": 19619325,
+          "upperBoundBytes": 27464466
+        },
+        "lastHttpEnd": 946.2,
+        "bytesAtHdVisible": 27464466,
+        "effectiveMbps": 232.3559,
+        "excludedNonHttp": 89,
+        "resources": [
+          {
+            "path": "/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=quality",
+            "kind": "app",
+            "startMs": 0.6,
+            "endMs": 1.9,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "no-cache",
+            "encoding": "br",
+            "decodedBytes": 9173,
+            "wireBytes": 2956,
+            "bytesAtFirstVisible": 2956,
+            "bytesAtHdVisible": 2956
+          },
+          {
+            "path": "/assets/lab-D9hdBCeK.js",
+            "kind": "app",
+            "startMs": 3.8,
+            "endMs": 7.3,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "br",
+            "decodedBytes": 115057,
+            "wireBytes": 30963,
+            "bytesAtFirstVisible": 30963,
+            "bytesAtHdVisible": 30963
+          },
+          {
+            "path": "/assets/index-DpwMiokE.js",
+            "kind": "app",
+            "startMs": 3.9,
+            "endMs": 9.4,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "br",
+            "decodedBytes": 822132,
+            "wireBytes": 212625,
+            "bytesAtFirstVisible": 212625,
+            "bytesAtHdVisible": 212625
+          },
+          {
+            "path": "/assets/lab-D8NWCiYA.css",
+            "kind": "app",
+            "startMs": 3.9,
+            "endMs": 9.9,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "br",
+            "decodedBytes": 18167,
+            "wireBytes": 4207,
+            "bytesAtFirstVisible": 4207,
+            "bytesAtHdVisible": 4207
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/preview.glb",
+            "kind": "glb",
+            "startMs": 37.6,
+            "endMs": 82.9,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "br",
+            "decodedBytes": 4680452,
+            "wireBytes": 1725658,
+            "bytesAtFirstVisible": 1725658,
+            "bytesAtHdVisible": 1725658
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/layout.json",
+            "kind": "asset",
+            "startMs": 37.9,
+            "endMs": 39.6,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "br",
+            "decodedBytes": 8524,
+            "wireBytes": 1514,
+            "bytesAtFirstVisible": 1514,
+            "bytesAtHdVisible": 1514
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/uv.f32",
+            "kind": "asset",
+            "startMs": 37.9,
+            "endMs": 70.9,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "br",
+            "decodedBytes": 1142064,
+            "wireBytes": 322537,
+            "bytesAtFirstVisible": 322537,
+            "bytesAtHdVisible": 322537
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/color.bin",
+            "kind": "asset",
+            "startMs": 38,
+            "endMs": 75.7,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "br",
+            "decodedBytes": 2197000,
+            "wireBytes": 293806,
+            "bytesAtFirstVisible": 293806,
+            "bytesAtHdVisible": 293806
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/first.webp",
+            "kind": "asset",
+            "startMs": 38,
+            "endMs": 53.5,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 182276,
+            "bytesAtFirstVisible": 182276,
+            "bytesAtHdVisible": 182276
+          },
+          {
+            "path": "/scripts/rendering-spike/term.json",
+            "kind": "asset",
+            "startMs": 40.2,
+            "endMs": 48.2,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "br",
+            "decodedBytes": 749,
+            "wireBytes": 674,
+            "bytesAtFirstVisible": 674,
+            "bytesAtHdVisible": 674
+          },
+          {
+            "path": "/assets/shared/pbr/studio_small_09_1k.hdr",
+            "kind": "asset",
+            "startMs": 49,
+            "endMs": 80,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "br",
+            "decodedBytes": 1615248,
+            "wireBytes": 1148143,
+            "bytesAtFirstVisible": 1148143,
+            "bytesAtHdVisible": 1148143
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/paper.webp",
+            "kind": "asset",
+            "startMs": 49.2,
+            "endMs": 71.4,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 447028,
+            "wireBytes": 447316,
+            "bytesAtFirstVisible": 447316,
+            "bytesAtHdVisible": 447316
+          },
+          {
+            "path": "/scripts/rendering-spike/ground-ao.png",
+            "kind": "asset",
+            "startMs": 161.3,
+            "endMs": 162.5,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 42882,
+            "wireBytes": 43168,
+            "bytesAtFirstVisible": 43168,
+            "bytesAtHdVisible": 43168
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality.patch",
+            "kind": "asset",
+            "startMs": 834.7,
+            "endMs": 946.2,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 16233749,
+            "wireBytes": 16234053,
+            "bytesAtFirstVisible": 8388912,
+            "bytesAtHdVisible": 16234053
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/indirect.webp",
+            "kind": "asset",
+            "startMs": 834.9,
+            "endMs": 850.7,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 2500675,
+            "bytesAtFirstVisible": 2500675,
+            "bytesAtHdVisible": 2500675
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/sky.webp",
+            "kind": "asset",
+            "startMs": 834.9,
+            "endMs": 843.3,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 1090557,
+            "bytesAtFirstVisible": 1090557,
+            "bytesAtHdVisible": 1090557
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-coilL.webp",
+            "kind": "asset",
+            "startMs": 835,
+            "endMs": 838.8,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 194374,
+            "bytesAtFirstVisible": 194374,
+            "bytesAtHdVisible": 194374
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-coilR.webp",
+            "kind": "asset",
+            "startMs": 835,
+            "endMs": 839.1,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 191672,
+            "bytesAtFirstVisible": 191672,
+            "bytesAtHdVisible": 191672
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-flangeL.webp",
+            "kind": "asset",
+            "startMs": 835,
+            "endMs": 839.8,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 199568,
+            "bytesAtFirstVisible": 199568,
+            "bytesAtHdVisible": 199568
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-flangeR.webp",
+            "kind": "asset",
+            "startMs": 835,
+            "endMs": 843.9,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 194152,
+            "bytesAtFirstVisible": 194152,
+            "bytesAtHdVisible": 194152
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-core.webp",
+            "kind": "asset",
+            "startMs": 835.1,
+            "endMs": 844.6,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 172272,
+            "bytesAtFirstVisible": 172272,
+            "bytesAtHdVisible": 172272
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-strap.webp",
+            "kind": "asset",
+            "startMs": 835.1,
+            "endMs": 844.9,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 153928,
+            "bytesAtFirstVisible": 153928,
+            "bytesAtHdVisible": 153928
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-spring.webp",
+            "kind": "asset",
+            "startMs": 835.1,
+            "endMs": 846,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 187058,
+            "bytesAtFirstVisible": 187058,
+            "bytesAtHdVisible": 187058
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-rod.webp",
+            "kind": "asset",
+            "startMs": 835.2,
+            "endMs": 847.7,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 176532,
+            "bytesAtFirstVisible": 176532,
+            "bytesAtHdVisible": 176532
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-armature.webp",
+            "kind": "asset",
+            "startMs": 835.2,
+            "endMs": 848.4,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 176486,
+            "bytesAtFirstVisible": 176486,
+            "bytesAtHdVisible": 176486
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-cap.webp",
+            "kind": "asset",
+            "startMs": 835.2,
+            "endMs": 848.8,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 162046,
+            "bytesAtFirstVisible": 162046,
+            "bytesAtHdVisible": 162046
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-flangeLF.webp",
+            "kind": "asset",
+            "startMs": 835.3,
+            "endMs": 850,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 150280,
+            "bytesAtFirstVisible": 150280,
+            "bytesAtHdVisible": 150280
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-flangeRF.webp",
+            "kind": "asset",
+            "startMs": 835.3,
+            "endMs": 851,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 153764,
+            "bytesAtFirstVisible": 153764,
+            "bytesAtHdVisible": 153764
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-flangeLB.webp",
+            "kind": "asset",
+            "startMs": 835.3,
+            "endMs": 852.2,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 146304,
+            "bytesAtFirstVisible": 146304,
+            "bytesAtHdVisible": 146304
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-flangeRB.webp",
+            "kind": "asset",
+            "startMs": 835.3,
+            "endMs": 853,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 145850,
+            "bytesAtFirstVisible": 145850,
+            "bytesAtHdVisible": 145850
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-dome.webp",
+            "kind": "asset",
+            "startMs": 835.4,
+            "endMs": 853.7,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 172380,
+            "bytesAtFirstVisible": 172380,
+            "bytesAtHdVisible": 172380
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-hammer.webp",
+            "kind": "asset",
+            "startMs": 835.4,
+            "endMs": 853.8,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 173084,
+            "bytesAtFirstVisible": 173084,
+            "bytesAtHdVisible": 173084
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-contact.webp",
+            "kind": "asset",
+            "startMs": 835.4,
+            "endMs": 854.5,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 167506,
+            "bytesAtFirstVisible": 167506,
+            "bytesAtHdVisible": 167506
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-switch.webp",
+            "kind": "asset",
+            "startMs": 835.4,
+            "endMs": 854.9,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 174784,
+            "bytesAtFirstVisible": 174784,
+            "bytesAtHdVisible": 174784
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-battery.webp",
+            "kind": "asset",
+            "startMs": 835.5,
+            "endMs": 854.8,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 131298,
+            "bytesAtFirstVisible": 131298,
+            "bytesAtHdVisible": 131298
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "browser": "Chrome/159.0.8154.58",
+      "device": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+      "cold": true,
+      "timesMs": {
+        "mounted": 273.7,
+        "ready": 812.8,
+        "firstVisible": 896.2,
+        "hd": 1433.3,
+        "hdVisible": 1512.9,
+        "visiblePreviewWait": 616.7,
+        "firstToHd": 616.7,
+        "overlayHidden": 1164.1,
+        "lastHttpEnd": 918,
+        "observedUntil": 2402.2
+      },
+      "previewShown": true,
+      "audit": {
+        "tier": "quality",
+        "direct": false,
+        "readyMs": 812.8000000119209,
+        "hdMs": 1433.300000011921,
+        "downloadStart": 833.9000000357628,
+        "assetsMs": 1064,
+        "commitMs": 1416.5,
+        "commitCPU": 5.700000047683716,
+        "upgraded": 139,
+        "swaps": 1,
+        "previewFrames": 32,
+        "error": null
+      },
+      "diagnostics": {
+        "drawCalls": 52,
+        "triangles": 72802,
+        "geometries": 61,
+        "textures": 128,
+        "dpr": 1,
+        "isIdle": false,
+        "pipEnabled": false
+      },
+      "visual": {
+        "stablePixels": {
+          "battery": 2511,
+          "yoke": 4620,
+          "gong": 3535
+        },
+        "samples": 142,
+        "alreadyCloseBeforeHd": false,
+        "evidence": [
+          {
+            "ms": 879.6,
+            "scores": {
+              "battery": {
+                "correlation": 0.966,
+                "contrast": 0.088,
+                "rgbMae": 143.251
+              },
+              "yoke": {
+                "correlation": 0.986,
+                "contrast": 0.088,
+                "rgbMae": 138.703
+              },
+              "gong": {
+                "correlation": 0.989,
+                "contrast": 0.089,
+                "rgbMae": 115.322
+              }
+            },
+            "visible": false,
+            "close": false
+          },
+          {
+            "ms": 896.2,
+            "scores": {
+              "battery": {
+                "correlation": 0.98,
+                "contrast": 0.17,
+                "rgbMae": 129.922
+              },
+              "yoke": {
+                "correlation": 0.992,
+                "contrast": 0.171,
+                "rgbMae": 126.017
+              },
+              "gong": {
+                "correlation": 0.994,
+                "contrast": 0.171,
+                "rgbMae": 104.872
+              }
+            },
+            "visible": true,
+            "close": false
+          },
+          {
+            "ms": 912.9,
+            "scores": {
+              "battery": {
+                "correlation": 0.986,
+                "contrast": 0.273,
+                "rgbMae": 113.651
+              },
+              "yoke": {
+                "correlation": 0.995,
+                "contrast": 0.277,
+                "rgbMae": 110.452
+              },
+              "gong": {
+                "correlation": 0.996,
+                "contrast": 0.277,
+                "rgbMae": 91.618
+              }
+            },
+            "visible": true,
+            "close": false
+          },
+          {
+            "ms": 1429.6,
+            "scores": {
+              "battery": {
+                "correlation": 0.997,
+                "contrast": 0.993,
+                "rgbMae": 3.197
+              },
+              "yoke": {
+                "correlation": 0.999,
+                "contrast": 1.002,
+                "rgbMae": 1.775
+              },
+              "gong": {
+                "correlation": 0.998,
+                "contrast": 1.007,
+                "rgbMae": 2.996
+              }
+            },
+            "visible": true,
+            "close": false
+          },
+          {
+            "ms": 1496.2,
+            "scores": {
+              "battery": {
+                "correlation": 0.997,
+                "contrast": 0.993,
+                "rgbMae": 3.197
+              },
+              "yoke": {
+                "correlation": 0.999,
+                "contrast": 1.002,
+                "rgbMae": 1.783
+              },
+              "gong": {
+                "correlation": 0.998,
+                "contrast": 1.008,
+                "rgbMae": 3.139
+              }
+            },
+            "visible": true,
+            "close": false
+          },
+          {
+            "ms": 1512.9,
+            "scores": {
+              "battery": {
+                "correlation": 1,
+                "contrast": 1,
+                "rgbMae": 0
+              },
+              "yoke": {
+                "correlation": 1,
+                "contrast": 1,
+                "rgbMae": 0.047
+              },
+              "gong": {
+                "correlation": 0.999,
+                "contrast": 0.999,
+                "rgbMae": 1.712
+              }
+            },
+            "visible": true,
+            "close": true
+          },
+          {
+            "ms": 1529.6,
+            "scores": {
+              "battery": {
+                "correlation": 1,
+                "contrast": 1,
+                "rgbMae": 0
+              },
+              "yoke": {
+                "correlation": 1,
+                "contrast": 1,
+                "rgbMae": 0.054
+              },
+              "gong": {
+                "correlation": 1,
+                "contrast": 1.001,
+                "rgbMae": 1.572
+              }
+            },
+            "visible": true,
+            "close": true
+          },
+          {
+            "ms": 2396.2,
+            "scores": {
+              "battery": {
+                "correlation": 1,
+                "contrast": 1,
+                "rgbMae": 0
+              },
+              "yoke": {
+                "correlation": 1,
+                "contrast": 1,
+                "rgbMae": 0
+              },
+              "gong": {
+                "correlation": 1,
+                "contrast": 1,
+                "rgbMae": 0
+              }
+            },
+            "visible": true,
+            "close": true
+          }
+        ]
+      },
+      "network": {
+        "overall": {
+          "count": 35,
+          "wireBytes": 27464466,
+          "decodedBytes": 27332225
+        },
+        "startup": {
+          "count": 13,
+          "wireBytes": 4415843,
+          "decodedBytes": 11098476
+        },
+        "upgrade": {
+          "count": 22,
+          "wireBytes": 23048623,
+          "decodedBytes": 16233749
+        },
+        "byKind": {
+          "glb": {
+            "count": 1,
+            "wireBytes": 1725658,
+            "decodedBytes": 4680452
+          },
+          "asset": {
+            "count": 30,
+            "wireBytes": 25488057,
+            "decodedBytes": 21687244
+          },
+          "app": {
+            "count": 4,
+            "wireBytes": 250751,
+            "decodedBytes": 964529
+          }
+        },
+        "bySource": {
+          "network": {
+            "count": 35,
+            "wireBytes": 27464466,
+            "decodedBytes": 27332225
+          },
+          "revalidated": {
+            "count": 0,
+            "wireBytes": 0,
+            "decodedBytes": 0
+          },
+          "disk": {
+            "count": 0,
+            "wireBytes": 0,
+            "decodedBytes": 0
+          },
+          "memory": {
+            "count": 0,
+            "wireBytes": 0,
+            "decodedBytes": 0
+          }
+        },
+        "firstScreen": {
+          "complete": {
+            "count": 34,
+            "wireBytes": 11230413,
+            "decodedBytes": 11098476
+          },
+          "inFlight": 1,
+          "observedBytes": 22765053,
+          "upperBoundBytes": 27464466
+        },
+        "lastHttpEnd": 918,
+        "bytesAtHdVisible": 27464466,
+        "effectiveMbps": 239.4461,
+        "excludedNonHttp": 89,
+        "resources": [
+          {
+            "path": "/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=quality",
+            "kind": "app",
+            "startMs": 0.4,
+            "endMs": 1.6,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "no-cache",
+            "encoding": "br",
+            "decodedBytes": 9173,
+            "wireBytes": 2956,
+            "bytesAtFirstVisible": 2956,
+            "bytesAtHdVisible": 2956
+          },
+          {
+            "path": "/assets/lab-D9hdBCeK.js",
+            "kind": "app",
+            "startMs": 3.5,
+            "endMs": 7.3,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "br",
+            "decodedBytes": 115057,
+            "wireBytes": 30963,
+            "bytesAtFirstVisible": 30963,
+            "bytesAtHdVisible": 30963
+          },
+          {
+            "path": "/assets/index-DpwMiokE.js",
+            "kind": "app",
+            "startMs": 3.6,
+            "endMs": 9.2,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "br",
+            "decodedBytes": 822132,
+            "wireBytes": 212625,
+            "bytesAtFirstVisible": 212625,
+            "bytesAtHdVisible": 212625
+          },
+          {
+            "path": "/assets/lab-D8NWCiYA.css",
+            "kind": "app",
+            "startMs": 3.7,
+            "endMs": 8,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "br",
+            "decodedBytes": 18167,
+            "wireBytes": 4207,
+            "bytesAtFirstVisible": 4207,
+            "bytesAtHdVisible": 4207
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/preview.glb",
+            "kind": "glb",
+            "startMs": 38.9,
+            "endMs": 83.6,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "br",
+            "decodedBytes": 4680452,
+            "wireBytes": 1725658,
+            "bytesAtFirstVisible": 1725658,
+            "bytesAtHdVisible": 1725658
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/layout.json",
+            "kind": "asset",
+            "startMs": 39.2,
+            "endMs": 46.3,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "br",
+            "decodedBytes": 8524,
+            "wireBytes": 1514,
+            "bytesAtFirstVisible": 1514,
+            "bytesAtHdVisible": 1514
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/uv.f32",
+            "kind": "asset",
+            "startMs": 39.3,
+            "endMs": 70.6,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "br",
+            "decodedBytes": 1142064,
+            "wireBytes": 322537,
+            "bytesAtFirstVisible": 322537,
+            "bytesAtHdVisible": 322537
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/color.bin",
+            "kind": "asset",
+            "startMs": 39.3,
+            "endMs": 75.2,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "br",
+            "decodedBytes": 2197000,
+            "wireBytes": 293806,
+            "bytesAtFirstVisible": 293806,
+            "bytesAtHdVisible": 293806
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/first.webp",
+            "kind": "asset",
+            "startMs": 39.4,
+            "endMs": 54.9,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 182276,
+            "bytesAtFirstVisible": 182276,
+            "bytesAtHdVisible": 182276
+          },
+          {
+            "path": "/scripts/rendering-spike/term.json",
+            "kind": "asset",
+            "startMs": 41.4,
+            "endMs": 49.2,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "br",
+            "decodedBytes": 749,
+            "wireBytes": 674,
+            "bytesAtFirstVisible": 674,
+            "bytesAtHdVisible": 674
+          },
+          {
+            "path": "/assets/shared/pbr/studio_small_09_1k.hdr",
+            "kind": "asset",
+            "startMs": 50.2,
+            "endMs": 79.9,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "br",
+            "decodedBytes": 1615248,
+            "wireBytes": 1148143,
+            "bytesAtFirstVisible": 1148143,
+            "bytesAtHdVisible": 1148143
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/paper.webp",
+            "kind": "asset",
+            "startMs": 50.4,
+            "endMs": 73,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 447028,
+            "wireBytes": 447316,
+            "bytesAtFirstVisible": 447316,
+            "bytesAtHdVisible": 447316
+          },
+          {
+            "path": "/scripts/rendering-spike/ground-ao.png",
+            "kind": "asset",
+            "startMs": 160.6,
+            "endMs": 161.7,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 42882,
+            "wireBytes": 43168,
+            "bytesAtFirstVisible": 43168,
+            "bytesAtHdVisible": 43168
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality.patch",
+            "kind": "asset",
+            "startMs": 834.1,
+            "endMs": 918,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 16233749,
+            "wireBytes": 16234053,
+            "bytesAtFirstVisible": 11534640,
+            "bytesAtHdVisible": 16234053
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/indirect.webp",
+            "kind": "asset",
+            "startMs": 834.4,
+            "endMs": 849.1,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 2500675,
+            "bytesAtFirstVisible": 2500675,
+            "bytesAtHdVisible": 2500675
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/sky.webp",
+            "kind": "asset",
+            "startMs": 834.4,
+            "endMs": 843.2,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 1090557,
+            "bytesAtFirstVisible": 1090557,
+            "bytesAtHdVisible": 1090557
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-coilL.webp",
+            "kind": "asset",
+            "startMs": 834.4,
+            "endMs": 837.8,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 194374,
+            "bytesAtFirstVisible": 194374,
+            "bytesAtHdVisible": 194374
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-coilR.webp",
+            "kind": "asset",
+            "startMs": 834.5,
+            "endMs": 838.6,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 191672,
+            "bytesAtFirstVisible": 191672,
+            "bytesAtHdVisible": 191672
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-flangeL.webp",
+            "kind": "asset",
+            "startMs": 834.5,
+            "endMs": 838.8,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 199568,
+            "bytesAtFirstVisible": 199568,
+            "bytesAtHdVisible": 199568
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-flangeR.webp",
+            "kind": "asset",
+            "startMs": 834.5,
+            "endMs": 842.4,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 194152,
+            "bytesAtFirstVisible": 194152,
+            "bytesAtHdVisible": 194152
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-core.webp",
+            "kind": "asset",
+            "startMs": 834.6,
+            "endMs": 843,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 172272,
+            "bytesAtFirstVisible": 172272,
+            "bytesAtHdVisible": 172272
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-strap.webp",
+            "kind": "asset",
+            "startMs": 834.6,
+            "endMs": 843.8,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 153928,
+            "bytesAtFirstVisible": 153928,
+            "bytesAtHdVisible": 153928
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-spring.webp",
+            "kind": "asset",
+            "startMs": 834.6,
+            "endMs": 845.1,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 187058,
+            "bytesAtFirstVisible": 187058,
+            "bytesAtHdVisible": 187058
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-rod.webp",
+            "kind": "asset",
+            "startMs": 834.6,
+            "endMs": 845.5,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 176532,
+            "bytesAtFirstVisible": 176532,
+            "bytesAtHdVisible": 176532
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-armature.webp",
+            "kind": "asset",
+            "startMs": 834.7,
+            "endMs": 845.9,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 176486,
+            "bytesAtFirstVisible": 176486,
+            "bytesAtHdVisible": 176486
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-cap.webp",
+            "kind": "asset",
+            "startMs": 834.7,
+            "endMs": 846.6,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 162046,
+            "bytesAtFirstVisible": 162046,
+            "bytesAtHdVisible": 162046
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-flangeLF.webp",
+            "kind": "asset",
+            "startMs": 834.7,
+            "endMs": 848,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 150280,
+            "bytesAtFirstVisible": 150280,
+            "bytesAtHdVisible": 150280
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-flangeRF.webp",
+            "kind": "asset",
+            "startMs": 834.7,
+            "endMs": 848.4,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 153764,
+            "bytesAtFirstVisible": 153764,
+            "bytesAtHdVisible": 153764
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-flangeLB.webp",
+            "kind": "asset",
+            "startMs": 834.8,
+            "endMs": 848.8,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 146304,
+            "bytesAtFirstVisible": 146304,
+            "bytesAtHdVisible": 146304
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-flangeRB.webp",
+            "kind": "asset",
+            "startMs": 834.8,
+            "endMs": 850.3,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 145850,
+            "bytesAtFirstVisible": 145850,
+            "bytesAtHdVisible": 145850
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-dome.webp",
+            "kind": "asset",
+            "startMs": 834.8,
+            "endMs": 850.8,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 172380,
+            "bytesAtFirstVisible": 172380,
+            "bytesAtHdVisible": 172380
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-hammer.webp",
+            "kind": "asset",
+            "startMs": 834.8,
+            "endMs": 850.7,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 173084,
+            "bytesAtFirstVisible": 173084,
+            "bytesAtHdVisible": 173084
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-contact.webp",
+            "kind": "asset",
+            "startMs": 834.9,
+            "endMs": 851.3,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 167506,
+            "bytesAtFirstVisible": 167506,
+            "bytesAtHdVisible": 167506
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-switch.webp",
+            "kind": "asset",
+            "startMs": 834.9,
+            "endMs": 851.3,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 174784,
+            "bytesAtFirstVisible": 174784,
+            "bytesAtHdVisible": 174784
+          },
+          {
+            "path": "/assets/experiments/electric-bell/build/rendering-spike/delivery/quality/probe-battery.webp",
+            "kind": "asset",
+            "startMs": 834.9,
+            "endMs": 851.5,
+            "status": 200,
+            "source": "network",
+            "cacheControl": "private, max-age=3600",
+            "encoding": "identity",
+            "decodedBytes": 0,
+            "wireBytes": 131298,
+            "bytesAtFirstVisible": 131298,
+            "bytesAtHdVisible": 131298
+          }
+        ]
+      },
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "lut": "6b788bb03d30d03aaf3aae19bd1716d2042f8aaaf353d1b112732926a36afc41",
+  "uv": "72c3a7ed5397b5d22a7fae6f21c2656b736c49560385ae14a57a1004ed2d8cfc",
+  "quality": {
+    "imageCount": 88,
+    "changed": 88,
+    "bytes": 16233749,
+    "sha256": "812577b31b5d56b9c57ace99a58572eaba464165833e7b22808d8638f05aad78"
+  },
+  "compact": {
+    "imageCount": 88,
+    "changed": 88,
+    "bytes": 5510451,
+    "sha256": "84bf82fd2e7c2ccfc3d015eeda65cb604cdc22ac4683f6f56eaa4135b143626e"
+  }
+}

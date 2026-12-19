@@ -1,0 +1,259 @@
+{
+  "url": "http://localhost:5178/scripts/rendering-spike/?wear=D&hybrid=D&optics=1&oldSun&delivery=quality",
+  "browser": "159.0.8154.58",
+  "errors": [],
+  "images": {
+    "overview": {
+      "camera": {
+        "id": "overview",
+        "label": "全景",
+        "pos": [
+          0.036,
+          0.278,
+          0.258
+        ],
+        "target": [
+          0,
+          0.018,
+          0.004
+        ]
+      },
+      "pose": "abdb7e371a4adb7353a4b340e49809482c23c0f39d4ddca9f51c1f438014fa38",
+      "sha256": "9961d294e33070d7a849cbea8e7dbbce55778a8e8a19f4132aec551d8d091069",
+      "rgb": "1df4746c9ffc726ca05e95c4b0bf52f90de0a92058eda0ef6bf2930eeaafb4ff"
+    },
+    "battery": {
+      "camera": {
+        "id": "battery",
+        "label": "电池",
+        "pos": [
+          -0.044,
+          0.118,
+          0.124
+        ],
+        "target": [
+          -0.094,
+          0.025,
+          0.032
+        ]
+      },
+      "pose": "abdb7e371a4adb7353a4b340e49809482c23c0f39d4ddca9f51c1f438014fa38",
+      "sha256": "896219be3aa7da8a07da5e2f303f1177a6644f9e8dc98a3d5a71990ee5cede36",
+      "rgb": "82b03a128cc4ef2f759a2c063dabd7294b31f098d473b56013045bdcaa6154a8"
+    },
+    "contact": {
+      "camera": {
+        "id": "contact",
+        "label": "触点",
+        "pos": [
+          0.052,
+          0.082,
+          0.008
+        ],
+        "target": [
+          0.014,
+          0.027,
+          -0.038
+        ]
+      },
+      "pose": "abdb7e371a4adb7353a4b340e49809482c23c0f39d4ddca9f51c1f438014fa38",
+      "sha256": "154e65c9d69c6dd8792389ac1ba6f05dfc35be5b6545126711ca1fe90c53cac0",
+      "rgb": "9b2aa965fcc38d9e3527f2afc02ab772052a9505362452b0af2904755683d69e"
+    },
+    "magnet": {
+      "camera": {
+        "id": "magnet",
+        "label": "电磁铁",
+        "pos": [
+          0.022,
+          0.132,
+          0.092
+        ],
+        "target": [
+          -0.004,
+          0.026,
+          0.01
+        ]
+      },
+      "pose": "abdb7e371a4adb7353a4b340e49809482c23c0f39d4ddca9f51c1f438014fa38",
+      "sha256": "b3e36c12ac1781f8df7c272bd9d39e0da81fa7dc87366280d7f136e6fc915c55",
+      "rgb": "7772ecfc44fa3c728aa33233b09cecc87fc443f451d608b3aee06df142da83e4"
+    },
+    "hammer": {
+      "camera": {
+        "id": "hammer",
+        "label": "敲击",
+        "pos": [
+          0.112,
+          0.105,
+          0.054
+        ],
+        "target": [
+          0.078,
+          0.028,
+          -0.006
+        ]
+      },
+      "pose": "abdb7e371a4adb7353a4b340e49809482c23c0f39d4ddca9f51c1f438014fa38",
+      "sha256": "b9948db654eadac78cdf85fb2368482e1f3049177bcfc0262622b6a119ca6eca",
+      "rgb": "7cf27c42b383b06ad534ad2c0bab91c9d37c6410b509eb630c9c258036bc866a"
+    },
+    "hero": {
+      "camera": {
+        "pos": [
+          0.118,
+          0.214,
+          0.305
+        ],
+        "target": [
+          0,
+          -0.004,
+          0.008
+        ]
+      },
+      "pose": "abdb7e371a4adb7353a4b340e49809482c23c0f39d4ddca9f51c1f438014fa38",
+      "sha256": "0eb085d9f30eb59cd493068024599b54045713e51af9144b2f94e46b6f72d684",
+      "rgb": "92205a52abb5721f1436830fff4965b7737920f7f596df72893798ff56928e08"
+    },
+    "brass": {
+      "camera": {
+        "pos": [
+          0.091,
+          0.104,
+          0.06
+        ],
+        "target": [
+          0.078,
+          0.034,
+          0.012
+        ]
+      },
+      "pose": "abdb7e371a4adb7353a4b340e49809482c23c0f39d4ddca9f51c1f438014fa38",
+      "sha256": "7f81f51967650bb4f403856cbc4fdd366dea7216d98cdd99190d46897a284d11",
+      "rgb": "68e24affa576e072a68b02778e63fc00fc1da35880255d87c5f98fb4bebca242"
+    },
+    "lever": {
+      "camera": {
+        "pos": [
+          -0.038,
+          0.067,
+          0.021
+        ],
+        "target": [
+          -0.09,
+          0.024,
+          -0.014
+        ]
+      },
+      "pose": "abdb7e371a4adb7353a4b340e49809482c23c0f39d4ddca9f51c1f438014fa38",
+      "sha256": "bf7c925a354f973bf01b8b67042a055f7fa689f26ff9f5ae43a2ab3a567d0303",
+      "rgb": "af87a2c12cde5f8d5b14a17f2ccf13c31235bdb82cd1a1067e8c0ecd26460fc4"
+    },
+    "reverse": {
+      "camera": {
+        "pos": [
+          0.06,
+          0.081,
+          -0.087
+        ],
+        "target": [
+          0.066,
+          0.032,
+          0
+        ]
+      },
+      "pose": "abdb7e371a4adb7353a4b340e49809482c23c0f39d4ddca9f51c1f438014fa38",
+      "sha256": "0a69a1e2077fe8a91302528a77af38c7970e6b8733f2aeb62347927931d5da6c",
+      "rgb": "61bd5899de45f13c74dad209183e043c591cbb3d91f015dec439974d4a5a8a54"
+    },
+    "strike": {
+      "camera": {
+        "id": "hammer",
+        "label": "敲击",
+        "pos": [
+          0.112,
+          0.105,
+          0.054
+        ],
+        "target": [
+          0.078,
+          0.028,
+          -0.006
+        ]
+      },
+      "pose": "e52efab17df8003348f4803fac86ca878f7a0321e2c7e9bc2c6df90f0e0be219",
+      "sha256": "7c36e3cb5e7e9a84ca4b427e4a898834bc6731ad179719a78a60bb06f7be5e8a",
+      "rgb": "7ea929a35e79eceefaa1d78eb2b233655f872d3c573480674ceac46991ac16c0"
+    },
+    "open": {
+      "camera": {
+        "pos": [
+          -0.038,
+          0.067,
+          0.021
+        ],
+        "target": [
+          -0.09,
+          0.024,
+          -0.014
+        ]
+      },
+      "pose": "b8f455f86476c2362bb05f5cf226120504f2a0140a1e7176407134cde278f56b",
+      "sha256": "16989d0a9926eb3106abe64526e5f296958f736daa9c6fb4377e5f1bf1f5567c",
+      "rgb": "daa58b5d6b5895c8083d9a45f95cf9a7a969d5e96e574d42355c398e095e1f95"
+    }
+  },
+  "triangles": 72224,
+  "restMatrices": "3e4168bfc722fe7b8ea388a92fb8ac495c818fea0ea1d6bc1ca70f5dbb8be21d",
+  "dims": [
+    1440,
+    900
+  ],
+  "exposure": 1.45,
+  "fov": 34,
+  "environmentIntensity": 0.42,
+  "lights": [
+    {
+      "type": "DirectionalLight",
+      "color": [
+        1,
+        0.9473065367320066,
+        0.8879231178794776
+      ],
+      "intensity": 2.75,
+      "position": [
+        -0.292,
+        0.56,
+        -0.115
+      ]
+    },
+    {
+      "type": "DirectionalLight",
+      "color": [
+        0.7991027380100881,
+        0.8796223968851662,
+        1
+      ],
+      "intensity": 0.41,
+      "position": [
+        0.22,
+        0.17,
+        0.25
+      ]
+    }
+  ],
+  "audit": {
+    "tier": "quality",
+    "direct": false,
+    "readyMs": 685.4000000357628,
+    "hdMs": 1189.800000011921,
+    "error": "",
+    "downloadStart": 686.1999999880791,
+    "assetsMs": 861.6000000238419,
+    "commitMs": 1185.4000000357628,
+    "commitCPU": 4.399999976158142,
+    "upgraded": 139,
+    "previewFrames": 1,
+    "swaps": 1
+  }
+}

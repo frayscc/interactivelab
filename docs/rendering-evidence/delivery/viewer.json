@@ -1,0 +1,190 @@
+{
+  "url": "http://localhost:5178/docs/rendering-evidence/delivery/",
+  "browser": "159.0.8154.58",
+  "pairs": 55,
+  "views": {
+    "old,compact": [
+      "hero",
+      "overview",
+      "brass",
+      "magnet",
+      "hammer",
+      "contact",
+      "battery",
+      "lever",
+      "open",
+      "strike",
+      "reverse"
+    ],
+    "old,quality": [
+      "hero",
+      "overview",
+      "brass",
+      "magnet",
+      "hammer",
+      "contact",
+      "battery",
+      "lever",
+      "open",
+      "strike",
+      "reverse"
+    ],
+    "quality,compact": [
+      "hero",
+      "overview",
+      "brass",
+      "magnet",
+      "hammer",
+      "contact",
+      "battery",
+      "lever",
+      "open",
+      "strike",
+      "reverse"
+    ],
+    "preview,compact": [
+      "hero",
+      "overview",
+      "brass",
+      "magnet",
+      "hammer",
+      "contact",
+      "battery",
+      "lever",
+      "open",
+      "strike",
+      "reverse"
+    ],
+    "all": [
+      "hero",
+      "overview",
+      "brass",
+      "magnet",
+      "hammer",
+      "contact",
+      "battery",
+      "lever",
+      "open",
+      "strike",
+      "reverse"
+    ]
+  },
+  "live": {
+    "compact": {
+      "url": "http://localhost:5178/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=compact",
+      "audit": {
+        "tier": "compact",
+        "direct": false,
+        "readyMs": 807.7000000476837,
+        "hdMs": 1323.5,
+        "error": "",
+        "downloadStart": 840.3000000119209,
+        "assetsMs": 984.1000000238419,
+        "commitMs": 1307.2000000476837,
+        "commitCPU": 2.899999976158142,
+        "upgraded": 139,
+        "previewFrames": 26,
+        "swaps": 1
+      },
+      "before": {
+        "strikes": 5,
+        "updates": 144
+      },
+      "after": {
+        "strikes": 12,
+        "updates": 374
+      },
+      "orbit": {
+        "threshold": 16,
+        "pixels": 576000,
+        "changed": 361494
+      }
+    },
+    "quality": {
+      "url": "http://localhost:5178/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=quality",
+      "audit": {
+        "tier": "quality",
+        "direct": false,
+        "readyMs": 724.0999999642372,
+        "hdMs": 1370.0999999642372,
+        "error": "",
+        "downloadStart": 770.2999999523163,
+        "assetsMs": 984,
+        "commitMs": 1352.8999999761581,
+        "commitCPU": 4.600000023841858,
+        "upgraded": 139,
+        "previewFrames": 30,
+        "swaps": 1
+      },
+      "before": {
+        "strikes": 6,
+        "updates": 164
+      },
+      "after": {
+        "strikes": 13,
+        "updates": 394
+      },
+      "orbit": {
+        "threshold": 16,
+        "pixels": 576000,
+        "changed": 360380
+      }
+    }
+  },
+  "errors": [],
+  "uniqueFiles": 44,
+  "zoom": [
+    {
+      "count": 2,
+      "zoom": [
+        2,
+        2,
+        0.3,
+        0.2489
+      ],
+      "pan": [
+        2,
+        2,
+        0.4,
+        0.4489
+      ]
+    },
+    {
+      "count": 3,
+      "zoom": [
+        2,
+        2,
+        0.2999,
+        0.2498
+      ],
+      "pan": [
+        2,
+        2,
+        0.3999,
+        0.4498
+      ]
+    }
+  ],
+  "mobile": {
+    "emulated": true,
+    "split": 70,
+    "pinch": [
+      2,
+      2,
+      0.5,
+      0.5
+    ],
+    "layouts": [
+      {
+        "width": 390,
+        "height": 844,
+        "stacked": true
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "stacked": false
+      }
+    ]
+  }
+}

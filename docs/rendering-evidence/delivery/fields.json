@@ -1,0 +1,731 @@
+{
+  "three": "170",
+  "sharp": "0.33.5",
+  "webp": "1.4.0",
+  "codec": {
+    "source": "Three r170 EXRLoader, scene linear, bottom row first",
+    "output": "RGBA half float, linear sRGB, flipY=false, linear filter, no mipmaps before PMREM",
+    "probe": "log2(1 + 64 * radiance) / 14",
+    "lightmap": "sqrt(radiance)",
+    "quality": {
+      "lossless": true,
+      "effort": 4,
+      "codes": "round([128+(R-Y)/1.5, Y, 128+(B-Y)/1.5]), Y=(R+2G+B)/4, channels companded to 0..255"
+    },
+    "compact": {
+      "quality": 92,
+      "smartSubsample": true,
+      "effort": 5,
+      "codes": "round(companded RGB * 255)"
+    }
+  },
+  "fields": [
+    {
+      "name": "probe-dome",
+      "source": "hybrid/probe-dome.exr",
+      "width": 1024,
+      "height": 512,
+      "bytes": 1735740,
+      "sha256": "300cf9c5881101bb9b6183258658f1924ba042f7ac137c4b38e3ef73e5cfcd91",
+      "peak": 194.5,
+      "quality": {
+        "file": "quality/probe-dome.webp",
+        "bytes": 172092,
+        "sha256": "9793cd0743ac19f1cb5f55a6abe31c3793edac90ebb3bfc121a4b1f534a724ed",
+        "linearMAE": 0.006595291037706288,
+        "linearRMSE": 0.03719998116178693,
+        "flippedLinearMAE": 0.5995135821442265,
+        "displayProxyMAE255": 0.6227279813480415,
+        "energyDeltaPercent": -0.009040549925365404,
+        "peak": 196
+      },
+      "compact": {
+        "file": "compact/probe-dome.webp",
+        "bytes": 32616,
+        "sha256": "977543a5d358de5caf9da54a09b01a674edea6aba9920fd69b407fc2420d0d6a",
+        "linearMAE": 0.02148540936400424,
+        "linearRMSE": 0.1636761844735314,
+        "flippedLinearMAE": 0.5997818053652958,
+        "displayProxyMAE255": 1.5662416559477226,
+        "energyDeltaPercent": 0.06670308820091453,
+        "peak": 203.625
+      }
+    },
+    {
+      "name": "probe-hammer",
+      "source": "hybrid/probe-hammer.exr",
+      "width": 1024,
+      "height": 512,
+      "bytes": 1738525,
+      "sha256": "57c0d56b9efbe062ba556a94a7baa8321cfa9e35c4e51ae1db1d67b32a6e5b53",
+      "peak": 194.5,
+      "quality": {
+        "file": "quality/probe-hammer.webp",
+        "bytes": 172796,
+        "sha256": "976cc1123b85486029bad4a9ba10133c529129e21f6d47a140b656feb7612457",
+        "linearMAE": 0.006913750286960071,
+        "linearRMSE": 0.03729568595449,
+        "flippedLinearMAE": 0.62129037793114,
+        "displayProxyMAE255": 0.6314612382149117,
+        "energyDeltaPercent": -0.009715506503815696,
+        "peak": 196
+      },
+      "compact": {
+        "file": "compact/probe-hammer.webp",
+        "bytes": 32816,
+        "sha256": "b6139d25e84098b19afde7b81a920e98b131325cfbdfca5e1c2de39d60e35491",
+        "linearMAE": 0.022136151996464463,
+        "linearRMSE": 0.16054574398692362,
+        "flippedLinearMAE": 0.6215455020034372,
+        "displayProxyMAE255": 1.5774109235754585,
+        "energyDeltaPercent": 0.04484124771424458,
+        "peak": 211.625
+      }
+    },
+    {
+      "name": "probe-coilL",
+      "source": "optics/probe-coilL.exr",
+      "width": 1024,
+      "height": 512,
+      "bytes": 1810190,
+      "sha256": "f1dd814c34975af11b5afb9e94bca5bb8eb334ff504d9a37fefe4e3464aaa028",
+      "peak": 194.625,
+      "quality": {
+        "file": "quality/probe-coilL.webp",
+        "bytes": 194086,
+        "sha256": "0f0694d052a3295b8608432a0a19c7be112781430707683e10636c4d9a197586",
+        "linearMAE": 0.005125735028914715,
+        "linearRMSE": 0.031213400096346385,
+        "flippedLinearMAE": 0.4866808524477515,
+        "displayProxyMAE255": 0.5987856418444184,
+        "energyDeltaPercent": 0.00932924842602656,
+        "peak": 196
+      },
+      "compact": {
+        "file": "compact/probe-coilL.webp",
+        "bytes": 38236,
+        "sha256": "fbf3b1ddcb0645a8c05fce8613c60125198ffdbdf94e1cd5a55a0dd0d4b2bb58",
+        "linearMAE": 0.01788422741239455,
+        "linearRMSE": 0.13489220121160833,
+        "flippedLinearMAE": 0.48658432733449336,
+        "displayProxyMAE255": 1.5967784073291398,
+        "energyDeltaPercent": -0.051897687494095734,
+        "peak": 196
+      }
+    },
+    {
+      "name": "probe-coilR",
+      "source": "optics/probe-coilR.exr",
+      "width": 1024,
+      "height": 512,
+      "bytes": 1802494,
+      "sha256": "345e9180297fde9e03245b9b22ea9c030966dc2d4e14f765a99036411a2fa063",
+      "peak": 195.625,
+      "quality": {
+        "file": "quality/probe-coilR.webp",
+        "bytes": 191384,
+        "sha256": "2ce3b65603598cc0510420a999b0e4d7a69dd730239e5f4a065a5cb2f33bb9d7",
+        "linearMAE": 0.0054412292414278505,
+        "linearRMSE": 0.03394190355450922,
+        "flippedLinearMAE": 0.5234750237282365,
+        "displayProxyMAE255": 0.5983419378389416,
+        "energyDeltaPercent": 0.021502103279047446,
+        "peak": 196
+      },
+      "compact": {
+        "file": "compact/probe-coilR.webp",
+        "bytes": 37534,
+        "sha256": "dcda912c7ddd4f399ef1b0e7a11b4a5961e207fc7892feec25b8f6e8fc89bce5",
+        "linearMAE": 0.019005810245521282,
+        "linearRMSE": 0.16203183503124402,
+        "flippedLinearMAE": 0.5237333574859299,
+        "displayProxyMAE255": 1.575126741396383,
+        "energyDeltaPercent": 0.08747037969323301,
+        "peak": 228.25
+      }
+    },
+    {
+      "name": "probe-contact",
+      "source": "hybrid/probe-contact.exr",
+      "width": 1024,
+      "height": 512,
+      "bytes": 1759222,
+      "sha256": "3fea9abaea3ed0d13f248b5d90ddc928c5657172aaa79f69ed452370254fcf11",
+      "peak": 194.375,
+      "quality": {
+        "file": "quality/probe-contact.webp",
+        "bytes": 167218,
+        "sha256": "692d5e11069a0f5e0e0457bd9fd2b5068488bf017c4615079f6f243c67c2ee08",
+        "linearMAE": 0.005773094409975238,
+        "linearRMSE": 0.0369957588138775,
+        "flippedLinearMAE": 0.4925852814863104,
+        "displayProxyMAE255": 0.5931127017244748,
+        "energyDeltaPercent": 0.0028432673441214362,
+        "peak": 196
+      },
+      "compact": {
+        "file": "compact/probe-contact.webp",
+        "bytes": 31108,
+        "sha256": "32006d4de07a35409150e955365e44d6dd8b4ffdedfa8457d0354f8abcaad24d",
+        "linearMAE": 0.01952747490908454,
+        "linearRMSE": 0.1669104175225209,
+        "flippedLinearMAE": 0.4930209139411917,
+        "displayProxyMAE255": 1.4521756180759486,
+        "energyDeltaPercent": 0.15034306596062308,
+        "peak": 203.625
+      }
+    },
+    {
+      "name": "probe-switch",
+      "source": "hybrid/probe-switch.exr",
+      "width": 1024,
+      "height": 512,
+      "bytes": 1780434,
+      "sha256": "1a44202a007ac5cb5f8e18d38f4f08b16106633d6c8397d91cb2cbc4171963df",
+      "peak": 194.5,
+      "quality": {
+        "file": "quality/probe-switch.webp",
+        "bytes": 174496,
+        "sha256": "7341ef43af6fa52e4f89d711cdef2855d1fd9313e84a3097b24f806cbefb24f5",
+        "linearMAE": 0.0051571668383385795,
+        "linearRMSE": 0.031443305212178245,
+        "flippedLinearMAE": 0.46530092603893897,
+        "displayProxyMAE255": 0.5751890406065999,
+        "energyDeltaPercent": -0.000017971621213419553,
+        "peak": 196
+      },
+      "compact": {
+        "file": "compact/probe-switch.webp",
+        "bytes": 33982,
+        "sha256": "59de10cf6e40fd1d6ae33d4884d07b57528ccaa669fc33676ab83a55f5577fa0",
+        "linearMAE": 0.017637354574772366,
+        "linearRMSE": 0.15478538824175703,
+        "flippedLinearMAE": 0.46545944394165156,
+        "displayProxyMAE255": 1.4565334933068588,
+        "energyDeltaPercent": 0.049775763848880494,
+        "peak": 188.75
+      }
+    },
+    {
+      "name": "probe-battery",
+      "source": "hybrid/probe-battery.exr",
+      "width": 1024,
+      "height": 512,
+      "bytes": 1723181,
+      "sha256": "2eb2ed967a246cb2f834054107ddf941bed2cac50c226ba57552f862a504dd8e",
+      "peak": 194.5,
+      "quality": {
+        "file": "quality/probe-battery.webp",
+        "bytes": 131010,
+        "sha256": "7c5c9b00fd789d0f50305bb877e5ec4f647e25c0aaaef8ae54c84d16a75faf94",
+        "linearMAE": 0.004056022831682531,
+        "linearRMSE": 0.036887756952735856,
+        "flippedLinearMAE": 0.4711465848233341,
+        "displayProxyMAE255": 0.5190774070944854,
+        "energyDeltaPercent": 0.008855409441799189,
+        "peak": 196
+      },
+      "compact": {
+        "file": "compact/probe-battery.webp",
+        "bytes": 22896,
+        "sha256": "0ca57e0f7ec9a42c6653a111ba5347d211fa6d8dc5924a750f4c6aa963be8455",
+        "linearMAE": 0.01516183736552159,
+        "linearRMSE": 0.17256869540820738,
+        "flippedLinearMAE": 0.47184015916778543,
+        "displayProxyMAE255": 1.0800049788418644,
+        "energyDeltaPercent": 0.2482346996986573,
+        "peak": 211.625
+      }
+    },
+    {
+      "name": "probe-flangeL",
+      "source": "optics/probe-flangeL.exr",
+      "width": 1024,
+      "height": 512,
+      "bytes": 1806488,
+      "sha256": "5409258e0e402b85a6d45f3ef185f972f875ad19800767824983bdb3e5ea8627",
+      "peak": 194.75,
+      "quality": {
+        "file": "quality/probe-flangeL.webp",
+        "bytes": 199280,
+        "sha256": "da00c5dfa5a3b62769c9ffd99adfd9c678760e665e12ddef2e8c28743397bec0",
+        "linearMAE": 0.005625782732160446,
+        "linearRMSE": 0.03699911730856237,
+        "flippedLinearMAE": 0.5602811237673945,
+        "displayProxyMAE255": 0.580548579173572,
+        "energyDeltaPercent": 0.004534397920474831,
+        "peak": 196
+      },
+      "compact": {
+        "file": "compact/probe-flangeL.webp",
+        "bytes": 42122,
+        "sha256": "b732db7f8b3c88f31c5779b1b0b1d1d39f3fcb5b77d286d7a21fe793360bc3db",
+        "linearMAE": 0.019712327557911698,
+        "linearRMSE": 0.1607803697246832,
+        "flippedLinearMAE": 0.5608246884132729,
+        "displayProxyMAE255": 1.5879133800872212,
+        "energyDeltaPercent": 0.16052198552407582,
+        "peak": 196
+      }
+    },
+    {
+      "name": "probe-flangeR",
+      "source": "optics/probe-flangeR.exr",
+      "width": 1024,
+      "height": 512,
+      "bytes": 1799603,
+      "sha256": "bae36043a6f83cb7268ad4d6095e497c80b19b04787711cce6017003ccec2c76",
+      "peak": 194.625,
+      "quality": {
+        "file": "quality/probe-flangeR.webp",
+        "bytes": 193864,
+        "sha256": "5e7108d8562d074187b9fb66729ad10b52e5addd8f488087e885a612aa55eb17",
+        "linearMAE": 0.005871711738701214,
+        "linearRMSE": 0.03709199209285848,
+        "flippedLinearMAE": 0.541169932365525,
+        "displayProxyMAE255": 0.5836934969243696,
+        "energyDeltaPercent": 0.001701817565624708,
+        "peak": 196
+      },
+      "compact": {
+        "file": "compact/probe-flangeR.webp",
+        "bytes": 39972,
+        "sha256": "68cfb005a13c8d35219f9a93317ac7a6ee90e0222374f91cc28bfbea87b2d8d1",
+        "linearMAE": 0.020700843461235525,
+        "linearRMSE": 0.16800804609299333,
+        "flippedLinearMAE": 0.5418028674782482,
+        "displayProxyMAE255": 1.5741938878745694,
+        "energyDeltaPercent": 0.19428170648938536,
+        "peak": 203.625
+      }
+    },
+    {
+      "name": "probe-core",
+      "source": "optics/probe-core.exr",
+      "width": 1024,
+      "height": 512,
+      "bytes": 1768589,
+      "sha256": "014b60bf25f6c80191b601381a4aea72cf135a589ad9e83d8c6b4c1af4f7ebb4",
+      "peak": 13.3046875,
+      "quality": {
+        "file": "quality/probe-core.webp",
+        "bytes": 171984,
+        "sha256": "4ec1347ae9ef4abd42630bff327e0d1c769e7b1b32324eedd5d210b7ab8c58c7",
+        "linearMAE": 0.0025744304053852436,
+        "linearRMSE": 0.006961945684431011,
+        "flippedLinearMAE": 0.22187408753734608,
+        "displayProxyMAE255": 0.5979838893898785,
+        "energyDeltaPercent": -0.019519441474302734,
+        "peak": 13.390625
+      },
+      "compact": {
+        "file": "compact/probe-core.webp",
+        "bytes": 32142,
+        "sha256": "b318c4294d4907cb22edefd8eb8f98f618097bf748d60f9cf351f9cfcba322f0",
+        "linearMAE": 0.007011453429503266,
+        "linearRMSE": 0.030908826157429452,
+        "flippedLinearMAE": 0.22184578882074882,
+        "displayProxyMAE255": 1.4869059716996376,
+        "energyDeltaPercent": -0.07168220635985767,
+        "peak": 15.296875
+      }
+    },
+    {
+      "name": "probe-strap",
+      "source": "optics/probe-strap.exr",
+      "width": 1024,
+      "height": 512,
+      "bytes": 1707281,
+      "sha256": "77feca896efa794fc498b661ad8c4e180b526b4d550e9ed0b94c69c4c521e43b",
+      "peak": 194.625,
+      "quality": {
+        "file": "quality/probe-strap.webp",
+        "bytes": 153640,
+        "sha256": "3da7ef1f0ee63ac64db2be3f4dd273220d8aee0efc99cc0f801e6dac04aa20b3",
+        "linearMAE": 0.004944630091394224,
+        "linearRMSE": 0.03621440196890093,
+        "flippedLinearMAE": 0.5129715291849377,
+        "displayProxyMAE255": 0.5703202201992146,
+        "energyDeltaPercent": 0.00646333848741687,
+        "peak": 196
+      },
+      "compact": {
+        "file": "compact/probe-strap.webp",
+        "bytes": 29858,
+        "sha256": "f7766322f4137069c9eacdd00492895f2140ac59e3984a9010fefdccf7c3ac73",
+        "linearMAE": 0.01720525550438377,
+        "linearRMSE": 0.17294001095061334,
+        "flippedLinearMAE": 0.5138200727262455,
+        "displayProxyMAE255": 1.3267542830257664,
+        "energyDeltaPercent": 0.235382669648998,
+        "peak": 196
+      }
+    },
+    {
+      "name": "probe-spring",
+      "source": "optics/probe-spring.exr",
+      "width": 1024,
+      "height": 512,
+      "bytes": 1780621,
+      "sha256": "f9f728a961d39c9f7179098aaa6a862ab36e8e2c512db6689bcbca4c41713c3c",
+      "peak": 194.75,
+      "quality": {
+        "file": "quality/probe-spring.webp",
+        "bytes": 186770,
+        "sha256": "c422a046ad90d13efa93791de586148bdfa45a10ec948810ef897168f6372d2c",
+        "linearMAE": 0.0058112086154339,
+        "linearRMSE": 0.0360097576302348,
+        "flippedLinearMAE": 0.5231282159213297,
+        "displayProxyMAE255": 0.6191144086024368,
+        "energyDeltaPercent": -0.0018755071326870265,
+        "peak": 196
+      },
+      "compact": {
+        "file": "compact/probe-spring.webp",
+        "bytes": 35184,
+        "sha256": "0f9c3bdfe979ba000db47f6b6c035329be26e9ad86594b5c8cd1a6d5dd557ca4",
+        "linearMAE": 0.01967868690611507,
+        "linearRMSE": 0.17370768073962423,
+        "flippedLinearMAE": 0.5237670537630088,
+        "displayProxyMAE255": 1.5884801106264097,
+        "energyDeltaPercent": 0.17230699674988248,
+        "peak": 203.625
+      }
+    },
+    {
+      "name": "probe-rod",
+      "source": "optics/probe-rod.exr",
+      "width": 1024,
+      "height": 512,
+      "bytes": 1761412,
+      "sha256": "e7519433d0bed6df22ce240ebf9727fc16eb4751a08426b94b285ab2065efc9f",
+      "peak": 194.625,
+      "quality": {
+        "file": "quality/probe-rod.webp",
+        "bytes": 176244,
+        "sha256": "a4832ef638f0803ad3706a4fc4a8471d55ea76592c2dd699925427909ac4d513",
+        "linearMAE": 0.005757613659759685,
+        "linearRMSE": 0.035225434065434255,
+        "flippedLinearMAE": 0.5214536103561709,
+        "displayProxyMAE255": 0.6214001995493686,
+        "energyDeltaPercent": -0.022379216895485055,
+        "peak": 196
+      },
+      "compact": {
+        "file": "compact/probe-rod.webp",
+        "bytes": 32822,
+        "sha256": "fe65eb0b7da1885593f3e69a503150a5f9e7c401b7ff270e258c077793813682",
+        "linearMAE": 0.018500467535619118,
+        "linearRMSE": 0.1534154930397252,
+        "flippedLinearMAE": 0.522102747321345,
+        "displayProxyMAE255": 1.5679135343120882,
+        "energyDeltaPercent": 0.1481100269072,
+        "peak": 203.625
+      }
+    },
+    {
+      "name": "probe-armature",
+      "source": "optics/probe-armature.exr",
+      "width": 1024,
+      "height": 512,
+      "bytes": 1774746,
+      "sha256": "d5eaafbc2c8b85913502bbd53681f386b286166abded14e507db97862dea59df",
+      "peak": 194.75,
+      "quality": {
+        "file": "quality/probe-armature.webp",
+        "bytes": 176198,
+        "sha256": "85174137e89faad1c39be0b62f91f82dec69673131fcd438688853035469d9b4",
+        "linearMAE": 0.004019126696517424,
+        "linearRMSE": 0.030788362636405737,
+        "flippedLinearMAE": 0.3412502511010837,
+        "displayProxyMAE255": 0.6154915754441501,
+        "energyDeltaPercent": -0.02172544766304574,
+        "peak": 196
+      },
+      "compact": {
+        "file": "compact/probe-armature.webp",
+        "bytes": 32658,
+        "sha256": "3681b6e83e05ff0a80b60c825b26add520cdc12bf6fc84d80f006786e223764f",
+        "linearMAE": 0.012285018692677669,
+        "linearRMSE": 0.15869009402161702,
+        "flippedLinearMAE": 0.3414039558822231,
+        "displayProxyMAE255": 1.542302506404475,
+        "energyDeltaPercent": 0.028959584059906618,
+        "peak": 196
+      }
+    },
+    {
+      "name": "probe-cap",
+      "source": "optics/probe-cap.exr",
+      "width": 1024,
+      "height": 512,
+      "bytes": 1697765,
+      "sha256": "6b58c89015a5d790cd8d976b76030f678acf7307609ad8ccef0045858f145aa0",
+      "peak": 194.75,
+      "quality": {
+        "file": "quality/probe-cap.webp",
+        "bytes": 161758,
+        "sha256": "a4602481a0842ad2719568026b0f01e4bcc22705f05afb36a131d93ce5d23a57",
+        "linearMAE": 0.006190530580973969,
+        "linearRMSE": 0.036645809644016494,
+        "flippedLinearMAE": 0.5907803344572152,
+        "displayProxyMAE255": 0.5851283770625691,
+        "energyDeltaPercent": -0.009839433944180964,
+        "peak": 196
+      },
+      "compact": {
+        "file": "compact/probe-cap.webp",
+        "bytes": 30980,
+        "sha256": "3e8b9a7ad878e4f6e915e00ef8e6656d4e17503202e1aab8a92eb101584c39be",
+        "linearMAE": 0.02003234546644664,
+        "linearRMSE": 0.17063469382421687,
+        "flippedLinearMAE": 0.591754455489042,
+        "displayProxyMAE255": 1.4103888387571504,
+        "energyDeltaPercent": 0.2557767868811123,
+        "peak": 196
+      }
+    },
+    {
+      "name": "probe-flangeLF",
+      "source": "optics/probe-flangeLF.exr",
+      "width": 1024,
+      "height": 512,
+      "bytes": 1723700,
+      "sha256": "ac27ab5c5a79fd231fcb47c3517ab980e7000d59103c20112d05b1a1a0daa154",
+      "peak": 27.109375,
+      "quality": {
+        "file": "quality/probe-flangeLF.webp",
+        "bytes": 149992,
+        "sha256": "3b028e65e8f306ba62dc849c33694dd6b52b999e614625859702753ebbc3f254",
+        "linearMAE": 0.004271201571797853,
+        "linearRMSE": 0.0220464977485354,
+        "flippedLinearMAE": 0.42360697296330563,
+        "displayProxyMAE255": 0.5780294716759514,
+        "energyDeltaPercent": 0.008043035679361488,
+        "peak": 27.609375
+      },
+      "compact": {
+        "file": "compact/probe-flangeLF.webp",
+        "bytes": 28820,
+        "sha256": "e59e950ef04852b13baec4adbddd7843ce6cb663fb8acef423d7517d2fbb4568",
+        "linearMAE": 0.014142471893053348,
+        "linearRMSE": 0.08682560897796021,
+        "flippedLinearMAE": 0.4236983497136736,
+        "displayProxyMAE255": 1.3561835593423588,
+        "energyDeltaPercent": -0.011265259553305818,
+        "peak": 28.140625
+      }
+    },
+    {
+      "name": "probe-flangeRF",
+      "source": "optics/probe-flangeRF.exr",
+      "width": 1024,
+      "height": 512,
+      "bytes": 1731669,
+      "sha256": "caf20110f2f8ffe92148bdc707ba78f84dcc0b29b95a24bdc81d2f5b7ae9eaa6",
+      "peak": 27.109375,
+      "quality": {
+        "file": "quality/probe-flangeRF.webp",
+        "bytes": 153476,
+        "sha256": "7fb8871127f9cfb2333ebe7435a4ed23137ab87042ba9590df55aa4e34bf0c26",
+        "linearMAE": 0.004429656062116018,
+        "linearRMSE": 0.02254805011851947,
+        "flippedLinearMAE": 0.4245879608242156,
+        "displayProxyMAE255": 0.5775603434904217,
+        "energyDeltaPercent": 0.011711500106437178,
+        "peak": 27.609375
+      },
+      "compact": {
+        "file": "compact/probe-flangeRF.webp",
+        "bytes": 29536,
+        "sha256": "387e6df3da59c8ea1cf5c6a26d33e3b5fc42225714e9454494142697a9a495c9",
+        "linearMAE": 0.01531677559983675,
+        "linearRMSE": 0.09299402374480013,
+        "flippedLinearMAE": 0.42486474982688355,
+        "displayProxyMAE255": 1.3667686502811154,
+        "energyDeltaPercent": 0.07642270181220656,
+        "peak": 29.234375
+      }
+    },
+    {
+      "name": "probe-flangeLB",
+      "source": "optics/probe-flangeLB.exr",
+      "width": 1024,
+      "height": 512,
+      "bytes": 1626575,
+      "sha256": "c3bb29cc25b0a6250b973f22a48a97170669b2aeb3d92ce64e4bf18e12fae782",
+      "peak": 194.625,
+      "quality": {
+        "file": "quality/probe-flangeLB.webp",
+        "bytes": 146016,
+        "sha256": "8767351b2a1a63f0e87a287b312c0332f121b3afc41c8c058834bf42cac606bc",
+        "linearMAE": 0.0036392786573346885,
+        "linearRMSE": 0.02925254794915528,
+        "flippedLinearMAE": 0.28087289347415534,
+        "displayProxyMAE255": 0.6134658714498056,
+        "energyDeltaPercent": -0.024694112565204485,
+        "peak": 196
+      },
+      "compact": {
+        "file": "compact/probe-flangeLB.webp",
+        "bytes": 26158,
+        "sha256": "3b6060b7eee5b40fd456f6b77431581764f3e7d0d3e1c5aa1ba18f766e3c6da8",
+        "linearMAE": 0.009706695329700124,
+        "linearRMSE": 0.1455449538586093,
+        "flippedLinearMAE": 0.28092311797593167,
+        "displayProxyMAE255": 1.3704327929155355,
+        "energyDeltaPercent": -0.02382170300312403,
+        "peak": 203.625
+      }
+    },
+    {
+      "name": "probe-flangeRB",
+      "source": "optics/probe-flangeRB.exr",
+      "width": 1024,
+      "height": 512,
+      "bytes": 1630241,
+      "sha256": "cc5ab1a03aa36068f432fecc575ff604471f8ffea66c2956e62fa6e110cc0db7",
+      "peak": 194.625,
+      "quality": {
+        "file": "quality/probe-flangeRB.webp",
+        "bytes": 145562,
+        "sha256": "1f86e539d99d0fcd5c13d9debabfa094ddd4dc7df40372237d98b00a7bc42a47",
+        "linearMAE": 0.0037503897104244773,
+        "linearRMSE": 0.02926322296979783,
+        "flippedLinearMAE": 0.28705747643028895,
+        "displayProxyMAE255": 0.6217028299921411,
+        "energyDeltaPercent": -0.021590078748001673,
+        "peak": 196
+      },
+      "compact": {
+        "file": "compact/probe-flangeRB.webp",
+        "bytes": 25386,
+        "sha256": "d4baa18d32326d3b974a3d32469426f6841e939626385363561d5f63113124b6",
+        "linearMAE": 0.010007688467522341,
+        "linearRMSE": 0.15242873487569106,
+        "flippedLinearMAE": 0.287006745164506,
+        "displayProxyMAE255": 1.3805395979515014,
+        "energyDeltaPercent": -0.051513683182424774,
+        "peak": 203.625
+      }
+    },
+    {
+      "name": "indirect",
+      "source": "hybrid/indirect.exr",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 10541562,
+      "sha256": "9030addacd4564504c8653bef4702c39b3055f1b463a61d21c06a3699e261e9b",
+      "peak": 0.9599609375,
+      "quality": {
+        "file": "quality/indirect.webp",
+        "bytes": 2500386,
+        "sha256": "92433bc368623e73751e362225ac7c6c4c102fbb6834930bc71ac948002c2bfa",
+        "linearMAE": 0.0002903348003210719,
+        "linearRMSE": 0.0006669229748992221,
+        "flippedLinearMAE": 0.04892212495684115,
+        "displayProxyMAE255": 0.1669467646768761,
+        "energyDeltaPercent": -0.02616614646914206,
+        "peak": 0.9609375
+      },
+      "compact": {
+        "file": "compact/indirect.webp",
+        "bytes": 945724,
+        "sha256": "ee9483276b58078d0cc81ce499d4db7f3fb6c87126f7f350e3e9639417a0dc6f",
+        "linearMAE": 0.0015522678338678968,
+        "linearRMSE": 0.0037992511884423256,
+        "flippedLinearMAE": 0.04892855648290606,
+        "displayProxyMAE255": 1.062342472949095,
+        "energyDeltaPercent": 0.04807172422320871,
+        "peak": 0.677734375
+      }
+    },
+    {
+      "name": "sky",
+      "source": "hybrid/sky.exr",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 6952723,
+      "sha256": "d11e96ce31a2fdbe672fab5fea51aed1f169435f4f06fe62d86c6e59f00d0f73",
+      "peak": 0.63720703125,
+      "quality": {
+        "file": "quality/sky.webp",
+        "bytes": 1090268,
+        "sha256": "bd5960478042cc10f7d6a5abd8b999331a4fcee150be361c749b9c94c6b65f28",
+        "linearMAE": 0.0004161412729975685,
+        "linearRMSE": 0.000955183711018454,
+        "flippedLinearMAE": 0.1134431066257567,
+        "displayProxyMAE255": 0.10154544835811591,
+        "energyDeltaPercent": -0.030374177771230748,
+        "peak": 0.64306640625
+      },
+      "compact": {
+        "file": "compact/sky.webp",
+        "bytes": 351570,
+        "sha256": "13d9403d39f911e094e1120896f482f6a09b8b30d0cb18f792b48500f5ec0ceb",
+        "linearMAE": 0.0016163656433718643,
+        "linearRMSE": 0.003834694657534801,
+        "flippedLinearMAE": 0.11342695110314101,
+        "displayProxyMAE255": 0.4848706764232021,
+        "energyDeltaPercent": -0.057043031414349965,
+        "peak": 0.57861328125
+      }
+    }
+  ],
+  "browser": {
+    "name": "Chrome",
+    "version": "159.0.8154.58",
+    "scope": "Decode only. No renderer or application involved."
+  },
+  "method": "Compare actual RGBA16F texture data to EXRLoader after decode. Probe pixel weight sin(pi*(row+0.5)/height), uniform lightmap pixel weights. Energy uses summed linear RGB. Display proxy is 255*sqrt(x/(1+x)), not an image render.",
+  "summary": {
+    "all": {
+      "count": 21,
+      "bytes": 50652761,
+      "quality": {
+        "bytes": 6808520,
+        "savedPercent": 86.55844249043008,
+        "meanFieldDisplayProxyMAE255": 0.5510298773647974,
+        "worstAbsoluteEnergyDeltaPercent": 0.030374177771230748
+      },
+      "compact": {
+        "bytes": 1912120,
+        "savedPercent": 96.22504289548995,
+        "meanFieldDisplayProxyMAE255": 1.4004886705296906,
+        "worstAbsoluteEnergyDeltaPercent": 0.2557767868811123
+      }
+    },
+    "probes": {
+      "count": 19,
+      "bytes": 33158476,
+      "quality": {
+        "bytes": 3217866,
+        "savedPercent": 90.29549488341986,
+        "meanFieldDisplayProxyMAE255": 0.5949018532434607,
+        "worstAbsoluteEnergyDeltaPercent": 0.024694112565204485
+      },
+      "compact": {
+        "bytes": 614826,
+        "savedPercent": 98.14579536164449,
+        "meanFieldDisplayProxyMAE255": 1.466476259565853,
+        "worstAbsoluteEnergyDeltaPercent": 0.2557767868811123
+      }
+    },
+    "lightmaps": {
+      "count": 2,
+      "bytes": 17494285,
+      "quality": {
+        "bytes": 3590654,
+        "savedPercent": 79.47527435388186,
+        "meanFieldDisplayProxyMAE255": 0.13424610651749602,
+        "worstAbsoluteEnergyDeltaPercent": 0.030374177771230748
+      },
+      "compact": {
+        "bytes": 1297294,
+        "savedPercent": 92.58446972825696,
+        "meanFieldDisplayProxyMAE255": 0.7736065746861485,
+        "worstAbsoluteEnergyDeltaPercent": 0.057043031414349965
+      }
+    }
+  }
+}

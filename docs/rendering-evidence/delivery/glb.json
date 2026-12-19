@@ -1,0 +1,6911 @@
+{
+  "source": "wear-C.glb",
+  "sourceSha256": "829f69e0c0dc05e2b566cc1ec5d925ecc340aae368ae4993de77feeff9a38e52",
+  "sourceBytes": 45498420,
+  "geometryBytes": 4063384,
+  "geometrySha256": "e7372a93341822bc6913538ca4860ff18072b1e221a3fd0f3c5da0c88373c6e3",
+  "geometryGzipBytes": 1382091,
+  "nodeCount": 69,
+  "meshCount": 50,
+  "accessorCount": 231,
+  "textureToImage": [
+    12,
+    14,
+    13,
+    15,
+    17,
+    16,
+    18,
+    20,
+    19,
+    21,
+    23,
+    22,
+    0,
+    1,
+    3,
+    24,
+    26,
+    25,
+    6,
+    2,
+    5,
+    27,
+    29,
+    28,
+    7,
+    8,
+    33,
+    35,
+    34,
+    36,
+    37,
+    38,
+    39,
+    40,
+    42,
+    41,
+    46,
+    48,
+    47,
+    49,
+    51,
+    50,
+    52,
+    54,
+    53,
+    67,
+    69,
+    68,
+    70,
+    72,
+    71,
+    4,
+    76,
+    78,
+    77,
+    79,
+    81,
+    80,
+    11,
+    9,
+    10,
+    30,
+    32,
+    31,
+    43,
+    45,
+    44,
+    55,
+    57,
+    56,
+    58,
+    60,
+    59,
+    61,
+    63,
+    62,
+    64,
+    66,
+    65,
+    73,
+    75,
+    74,
+    82,
+    84,
+    83,
+    85,
+    87,
+    86
+  ],
+  "bindings": [
+    {
+      "material": "polished_brass.001",
+      "baseColor": 0,
+      "normal": 1,
+      "metallicRoughness": 2,
+      "occlusion": 2
+    },
+    {
+      "material": "machined_brass.005",
+      "baseColor": 3,
+      "normal": 4,
+      "metallicRoughness": 5,
+      "occlusion": 5
+    },
+    {
+      "material": "knurled_brass.001",
+      "baseColor": 6,
+      "normal": 7,
+      "metallicRoughness": 8,
+      "occlusion": 8
+    },
+    {
+      "material": "soft_iron.001",
+      "baseColor": 9,
+      "normal": 10,
+      "metallicRoughness": 11,
+      "occlusion": 11
+    },
+    {
+      "material": "phosphor_bronze.001",
+      "normal": 12,
+      "metallicRoughness": 13,
+      "occlusion": 13
+    },
+    {
+      "material": "silver_contact.001",
+      "metallicRoughness": 14,
+      "occlusion": 14
+    },
+    {
+      "material": "polished_chrome.001",
+      "normal": 12,
+      "metallicRoughness": 14,
+      "occlusion": 14
+    },
+    {
+      "material": "nickel_steel.007",
+      "baseColor": 15,
+      "normal": 16,
+      "metallicRoughness": 17,
+      "occlusion": 17
+    },
+    {
+      "material": "blued_spring_steel.001",
+      "baseColor": 18,
+      "normal": 19,
+      "metallicRoughness": 20,
+      "occlusion": 20
+    },
+    {
+      "material": "walnut_wood.001",
+      "baseColor": 21,
+      "normal": 22,
+      "metallicRoughness": 23,
+      "occlusion": 23
+    },
+    {
+      "material": "matte_rubber.001",
+      "normal": 24,
+      "metallicRoughness": 25,
+      "occlusion": 25
+    },
+    {
+      "material": "engraved_brass.001",
+      "baseColor": 26,
+      "normal": 27,
+      "metallicRoughness": 28,
+      "occlusion": 28
+    },
+    {
+      "material": "battery_left_mat",
+      "baseColor": 29,
+      "metallicRoughness": 30,
+      "occlusion": 30
+    },
+    {
+      "material": "battery_right_mat",
+      "baseColor": 31,
+      "metallicRoughness": 32,
+      "occlusion": 32
+    },
+    {
+      "material": "stamped_nickel",
+      "baseColor": 33,
+      "normal": 34,
+      "metallicRoughness": 35,
+      "occlusion": 35
+    },
+    {
+      "material": "bakelite_black.005",
+      "baseColor": 36,
+      "normal": 37,
+      "metallicRoughness": 38,
+      "occlusion": 38
+    },
+    {
+      "material": "enameled_copper.001",
+      "baseColor": 39,
+      "normal": 40,
+      "metallicRoughness": 41,
+      "occlusion": 41
+    },
+    {
+      "material": "porcelain_ceramic.001"
+    },
+    {
+      "material": "real_coil_jumper.001"
+    },
+    {
+      "material": "black_oxide_steel.001",
+      "baseColor": 42,
+      "normal": 43,
+      "metallicRoughness": 44,
+      "occlusion": 44
+    },
+    {
+      "material": "wire_insulation_black.001",
+      "baseColor": 45,
+      "normal": 46,
+      "metallicRoughness": 47,
+      "occlusion": 47
+    },
+    {
+      "material": "wire_insulation_red.001",
+      "baseColor": 48,
+      "normal": 49,
+      "metallicRoughness": 50,
+      "occlusion": 50
+    },
+    {
+      "material": "schematic_copper.001"
+    },
+    {
+      "material": "pole_blue.001"
+    },
+    {
+      "material": "pole_red.001"
+    },
+    {
+      "material": "schematic_wire.002"
+    },
+    {
+      "material": "machined_steel.001",
+      "normal": 19,
+      "metallicRoughness": 51,
+      "occlusion": 51
+    },
+    {
+      "material": "milled_brass",
+      "baseColor": 52,
+      "normal": 53,
+      "metallicRoughness": 54,
+      "occlusion": 54
+    },
+    {
+      "material": "cast_iron_core.001",
+      "baseColor": 55,
+      "normal": 56,
+      "metallicRoughness": 57,
+      "occlusion": 57
+    },
+    {
+      "material": "cast_steel_block.001",
+      "baseColor": 58,
+      "normal": 59,
+      "metallicRoughness": 60,
+      "occlusion": 60
+    },
+    {
+      "material": "machined_brass.base_corner_screws",
+      "baseColor": 61,
+      "normal": 62,
+      "metallicRoughness": 63,
+      "occlusion": 63
+    },
+    {
+      "material": "bakelite_black.battery_holder",
+      "baseColor": 64,
+      "normal": 65,
+      "metallicRoughness": 66,
+      "occlusion": 66
+    },
+    {
+      "material": "machined_brass.switch_contacts",
+      "baseColor": 67,
+      "normal": 68,
+      "metallicRoughness": 69,
+      "occlusion": 69
+    },
+    {
+      "material": "machined_brass.binding_posts_brass",
+      "baseColor": 70,
+      "normal": 71,
+      "metallicRoughness": 72,
+      "occlusion": 72
+    },
+    {
+      "material": "bakelite_black.binding_posts_caps_black",
+      "baseColor": 73,
+      "normal": 74,
+      "metallicRoughness": 75,
+      "occlusion": 75
+    },
+    {
+      "material": "crimson_bakelite.binding_posts_caps_red",
+      "baseColor": 76,
+      "normal": 77,
+      "metallicRoughness": 78,
+      "occlusion": 78
+    },
+    {
+      "material": "nickel_steel.bell_cap_nut",
+      "baseColor": 79,
+      "normal": 80,
+      "metallicRoughness": 81,
+      "occlusion": 81
+    },
+    {
+      "material": "machined_brass.switch_blade",
+      "baseColor": 82,
+      "normal": 83,
+      "metallicRoughness": 84,
+      "occlusion": 84
+    },
+    {
+      "material": "crimson_bakelite.switch_handle",
+      "baseColor": 85,
+      "normal": 86,
+      "metallicRoughness": 87,
+      "occlusion": 87
+    }
+  ],
+  "toolchain": {
+    "node": "v24.16.0",
+    "sharp": "0.33.5",
+    "webp": "1.4.0",
+    "validator": "2.0.0-dev.3.10"
+  },
+  "metrics": "8-bit RGB. codec compares decoded WebP to resized input. native compares linear-resampled WebP to the source PNG grid. Normal angles use normalized tangent-space texels before material scale. gzip level 9.",
+  "variants": {
+    "preview": {
+      "bytes": 4680452,
+      "gzipBytes": 1928611,
+      "imageBytes": 534944,
+      "sha256": "1bd4502ceb09ddbf02ad5ecf0c4624a6fc730999e6fc344f989670f007227e12",
+      "geometrySha256": "e7372a93341822bc6913538ca4860ff18072b1e221a3fd0f3c5da0c88373c6e3",
+      "texturesSha256": "3d2491e0f4bd0c55b1e79e22191cda8e86139a1f0ada515b3c64d1e77d97f500",
+      "materialsSha256": "f436e2c42c3c39d7fd3c8d9f6ef891f32a7fe187c2b9d4f65a99c1ff449ec6e4",
+      "verifiedTextureCount": 88,
+      "verifiedAllNonImageBytes": true,
+      "verifiedRestoredJson": true,
+      "errors": 0,
+      "warnings": 0,
+      "images": [
+        {
+          "image": 0,
+          "texture": 12,
+          "name": "eb_turned_brass_nrm",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 173301,
+          "bytes": 254,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 8,
+          "codecRMSE": 1.48422,
+          "nativeRMSE": 2.93608,
+          "meanNormalAngleDeg": 1.87099
+        },
+        {
+          "image": 1,
+          "texture": 13,
+          "name": "eb_turned_brass_orm",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 135996,
+          "bytes": 426,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 7,
+          "codecRMSE": 1.4837,
+          "nativeRMSE": 2.36065,
+          "roughnessRMSE": 3.28525
+        },
+        {
+          "image": 2,
+          "texture": 19,
+          "name": "eb_ground_steel_nrm",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 341144,
+          "bytes": 402,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 12,
+          "codecRMSE": 2.12561,
+          "nativeRMSE": 4.01266,
+          "meanNormalAngleDeg": 2.58155
+        },
+        {
+          "image": 3,
+          "texture": 14,
+          "name": "eb_chrome_orm",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 43130,
+          "bytes": 296,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 6,
+          "codecRMSE": 1.2755,
+          "nativeRMSE": 1.35037,
+          "roughnessRMSE": 1.49395
+        },
+        {
+          "image": 4,
+          "texture": 51,
+          "name": "eb_nickel_orm",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 126727,
+          "bytes": 524,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 8,
+          "codecRMSE": 1.58573,
+          "nativeRMSE": 1.94063,
+          "roughnessRMSE": 2.39917
+        },
+        {
+          "image": 5,
+          "texture": 20,
+          "name": "eb_black_oxide_orm",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 140487,
+          "bytes": 518,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 8,
+          "codecRMSE": 1.58082,
+          "nativeRMSE": 2.05812,
+          "roughnessRMSE": 2.63714
+        },
+        {
+          "image": 6,
+          "texture": 18,
+          "name": "eb_black_oxide_col",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 50497,
+          "bytes": 174,
+          "webp": {
+            "quality": 78,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 7,
+          "codecRMSE": 1.27625,
+          "nativeRMSE": 1.4048
+        },
+        {
+          "image": 7,
+          "texture": 24,
+          "name": "eb_phenolic_nrm",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 378982,
+          "bytes": 240,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 8,
+          "codecRMSE": 1.80845,
+          "nativeRMSE": 4.41877,
+          "meanNormalAngleDeg": 2.8336
+        },
+        {
+          "image": 8,
+          "texture": 25,
+          "name": "eb_rubber_orm",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 305491,
+          "bytes": 848,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 12,
+          "codecRMSE": 2.21865,
+          "nativeRMSE": 3.25499,
+          "roughnessRMSE": 4.78343
+        },
+        {
+          "image": 9,
+          "texture": 59,
+          "name": "eb_cast_iron_nrm",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 644191,
+          "bytes": 3372,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 26,
+          "codecRMSE": 4.98795,
+          "nativeRMSE": 17.45573,
+          "meanNormalAngleDeg": 11.44732
+        },
+        {
+          "image": 10,
+          "texture": 60,
+          "name": "eb_mount_steel_orm",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 351304,
+          "bytes": 1144,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 14,
+          "codecRMSE": 2.55531,
+          "nativeRMSE": 3.73958,
+          "roughnessRMSE": 5.0253
+        },
+        {
+          "image": 11,
+          "texture": 58,
+          "name": "eb_mount_steel_col",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 179385,
+          "bytes": 564,
+          "webp": {
+            "quality": 78,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 11,
+          "codecRMSE": 2.63979,
+          "nativeRMSE": 3.95728
+        },
+        {
+          "image": 12,
+          "texture": 0,
+          "name": "polished_brass-BaseColor",
+          "role": "baseColor",
+          "original": [
+            1024,
+            1024
+          ],
+          "size": [
+            768,
+            768
+          ],
+          "originalBytes": 1206917,
+          "bytes": 50826,
+          "webp": {
+            "quality": 90,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 11,
+          "codecRMSE": 1.85608,
+          "nativeRMSE": 2.72717
+        },
+        {
+          "image": 13,
+          "texture": 2,
+          "name": "polished_brass-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            1024,
+            1024
+          ],
+          "size": [
+            768,
+            768
+          ],
+          "originalBytes": 1249168,
+          "bytes": 49852,
+          "webp": {
+            "quality": 90,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 16,
+          "codecRMSE": 2.2049,
+          "nativeRMSE": 2.8263,
+          "roughnessRMSE": 3.61833
+        },
+        {
+          "image": 14,
+          "texture": 1,
+          "name": "polished_brass-Normal",
+          "role": "normal",
+          "original": [
+            1024,
+            1024
+          ],
+          "size": [
+            768,
+            768
+          ],
+          "originalBytes": 1079647,
+          "bytes": 33822,
+          "webp": {
+            "quality": 90,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 33,
+          "codecRMSE": 1.95788,
+          "nativeRMSE": 2.4373,
+          "meanNormalAngleDeg": 1.37445
+        },
+        {
+          "image": 15,
+          "texture": 3,
+          "name": "machined_brass-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 250521,
+          "bytes": 472,
+          "webp": {
+            "quality": 78,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 10,
+          "codecRMSE": 2.13532,
+          "nativeRMSE": 2.8895
+        },
+        {
+          "image": 16,
+          "texture": 5,
+          "name": "machined_brass-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 273579,
+          "bytes": 1578,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 17,
+          "codecRMSE": 3.0198,
+          "nativeRMSE": 3.92821,
+          "roughnessRMSE": 5.75879
+        },
+        {
+          "image": 17,
+          "texture": 4,
+          "name": "machined_brass-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 308553,
+          "bytes": 1246,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 17,
+          "codecRMSE": 2.84623,
+          "nativeRMSE": 4.77877,
+          "meanNormalAngleDeg": 3.26661
+        },
+        {
+          "image": 18,
+          "texture": 6,
+          "name": "knurled_brass-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 259282,
+          "bytes": 546,
+          "webp": {
+            "quality": 78,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 12,
+          "codecRMSE": 2.27539,
+          "nativeRMSE": 3.06051
+        },
+        {
+          "image": 19,
+          "texture": 8,
+          "name": "knurled_brass-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 274465,
+          "bytes": 1716,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 16,
+          "codecRMSE": 3.05599,
+          "nativeRMSE": 3.95859,
+          "roughnessRMSE": 5.77433
+        },
+        {
+          "image": 20,
+          "texture": 7,
+          "name": "knurled_brass-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 316879,
+          "bytes": 1278,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 15,
+          "codecRMSE": 2.88064,
+          "nativeRMSE": 4.94347,
+          "meanNormalAngleDeg": 3.34469
+        },
+        {
+          "image": 21,
+          "texture": 9,
+          "name": "soft_iron-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 223022,
+          "bytes": 392,
+          "webp": {
+            "quality": 78,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 9,
+          "codecRMSE": 2.1526,
+          "nativeRMSE": 2.67508
+        },
+        {
+          "image": 22,
+          "texture": 11,
+          "name": "soft_iron-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 288297,
+          "bytes": 2404,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 19,
+          "codecRMSE": 3.55591,
+          "nativeRMSE": 4.48598,
+          "roughnessRMSE": 6.53664
+        },
+        {
+          "image": 23,
+          "texture": 10,
+          "name": "soft_iron-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 375783,
+          "bytes": 2550,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 24,
+          "codecRMSE": 4.07273,
+          "nativeRMSE": 6.77479,
+          "meanNormalAngleDeg": 4.61111
+        },
+        {
+          "image": 24,
+          "texture": 15,
+          "name": "nickel_steel-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 161270,
+          "bytes": 420,
+          "webp": {
+            "quality": 78,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 10,
+          "codecRMSE": 2.08823,
+          "nativeRMSE": 2.51559
+        },
+        {
+          "image": 25,
+          "texture": 17,
+          "name": "nickel_steel-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 272214,
+          "bytes": 1572,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 18,
+          "codecRMSE": 3.11993,
+          "nativeRMSE": 3.75223,
+          "roughnessRMSE": 5.41422
+        },
+        {
+          "image": 26,
+          "texture": 16,
+          "name": "nickel_steel-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 308962,
+          "bytes": 1278,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 17,
+          "codecRMSE": 2.87753,
+          "nativeRMSE": 4.75356,
+          "meanNormalAngleDeg": 3.25017
+        },
+        {
+          "image": 27,
+          "texture": 21,
+          "name": "walnut_wood-BaseColor",
+          "role": "baseColor",
+          "original": [
+            2048,
+            2048
+          ],
+          "size": [
+            768,
+            768
+          ],
+          "originalBytes": 4826500,
+          "bytes": 60540,
+          "webp": {
+            "quality": 78,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 26,
+          "codecRMSE": 3.64075,
+          "nativeRMSE": 7.65716
+        },
+        {
+          "image": 28,
+          "texture": 23,
+          "name": "walnut_wood-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            2048,
+            2048
+          ],
+          "size": [
+            768,
+            768
+          ],
+          "originalBytes": 3365968,
+          "bytes": 55520,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 59,
+          "codecRMSE": 3.3583,
+          "nativeRMSE": 4.74243,
+          "roughnessRMSE": 5.12076
+        },
+        {
+          "image": 29,
+          "texture": 22,
+          "name": "walnut_wood-Normal",
+          "role": "normal",
+          "original": [
+            2048,
+            2048
+          ],
+          "size": [
+            768,
+            768
+          ],
+          "originalBytes": 3257177,
+          "bytes": 26852,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 23,
+          "codecRMSE": 2.01586,
+          "nativeRMSE": 2.98336,
+          "meanNormalAngleDeg": 1.7547
+        },
+        {
+          "image": 30,
+          "texture": 61,
+          "name": "base_corner_screws-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 259020,
+          "bytes": 546,
+          "webp": {
+            "quality": 78,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 12,
+          "codecRMSE": 2.24511,
+          "nativeRMSE": 3.0454
+        },
+        {
+          "image": 31,
+          "texture": 63,
+          "name": "base_corner_screws-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 274373,
+          "bytes": 1698,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 15,
+          "codecRMSE": 3.06637,
+          "nativeRMSE": 3.9671,
+          "roughnessRMSE": 5.76906
+        },
+        {
+          "image": 32,
+          "texture": 62,
+          "name": "base_corner_screws-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 317030,
+          "bytes": 1264,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 18,
+          "codecRMSE": 2.89993,
+          "nativeRMSE": 4.9383,
+          "meanNormalAngleDeg": 3.34717
+        },
+        {
+          "image": 33,
+          "texture": 26,
+          "name": "engraved_brass-BaseColor",
+          "role": "baseColor",
+          "original": [
+            1024,
+            280
+          ],
+          "size": [
+            512,
+            140
+          ],
+          "originalBytes": 261381,
+          "bytes": 5270,
+          "webp": {
+            "quality": 78,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 45,
+          "codecRMSE": 3.36001,
+          "nativeRMSE": 8.40405
+        },
+        {
+          "image": 34,
+          "texture": 28,
+          "name": "engraved_brass-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            1024,
+            280
+          ],
+          "size": [
+            512,
+            140
+          ],
+          "originalBytes": 364671,
+          "bytes": 9476,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 125,
+          "codecRMSE": 7.4069,
+          "nativeRMSE": 8.60472,
+          "roughnessRMSE": 6.98799
+        },
+        {
+          "image": 35,
+          "texture": 27,
+          "name": "engraved_brass-Normal",
+          "role": "normal",
+          "original": [
+            1024,
+            280
+          ],
+          "size": [
+            512,
+            140
+          ],
+          "originalBytes": 280748,
+          "bytes": 9032,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 30,
+          "codecRMSE": 3.35797,
+          "nativeRMSE": 3.67535,
+          "meanNormalAngleDeg": 2.27832
+        },
+        {
+          "image": 36,
+          "texture": 29,
+          "name": "battery_left_mat-BaseColor",
+          "role": "baseColor",
+          "original": [
+            1024,
+            1024
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 695705,
+          "bytes": 6750,
+          "webp": {
+            "quality": 78,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 44,
+          "codecRMSE": 2.43591,
+          "nativeRMSE": 7.61161
+        },
+        {
+          "image": 37,
+          "texture": 30,
+          "name": "battery_left_mat-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            1024,
+            1024
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 483292,
+          "bytes": 8978,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 81,
+          "codecRMSE": 3.22944,
+          "nativeRMSE": 3.48038,
+          "roughnessRMSE": 2.72307
+        },
+        {
+          "image": 38,
+          "texture": 31,
+          "name": "battery_right_mat-BaseColor",
+          "role": "baseColor",
+          "original": [
+            1024,
+            1024
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 706001,
+          "bytes": 6556,
+          "webp": {
+            "quality": 78,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 38,
+          "codecRMSE": 2.39869,
+          "nativeRMSE": 7.71784
+        },
+        {
+          "image": 39,
+          "texture": 32,
+          "name": "battery_right_mat-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            1024,
+            1024
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 486577,
+          "bytes": 9126,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 77,
+          "codecRMSE": 3.23296,
+          "nativeRMSE": 3.55367,
+          "roughnessRMSE": 2.70699
+        },
+        {
+          "image": 40,
+          "texture": 33,
+          "name": "stamped_nickel-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 226188,
+          "bytes": 392,
+          "webp": {
+            "quality": 78,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 11,
+          "codecRMSE": 2.37544,
+          "nativeRMSE": 3.26592
+        },
+        {
+          "image": 41,
+          "texture": 35,
+          "name": "stamped_nickel-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 269177,
+          "bytes": 1240,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 16,
+          "codecRMSE": 2.93722,
+          "nativeRMSE": 3.83913,
+          "roughnessRMSE": 5.91395
+        },
+        {
+          "image": 42,
+          "texture": 34,
+          "name": "stamped_nickel-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 405255,
+          "bytes": 1522,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 22,
+          "codecRMSE": 3.97553,
+          "nativeRMSE": 7.32718,
+          "meanNormalAngleDeg": 4.96087
+        },
+        {
+          "image": 43,
+          "texture": 64,
+          "name": "battery_holder-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 175943,
+          "bytes": 244,
+          "webp": {
+            "quality": 78,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 8,
+          "codecRMSE": 1.59974,
+          "nativeRMSE": 1.64845
+        },
+        {
+          "image": 44,
+          "texture": 66,
+          "name": "battery_holder-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 411274,
+          "bytes": 2566,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 18,
+          "codecRMSE": 2.91884,
+          "nativeRMSE": 4.43418,
+          "roughnessRMSE": 6.54033
+        },
+        {
+          "image": 45,
+          "texture": 65,
+          "name": "battery_holder-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 411326,
+          "bytes": 536,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 12,
+          "codecRMSE": 2.36866,
+          "nativeRMSE": 4.6322,
+          "meanNormalAngleDeg": 3.11513
+        },
+        {
+          "image": 46,
+          "texture": 36,
+          "name": "bakelite_black-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 162139,
+          "bytes": 216,
+          "webp": {
+            "quality": 78,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 8,
+          "codecRMSE": 1.44989,
+          "nativeRMSE": 1.47513
+        },
+        {
+          "image": 47,
+          "texture": 38,
+          "name": "bakelite_black-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 410256,
+          "bytes": 2360,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 16,
+          "codecRMSE": 2.90577,
+          "nativeRMSE": 4.36691,
+          "roughnessRMSE": 6.40196
+        },
+        {
+          "image": 48,
+          "texture": 37,
+          "name": "bakelite_black-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 411403,
+          "bytes": 530,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 13,
+          "codecRMSE": 2.37058,
+          "nativeRMSE": 4.63553,
+          "meanNormalAngleDeg": 3.11041
+        },
+        {
+          "image": 49,
+          "texture": 39,
+          "name": "enameled_copper-BaseColor",
+          "role": "baseColor",
+          "original": [
+            1024,
+            1024
+          ],
+          "size": [
+            768,
+            768
+          ],
+          "originalBytes": 948729,
+          "bytes": 28216,
+          "webp": {
+            "quality": 78,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 22,
+          "codecRMSE": 3.06554,
+          "nativeRMSE": 4.90204
+        },
+        {
+          "image": 50,
+          "texture": 41,
+          "name": "enameled_copper-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            1024,
+            1024
+          ],
+          "size": [
+            768,
+            768
+          ],
+          "originalBytes": 891882,
+          "bytes": 27640,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 22,
+          "codecRMSE": 2.50504,
+          "nativeRMSE": 3.44609,
+          "roughnessRMSE": 2.9529
+        },
+        {
+          "image": 51,
+          "texture": 40,
+          "name": "enameled_copper-Normal",
+          "role": "normal",
+          "original": [
+            1024,
+            1024
+          ],
+          "size": [
+            768,
+            768
+          ],
+          "originalBytes": 615319,
+          "bytes": 32068,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 20,
+          "codecRMSE": 2.52869,
+          "nativeRMSE": 4.20834,
+          "meanNormalAngleDeg": 2.00066
+        },
+        {
+          "image": 52,
+          "texture": 42,
+          "name": "black_oxide_steel-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 159020,
+          "bytes": 238,
+          "webp": {
+            "quality": 78,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 8,
+          "codecRMSE": 1.51829,
+          "nativeRMSE": 1.7511
+        },
+        {
+          "image": 53,
+          "texture": 44,
+          "name": "black_oxide_steel-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 287274,
+          "bytes": 2526,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 20,
+          "codecRMSE": 3.53528,
+          "nativeRMSE": 4.39753,
+          "roughnessRMSE": 6.35167
+        },
+        {
+          "image": 54,
+          "texture": 43,
+          "name": "black_oxide_steel-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 376847,
+          "bytes": 2586,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 22,
+          "codecRMSE": 4.09357,
+          "nativeRMSE": 6.88745,
+          "meanNormalAngleDeg": 4.68023
+        },
+        {
+          "image": 55,
+          "texture": 67,
+          "name": "switch_contacts-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 257234,
+          "bytes": 524,
+          "webp": {
+            "quality": 78,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 12,
+          "codecRMSE": 2.21692,
+          "nativeRMSE": 3.01504
+        },
+        {
+          "image": 56,
+          "texture": 69,
+          "name": "switch_contacts-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 273472,
+          "bytes": 1648,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 17,
+          "codecRMSE": 3.01922,
+          "nativeRMSE": 3.92772,
+          "roughnessRMSE": 5.75014
+        },
+        {
+          "image": 57,
+          "texture": 68,
+          "name": "switch_contacts-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 314873,
+          "bytes": 1262,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 16,
+          "codecRMSE": 2.8542,
+          "nativeRMSE": 4.86662,
+          "meanNormalAngleDeg": 3.31267
+        },
+        {
+          "image": 58,
+          "texture": 70,
+          "name": "binding_posts_brass-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 254903,
+          "bytes": 514,
+          "webp": {
+            "quality": 78,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 12,
+          "codecRMSE": 2.182,
+          "nativeRMSE": 2.94616
+        },
+        {
+          "image": 59,
+          "texture": 72,
+          "name": "binding_posts_brass-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 271858,
+          "bytes": 1672,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 19,
+          "codecRMSE": 2.98664,
+          "nativeRMSE": 3.91221,
+          "roughnessRMSE": 5.72928
+        },
+        {
+          "image": 60,
+          "texture": 71,
+          "name": "binding_posts_brass-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 311720,
+          "bytes": 1290,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 16,
+          "codecRMSE": 2.8932,
+          "nativeRMSE": 4.92577,
+          "meanNormalAngleDeg": 3.35472
+        },
+        {
+          "image": 61,
+          "texture": 73,
+          "name": "binding_posts_caps_black-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 170020,
+          "bytes": 220,
+          "webp": {
+            "quality": 78,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 9,
+          "codecRMSE": 1.48983,
+          "nativeRMSE": 1.5341
+        },
+        {
+          "image": 62,
+          "texture": 75,
+          "name": "binding_posts_caps_black-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 410496,
+          "bytes": 2430,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 19,
+          "codecRMSE": 2.91875,
+          "nativeRMSE": 4.39133,
+          "roughnessRMSE": 6.46886
+        },
+        {
+          "image": 63,
+          "texture": 74,
+          "name": "binding_posts_caps_black-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 411513,
+          "bytes": 504,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 14,
+          "codecRMSE": 2.34868,
+          "nativeRMSE": 4.64838,
+          "meanNormalAngleDeg": 3.11501
+        },
+        {
+          "image": 64,
+          "texture": 76,
+          "name": "binding_posts_caps_red-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 165013,
+          "bytes": 294,
+          "webp": {
+            "quality": 78,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 12,
+          "codecRMSE": 2.12283,
+          "nativeRMSE": 2.23194
+        },
+        {
+          "image": 65,
+          "texture": 78,
+          "name": "binding_posts_caps_red-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 410490,
+          "bytes": 2512,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 16,
+          "codecRMSE": 2.83933,
+          "nativeRMSE": 4.33185,
+          "roughnessRMSE": 6.3677
+        },
+        {
+          "image": 66,
+          "texture": 77,
+          "name": "binding_posts_caps_red-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 411716,
+          "bytes": 554,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 14,
+          "codecRMSE": 2.35788,
+          "nativeRMSE": 4.67136,
+          "meanNormalAngleDeg": 3.12176
+        },
+        {
+          "image": 67,
+          "texture": 45,
+          "name": "wire_insulation_black-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 148873,
+          "bytes": 162,
+          "webp": {
+            "quality": 78,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 7,
+          "codecRMSE": 1.29599,
+          "nativeRMSE": 1.4015
+        },
+        {
+          "image": 68,
+          "texture": 47,
+          "name": "wire_insulation_black-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 214913,
+          "bytes": 1382,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 16,
+          "codecRMSE": 2.39731,
+          "nativeRMSE": 2.98896,
+          "roughnessRMSE": 4.81942
+        },
+        {
+          "image": 69,
+          "texture": 46,
+          "name": "wire_insulation_black-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 280734,
+          "bytes": 788,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 12,
+          "codecRMSE": 2.47505,
+          "nativeRMSE": 3.69146,
+          "meanNormalAngleDeg": 2.49015
+        },
+        {
+          "image": 70,
+          "texture": 48,
+          "name": "wire_insulation_red-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 187798,
+          "bytes": 186,
+          "webp": {
+            "quality": 78,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 13,
+          "codecRMSE": 1.90959,
+          "nativeRMSE": 2.13291
+        },
+        {
+          "image": 71,
+          "texture": 50,
+          "name": "wire_insulation_red-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 215571,
+          "bytes": 1544,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 16,
+          "codecRMSE": 2.42644,
+          "nativeRMSE": 3.02431,
+          "roughnessRMSE": 4.8507
+        },
+        {
+          "image": 72,
+          "texture": 49,
+          "name": "wire_insulation_red-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 280637,
+          "bytes": 840,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 14,
+          "codecRMSE": 2.50488,
+          "nativeRMSE": 3.71325,
+          "meanNormalAngleDeg": 2.50451
+        },
+        {
+          "image": 73,
+          "texture": 79,
+          "name": "bell_cap_nut-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 180470,
+          "bytes": 544,
+          "webp": {
+            "quality": 78,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 12,
+          "codecRMSE": 2.24575,
+          "nativeRMSE": 2.78561
+        },
+        {
+          "image": 74,
+          "texture": 81,
+          "name": "bell_cap_nut-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 264282,
+          "bytes": 1612,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 17,
+          "codecRMSE": 3.00164,
+          "nativeRMSE": 3.61927,
+          "roughnessRMSE": 5.19259
+        },
+        {
+          "image": 75,
+          "texture": 80,
+          "name": "bell_cap_nut-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 318449,
+          "bytes": 1304,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 16,
+          "codecRMSE": 2.9266,
+          "nativeRMSE": 4.99689,
+          "meanNormalAngleDeg": 3.38467
+        },
+        {
+          "image": 76,
+          "texture": 52,
+          "name": "milled_brass-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 251863,
+          "bytes": 464,
+          "webp": {
+            "quality": 78,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 12,
+          "codecRMSE": 2.15813,
+          "nativeRMSE": 2.9187
+        },
+        {
+          "image": 77,
+          "texture": 54,
+          "name": "milled_brass-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 267987,
+          "bytes": 1532,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 18,
+          "codecRMSE": 2.87532,
+          "nativeRMSE": 3.78511,
+          "roughnessRMSE": 5.53751
+        },
+        {
+          "image": 78,
+          "texture": 53,
+          "name": "milled_brass-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 362233,
+          "bytes": 1396,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 19,
+          "codecRMSE": 3.20513,
+          "nativeRMSE": 5.41919,
+          "meanNormalAngleDeg": 3.69279
+        },
+        {
+          "image": 79,
+          "texture": 55,
+          "name": "cast_iron_core-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 394859,
+          "bytes": 5280,
+          "webp": {
+            "quality": 78,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 20,
+          "codecRMSE": 3.87111,
+          "nativeRMSE": 5.01592
+        },
+        {
+          "image": 80,
+          "texture": 57,
+          "name": "cast_iron_core-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 407450,
+          "bytes": 8192,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 32,
+          "codecRMSE": 4.67041,
+          "nativeRMSE": 5.20726,
+          "roughnessRMSE": 4.80884
+        },
+        {
+          "image": 81,
+          "texture": 56,
+          "name": "cast_iron_core-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 625869,
+          "bytes": 26306,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 46,
+          "codecRMSE": 6.92601,
+          "nativeRMSE": 15.6887,
+          "meanNormalAngleDeg": 10.16449
+        },
+        {
+          "image": 82,
+          "texture": 82,
+          "name": "switch_blade-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 258827,
+          "bytes": 520,
+          "webp": {
+            "quality": 78,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 15,
+          "codecRMSE": 2.2654,
+          "nativeRMSE": 3.06841
+        },
+        {
+          "image": 83,
+          "texture": 84,
+          "name": "switch_blade-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 273065,
+          "bytes": 1678,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 18,
+          "codecRMSE": 2.99968,
+          "nativeRMSE": 3.91317,
+          "roughnessRMSE": 5.7251
+        },
+        {
+          "image": 84,
+          "texture": 83,
+          "name": "switch_blade-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 316378,
+          "bytes": 1250,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 20,
+          "codecRMSE": 2.87246,
+          "nativeRMSE": 4.9273,
+          "meanNormalAngleDeg": 3.34275
+        },
+        {
+          "image": 85,
+          "texture": 85,
+          "name": "switch_handle-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 162978,
+          "bytes": 284,
+          "webp": {
+            "quality": 78,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 14,
+          "codecRMSE": 2.12636,
+          "nativeRMSE": 2.21896
+        },
+        {
+          "image": 86,
+          "texture": 87,
+          "name": "switch_handle-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 410191,
+          "bytes": 2514,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 16,
+          "codecRMSE": 2.81865,
+          "nativeRMSE": 4.30919,
+          "roughnessRMSE": 6.33065
+        },
+        {
+          "image": 87,
+          "texture": 86,
+          "name": "switch_handle-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            128,
+            128
+          ],
+          "originalBytes": 411094,
+          "bytes": 540,
+          "webp": {
+            "quality": 86,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 13,
+          "codecRMSE": 2.3585,
+          "nativeRMSE": 4.64251,
+          "meanNormalAngleDeg": 3.1086
+        }
+      ]
+    },
+    "compact": {
+      "bytes": 9653976,
+      "gzipBytes": 6847126,
+      "imageBytes": 5508362,
+      "sha256": "f1d3bfaf8d2e02bc544a6440cd05a2b0b25bf786aac5cddd449ac1d56d235142",
+      "geometrySha256": "e7372a93341822bc6913538ca4860ff18072b1e221a3fd0f3c5da0c88373c6e3",
+      "texturesSha256": "3d2491e0f4bd0c55b1e79e22191cda8e86139a1f0ada515b3c64d1e77d97f500",
+      "materialsSha256": "f436e2c42c3c39d7fd3c8d9f6ef891f32a7fe187c2b9d4f65a99c1ff449ec6e4",
+      "verifiedTextureCount": 88,
+      "verifiedAllNonImageBytes": true,
+      "verifiedRestoredJson": true,
+      "errors": 0,
+      "warnings": 0,
+      "images": [
+        {
+          "image": 0,
+          "texture": 12,
+          "name": "eb_turned_brass_nrm",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 173301,
+          "bytes": 21028,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.37799,
+          "nativeRMSE": 2.08843,
+          "meanNormalAngleDeg": 1.32396
+        },
+        {
+          "image": 1,
+          "texture": 13,
+          "name": "eb_turned_brass_orm",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 135996,
+          "bytes": 25532,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.20185,
+          "nativeRMSE": 1.62681,
+          "roughnessRMSE": 2.10324
+        },
+        {
+          "image": 2,
+          "texture": 19,
+          "name": "eb_ground_steel_nrm",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 341144,
+          "bytes": 31998,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.55127,
+          "nativeRMSE": 2.82602,
+          "meanNormalAngleDeg": 1.75846
+        },
+        {
+          "image": 3,
+          "texture": 14,
+          "name": "eb_chrome_orm",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 43130,
+          "bytes": 17602,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 0,
+          "codecRMSE": 0,
+          "nativeRMSE": 0.49526,
+          "roughnessRMSE": 0.55416
+        },
+        {
+          "image": 4,
+          "texture": 51,
+          "name": "eb_nickel_orm",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 126727,
+          "bytes": 30358,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 0.57973,
+          "nativeRMSE": 1.10641,
+          "roughnessRMSE": 1.2875
+        },
+        {
+          "image": 5,
+          "texture": 20,
+          "name": "eb_black_oxide_orm",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 140487,
+          "bytes": 36046,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 0.78546,
+          "nativeRMSE": 1.29373,
+          "roughnessRMSE": 1.53122
+        },
+        {
+          "image": 6,
+          "texture": 18,
+          "name": "eb_black_oxide_col",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 50497,
+          "bytes": 672,
+          "webp": {
+            "quality": 84,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 7,
+          "codecRMSE": 1.1537,
+          "nativeRMSE": 1.18065
+        },
+        {
+          "image": 7,
+          "texture": 24,
+          "name": "eb_phenolic_nrm",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 378982,
+          "bytes": 37640,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.68799,
+          "nativeRMSE": 3.55723,
+          "meanNormalAngleDeg": 2.20516
+        },
+        {
+          "image": 8,
+          "texture": 25,
+          "name": "eb_rubber_orm",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 305491,
+          "bytes": 37376,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.21012,
+          "nativeRMSE": 2.239,
+          "roughnessRMSE": 3.02432
+        },
+        {
+          "image": 9,
+          "texture": 59,
+          "name": "eb_cast_iron_nrm",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 644191,
+          "bytes": 59886,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 2.28385,
+          "nativeRMSE": 14.48064,
+          "meanNormalAngleDeg": 9.15378
+        },
+        {
+          "image": 10,
+          "texture": 60,
+          "name": "eb_mount_steel_orm",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 351304,
+          "bytes": 39920,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.37262,
+          "nativeRMSE": 2.55889,
+          "roughnessRMSE": 3.08439
+        },
+        {
+          "image": 11,
+          "texture": 58,
+          "name": "eb_mount_steel_col",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 179385,
+          "bytes": 3732,
+          "webp": {
+            "quality": 84,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 12,
+          "codecRMSE": 2.44781,
+          "nativeRMSE": 3.20481
+        },
+        {
+          "image": 12,
+          "texture": 0,
+          "name": "polished_brass-BaseColor",
+          "role": "baseColor",
+          "original": [
+            1024,
+            1024
+          ],
+          "size": [
+            1024,
+            1024
+          ],
+          "originalBytes": 1206917,
+          "bytes": 76566,
+          "webp": {
+            "quality": 89,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 13,
+          "codecRMSE": 1.68787,
+          "nativeRMSE": 1.68787
+        },
+        {
+          "image": 13,
+          "texture": 2,
+          "name": "polished_brass-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            1024,
+            1024
+          ],
+          "size": [
+            1024,
+            1024
+          ],
+          "originalBytes": 1249168,
+          "bytes": 639580,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.61144,
+          "nativeRMSE": 0.61144,
+          "roughnessRMSE": 0.60082
+        },
+        {
+          "image": 14,
+          "texture": 1,
+          "name": "polished_brass-Normal",
+          "role": "normal",
+          "original": [
+            1024,
+            1024
+          ],
+          "size": [
+            1024,
+            1024
+          ],
+          "originalBytes": 1079647,
+          "bytes": 492308,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.50042,
+          "nativeRMSE": 0.50042,
+          "meanNormalAngleDeg": 0.2883
+        },
+        {
+          "image": 15,
+          "texture": 3,
+          "name": "machined_brass-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 250521,
+          "bytes": 2514,
+          "webp": {
+            "quality": 84,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 11,
+          "codecRMSE": 2.22135,
+          "nativeRMSE": 2.34451
+        },
+        {
+          "image": 16,
+          "texture": 5,
+          "name": "machined_brass-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 273579,
+          "bytes": 29728,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.5543,
+          "nativeRMSE": 2.19467,
+          "roughnessRMSE": 2.93989
+        },
+        {
+          "image": 17,
+          "texture": 4,
+          "name": "machined_brass-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 308553,
+          "bytes": 29526,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.94436,
+          "nativeRMSE": 2.96237,
+          "meanNormalAngleDeg": 1.91175
+        },
+        {
+          "image": 18,
+          "texture": 6,
+          "name": "knurled_brass-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 259282,
+          "bytes": 2910,
+          "webp": {
+            "quality": 84,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 12,
+          "codecRMSE": 2.26738,
+          "nativeRMSE": 2.4376
+        },
+        {
+          "image": 19,
+          "texture": 8,
+          "name": "knurled_brass-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 274465,
+          "bytes": 29478,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.56298,
+          "nativeRMSE": 2.21437,
+          "roughnessRMSE": 2.9767
+        },
+        {
+          "image": 20,
+          "texture": 7,
+          "name": "knurled_brass-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 316879,
+          "bytes": 30788,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.9274,
+          "nativeRMSE": 3.05844,
+          "meanNormalAngleDeg": 1.96575
+        },
+        {
+          "image": 21,
+          "texture": 9,
+          "name": "soft_iron-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 223022,
+          "bytes": 1990,
+          "webp": {
+            "quality": 84,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 10,
+          "codecRMSE": 1.92841,
+          "nativeRMSE": 2.11294
+        },
+        {
+          "image": 22,
+          "texture": 11,
+          "name": "soft_iron-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 288297,
+          "bytes": 29520,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.66509,
+          "nativeRMSE": 2.44196,
+          "roughnessRMSE": 3.32949
+        },
+        {
+          "image": 23,
+          "texture": 10,
+          "name": "soft_iron-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 375783,
+          "bytes": 32138,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 2.28059,
+          "nativeRMSE": 4.06784,
+          "meanNormalAngleDeg": 2.61112
+        },
+        {
+          "image": 24,
+          "texture": 15,
+          "name": "nickel_steel-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 161270,
+          "bytes": 2204,
+          "webp": {
+            "quality": 84,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 11,
+          "codecRMSE": 1.66869,
+          "nativeRMSE": 1.71254
+        },
+        {
+          "image": 25,
+          "texture": 17,
+          "name": "nickel_steel-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 272214,
+          "bytes": 32672,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.37985,
+          "nativeRMSE": 1.93145,
+          "roughnessRMSE": 2.54503
+        },
+        {
+          "image": 26,
+          "texture": 16,
+          "name": "nickel_steel-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 308962,
+          "bytes": 30198,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.98981,
+          "nativeRMSE": 2.97917,
+          "meanNormalAngleDeg": 1.90639
+        },
+        {
+          "image": 27,
+          "texture": 21,
+          "name": "walnut_wood-BaseColor",
+          "role": "baseColor",
+          "original": [
+            2048,
+            2048
+          ],
+          "size": [
+            1536,
+            1536
+          ],
+          "originalBytes": 4826500,
+          "bytes": 363384,
+          "webp": {
+            "quality": 89,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 15,
+          "codecRMSE": 2.11828,
+          "nativeRMSE": 5.95121
+        },
+        {
+          "image": 28,
+          "texture": 23,
+          "name": "walnut_wood-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            2048,
+            2048
+          ],
+          "size": [
+            1024,
+            1024
+          ],
+          "originalBytes": 3365968,
+          "bytes": 395752,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.38905,
+          "nativeRMSE": 3.39553,
+          "roughnessRMSE": 4.03558
+        },
+        {
+          "image": 29,
+          "texture": 22,
+          "name": "walnut_wood-Normal",
+          "role": "normal",
+          "original": [
+            2048,
+            2048
+          ],
+          "size": [
+            1024,
+            1024
+          ],
+          "originalBytes": 3257177,
+          "bytes": 359512,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.10984,
+          "nativeRMSE": 2.27322,
+          "meanNormalAngleDeg": 1.2738
+        },
+        {
+          "image": 30,
+          "texture": 61,
+          "name": "base_corner_screws-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 259020,
+          "bytes": 2814,
+          "webp": {
+            "quality": 84,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 13,
+          "codecRMSE": 2.26053,
+          "nativeRMSE": 2.42766
+        },
+        {
+          "image": 31,
+          "texture": 63,
+          "name": "base_corner_screws-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 274373,
+          "bytes": 29432,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.55776,
+          "nativeRMSE": 2.20712,
+          "roughnessRMSE": 2.96394
+        },
+        {
+          "image": 32,
+          "texture": 62,
+          "name": "base_corner_screws-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 317030,
+          "bytes": 31024,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.98931,
+          "nativeRMSE": 3.09173,
+          "meanNormalAngleDeg": 1.9688
+        },
+        {
+          "image": 33,
+          "texture": 26,
+          "name": "engraved_brass-BaseColor",
+          "role": "baseColor",
+          "original": [
+            1024,
+            280
+          ],
+          "size": [
+            1024,
+            280
+          ],
+          "originalBytes": 261381,
+          "bytes": 19854,
+          "webp": {
+            "quality": 89,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 14,
+          "codecRMSE": 1.47109,
+          "nativeRMSE": 1.47109
+        },
+        {
+          "image": 34,
+          "texture": 28,
+          "name": "engraved_brass-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            1024,
+            280
+          ],
+          "size": [
+            512,
+            140
+          ],
+          "originalBytes": 364671,
+          "bytes": 39786,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.38756,
+          "nativeRMSE": 5.77729,
+          "roughnessRMSE": 5.00971
+        },
+        {
+          "image": 35,
+          "texture": 27,
+          "name": "engraved_brass-Normal",
+          "role": "normal",
+          "original": [
+            1024,
+            280
+          ],
+          "size": [
+            512,
+            140
+          ],
+          "originalBytes": 280748,
+          "bytes": 34484,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.70928,
+          "nativeRMSE": 2.67983,
+          "meanNormalAngleDeg": 1.60528
+        },
+        {
+          "image": 36,
+          "texture": 29,
+          "name": "battery_left_mat-BaseColor",
+          "role": "baseColor",
+          "original": [
+            1024,
+            1024
+          ],
+          "size": [
+            1024,
+            1024
+          ],
+          "originalBytes": 695705,
+          "bytes": 32952,
+          "webp": {
+            "quality": 89,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 16,
+          "codecRMSE": 1.25189,
+          "nativeRMSE": 1.25189
+        },
+        {
+          "image": 37,
+          "texture": 30,
+          "name": "battery_left_mat-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            1024,
+            1024
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 483292,
+          "bytes": 85714,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 0.60997,
+          "nativeRMSE": 2.00764,
+          "roughnessRMSE": 1.55147
+        },
+        {
+          "image": 38,
+          "texture": 31,
+          "name": "battery_right_mat-BaseColor",
+          "role": "baseColor",
+          "original": [
+            1024,
+            1024
+          ],
+          "size": [
+            1024,
+            1024
+          ],
+          "originalBytes": 706001,
+          "bytes": 33918,
+          "webp": {
+            "quality": 89,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 15,
+          "codecRMSE": 1.27751,
+          "nativeRMSE": 1.27751
+        },
+        {
+          "image": 39,
+          "texture": 32,
+          "name": "battery_right_mat-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            1024,
+            1024
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 486577,
+          "bytes": 84084,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 0.58973,
+          "nativeRMSE": 2.03484,
+          "roughnessRMSE": 1.56354
+        },
+        {
+          "image": 40,
+          "texture": 33,
+          "name": "stamped_nickel-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 226188,
+          "bytes": 3848,
+          "webp": {
+            "quality": 84,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 10,
+          "codecRMSE": 2.24608,
+          "nativeRMSE": 2.31858
+        },
+        {
+          "image": 41,
+          "texture": 35,
+          "name": "stamped_nickel-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 269177,
+          "bytes": 26612,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.54979,
+          "nativeRMSE": 2.10544,
+          "roughnessRMSE": 2.87627
+        },
+        {
+          "image": 42,
+          "texture": 34,
+          "name": "stamped_nickel-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 405255,
+          "bytes": 39090,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.92476,
+          "nativeRMSE": 3.93805,
+          "meanNormalAngleDeg": 2.61737
+        },
+        {
+          "image": 43,
+          "texture": 64,
+          "name": "battery_holder-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 175943,
+          "bytes": 958,
+          "webp": {
+            "quality": 84,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 9,
+          "codecRMSE": 1.47143,
+          "nativeRMSE": 1.40152
+        },
+        {
+          "image": 44,
+          "texture": 66,
+          "name": "battery_holder-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 411274,
+          "bytes": 37432,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.67185,
+          "nativeRMSE": 3.06392,
+          "roughnessRMSE": 4.21111
+        },
+        {
+          "image": 45,
+          "texture": 65,
+          "name": "battery_holder-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 411326,
+          "bytes": 32696,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.5967,
+          "nativeRMSE": 3.46138,
+          "meanNormalAngleDeg": 2.28213
+        },
+        {
+          "image": 46,
+          "texture": 36,
+          "name": "bakelite_black-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 162139,
+          "bytes": 800,
+          "webp": {
+            "quality": 84,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 8,
+          "codecRMSE": 1.30312,
+          "nativeRMSE": 1.25555
+        },
+        {
+          "image": 47,
+          "texture": 38,
+          "name": "bakelite_black-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 410256,
+          "bytes": 37486,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.64448,
+          "nativeRMSE": 3.0262,
+          "roughnessRMSE": 4.14053
+        },
+        {
+          "image": 48,
+          "texture": 37,
+          "name": "bakelite_black-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 411403,
+          "bytes": 32728,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.59652,
+          "nativeRMSE": 3.46112,
+          "meanNormalAngleDeg": 2.28224
+        },
+        {
+          "image": 49,
+          "texture": 39,
+          "name": "enameled_copper-BaseColor",
+          "role": "baseColor",
+          "original": [
+            1024,
+            1024
+          ],
+          "size": [
+            1024,
+            1024
+          ],
+          "originalBytes": 948729,
+          "bytes": 67620,
+          "webp": {
+            "quality": 89,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 18,
+          "codecRMSE": 1.75341,
+          "nativeRMSE": 1.75341
+        },
+        {
+          "image": 50,
+          "texture": 41,
+          "name": "enameled_copper-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            1024,
+            1024
+          ],
+          "size": [
+            1024,
+            1024
+          ],
+          "originalBytes": 891882,
+          "bytes": 450042,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.61765,
+          "nativeRMSE": 0.61765,
+          "roughnessRMSE": 0.6244
+        },
+        {
+          "image": 51,
+          "texture": 40,
+          "name": "enameled_copper-Normal",
+          "role": "normal",
+          "original": [
+            1024,
+            1024
+          ],
+          "size": [
+            1024,
+            1024
+          ],
+          "originalBytes": 615319,
+          "bytes": 233694,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.56837,
+          "nativeRMSE": 0.56837,
+          "meanNormalAngleDeg": 0.27811
+        },
+        {
+          "image": 52,
+          "texture": 42,
+          "name": "black_oxide_steel-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 159020,
+          "bytes": 978,
+          "webp": {
+            "quality": 84,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 9,
+          "codecRMSE": 1.38013,
+          "nativeRMSE": 1.42052
+        },
+        {
+          "image": 53,
+          "texture": 44,
+          "name": "black_oxide_steel-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 287274,
+          "bytes": 29820,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.6587,
+          "nativeRMSE": 2.36698,
+          "roughnessRMSE": 3.24736
+        },
+        {
+          "image": 54,
+          "texture": 43,
+          "name": "black_oxide_steel-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 376847,
+          "bytes": 32318,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 2.28807,
+          "nativeRMSE": 4.11817,
+          "meanNormalAngleDeg": 2.64846
+        },
+        {
+          "image": 55,
+          "texture": 67,
+          "name": "switch_contacts-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 257234,
+          "bytes": 2720,
+          "webp": {
+            "quality": 84,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 11,
+          "codecRMSE": 2.2739,
+          "nativeRMSE": 2.41251
+        },
+        {
+          "image": 56,
+          "texture": 69,
+          "name": "switch_contacts-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 273472,
+          "bytes": 29446,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.55922,
+          "nativeRMSE": 2.20277,
+          "roughnessRMSE": 2.95225
+        },
+        {
+          "image": 57,
+          "texture": 68,
+          "name": "switch_contacts-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 314873,
+          "bytes": 30548,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.97988,
+          "nativeRMSE": 3.05794,
+          "meanNormalAngleDeg": 1.95636
+        },
+        {
+          "image": 58,
+          "texture": 70,
+          "name": "binding_posts_brass-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 254903,
+          "bytes": 2700,
+          "webp": {
+            "quality": 84,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 12,
+          "codecRMSE": 2.2569,
+          "nativeRMSE": 2.38455
+        },
+        {
+          "image": 59,
+          "texture": 72,
+          "name": "binding_posts_brass-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 271858,
+          "bytes": 29444,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.54566,
+          "nativeRMSE": 2.19545,
+          "roughnessRMSE": 2.95431
+        },
+        {
+          "image": 60,
+          "texture": 71,
+          "name": "binding_posts_brass-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 311720,
+          "bytes": 30456,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.99226,
+          "nativeRMSE": 3.05003,
+          "meanNormalAngleDeg": 1.95303
+        },
+        {
+          "image": 61,
+          "texture": 73,
+          "name": "binding_posts_caps_black-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 170020,
+          "bytes": 870,
+          "webp": {
+            "quality": 84,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 9,
+          "codecRMSE": 1.35495,
+          "nativeRMSE": 1.30276
+        },
+        {
+          "image": 62,
+          "texture": 75,
+          "name": "binding_posts_caps_black-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 410496,
+          "bytes": 38762,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.65167,
+          "nativeRMSE": 3.03144,
+          "roughnessRMSE": 4.15051
+        },
+        {
+          "image": 63,
+          "texture": 74,
+          "name": "binding_posts_caps_black-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 411513,
+          "bytes": 32752,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.59572,
+          "nativeRMSE": 3.47898,
+          "meanNormalAngleDeg": 2.28971
+        },
+        {
+          "image": 64,
+          "texture": 76,
+          "name": "binding_posts_caps_red-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 165013,
+          "bytes": 1434,
+          "webp": {
+            "quality": 84,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 11,
+          "codecRMSE": 1.81143,
+          "nativeRMSE": 1.75708
+        },
+        {
+          "image": 65,
+          "texture": 78,
+          "name": "binding_posts_caps_red-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 410490,
+          "bytes": 39758,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.64727,
+          "nativeRMSE": 3.03388,
+          "roughnessRMSE": 4.15488
+        },
+        {
+          "image": 66,
+          "texture": 77,
+          "name": "binding_posts_caps_red-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 411716,
+          "bytes": 32904,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.59495,
+          "nativeRMSE": 3.49114,
+          "meanNormalAngleDeg": 2.29484
+        },
+        {
+          "image": 67,
+          "texture": 45,
+          "name": "wire_insulation_black-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 148873,
+          "bytes": 622,
+          "webp": {
+            "quality": 84,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 10,
+          "codecRMSE": 1.24458,
+          "nativeRMSE": 1.21948
+        },
+        {
+          "image": 68,
+          "texture": 47,
+          "name": "wire_insulation_black-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 214913,
+          "bytes": 25646,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.0685,
+          "nativeRMSE": 1.53899,
+          "roughnessRMSE": 2.28826
+        },
+        {
+          "image": 69,
+          "texture": 46,
+          "name": "wire_insulation_black-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 280734,
+          "bytes": 31672,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.50658,
+          "nativeRMSE": 2.15335,
+          "meanNormalAngleDeg": 1.3772
+        },
+        {
+          "image": 70,
+          "texture": 48,
+          "name": "wire_insulation_red-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 187798,
+          "bytes": 1696,
+          "webp": {
+            "quality": 84,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 11,
+          "codecRMSE": 1.8566,
+          "nativeRMSE": 1.82187
+        },
+        {
+          "image": 71,
+          "texture": 50,
+          "name": "wire_insulation_red-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 215571,
+          "bytes": 25498,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.08715,
+          "nativeRMSE": 1.55639,
+          "roughnessRMSE": 2.31649
+        },
+        {
+          "image": 72,
+          "texture": 49,
+          "name": "wire_insulation_red-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 280637,
+          "bytes": 32090,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.54387,
+          "nativeRMSE": 2.17515,
+          "meanNormalAngleDeg": 1.37946
+        },
+        {
+          "image": 73,
+          "texture": 79,
+          "name": "bell_cap_nut-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 180470,
+          "bytes": 2704,
+          "webp": {
+            "quality": 84,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 11,
+          "codecRMSE": 1.75775,
+          "nativeRMSE": 1.86009
+        },
+        {
+          "image": 74,
+          "texture": 81,
+          "name": "bell_cap_nut-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 264282,
+          "bytes": 32940,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.3343,
+          "nativeRMSE": 1.88322,
+          "roughnessRMSE": 2.48936
+        },
+        {
+          "image": 75,
+          "texture": 80,
+          "name": "bell_cap_nut-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 318449,
+          "bytes": 30656,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.96707,
+          "nativeRMSE": 3.10888,
+          "meanNormalAngleDeg": 1.98794
+        },
+        {
+          "image": 76,
+          "texture": 52,
+          "name": "milled_brass-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 251863,
+          "bytes": 2596,
+          "webp": {
+            "quality": 84,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 11,
+          "codecRMSE": 2.22627,
+          "nativeRMSE": 2.35587
+        },
+        {
+          "image": 77,
+          "texture": 54,
+          "name": "milled_brass-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 267987,
+          "bytes": 29442,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.50015,
+          "nativeRMSE": 2.14058,
+          "roughnessRMSE": 2.8791
+        },
+        {
+          "image": 78,
+          "texture": 53,
+          "name": "milled_brass-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 362233,
+          "bytes": 31810,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 2.03344,
+          "nativeRMSE": 3.48451,
+          "meanNormalAngleDeg": 2.2502
+        },
+        {
+          "image": 79,
+          "texture": 55,
+          "name": "cast_iron_core-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 394859,
+          "bytes": 31850,
+          "webp": {
+            "quality": 84,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 15,
+          "codecRMSE": 2.63741,
+          "nativeRMSE": 2.63741
+        },
+        {
+          "image": 80,
+          "texture": 57,
+          "name": "cast_iron_core-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 407450,
+          "bytes": 178706,
+          "webp": {
+            "quality": 65,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 2,
+          "codecRMSE": 1.16301,
+          "nativeRMSE": 1.16301,
+          "roughnessRMSE": 1.16594
+        },
+        {
+          "image": 81,
+          "texture": 56,
+          "name": "cast_iron_core-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 625869,
+          "bytes": 307450,
+          "webp": {
+            "quality": 65,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 2,
+          "codecRMSE": 1.14006,
+          "nativeRMSE": 1.14006,
+          "meanNormalAngleDeg": 0.70889
+        },
+        {
+          "image": 82,
+          "texture": 82,
+          "name": "switch_blade-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 258827,
+          "bytes": 2986,
+          "webp": {
+            "quality": 84,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 12,
+          "codecRMSE": 2.24856,
+          "nativeRMSE": 2.40519
+        },
+        {
+          "image": 83,
+          "texture": 84,
+          "name": "switch_blade-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 273065,
+          "bytes": 29532,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.55279,
+          "nativeRMSE": 2.19641,
+          "roughnessRMSE": 2.94169
+        },
+        {
+          "image": 84,
+          "texture": 83,
+          "name": "switch_blade-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 316378,
+          "bytes": 30918,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 2.00133,
+          "nativeRMSE": 3.09211,
+          "meanNormalAngleDeg": 1.96416
+        },
+        {
+          "image": 85,
+          "texture": 85,
+          "name": "switch_handle-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 162978,
+          "bytes": 1422,
+          "webp": {
+            "quality": 84,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 12,
+          "codecRMSE": 1.80896,
+          "nativeRMSE": 1.75758
+        },
+        {
+          "image": 86,
+          "texture": 87,
+          "name": "switch_handle-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 410191,
+          "bytes": 30688,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.51522,
+          "nativeRMSE": 3.05667,
+          "roughnessRMSE": 4.21898
+        },
+        {
+          "image": 87,
+          "texture": 86,
+          "name": "switch_handle-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            256,
+            256
+          ],
+          "originalBytes": 411094,
+          "bytes": 32902,
+          "webp": {
+            "quality": 48,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 4,
+          "codecRMSE": 1.58681,
+          "nativeRMSE": 3.47667,
+          "meanNormalAngleDeg": 2.28777
+        }
+      ]
+    },
+    "quality": {
+      "bytes": 20377348,
+      "gzipBytes": 17610489,
+      "imageBytes": 16231594,
+      "sha256": "d9d77515ed7d8d8917a8fc0c0651f8f8c4ba5cc4a14a70736cc4b3851117ed3d",
+      "geometrySha256": "e7372a93341822bc6913538ca4860ff18072b1e221a3fd0f3c5da0c88373c6e3",
+      "texturesSha256": "3d2491e0f4bd0c55b1e79e22191cda8e86139a1f0ada515b3c64d1e77d97f500",
+      "materialsSha256": "f436e2c42c3c39d7fd3c8d9f6ef891f32a7fe187c2b9d4f65a99c1ff449ec6e4",
+      "verifiedTextureCount": 88,
+      "verifiedAllNonImageBytes": true,
+      "verifiedRestoredJson": true,
+      "errors": 0,
+      "warnings": 0,
+      "images": [
+        {
+          "image": 0,
+          "texture": 12,
+          "name": "eb_turned_brass_nrm",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 173301,
+          "bytes": 96596,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.60028,
+          "nativeRMSE": 0.60028,
+          "meanNormalAngleDeg": 0.37562
+        },
+        {
+          "image": 1,
+          "texture": 13,
+          "name": "eb_turned_brass_orm",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 135996,
+          "bytes": 71624,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.59427,
+          "nativeRMSE": 0.59427,
+          "roughnessRMSE": 0.69727
+        },
+        {
+          "image": 2,
+          "texture": 19,
+          "name": "eb_ground_steel_nrm",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 341144,
+          "bytes": 211196,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.61321,
+          "nativeRMSE": 0.61321,
+          "meanNormalAngleDeg": 0.38236
+        },
+        {
+          "image": 3,
+          "texture": 14,
+          "name": "eb_chrome_orm",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 43130,
+          "bytes": 24598,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 0,
+          "codecRMSE": 0,
+          "nativeRMSE": 0,
+          "roughnessRMSE": 0
+        },
+        {
+          "image": 4,
+          "texture": 51,
+          "name": "eb_nickel_orm",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 126727,
+          "bytes": 82256,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.55356,
+          "nativeRMSE": 0.55356,
+          "roughnessRMSE": 0.60574
+        },
+        {
+          "image": 5,
+          "texture": 20,
+          "name": "eb_black_oxide_orm",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 140487,
+          "bytes": 87502,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.55101,
+          "nativeRMSE": 0.55101,
+          "roughnessRMSE": 0.66728
+        },
+        {
+          "image": 6,
+          "texture": 18,
+          "name": "eb_black_oxide_col",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 50497,
+          "bytes": 4574,
+          "webp": {
+            "quality": 90,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 6,
+          "codecRMSE": 0.69186,
+          "nativeRMSE": 0.69186
+        },
+        {
+          "image": 7,
+          "texture": 24,
+          "name": "eb_phenolic_nrm",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 378982,
+          "bytes": 238566,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.62367,
+          "nativeRMSE": 0.62367,
+          "meanNormalAngleDeg": 0.38769
+        },
+        {
+          "image": 8,
+          "texture": 25,
+          "name": "eb_rubber_orm",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 305491,
+          "bytes": 182714,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.56103,
+          "nativeRMSE": 0.56103,
+          "roughnessRMSE": 0.71007
+        },
+        {
+          "image": 9,
+          "texture": 59,
+          "name": "eb_cast_iron_nrm",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 644191,
+          "bytes": 451908,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.65706,
+          "nativeRMSE": 0.65706,
+          "meanNormalAngleDeg": 0.40746
+        },
+        {
+          "image": 10,
+          "texture": 60,
+          "name": "eb_mount_steel_orm",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 351304,
+          "bytes": 231230,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.60883,
+          "nativeRMSE": 0.60883,
+          "roughnessRMSE": 0.70121
+        },
+        {
+          "image": 11,
+          "texture": 58,
+          "name": "eb_mount_steel_col",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 179385,
+          "bytes": 26146,
+          "webp": {
+            "quality": 90,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 9,
+          "codecRMSE": 1.02874,
+          "nativeRMSE": 1.02874
+        },
+        {
+          "image": 12,
+          "texture": 0,
+          "name": "polished_brass-BaseColor",
+          "role": "baseColor",
+          "original": [
+            1024,
+            1024
+          ],
+          "size": [
+            1024,
+            1024
+          ],
+          "originalBytes": 1206917,
+          "bytes": 135826,
+          "webp": {
+            "quality": 94,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 8,
+          "codecRMSE": 1.36986,
+          "nativeRMSE": 1.36986
+        },
+        {
+          "image": 13,
+          "texture": 2,
+          "name": "polished_brass-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            1024,
+            1024
+          ],
+          "size": [
+            1024,
+            1024
+          ],
+          "originalBytes": 1249168,
+          "bytes": 910414,
+          "webp": {
+            "lossless": true,
+            "effort": 4
+          },
+          "codecMax": 0,
+          "codecRMSE": 0,
+          "nativeRMSE": 0,
+          "roughnessRMSE": 0
+        },
+        {
+          "image": 14,
+          "texture": 1,
+          "name": "polished_brass-Normal",
+          "role": "normal",
+          "original": [
+            1024,
+            1024
+          ],
+          "size": [
+            1024,
+            1024
+          ],
+          "originalBytes": 1079647,
+          "bytes": 710526,
+          "webp": {
+            "lossless": true,
+            "effort": 4
+          },
+          "codecMax": 0,
+          "codecRMSE": 0,
+          "nativeRMSE": 0,
+          "meanNormalAngleDeg": 0
+        },
+        {
+          "image": 15,
+          "texture": 3,
+          "name": "machined_brass-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 250521,
+          "bytes": 12410,
+          "webp": {
+            "quality": 90,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 8,
+          "codecRMSE": 1.3712,
+          "nativeRMSE": 1.3712
+        },
+        {
+          "image": 16,
+          "texture": 5,
+          "name": "machined_brass-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 273579,
+          "bytes": 118990,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.62084,
+          "nativeRMSE": 0.62084,
+          "roughnessRMSE": 0.67406
+        },
+        {
+          "image": 17,
+          "texture": 4,
+          "name": "machined_brass-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 308553,
+          "bytes": 117266,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.63365,
+          "nativeRMSE": 0.63365,
+          "meanNormalAngleDeg": 0.37413
+        },
+        {
+          "image": 18,
+          "texture": 6,
+          "name": "knurled_brass-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 259282,
+          "bytes": 13486,
+          "webp": {
+            "quality": 90,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 8,
+          "codecRMSE": 1.40186,
+          "nativeRMSE": 1.40186
+        },
+        {
+          "image": 19,
+          "texture": 8,
+          "name": "knurled_brass-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 274465,
+          "bytes": 119500,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.62277,
+          "nativeRMSE": 0.62277,
+          "roughnessRMSE": 0.6748
+        },
+        {
+          "image": 20,
+          "texture": 7,
+          "name": "knurled_brass-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 316879,
+          "bytes": 124306,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.63474,
+          "nativeRMSE": 0.63474,
+          "meanNormalAngleDeg": 0.37465
+        },
+        {
+          "image": 21,
+          "texture": 9,
+          "name": "soft_iron-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 223022,
+          "bytes": 11012,
+          "webp": {
+            "quality": 90,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 6,
+          "codecRMSE": 1.20174,
+          "nativeRMSE": 1.20174
+        },
+        {
+          "image": 22,
+          "texture": 11,
+          "name": "soft_iron-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 288297,
+          "bytes": 131950,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.62548,
+          "nativeRMSE": 0.62548,
+          "roughnessRMSE": 0.6777
+        },
+        {
+          "image": 23,
+          "texture": 10,
+          "name": "soft_iron-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 375783,
+          "bytes": 174074,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.70513,
+          "nativeRMSE": 0.70513,
+          "meanNormalAngleDeg": 0.38568
+        },
+        {
+          "image": 24,
+          "texture": 15,
+          "name": "nickel_steel-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 161270,
+          "bytes": 7598,
+          "webp": {
+            "quality": 90,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 8,
+          "codecRMSE": 1.09681,
+          "nativeRMSE": 1.09681
+        },
+        {
+          "image": 25,
+          "texture": 17,
+          "name": "nickel_steel-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 272214,
+          "bytes": 137996,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.57967,
+          "nativeRMSE": 0.57967,
+          "roughnessRMSE": 0.63069
+        },
+        {
+          "image": 26,
+          "texture": 16,
+          "name": "nickel_steel-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 308962,
+          "bytes": 117838,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.63033,
+          "nativeRMSE": 0.63033,
+          "meanNormalAngleDeg": 0.37421
+        },
+        {
+          "image": 27,
+          "texture": 21,
+          "name": "walnut_wood-BaseColor",
+          "role": "baseColor",
+          "original": [
+            2048,
+            2048
+          ],
+          "size": [
+            2048,
+            2048
+          ],
+          "originalBytes": 4826500,
+          "bytes": 811342,
+          "webp": {
+            "quality": 94,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 12,
+          "codecRMSE": 1.51811,
+          "nativeRMSE": 1.51811
+        },
+        {
+          "image": 28,
+          "texture": 23,
+          "name": "walnut_wood-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            2048,
+            2048
+          ],
+          "size": [
+            2048,
+            2048
+          ],
+          "originalBytes": 3365968,
+          "bytes": 1597630,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.52646,
+          "nativeRMSE": 0.52646,
+          "roughnessRMSE": 0.57107
+        },
+        {
+          "image": 29,
+          "texture": 22,
+          "name": "walnut_wood-Normal",
+          "role": "normal",
+          "original": [
+            2048,
+            2048
+          ],
+          "size": [
+            2048,
+            2048
+          ],
+          "originalBytes": 3257177,
+          "bytes": 1432842,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.48549,
+          "nativeRMSE": 0.48549,
+          "meanNormalAngleDeg": 0.25083
+        },
+        {
+          "image": 30,
+          "texture": 61,
+          "name": "base_corner_screws-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 259020,
+          "bytes": 13528,
+          "webp": {
+            "quality": 90,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 8,
+          "codecRMSE": 1.48468,
+          "nativeRMSE": 1.48468
+        },
+        {
+          "image": 31,
+          "texture": 63,
+          "name": "base_corner_screws-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 274373,
+          "bytes": 119704,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.62086,
+          "nativeRMSE": 0.62086,
+          "roughnessRMSE": 0.67325
+        },
+        {
+          "image": 32,
+          "texture": 62,
+          "name": "base_corner_screws-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 317030,
+          "bytes": 123952,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.63907,
+          "nativeRMSE": 0.63907,
+          "meanNormalAngleDeg": 0.37377
+        },
+        {
+          "image": 33,
+          "texture": 26,
+          "name": "engraved_brass-BaseColor",
+          "role": "baseColor",
+          "original": [
+            1024,
+            280
+          ],
+          "size": [
+            1024,
+            280
+          ],
+          "originalBytes": 261381,
+          "bytes": 30376,
+          "webp": {
+            "quality": 94,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 10,
+          "codecRMSE": 1.24645,
+          "nativeRMSE": 1.24645
+        },
+        {
+          "image": 34,
+          "texture": 28,
+          "name": "engraved_brass-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            1024,
+            280
+          ],
+          "size": [
+            1024,
+            280
+          ],
+          "originalBytes": 364671,
+          "bytes": 214562,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.67165,
+          "nativeRMSE": 0.67165,
+          "roughnessRMSE": 0.65235
+        },
+        {
+          "image": 35,
+          "texture": 27,
+          "name": "engraved_brass-Normal",
+          "role": "normal",
+          "original": [
+            1024,
+            280
+          ],
+          "size": [
+            1024,
+            280
+          ],
+          "originalBytes": 280748,
+          "bytes": 129832,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.57218,
+          "nativeRMSE": 0.57218,
+          "meanNormalAngleDeg": 0.31419
+        },
+        {
+          "image": 36,
+          "texture": 29,
+          "name": "battery_left_mat-BaseColor",
+          "role": "baseColor",
+          "original": [
+            1024,
+            1024
+          ],
+          "size": [
+            1024,
+            1024
+          ],
+          "originalBytes": 695705,
+          "bytes": 49064,
+          "webp": {
+            "quality": 94,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 14,
+          "codecRMSE": 1.04162,
+          "nativeRMSE": 1.04162
+        },
+        {
+          "image": 37,
+          "texture": 30,
+          "name": "battery_left_mat-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            1024,
+            1024
+          ],
+          "size": [
+            1024,
+            1024
+          ],
+          "originalBytes": 483292,
+          "bytes": 248226,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.17401,
+          "nativeRMSE": 0.17401,
+          "roughnessRMSE": 0.2455
+        },
+        {
+          "image": 38,
+          "texture": 31,
+          "name": "battery_right_mat-BaseColor",
+          "role": "baseColor",
+          "original": [
+            1024,
+            1024
+          ],
+          "size": [
+            1024,
+            1024
+          ],
+          "originalBytes": 706001,
+          "bytes": 51674,
+          "webp": {
+            "quality": 94,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 16,
+          "codecRMSE": 1.05408,
+          "nativeRMSE": 1.05408
+        },
+        {
+          "image": 39,
+          "texture": 32,
+          "name": "battery_right_mat-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            1024,
+            1024
+          ],
+          "size": [
+            1024,
+            1024
+          ],
+          "originalBytes": 486577,
+          "bytes": 250384,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.17523,
+          "nativeRMSE": 0.17523,
+          "roughnessRMSE": 0.25059
+        },
+        {
+          "image": 40,
+          "texture": 33,
+          "name": "stamped_nickel-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 226188,
+          "bytes": 13768,
+          "webp": {
+            "quality": 90,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 8,
+          "codecRMSE": 1.28513,
+          "nativeRMSE": 1.28513
+        },
+        {
+          "image": 41,
+          "texture": 35,
+          "name": "stamped_nickel-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 269177,
+          "bytes": 133798,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.61527,
+          "nativeRMSE": 0.61527,
+          "roughnessRMSE": 0.66077
+        },
+        {
+          "image": 42,
+          "texture": 34,
+          "name": "stamped_nickel-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 405255,
+          "bytes": 183610,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.71638,
+          "nativeRMSE": 0.71638,
+          "meanNormalAngleDeg": 0.38316
+        },
+        {
+          "image": 43,
+          "texture": 64,
+          "name": "battery_holder-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 175943,
+          "bytes": 5732,
+          "webp": {
+            "quality": 90,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 7,
+          "codecRMSE": 1.04815,
+          "nativeRMSE": 1.04815
+        },
+        {
+          "image": 44,
+          "texture": 66,
+          "name": "battery_holder-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 411274,
+          "bytes": 228798,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.5569,
+          "nativeRMSE": 0.5569,
+          "roughnessRMSE": 0.70396
+        },
+        {
+          "image": 45,
+          "texture": 65,
+          "name": "battery_holder-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 411326,
+          "bytes": 222002,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.57702,
+          "nativeRMSE": 0.57702,
+          "meanNormalAngleDeg": 0.37999
+        },
+        {
+          "image": 46,
+          "texture": 36,
+          "name": "bakelite_black-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 162139,
+          "bytes": 4546,
+          "webp": {
+            "quality": 90,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 6,
+          "codecRMSE": 0.99484,
+          "nativeRMSE": 0.99484
+        },
+        {
+          "image": 47,
+          "texture": 38,
+          "name": "bakelite_black-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 410256,
+          "bytes": 225930,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.55704,
+          "nativeRMSE": 0.55704,
+          "roughnessRMSE": 0.70426
+        },
+        {
+          "image": 48,
+          "texture": 37,
+          "name": "bakelite_black-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 411403,
+          "bytes": 221502,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.57713,
+          "nativeRMSE": 0.57713,
+          "meanNormalAngleDeg": 0.38034
+        },
+        {
+          "image": 49,
+          "texture": 39,
+          "name": "enameled_copper-BaseColor",
+          "role": "baseColor",
+          "original": [
+            1024,
+            1024
+          ],
+          "size": [
+            1024,
+            1024
+          ],
+          "originalBytes": 948729,
+          "bytes": 96608,
+          "webp": {
+            "quality": 94,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 12,
+          "codecRMSE": 1.42898,
+          "nativeRMSE": 1.42898
+        },
+        {
+          "image": 50,
+          "texture": 41,
+          "name": "enameled_copper-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            1024,
+            1024
+          ],
+          "size": [
+            1024,
+            1024
+          ],
+          "originalBytes": 891882,
+          "bytes": 544274,
+          "webp": {
+            "lossless": true,
+            "effort": 4
+          },
+          "codecMax": 0,
+          "codecRMSE": 0,
+          "nativeRMSE": 0,
+          "roughnessRMSE": 0
+        },
+        {
+          "image": 51,
+          "texture": 40,
+          "name": "enameled_copper-Normal",
+          "role": "normal",
+          "original": [
+            1024,
+            1024
+          ],
+          "size": [
+            1024,
+            1024
+          ],
+          "originalBytes": 615319,
+          "bytes": 338474,
+          "webp": {
+            "lossless": true,
+            "effort": 4
+          },
+          "codecMax": 0,
+          "codecRMSE": 0,
+          "nativeRMSE": 0,
+          "meanNormalAngleDeg": 0
+        },
+        {
+          "image": 52,
+          "texture": 42,
+          "name": "black_oxide_steel-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 159020,
+          "bytes": 5852,
+          "webp": {
+            "quality": 90,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 7,
+          "codecRMSE": 0.9833,
+          "nativeRMSE": 0.9833
+        },
+        {
+          "image": 53,
+          "texture": 44,
+          "name": "black_oxide_steel-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 287274,
+          "bytes": 133034,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.62438,
+          "nativeRMSE": 0.62438,
+          "roughnessRMSE": 0.66768
+        },
+        {
+          "image": 54,
+          "texture": 43,
+          "name": "black_oxide_steel-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 376847,
+          "bytes": 175290,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.70142,
+          "nativeRMSE": 0.70142,
+          "meanNormalAngleDeg": 0.38564
+        },
+        {
+          "image": 55,
+          "texture": 67,
+          "name": "switch_contacts-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 257234,
+          "bytes": 13256,
+          "webp": {
+            "quality": 90,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 9,
+          "codecRMSE": 1.39159,
+          "nativeRMSE": 1.39159
+        },
+        {
+          "image": 56,
+          "texture": 69,
+          "name": "switch_contacts-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 273472,
+          "bytes": 119050,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.62274,
+          "nativeRMSE": 0.62274,
+          "roughnessRMSE": 0.6745
+        },
+        {
+          "image": 57,
+          "texture": 68,
+          "name": "switch_contacts-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 314873,
+          "bytes": 122506,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.63655,
+          "nativeRMSE": 0.63655,
+          "meanNormalAngleDeg": 0.37405
+        },
+        {
+          "image": 58,
+          "texture": 70,
+          "name": "binding_posts_brass-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 254903,
+          "bytes": 12998,
+          "webp": {
+            "quality": 90,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 9,
+          "codecRMSE": 1.3883,
+          "nativeRMSE": 1.3883
+        },
+        {
+          "image": 59,
+          "texture": 72,
+          "name": "binding_posts_brass-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 271858,
+          "bytes": 118180,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.62064,
+          "nativeRMSE": 0.62064,
+          "roughnessRMSE": 0.67343
+        },
+        {
+          "image": 60,
+          "texture": 71,
+          "name": "binding_posts_brass-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 311720,
+          "bytes": 119584,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.63418,
+          "nativeRMSE": 0.63418,
+          "meanNormalAngleDeg": 0.37484
+        },
+        {
+          "image": 61,
+          "texture": 73,
+          "name": "binding_posts_caps_black-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 170020,
+          "bytes": 4970,
+          "webp": {
+            "quality": 90,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 7,
+          "codecRMSE": 1.02378,
+          "nativeRMSE": 1.02378
+        },
+        {
+          "image": 62,
+          "texture": 75,
+          "name": "binding_posts_caps_black-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 410496,
+          "bytes": 226730,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.55677,
+          "nativeRMSE": 0.55677,
+          "roughnessRMSE": 0.70362
+        },
+        {
+          "image": 63,
+          "texture": 74,
+          "name": "binding_posts_caps_black-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 411513,
+          "bytes": 221716,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.577,
+          "nativeRMSE": 0.577,
+          "meanNormalAngleDeg": 0.37961
+        },
+        {
+          "image": 64,
+          "texture": 76,
+          "name": "binding_posts_caps_red-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 165013,
+          "bytes": 8224,
+          "webp": {
+            "quality": 90,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 8,
+          "codecRMSE": 1.18653,
+          "nativeRMSE": 1.18653
+        },
+        {
+          "image": 65,
+          "texture": 78,
+          "name": "binding_posts_caps_red-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 410490,
+          "bytes": 227802,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.55715,
+          "nativeRMSE": 0.55715,
+          "roughnessRMSE": 0.70451
+        },
+        {
+          "image": 66,
+          "texture": 77,
+          "name": "binding_posts_caps_red-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 411716,
+          "bytes": 222280,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.57744,
+          "nativeRMSE": 0.57744,
+          "meanNormalAngleDeg": 0.3801
+        },
+        {
+          "image": 67,
+          "texture": 45,
+          "name": "wire_insulation_black-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 148873,
+          "bytes": 3840,
+          "webp": {
+            "quality": 90,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 7,
+          "codecRMSE": 0.99498,
+          "nativeRMSE": 0.99498
+        },
+        {
+          "image": 68,
+          "texture": 47,
+          "name": "wire_insulation_black-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 214913,
+          "bytes": 103814,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.48213,
+          "nativeRMSE": 0.48213,
+          "roughnessRMSE": 0.58097
+        },
+        {
+          "image": 69,
+          "texture": 46,
+          "name": "wire_insulation_black-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 280734,
+          "bytes": 124680,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.56245,
+          "nativeRMSE": 0.56245,
+          "meanNormalAngleDeg": 0.32766
+        },
+        {
+          "image": 70,
+          "texture": 48,
+          "name": "wire_insulation_red-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 187798,
+          "bytes": 9432,
+          "webp": {
+            "quality": 90,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 7,
+          "codecRMSE": 1.25517,
+          "nativeRMSE": 1.25517
+        },
+        {
+          "image": 71,
+          "texture": 50,
+          "name": "wire_insulation_red-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 215571,
+          "bytes": 103506,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.4864,
+          "nativeRMSE": 0.4864,
+          "roughnessRMSE": 0.58435
+        },
+        {
+          "image": 72,
+          "texture": 49,
+          "name": "wire_insulation_red-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 280637,
+          "bytes": 124080,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.56639,
+          "nativeRMSE": 0.56639,
+          "meanNormalAngleDeg": 0.32893
+        },
+        {
+          "image": 73,
+          "texture": 79,
+          "name": "bell_cap_nut-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 180470,
+          "bytes": 9552,
+          "webp": {
+            "quality": 90,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 9,
+          "codecRMSE": 1.10102,
+          "nativeRMSE": 1.10102
+        },
+        {
+          "image": 74,
+          "texture": 81,
+          "name": "bell_cap_nut-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 264282,
+          "bytes": 135016,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.56406,
+          "nativeRMSE": 0.56406,
+          "roughnessRMSE": 0.61432
+        },
+        {
+          "image": 75,
+          "texture": 80,
+          "name": "bell_cap_nut-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 318449,
+          "bytes": 125086,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.6424,
+          "nativeRMSE": 0.6424,
+          "meanNormalAngleDeg": 0.37487
+        },
+        {
+          "image": 76,
+          "texture": 52,
+          "name": "milled_brass-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 251863,
+          "bytes": 12828,
+          "webp": {
+            "quality": 90,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 8,
+          "codecRMSE": 1.37276,
+          "nativeRMSE": 1.37276
+        },
+        {
+          "image": 77,
+          "texture": 54,
+          "name": "milled_brass-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 267987,
+          "bytes": 116798,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.61713,
+          "nativeRMSE": 0.61713,
+          "roughnessRMSE": 0.66885
+        },
+        {
+          "image": 78,
+          "texture": 53,
+          "name": "milled_brass-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 362233,
+          "bytes": 162716,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.72779,
+          "nativeRMSE": 0.72779,
+          "meanNormalAngleDeg": 0.38091
+        },
+        {
+          "image": 79,
+          "texture": 55,
+          "name": "cast_iron_core-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 394859,
+          "bytes": 47212,
+          "webp": {
+            "quality": 90,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 13,
+          "codecRMSE": 1.9688,
+          "nativeRMSE": 1.9688
+        },
+        {
+          "image": 80,
+          "texture": 57,
+          "name": "cast_iron_core-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 407450,
+          "bytes": 334020,
+          "webp": {
+            "lossless": true,
+            "effort": 4
+          },
+          "codecMax": 0,
+          "codecRMSE": 0,
+          "nativeRMSE": 0,
+          "roughnessRMSE": 0
+        },
+        {
+          "image": 81,
+          "texture": 56,
+          "name": "cast_iron_core-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 625869,
+          "bytes": 527356,
+          "webp": {
+            "lossless": true,
+            "effort": 4
+          },
+          "codecMax": 0,
+          "codecRMSE": 0,
+          "nativeRMSE": 0,
+          "meanNormalAngleDeg": 0
+        },
+        {
+          "image": 82,
+          "texture": 82,
+          "name": "switch_blade-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 258827,
+          "bytes": 14080,
+          "webp": {
+            "quality": 90,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 11,
+          "codecRMSE": 1.37857,
+          "nativeRMSE": 1.37857
+        },
+        {
+          "image": 83,
+          "texture": 84,
+          "name": "switch_blade-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 273065,
+          "bytes": 119220,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.62113,
+          "nativeRMSE": 0.62113,
+          "roughnessRMSE": 0.67396
+        },
+        {
+          "image": 84,
+          "texture": 83,
+          "name": "switch_blade-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 316378,
+          "bytes": 123830,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.63984,
+          "nativeRMSE": 0.63984,
+          "meanNormalAngleDeg": 0.3755
+        },
+        {
+          "image": 85,
+          "texture": 85,
+          "name": "switch_handle-BaseColor",
+          "role": "baseColor",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 162978,
+          "bytes": 8130,
+          "webp": {
+            "quality": 90,
+            "smartSubsample": true,
+            "effort": 5
+          },
+          "codecMax": 8,
+          "codecRMSE": 1.17834,
+          "nativeRMSE": 1.17834
+        },
+        {
+          "image": 86,
+          "texture": 87,
+          "name": "switch_handle-MetallicRoughness",
+          "role": "metallicRoughness",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 410191,
+          "bytes": 228726,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.55692,
+          "nativeRMSE": 0.55692,
+          "roughnessRMSE": 0.70401
+        },
+        {
+          "image": 87,
+          "texture": 86,
+          "name": "switch_handle-Normal",
+          "role": "normal",
+          "original": [
+            512,
+            512
+          ],
+          "size": [
+            512,
+            512
+          ],
+          "originalBytes": 411094,
+          "bytes": 221940,
+          "webp": {
+            "quality": 82,
+            "nearLossless": true,
+            "effort": 4
+          },
+          "codecMax": 1,
+          "codecRMSE": 0.57702,
+          "nativeRMSE": 0.57702,
+          "meanNormalAngleDeg": 0.38005
+        }
+      ]
+    }
+  }
+}

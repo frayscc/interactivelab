@@ -1,0 +1,626 @@
+{
+  "browser": "159.0.8154.58",
+  "steady": {
+    "old": {
+      "running": {
+        "motion": "running",
+        "strikeDelta": 42,
+        "fps": 60.00120002400048,
+        "intervals": {
+          "n": 300,
+          "max": 16.800000000000182,
+          "mean": 16.66633333333333,
+          "p95": 16.700000000000728
+        },
+        "cpu": {
+          "n": 301,
+          "max": 3.5,
+          "mean": 2.3352159451804684,
+          "p95": 3.100000023841858
+        },
+        "gpu": {
+          "n": 300,
+          "max": 69.702,
+          "mean": 15.66084564333334,
+          "p95": 18.368625
+        },
+        "gpuRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "diagnostics": {
+          "drawCalls": 46,
+          "triangles": 72226,
+          "geometries": 48,
+          "textures": 127,
+          "dpr": 1,
+          "isIdle": false,
+          "pipEnabled": false
+        },
+        "physics": {
+          "switchClosed": true,
+          "mechanicalContactClosed": true,
+          "circuitClosed": true,
+          "playing": true,
+          "simSpeed": 1,
+          "effectiveSpeed": 1,
+          "theta": 0.004693953738737034,
+          "thetaStrike": 0.044,
+          "thetaContactBreak": 0.006753246753246753,
+          "thetaNormalized": 0.10668076678947805,
+          "omega": -0.8612988404808362,
+          "screwOffsetMm": 0,
+          "faultMode": "none",
+          "topology": {
+            "batteryVoltageV": 3,
+            "totalResistanceOhm": 6,
+            "currentAmp": 0.5,
+            "switchClosed": true,
+            "mechanicalContactClosed": true,
+            "wireContinuity": true,
+            "contactConductive": true,
+            "circuitClosed": true,
+            "targetCurrentNorm": 1,
+            "leftPole": "N",
+            "rightPole": "S",
+            "statusSummary": "3.0 V 通路"
+          },
+          "currentLevel": 0.41671554936944166,
+          "magnetism": 0.07393490202015202,
+          "sparkIntensity": 0,
+          "bellVib": 0.5807500000000032,
+          "bellVibPhase": 1203.8999999999996,
+          "switchAngle": 0,
+          "stage": 4,
+          "mechanicalState": "rebounding",
+          "strikeCount": 51,
+          "isStepping": false,
+          "targetStage": null
+        },
+        "resource": []
+      },
+      "orbit": {
+        "motion": "orbit",
+        "strikeDelta": 0,
+        "fps": 60.002400096003846,
+        "intervals": {
+          "n": 300,
+          "max": 16.80000000000109,
+          "mean": 16.665999999999997,
+          "p95": 16.799999999999272
+        },
+        "cpu": {
+          "n": 301,
+          "max": 3.399999976158142,
+          "mean": 2.253488370152407,
+          "p95": 3.199999988079071
+        },
+        "gpu": {
+          "n": 300,
+          "max": 38.410416,
+          "mean": 13.373007860000014,
+          "p95": 14.8195
+        },
+        "gpuRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "diagnostics": {
+          "drawCalls": 46,
+          "triangles": 72226,
+          "geometries": 48,
+          "textures": 127,
+          "dpr": 1,
+          "isIdle": false,
+          "pipEnabled": false
+        },
+        "physics": {
+          "switchClosed": true,
+          "mechanicalContactClosed": true,
+          "circuitClosed": true,
+          "playing": false,
+          "simSpeed": 1,
+          "effectiveSpeed": 1,
+          "theta": 0,
+          "thetaStrike": 0.044,
+          "thetaContactBreak": 0.006753246753246753,
+          "thetaNormalized": 0,
+          "omega": 0,
+          "screwOffsetMm": 0,
+          "faultMode": "none",
+          "topology": {
+            "batteryVoltageV": 3,
+            "totalResistanceOhm": 6,
+            "currentAmp": 0.5,
+            "switchClosed": true,
+            "mechanicalContactClosed": true,
+            "wireContinuity": true,
+            "contactConductive": true,
+            "circuitClosed": true,
+            "targetCurrentNorm": 1,
+            "leftPole": "N",
+            "rightPole": "S",
+            "statusSummary": "3.0 V 通路"
+          },
+          "currentLevel": 0,
+          "magnetism": 0,
+          "sparkIntensity": 0,
+          "bellVib": 0,
+          "bellVibPhase": 0,
+          "switchAngle": 0,
+          "stage": 0,
+          "mechanicalState": "rest",
+          "strikeCount": 51,
+          "isStepping": false,
+          "targetStage": null
+        },
+        "resource": []
+      }
+    },
+    "compact": {
+      "running": {
+        "motion": "running",
+        "strikeDelta": 42,
+        "fps": 60.002400096003846,
+        "intervals": {
+          "n": 300,
+          "max": 16.800000000000182,
+          "mean": 16.665999999999997,
+          "p95": 16.700000000000728
+        },
+        "cpu": {
+          "n": 301,
+          "max": 3.899999976158142,
+          "mean": 2.620598008466321,
+          "p95": 3.300000011920929
+        },
+        "gpu": {
+          "n": 300,
+          "max": 66.469458,
+          "mean": 15.538654653333342,
+          "p95": 17.809374
+        },
+        "gpuRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "diagnostics": {
+          "drawCalls": 46,
+          "triangles": 72226,
+          "geometries": 48,
+          "textures": 127,
+          "dpr": 1,
+          "isIdle": false,
+          "pipEnabled": false
+        },
+        "physics": {
+          "switchClosed": true,
+          "mechanicalContactClosed": true,
+          "circuitClosed": true,
+          "playing": true,
+          "simSpeed": 1,
+          "effectiveSpeed": 1,
+          "theta": 0.004693953738737034,
+          "thetaStrike": 0.044,
+          "thetaContactBreak": 0.006753246753246753,
+          "thetaNormalized": 0.10668076678947805,
+          "omega": -0.8612988404808362,
+          "screwOffsetMm": 0,
+          "faultMode": "none",
+          "topology": {
+            "batteryVoltageV": 3,
+            "totalResistanceOhm": 6,
+            "currentAmp": 0.5,
+            "switchClosed": true,
+            "mechanicalContactClosed": true,
+            "wireContinuity": true,
+            "contactConductive": true,
+            "circuitClosed": true,
+            "targetCurrentNorm": 1,
+            "leftPole": "N",
+            "rightPole": "S",
+            "statusSummary": "3.0 V 通路"
+          },
+          "currentLevel": 0.41671554936944166,
+          "magnetism": 0.07393490202015202,
+          "sparkIntensity": 0,
+          "bellVib": 0.5807500000000032,
+          "bellVibPhase": 1203.8999999999996,
+          "switchAngle": 0,
+          "stage": 4,
+          "mechanicalState": "rebounding",
+          "strikeCount": 51,
+          "isStepping": false,
+          "targetStage": null
+        },
+        "resource": []
+      },
+      "orbit": {
+        "motion": "orbit",
+        "strikeDelta": 0,
+        "fps": 60.002400096003846,
+        "intervals": {
+          "n": 300,
+          "max": 16.80000000000109,
+          "mean": 16.665999999999997,
+          "p95": 16.700000000000728
+        },
+        "cpu": {
+          "n": 301,
+          "max": 3.5,
+          "mean": 2.2332225901343894,
+          "p95": 3.100000023841858
+        },
+        "gpu": {
+          "n": 299,
+          "max": 37.649833,
+          "mean": 13.77262690301003,
+          "p95": 20.08825
+        },
+        "gpuRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "diagnostics": {
+          "drawCalls": 46,
+          "triangles": 72226,
+          "geometries": 48,
+          "textures": 127,
+          "dpr": 1,
+          "isIdle": false,
+          "pipEnabled": false
+        },
+        "physics": {
+          "switchClosed": true,
+          "mechanicalContactClosed": true,
+          "circuitClosed": true,
+          "playing": false,
+          "simSpeed": 1,
+          "effectiveSpeed": 1,
+          "theta": 0,
+          "thetaStrike": 0.044,
+          "thetaContactBreak": 0.006753246753246753,
+          "thetaNormalized": 0,
+          "omega": 0,
+          "screwOffsetMm": 0,
+          "faultMode": "none",
+          "topology": {
+            "batteryVoltageV": 3,
+            "totalResistanceOhm": 6,
+            "currentAmp": 0.5,
+            "switchClosed": true,
+            "mechanicalContactClosed": true,
+            "wireContinuity": true,
+            "contactConductive": true,
+            "circuitClosed": true,
+            "targetCurrentNorm": 1,
+            "leftPole": "N",
+            "rightPole": "S",
+            "statusSummary": "3.0 V 通路"
+          },
+          "currentLevel": 0,
+          "magnetism": 0,
+          "sparkIntensity": 0,
+          "bellVib": 0,
+          "bellVibPhase": 0,
+          "switchAngle": 0,
+          "stage": 0,
+          "mechanicalState": "rest",
+          "strikeCount": 51,
+          "isStepping": false,
+          "targetStage": null
+        },
+        "resource": []
+      }
+    },
+    "quality": {
+      "running": {
+        "motion": "running",
+        "strikeDelta": 42,
+        "fps": 60.00240009600384,
+        "intervals": {
+          "n": 300,
+          "max": 16.800000000000182,
+          "mean": 16.666,
+          "p95": 16.700000000000728
+        },
+        "cpu": {
+          "n": 301,
+          "max": 4.399999976158142,
+          "mean": 2.4727574767068377,
+          "p95": 3.199999988079071
+        },
+        "gpu": {
+          "n": 300,
+          "max": 76.830083,
+          "mean": 15.603771316666677,
+          "p95": 19.515374
+        },
+        "gpuRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "diagnostics": {
+          "drawCalls": 46,
+          "triangles": 72226,
+          "geometries": 48,
+          "textures": 127,
+          "dpr": 1,
+          "isIdle": false,
+          "pipEnabled": false
+        },
+        "physics": {
+          "switchClosed": true,
+          "mechanicalContactClosed": true,
+          "circuitClosed": true,
+          "playing": true,
+          "simSpeed": 1,
+          "effectiveSpeed": 1,
+          "theta": 0.004693953738737034,
+          "thetaStrike": 0.044,
+          "thetaContactBreak": 0.006753246753246753,
+          "thetaNormalized": 0.10668076678947805,
+          "omega": -0.8612988404808362,
+          "screwOffsetMm": 0,
+          "faultMode": "none",
+          "topology": {
+            "batteryVoltageV": 3,
+            "totalResistanceOhm": 6,
+            "currentAmp": 0.5,
+            "switchClosed": true,
+            "mechanicalContactClosed": true,
+            "wireContinuity": true,
+            "contactConductive": true,
+            "circuitClosed": true,
+            "targetCurrentNorm": 1,
+            "leftPole": "N",
+            "rightPole": "S",
+            "statusSummary": "3.0 V 通路"
+          },
+          "currentLevel": 0.41671554936944166,
+          "magnetism": 0.07393490202015202,
+          "sparkIntensity": 0,
+          "bellVib": 0.5807500000000032,
+          "bellVibPhase": 1203.8999999999996,
+          "switchAngle": 0,
+          "stage": 4,
+          "mechanicalState": "rebounding",
+          "strikeCount": 51,
+          "isStepping": false,
+          "targetStage": null
+        },
+        "resource": []
+      },
+      "orbit": {
+        "motion": "orbit",
+        "strikeDelta": 0,
+        "fps": 60.002400096003846,
+        "intervals": {
+          "n": 300,
+          "max": 16.80000000000109,
+          "mean": 16.665999999999997,
+          "p95": 16.799999999999272
+        },
+        "cpu": {
+          "n": 301,
+          "max": 3.200000047683716,
+          "mean": 2.1654485042309046,
+          "p95": 3
+        },
+        "gpu": {
+          "n": 300,
+          "max": 39.193958,
+          "mean": 13.497150040000001,
+          "p95": 14.820375
+        },
+        "gpuRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "diagnostics": {
+          "drawCalls": 46,
+          "triangles": 72226,
+          "geometries": 48,
+          "textures": 127,
+          "dpr": 1,
+          "isIdle": false,
+          "pipEnabled": false
+        },
+        "physics": {
+          "switchClosed": true,
+          "mechanicalContactClosed": true,
+          "circuitClosed": true,
+          "playing": false,
+          "simSpeed": 1,
+          "effectiveSpeed": 1,
+          "theta": 0,
+          "thetaStrike": 0.044,
+          "thetaContactBreak": 0.006753246753246753,
+          "thetaNormalized": 0,
+          "omega": 0,
+          "screwOffsetMm": 0,
+          "faultMode": "none",
+          "topology": {
+            "batteryVoltageV": 3,
+            "totalResistanceOhm": 6,
+            "currentAmp": 0.5,
+            "switchClosed": true,
+            "mechanicalContactClosed": true,
+            "wireContinuity": true,
+            "contactConductive": true,
+            "circuitClosed": true,
+            "targetCurrentNorm": 1,
+            "leftPole": "N",
+            "rightPole": "S",
+            "statusSummary": "3.0 V 通路"
+          },
+          "currentLevel": 0,
+          "magnetism": 0,
+          "sparkIntensity": 0,
+          "bellVib": 0,
+          "bellVibPhase": 0,
+          "switchAngle": 0,
+          "stage": 0,
+          "mechanicalState": "rest",
+          "strikeCount": 51,
+          "isStepping": false,
+          "targetStage": null
+        },
+        "resource": []
+      }
+    }
+  },
+  "upgrades": {
+    "compact": {
+      "audit": {
+        "tier": "compact",
+        "direct": false,
+        "readyMs": 2508.300000011921,
+        "hdMs": 5970.100000023842,
+        "error": "",
+        "downloadStart": 2537.400000035763,
+        "assetsMs": 5628.200000047684,
+        "commitMs": 5953.300000011921,
+        "commitCPU": 2.400000035762787,
+        "upgraded": 139,
+        "previewFrames": 207,
+        "swaps": 1
+      },
+      "strikes": 33,
+      "frames": 236,
+      "p95": 16.799999999999727,
+      "max": 33.40000000000009,
+      "stallsOver33ms": [
+        [
+          3834.5,
+          33.40000000000009
+        ]
+      ]
+    },
+    "quality": {
+      "audit": {
+        "tier": "quality",
+        "direct": false,
+        "readyMs": 2507.400000035763,
+        "hdMs": 12273.5,
+        "error": "",
+        "downloadStart": 2524.199999988079,
+        "assetsMs": 11917.600000023842,
+        "commitMs": 12256.699999988079,
+        "commitCPU": 1.800000011920929,
+        "upgraded": 139,
+        "previewFrames": 584,
+        "swaps": 1
+      },
+      "strikes": 86,
+      "frames": 613,
+      "p95": 16.800000000000182,
+      "max": 33.30000000000109,
+      "stallsOver33ms": [
+        [
+          2638.2,
+          33.19999999999982
+        ],
+        [
+          11854.6,
+          33.30000000000109
+        ],
+        [
+          11954.5,
+          33.20000000000073
+        ]
+      ]
+    },
+    "compact-burst": {
+      "audit": {
+        "tier": "compact",
+        "direct": false,
+        "readyMs": 2509.100000023842,
+        "hdMs": 6015.100000023842,
+        "error": "",
+        "downloadStart": 2539.900000035763,
+        "assetsMs": 5627.5,
+        "commitMs": 5954.900000035763,
+        "commitCPU": 58.69999998807907,
+        "upgraded": 139,
+        "previewFrames": 207,
+        "swaps": 1
+      },
+      "strikes": 33,
+      "frames": 236,
+      "p95": 16.799999999999727,
+      "max": 50,
+      "stallsOver33ms": [
+        [
+          3836.6,
+          33.40000000000009
+        ],
+        [
+          6003.2,
+          50
+        ]
+      ]
+    },
+    "quality-burst": {
+      "audit": {
+        "tier": "quality",
+        "direct": false,
+        "readyMs": 2504.100000023842,
+        "hdMs": 12369.699999988079,
+        "error": "",
+        "downloadStart": 2521.100000023842,
+        "assetsMs": 11921.600000023842,
+        "commitMs": 12254,
+        "commitCPU": 109.30000001192093,
+        "upgraded": 139,
+        "previewFrames": 584,
+        "swaps": 1
+      },
+      "strikes": 86,
+      "frames": 613,
+      "p95": 16.799999999999727,
+      "max": 116.70000000000073,
+      "stallsOver33ms": [
+        [
+          2633.6,
+          33.29999999999973
+        ],
+        [
+          6400.2,
+          33.30000000000018
+        ],
+        [
+          11849.9,
+          33.19999999999891
+        ],
+        [
+          12366.6,
+          116.70000000000073
+        ]
+      ]
+    }
+  },
+  "fallback": {
+    "compact": {
+      "pattern": "**/*.patch",
+      "before": 2,
+      "audit": {
+        "tier": "compact",
+        "direct": false,
+        "readyMs": 776.9000000357628,
+        "hdMs": 0,
+        "error": "RangeError: Offset is outside the bounds of the DataView",
+        "downloadStart": 809.8000000119209,
+        "assetsMs": 0,
+        "commitMs": 0,
+        "commitCPU": 0,
+        "upgraded": 0,
+        "previewFrames": 53,
+        "swaps": 0
+      },
+      "after": 7
+    },
+    "quality": {
+      "pattern": "**/quality/sky.webp",
+      "before": 2,
+      "audit": {
+        "tier": "quality",
+        "direct": false,
+        "readyMs": 712.1999999880791,
+        "hdMs": 0,
+        "error": "InvalidStateError: The source image could not be decoded.",
+        "downloadStart": 731.6999999880791,
+        "assetsMs": 0,
+        "commitMs": 0,
+        "commitCPU": 0,
+        "upgraded": 0,
+        "previewFrames": 56,
+        "swaps": 0
+      },
+      "after": 7
+    }
+  },
+  "errors": []
+}

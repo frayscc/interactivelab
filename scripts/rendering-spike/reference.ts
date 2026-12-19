@@ -14,7 +14,10 @@ const context = host.createContext();
 const start = performance.now();
 await exp.mount({
   ...context,
-  loadGltf: (url) => context.loadGltf("/" + url.replace(/^\.\//, "")),
+  loadGltf: (url) =>
+    context.loadGltf(
+      url.startsWith("/") ? url : "/" + url.replace(/^\.\//, ""),
+    ),
 });
 const mountMs = performance.now() - start;
 exp.setAudioEnabled(false);

@@ -1,5 +1,6 @@
 // Bell-only study. A deliberately uses the previous wear=D implementation unmodified.
 import * as T from "three";
+import { pendingResources, trackDelivery } from "./delivery";
 import {
   refined,
   splitCoils,
@@ -42,34 +43,42 @@ const read = async (file: string) => {
   if (!r.ok) throw new Error("Missing hybrid asset " + file);
   return r.json();
 };
-const source: Record<string, number[]> = hybridEnabled
-  ? await read("uv.json")
-  : {};
-const indirect = hybridEnabled
-  ? await new EXRLoader().loadAsync(root + "indirect.exr")
-  : null;
+const ready = await pendingResources;
+const source: Record<string, number[] | Float32Array> =
+  ready?.source ?? (hybridEnabled ? await read("uv.json") : {});
+const indirect =
+  ready?.fields.get("indirect") ??
+  (hybridEnabled
+    ? await new EXRLoader().loadAsync(root + "indirect.exr")
+    : null);
 const lut =
-  live && !q.has("noLut") ? await loadTransform(root + "agx.bin") : null;
+  ready?.lut ??
+  (live && !q.has("noLut") ? await loadTransform(root + "agx.bin") : null);
 const sky =
-  live && !q.has("noSky")
+  ready?.fields.get("sky") ??
+  (live && !q.has("noSky")
     ? await new EXRLoader().loadAsync(root + "sky.exr")
-    : null;
-const manifest: Manifest = cyclesProbes
-  ? await read("probes.json")
-  : { probes: [] };
+    : null);
+const manifest: Manifest =
+  ready?.layout.prior ??
+  (cyclesProbes ? await read("probes.json") : { probes: [] });
 const localRoot = root.replace("hybrid/", "optics/");
-const extra: Manifest = splitCoils
-  ? await fetch(localRoot + "probes.json").then((r) => r.json())
-  : { probes: [] };
+const extra: Manifest =
+  ready?.layout.extra ??
+  (splitCoils
+    ? await fetch(localRoot + "probes.json").then((r) => r.json())
+    : { probes: [] });
 const allFields = [
   ...extra.probes,
   ...manifest.probes.filter((p) => !extra.probes.some((f) => f.id === p.id)),
 ];
 const hdr = new Map<string, T.DataTexture>();
 async function loadField(p: Capture) {
-  const map = await new EXRLoader().loadAsync(
-    (extra.probes.includes(p) ? localRoot : root) + p.file,
-  );
+  const map =
+    ready?.fields.get(p.file.slice(0, -4)) ??
+    (await new EXRLoader().loadAsync(
+      (extra.probes.includes(p) ? localRoot : root) + p.file,
+    ));
   map.mapping = T.EquirectangularReflectionMapping;
   hdr.set(p.id, map);
 }
@@ -225,6 +234,17 @@ export function installHybrid(
       });
     });
   }
+  if (ready && sky)
+    trackDelivery(
+      renderer,
+      model,
+      table,
+      probes,
+      atlas,
+      sky,
+      audit.forceRefresh,
+      packFaces,
+    );
   table.addEventListener("dispose", () => {
     overlays?.dispose();
     probes.forEach((p) => p.dispose());

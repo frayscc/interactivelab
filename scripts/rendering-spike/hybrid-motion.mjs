@@ -7,23 +7,34 @@ import fs from "node:fs/promises";
 import assert from "node:assert/strict";
 import sharp from "sharp";
 
-const plus = process.env.OPTICS === "1";
+const delivery = process.env.DELIVERY;
+if (delivery) assert.ok(["preview", "quality", "compact"].includes(delivery));
+const plus = !!delivery || process.env.OPTICS === "1";
 const mode = process.argv[2] ?? "D";
-const oldSun = plus && process.env.OLD_SUN === "1";
+const oldSun = !!delivery || (plus && process.env.OLD_SUN === "1");
 if (plus) assert.equal(mode, "D");
 assert.ok(["A", "B", "C", "D"].includes(mode));
 const series = "docs/rendering-evidence/" + (plus ? "optics" : "hybrid");
-const out = process.env.MOTION_DIR || series + (oldSun ? "/oldSun" : "");
+const out =
+  process.env.MOTION_DIR ||
+  (delivery
+    ? "docs/rendering-evidence/delivery/motion-" + delivery
+    : series + (oldSun ? "/oldSun" : ""));
 const width = 1440,
   height = 900;
 const rig = JSON.parse(
   await fs.readFile("scripts/rendering-spike/term.json", "utf8"),
 );
 const url =
-  "http://localhost:5176/scripts/rendering-spike/?wear=D&hybrid=" +
+  "http://localhost:" +
+  (delivery ? 5178 : 5176) +
+  "/scripts/rendering-spike/?wear=D&hybrid=" +
   mode +
   (plus ? "&optics=1" : "") +
-  (oldSun ? "&oldSun" : "");
+  (oldSun ? "&oldSun" : "") +
+  (delivery
+    ? "&delivery=" + (delivery === "preview" ? "compact" : delivery)
+    : "");
 await fs.mkdir(out, { recursive: true });
 const browser = await chromium.launch({
   channel: "chrome",
@@ -58,10 +69,20 @@ try {
   });
   // Do not let Vite hot updates replace the scene between the two reads.
   await page.routeWebSocket("ws://localhost:5176/**", () => {});
+  if (delivery === "preview") await page.route("**/*.patch", () => {});
   await page.goto(url);
   await page.waitForFunction(() => !!window.spike, undefined, {
     timeout: 90000,
   });
+  if (delivery) {
+    if (delivery !== "preview")
+      await page.waitForFunction(
+        () => window.deliveryAudit?.hdMs || window.deliveryAudit?.error,
+      );
+    log.delivery = await page.evaluate(() => window.deliveryAudit);
+    assert.equal(log.delivery.error, "");
+    assert.equal(log.delivery.swaps, delivery === "preview" ? 0 : 1);
+  }
   log.start = await page.evaluate(
     ({ rig, mode }) => {
       const {
@@ -756,11 +777,13 @@ if (mode === "D") {
   await sheet(
     "motion-D",
     [
-      oldSun
-        ? "D+ 16 点  ·  初始画面"
-        : plus
-          ? "D+  ·  初始画面"
-          : "D 组  ·  初始画面",
+      delivery
+        ? delivery + "  ·  初始画面"
+        : oldSun
+          ? "D+ 16 点  ·  初始画面"
+          : plus
+            ? "D+  ·  初始画面"
+            : "D 组  ·  初始画面",
       "运动或切换显示后",
       "回到相同姿态",
       "初始与回位的绝对差值 ×16",

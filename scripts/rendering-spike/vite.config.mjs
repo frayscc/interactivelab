@@ -14,9 +14,25 @@ const preview = {
       // exclusively while the bell preview owns the stage.
       const cutoff = "Math.abs(m - this.morphValue) < 0.0005";
       if (!source.includes(cutoff)) this.error("Stage morph filter changed");
-      return source.replace(
-        cutoff,
-        "Math.abs(m - this.morphValue) < (this.studioProfile?.tableMaterial.userData.bellPreview ? 1e-7 : 0.0005)",
+      return (
+        'import {delivery,pendingModel,deliveryModel} from "/scripts/rendering-spike/delivery.ts";\n' +
+        source
+          .replace(
+            "loadStudioHdriEnvironment(this.renderer,",
+            "if (!delivery) loadStudioHdriEnvironment(this.renderer,",
+          )
+          .replace(
+            "const gltf = await loader.loadAsync(url);",
+            `const gltf = pendingModel && url === deliveryModel ? await loader.parseAsync(await pendingModel, "/") : await loader.loadAsync(url);
+        if (delivery && url === deliveryModel) gltf.scene.addEventListener("deliverychange",()=>{
+          this.requestRender(4);
+          if(window.spike?.host===this)this.renderIfNeeded(false,false);
+        });`,
+          )
+          .replace(
+            cutoff,
+            "Math.abs(m - this.morphValue) < (this.studioProfile?.tableMaterial.userData.bellPreview ? 1e-7 : 0.0005)",
+          )
       );
     }
     if (id === path.resolve("src/experiments/electric-bell/index.ts")) {
