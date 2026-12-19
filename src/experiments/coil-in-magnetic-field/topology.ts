@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { batteryPigtail } from '../../core/BatteryLeads';
 
 /**
  * Single Source of Truth — Current-Carrying Coil in Magnetic Field
@@ -35,6 +36,8 @@ export const COIL_DIMENSIONS = {
   // 3V Series Battery Pack (Back-Right Zone: Left = +, Right = -)
   xBatC: 76.0,
   yBatC: 36.0,
+  xCell1: 69.2,
+  xCell2: 82.8,
 
   // J2352 Knife Switch S (Front-Right Zone)
   xSwC: 74.0,
@@ -183,7 +186,7 @@ export function buildFlexLeadCurve(side: LeadSide, thetaRad: number): THREE.Cubi
 type XYZ = [number, number, number];
 const D = COIL_DIMENSIONS;
 
-// The static cable routes mirror the three piecewise cubic Sculta paths.
+// The static routes mirror the three long cables and two short battery leads.
 // Reuse their arc-length tables as the coil moves.
 function cable(start: XYZ, ...sections: [XYZ, XYZ, XYZ][]) {
   return sections.map(([a, b, end]) => {
@@ -192,17 +195,25 @@ function cable(start: XYZ, ...sections: [XYZ, XYZ, XYZ][]) {
     return c;
   });
 }
-const supply = cable([44.5, 36, 26],
-  [[32.5, 36, 26], [32, 18, 14.35], [32, 9, 14.35]],
-  [[32, -9, 14.35], [29, -30, 25.4], [16, -34, 25.4]],
+const postY = D.yBatC - 32;
+const clampZ = D.zBoard + 4.6;
+const positivePost = s2t(D.xCell1, postY, clampZ);
+const negativePost = s2t(D.xCell2, postY, clampZ);
+const positiveTab = s2t(D.xCell1, D.yBatC - 22.3, D.zBoard + 9.4);
+const negativeTab = s2t(D.xCell2, D.yBatC - 22.3, D.zBoard + 9.4);
+const positiveLead = batteryPigtail(D.xCell1, D.yBatC, D.zBoard);
+const negativeLead = batteryPigtail(D.xCell2, D.yBatC, D.zBoard, false);
+const supply = cable([D.xCell1 - 7, postY, clampZ],
+  [[52.2, postY, clampZ], [48.5, -2, 14.35], [43, -6, 14.35]],
+  [[32, -14, 14.35], [29, -30, 25.4], [16, -34, 25.4]],
   [[3, -38, 25.4], [-16, -37, 25.5], [-25, -37, 25.5]]);
 const fromPost = cable([-52, -44, 25.5],
   [[-52, -54, 25.5], [-43, -54, 14.35], [-24, -54, 14.35]],
   [[-10, -54, 14.35], [8, -56, 14.35], [20, -53, 14.35]],
   [[36, -49, 14.35], [32, -34, 25.7], [48.5, -34, 25.7]]);
 const returnWire = cable([89, -25.5, 25.7],
-  [[104, -25.5, 25.7], [117, -14, 14.35], [118, 1, 14.35]],
-  [[119, 16, 14.35], [122, 36, 26], [107.5, 36, 26]]);
+  [[104, -25.5, 25.7], [112, -21.6, 14.35], [112, -10, 14.35]],
+  [[112, 1.6, 14.35], [99, postY, clampZ], [D.xCell2 + 7, postY, clampZ]]);
 
 // Paths through the actual twin sleeve and bent copper corners, from d to a.
 // Four samples per quarter-turn keep the arrow centre within 0.05 mm of copper.
@@ -231,6 +242,9 @@ export function buildCurrentLoop(
   const postD = s2t(D.xPostD, D.yPosts, D.zPostTop);
   const postA = s2t(D.xPostA, D.yPosts, D.zPostTop);
   if (mode === 'realistic') {
+    add([positiveTab, positiveLead.v0]);
+    path.add(positiveLead);
+    add([positiveLead.v3, positivePost, supply[0].v0]);
     for (const c of supply) path.add(c);
     add([supply[2].v3, postD]);
   } else {
@@ -255,6 +269,9 @@ export function buildCurrentLoop(
     for (const c of fromPost) path.add(c);
     add([fromPost[2].v3, s2t(55.5, -34, 25.7), hinge, jaw, s2t(82, -25.5, 25.7), returnWire[0].v0]);
     for (const c of returnWire) path.add(c);
+    add([returnWire[1].v3, negativePost, negativeLead.v0]);
+    path.add(negativeLead);
+    add([negativeLead.v3, negativeTab]);
   } else {
     add([
       postA, s2t(D.xPostA, D.yPosts, D.zMid), s2t(D.xPostA, -54, D.zMid),

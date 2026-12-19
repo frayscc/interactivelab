@@ -243,13 +243,18 @@
     </footer>
     <script>
       const list = {
-        'coil-in-magnetic-field': ['通电线圈在磁场中转动', 'joint', 'magnet'],
-        'ampere-force': ['通电导体棒在磁场中运动', 'battery', 'rod', 'slide'],
+        'coil-in-magnetic-field': ['通电线圈在磁场中转动', 'transparent', 'flow', 'bore', 'joint', 'magnet', 'terminals'],
+        'ampere-force': ['通电导体棒在磁场中运动', 'terminals', 'reversed', 'rod', 'slide'],
         'electromagnetic-relay': ['电磁继电器', 'relay', 'lamps'],
         'electric-bell': ['直流电铃', 'plate'],
       };
       const labels = {
         overview: '全景',
+        transparent: '透明夹块',
+        flow: '通电瞬间',
+        bore: '轴套内走线',
+        terminals: '前置接线柱',
+        reversed: '电池换向',
         battery: '电池与端子',
         knife: '闸刀',
         plate: '底板铭牌',
@@ -261,6 +266,11 @@
         magnet: '磁极与转轴',
       };
       const notes = {
+        transparent: '前后夹块、双孔轴套和上方支耳采用透明材料。黄铜立柱与金属轴保留原有质感。',
+        flow: '合闸 40 毫秒后暂停。观察电流沿 d → c → b → a 通过铜线，支架不参与导电。',
+        bore: '两根铜线穿过绝缘轴套的独立通道。黄色箭头表示电流方向。',
+        terminals: '与上一版侧接线柱比较。红黑短线从对应铜片引出，沿电芯轴线连接到前方双柱。',
+        reversed: '对调电芯后，盒体、后端串联片和前端接线保持固定。此时左正右负。',
         joint: '软线经压接套接到旋转端子，黑色绝缘套分隔两侧铜线。',
         plate: '每块铭牌只刻实验名称。',
         battery: '电芯反向串联，后端用金属片连接。两极各自接到独立的接线端。',

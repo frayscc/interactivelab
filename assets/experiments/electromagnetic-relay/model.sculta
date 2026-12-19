@@ -354,7 +354,10 @@ _bat_neg = x_cell2
 _bat_px = 0.0
 _bat_py = 0.0
 _bat_pz = 0.0
-# @use battery positive=left negative=right group=realistic_battery
+_spring_end = 18.9
+_spring_span = 6.45
+# @use battery positive=left negative=right group=realistic_battery cell_group=realistic_battery
+# @use battery-fixed
 
 # 3D Schematic Control Battery Symbol (3V: Top Blue - / Bottom Red +)
 schem_battery_neg = union([

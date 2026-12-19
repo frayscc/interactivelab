@@ -438,19 +438,24 @@ schem_rheostat_wiper_head = union([
 # 7. BACK-RIGHT ZONE: REVERSIBLE 3V SERIES BATTERY PACK (x=78, y=38)
 # -----------------------------------------------------------------------------
 _bat_y = y_bat_c
-_bat_z = z_board + 3.5
+_bat_z = z_board
 _bat_pos = x_cell2
 _bat_neg = x_cell1
 _bat_px = x_bat_c
 _bat_py = y_bat_c
-_bat_pz = z_board + 10.0
-# @use battery positive=right negative=left group=battery_polarity_unit
+_bat_pz = z_board + 11.8
+# Fixed front tabs and rear bridge. Only the opposed cells with their
+# contact adapters exchange bays by a half-turn about their common axis.
+# Compressed helix extent including the end wire radius, sized to touch
+# both the flat negative disc and its fixed brass plate at either polarity.
+_spring_end = 18.406
+_spring_span = 5.292
+# @use battery positive=right negative=left group=realistic_battery cell_group=battery_polarity_unit
+# @use battery-swap
+# @use battery-posts
+# @use compact-posts prefix=battery_posts group=realistic_battery
 
-# @use battery-tray pos_sign=1 group=battery_polarity_unit
-
-# @use indicators group=battery_polarity_unit
-
-# Symmetric post offsets keep both fixed leads seated after a 180-degree reversal.
+# Symmetric plate offsets keep the schematic wires seated in either position.
 schem_battery_neg = union([
     box(2.6, 12.0, 5.4, at=(x_bat_c - 7.5, y_bat_c, z_mid)) | bevel(all, 0.3, segs=1),
     box(2.6, 12.0, 5.4, at=(x_bat_c + 2.5, y_bat_c, z_mid)) | bevel(all, 0.3, segs=1),
@@ -479,28 +484,25 @@ schem_battery_link = tube([(x_bat_c - 2.5, y_bat_c, z_mid), (x_bat_c + 2.5, y_ba
 # @use switch-posts cap=crimson_bakelite
 
 # -----------------------------------------------------------------------------
-# 9. Four continuous jacketed conductors with eight crimp lugs.
+# 9. Four jacketed conductors. The two battery crimps are shared.
 # Cubic control polygons also checked against the animated current paths.
 # -----------------------------------------------------------------------------
 _r_wire = 1.12
 wire_crimps = union([
-    crimp(102.5, 38.0, 26.0, 0),
     crimp(92.0, -13.5, 25.7, 0),
     crimp(65.5, -22.0, 25.7, -90),
     crimp(37.8, -58.4, 26.5, -90),
     crimp(0, 0, 0, 90) | rot(0, 90, 0) | move(-11.2, -48.0, 38.0),
     crimp(-9.0, -14.0, 27.3, -90),
-    crimp(-9.0, 30.0, 27.3, 0),
-    crimp(53.5, 38.0, 26.0, 180)
+    crimp(-9.0, 30.0, 27.3, 0)
   ])
   | mat("machined_brass", color=(0.76, 0.58, 0.22), metallic=0.92, roughness=0.28)
   | group("realistic_wiring")
 
-# Right battery terminal to fixed clip. The arc clears the tray and handle.
+# Right front post to the switch clip. The crimp barrels face outwards.
 wire_bat_to_sw = tube(
-  bezier([(109.5, 38.0, 26.0), (120.0, 38.0, 26.0), (122.0, 26.0, 14.2), (122.0, 17.0, 14.2)], segs=18)
-  + bezier([(122.0, 17.0, 14.2), (122.0, 11.0, 14.2), (121.0, 3.0, 14.2), (119.0, -2.0, 14.2)], segs=10)
-  + bezier([(119.0, -2.0, 14.2), (116.0, -9.5, 14.2), (111.0, -13.5, 25.7), (99.0, -13.5, 25.7)], segs=18),
+  bezier([(91.8, 6.0, 17.6), (98.0, 6.0, 17.6), (100.5, 6.0, 15.1), (104.0, 5.3, 15.1)], segs=12)
+  + bezier([(104.0, 5.3, 15.1), (116.5, 2.8, 15.1), (117.0, -13.5, 25.7), (99.0, -13.5, 25.7)], segs=28),
   r=_r_wire)
   | mat("wire_insulation_red", color=(0.58, 0.08, 0.08), metallic=0.0, roughness=0.52)
   | group("realistic_wiring")
@@ -524,8 +526,8 @@ wire_rh_to_rail_a = tube(
 
 # Rear rail to the left battery terminal. Stay high until clear of the plinth.
 wire_rail_b_to_bat = tube(
-  bezier([(-2.0, 30.0, 27.3), (11.0, 30.0, 27.3), (10.0, 39.0, 14.2), (20.0, 41.0, 14.2)], segs=18)
-  + bezier([(20.0, 41.0, 14.2), (29.0, 42.8, 14.2), (34.0, 38.0, 26.0), (46.5, 38.0, 26.0)], segs=18),
+  bezier([(-2.0, 30.0, 27.3), (12.0, 30.0, 27.3), (20.0, 15.0, 14.2), (32.0, 10.0, 14.2)], segs=22)
+  + bezier([(32.0, 10.0, 14.2), (44.0, 5.0, 14.2), (54.0, 6.0, 17.6), (64.2, 6.0, 17.6)], segs=18),
   r=_r_wire)
   | mat("wire_insulation_black", color=(0.07, 0.07, 0.08), metallic=0.0, roughness=0.54)
   | group("realistic_wiring")
@@ -564,13 +566,19 @@ clearance(wire_sw_to_rh, wire_rh_to_rail_a)
 clearance(wire_rh_to_rail_a, wire_rail_b_to_bat)
 clearance(wire_bat_to_sw, switch_handle)
 
-clearance(battery_output_straps, battery_outer_leaves)
-clearance(wire_bat_to_sw, battery_outer_tray)
-clearance(wire_bat_to_sw, battery_outer_posts)
+clearance(battery_pigtail_red, battery_holder)
+clearance(battery_pigtail_black, battery_holder)
+clearance(battery_pigtail_red, battery_posts_caps_red)
+clearance(battery_pigtail_black, battery_posts_caps_black)
+clearance(wire_bat_to_sw, wire_rail_b_to_bat)
+clearance(wire_bat_to_sw, battery_posts_caps_red)
+clearance(wire_rail_b_to_bat, battery_posts_caps_black)
+clearance(wire_bat_to_sw, battery_holder)
+clearance(wire_bat_to_sw, battery_posts_brass)
 clearance(wire_bat_to_sw, switch_base)
 clearance(wire_bat_to_sw, switch_contacts)
-clearance(wire_rail_b_to_bat, battery_outer_tray)
-clearance(wire_rail_b_to_bat, battery_outer_posts)
+clearance(wire_rail_b_to_bat, battery_holder)
+clearance(wire_rail_b_to_bat, battery_posts_brass)
 clearance(wire_rail_b_to_bat, rail_sub_base)
 clearance(wire_rail_b_to_bat, rail_binding_posts)
 clearance(wire_sw_to_rh, switch_base)
@@ -585,3 +593,9 @@ clearance(wire_crimps, rheostat_brackets)
 clearance(wire_bat_to_sw, base_board)
 clearance(wire_rail_b_to_bat, base_board)
 clearance(wire_sw_to_rh, base_board)
+clearance(battery_pigtail_red, battery_series_contacts)
+clearance(battery_pigtail_black, battery_series_contacts)
+clearance(battery_contact_buttons, battery_series_contacts)
+clearance(battery_cells_metal_ends, battery_holder)
+clearance(battery_neg_springs, battery_holder)
+clearance(battery_contact_buttons, battery_holder)

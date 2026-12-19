@@ -5,6 +5,7 @@ Uses InteractiveLab's shared AAA weathered PBR & light-wood Cycles baking librar
 (`assets/shared/blender_materials.py` & `assets/shared/label_utils.py`).
 """
 
+import math
 import os
 import sys
 
@@ -27,11 +28,30 @@ os.makedirs(TEX_DIR, exist_ok=True)
 os.makedirs(RENDER_DIR, exist_ok=True)
 
 
+def repeat_cell_print():
+    # Both sides of a reversible cell carry the same silk-screen. Map the
+    # lower half of the cylinder to the existing print at the same scale.
+    for side in ("left", "right"):
+        mesh = bm.find_mesh_by_prefix(f"battery_cell_{side}_body").data
+        uv = mesh.uv_layers.active.data
+        xs = [v.co.x for v in mesh.vertices]
+        zs = [v.co.z for v in mesh.vertices]
+        cx, cz = (min(xs) + max(xs)) / 2, (min(zs) + max(zs)) / 2
+        for poly in mesh.polygons:
+            if poly.normal.z >= 0 or abs(poly.normal.y) > 0.85:
+                continue
+            for li in poly.loop_indices:
+                co = mesh.vertices[mesh.loops[li].vertex_index].co
+                uv[li].uv.x = math.atan2(cx - co.x, cz - co.z) / math.tau + 0.5
+
+
 def main():
     im.prepare_instrument(
         SCULTA_GLB, TEX_DIR, os.path.basename(EXP_DIR),
         ("magnet_assembly", "conductor_rod", "rheostat_wiper", "battery_polarity_unit", "switch_lever"),
     )
+
+    repeat_cell_print()
 
     shots = [
         ("01-hero-product.png",     ( 0.025, -0.275, 0.228), (-0.004,  0.002, 0.032), 48),

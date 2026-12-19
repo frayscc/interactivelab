@@ -16,6 +16,26 @@ const io = new NodeIO().registerExtensions(ALL_EXTENSIONS)
   .registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
 const doc = await io.read(file);
 const nodes = doc.getRoot().listNodes();
+// Keep the transparent part separate from copper, metallic retainers, and
+// the brass pedestal. A material merge here can silently hide the current.
+if (!process.argv.includes('--cad')) {
+  const clear = new Set(['bearing_forks', 'coil_insulators']);
+  for (const node of nodes) {
+    for (const prim of node.getMesh()?.listPrimitives() ?? []) {
+      const mat = prim.getMaterial();
+      if (clear.has(node.getName())) {
+        assert.match(mat.getName(), /^clear_polycarbonate/);
+        assert.equal(mat.getAlphaMode(), 'BLEND');
+        const alpha = mat.getBaseColorFactor()[3];
+        assert.ok(alpha > 0.05 && alpha < 0.25);
+        clear.delete(node.getName());
+      } else {
+        assert.equal(mat.getAlphaMode(), 'OPAQUE', node.getName());
+      }
+    }
+  }
+  assert.equal(clear.size, 0, 'missing clear bearing surface');
+}
 function meshFromNode(name) {
   const node = nodes.find(n => n.getName() === name);
   assert.ok(node, 'Missing ' + name);
@@ -35,7 +55,7 @@ function meshFromNode(name) {
   mesh.updateMatrixWorld(true);
   return mesh;
 }
-const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom' });
+const vite = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' });
 try {
   const load = module => vite.ssrLoadModule(`/src/experiments/${id}/${module}.ts`);
   const { buildFlexLeadCurve, LEAD_SEGMENTS, buildCurrentLoop } = await load('topology');
@@ -65,8 +85,8 @@ try {
 
   // The optimizer can combine black static cables. Resolve their vertices by
   // material, then compare *all* static CAD sweep rings to the current curves.
-  const vertices = match => nodes
-    .filter(n => n.listParents().some(parent => parent.getName?.() === 'realistic_wiring'))
+  const vertices = (match, group = 'realistic_wiring') => nodes
+    .filter(n => n.listParents().some(parent => parent.getName?.() === group))
     .filter(n => match(n.getName(), n.getMesh()?.listPrimitives()[0]?.getMaterial()?.getName()))
     .flatMap(node => {
       const mesh = meshFromNode(node.getName());
@@ -76,15 +96,49 @@ try {
     });
   const red = vertices((_, mat) => mat?.startsWith('wire_insulation_red'));
   const black = vertices((_, mat) => mat?.startsWith('wire_insulation_black'));
-  const crimps = vertices(name => name.endsWith('_crimps'));
+  // Meshopt can join the crimp barrels and spring helices within the pack.
+  const isCrimp = name => name.endsWith('_crimps') || name === 'battery_neg_springs';
+  const crimps = vertices(isCrimp).concat(vertices(isCrimp, 'realistic_battery'));
   const distance = (p, points) => Math.sqrt(points.reduce((d, q) => Math.min(d, p.distanceToSquared(q)), Infinity));
-  const cables = buildCurrentLoop('realistic', 0).curves.filter(c => c.isCubicBezierCurve3);
-  assert.equal(cables.length, 10);
+  const loop = buildCurrentLoop('realistic', 0).curves;
+  const cables = loop.filter(c => c.isCubicBezierCurve3);
+  assert.equal(cables.length, 12);
   let staticSamples = 0;
+  // Follow the actual front tabs to their matching compact posts. The first
+  // 0.30 mm is straight to keep the CAD sweep flush with the stamped brass.
+  assert.ok(!nodes.some(n => /^battery_(outer|output_straps|badge)/.test(n.getName())));
+  const brass = vertices((_, mat) => mat?.startsWith('machined_brass'), 'realistic_battery');
+  const springs = vertices((name, mat) => isCrimp(name) && mat?.startsWith('nickel_steel'), 'realistic_battery');
+  for (const [color, x, tab, lead, reverse] of [
+    ['red', 0.0692, loop[0].getPoint(0), cables[0], false],
+    ['black', 0.0828, loop.at(-1).getPoint(1), cables.at(-1), true],
+  ]) {
+    const cap = vertices(name => name === 'battery_posts_caps_' + color, 'realistic_battery');
+    const center = new T.Box3().setFromPoints(cap).getCenter(new T.Vector3());
+    assert.ok(Math.hypot(center.x - x, center.z + 0.004) < 0.00001, color + ' post position');
+    // The positive output cell has a spring at the rear, the other at the front.
+    for (let i = 0; i <= 72; i++) {
+      const t = i / 72, r = 0.00365 - 0.00155 * t, angle = 2 * Math.PI * 4.2 * t;
+      const point = new T.Vector3(x + r * Math.cos(angle), 0.0248 + r * Math.sin(angle),
+        -0.036 + (reverse ? 1 : -1) * (0.0189 - 0.00645 * t));
+      assert.ok(Math.abs(distance(point, springs) - 0.00042) < 0.000035, color + ' spring');
+    }
+    const jacket = vertices((_, mat) => mat?.startsWith('wire_insulation_' + color), 'realistic_battery');
+    const points = lead.getPoints(16);
+    if (reverse) points.reverse();
+    assert.ok(tab.distanceTo(new T.Vector3(x, 0.0224, -0.0137)) < 1e-8, color + ' tab polarity');
+    assert.ok(distance(tab, brass) < 0.0014, color + ' tab disconnected');
+    assert.ok(Math.abs(tab.distanceTo(points[0]) - 0.0003) < 1e-8, color + ' straight entry');
+    assert.ok(distance(points.at(-1), brass) < 0.0006, color + ' post disconnected');
+    for (const center of [tab, ...points]) {
+      assert.ok(Math.abs(distance(center, jacket) - 0.00105) < 0.000035, color + ' battery lead');
+      staticSamples++;
+    }
+  }
   for (const [parts, segments, jacket] of [
-    [cables.slice(0, 3), [20, 20, 16], red],
-    [cables.slice(5, 8), [18, 14, 20], black],
-    [cables.slice(8), [22, 22], black],
+    [cables.slice(1, 4), [20, 20, 16], red],
+    [cables.slice(6, 9), [18, 14, 20], black],
+    [cables.slice(9, 11), [22, 22], black],
   ]) {
     for (const p of [parts[0].v0, parts.at(-1).v3]) {
       assert.ok(distance(p, crimps) < 0.0018, 'missing crimp on cable end');

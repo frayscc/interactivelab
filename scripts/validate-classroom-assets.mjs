@@ -30,9 +30,10 @@ function checkCad(id, path) {
     if (result === 'CONTACT') contacts.push(pair);
     else assert.equal(result, 'CLEAR', id + ' ' + pair);
   }
+  const frontTabs = ['battery_pigtail_red, battery_series_contacts', 'battery_pigtail_black, battery_series_contacts'];
   const expected = {
-    'ampere-force': ['conductor_rod_body, metal_rails', 'switch_blade, switch_contacts', 'battery_output_straps, battery_outer_leaves'],
-    'coil-in-magnetic-field': ['switch_blade, switch_contacts', 'battery_output_straps, battery_outer_leaves'],
+    'ampere-force': ['conductor_rod_body, metal_rails', 'switch_blade, switch_contacts', ...frontTabs, 'battery_contact_buttons, battery_series_contacts'],
+    'coil-in-magnetic-field': ['switch_blade, switch_contacts', ...frontTabs, 'bearing_forks, bearing_stands'],
     'electric-bell': ['contact_screw, contact_pad'],
     'electromagnetic-relay': ['moving_contact_silver, contact_a_silver'],
   };
@@ -86,6 +87,11 @@ for (const id of readdirSync('assets/experiments').sort()) {
     assert.equal(field.glb, models[0].sha256, 'Rebake light field ' + id);
     assert.deepEqual(field.meshes, JSON.parse(payload.subarray(4,4+payload.readUInt32LE(0))), id);
     assert(field.excluded.includes('switch_blade') && field.excluded.includes('switch_handle'));
+    if (id === 'coil-in-magnetic-field') {
+      for (const part of ['coil_winding', 'coil_insulators', 'bearing_forks']) {
+        assert.ok(field.excluded.includes(part), 'Static shadow on ' + part);
+      }
+    }
     const meshNames = field.meshes.map(([name])=>name);
     assert(meshNames.includes('base_board') && !meshNames.some(n=>n.startsWith('schem')));
     for (const n of field.excluded) assert(!meshNames.includes(n.replaceAll('.','')), n);

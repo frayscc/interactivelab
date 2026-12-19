@@ -17,6 +17,8 @@ export class LabShell {
   public presentationMode = false;
 
   private activeExperiment: ExperimentModule | null = null;
+  private audioEnabled = true;
+  private audioTarget: ExperimentModule | null = null;
   private morphTarget = 0;
   private morphAnimating = false;
   private lastUiSyncMs = 0;
@@ -84,6 +86,14 @@ export class LabShell {
     this.labels = labels;
     this.onSelectExperiment = onSelectExperiment;
     this.bindStaticEvents();
+  }
+
+  // Prepare sound before the model download. A gesture on the loading screen
+  // must target the incoming experiment, even if the old UI is still visible.
+  public prepareAudio(exp: ExperimentModule): void {
+    this.audioTarget = exp;
+    exp.setAudioEnabled(this.audioEnabled);
+    if (this.audioEnabled) exp.unlockAudio();
   }
 
   public bindExperiment(exp: ExperimentModule): void {
@@ -164,7 +174,6 @@ export class LabShell {
       btn.title = act.title ?? act.label;
       btn.textContent = act.label;
       btn.addEventListener('click', () => {
-        this.activeExperiment?.unlockAudio();
         this.activeExperiment?.triggerAction?.(act.id);
         this.host.requestRender(24);
       });
@@ -201,7 +210,6 @@ export class LabShell {
       readout.textContent = '';
 
       input.addEventListener('input', () => {
-        this.activeExperiment?.unlockAudio();
         this.activeExperiment?.setSliderValue?.(sl.id, parseFloat(input.value));
         this.host.requestRender(16);
       });
@@ -245,7 +253,15 @@ export class LabShell {
   }
 
   private bindStaticEvents(): void {
-    window.addEventListener('pointerdown', () => this.activeExperiment?.unlockAudio(), { once: true });
+    // Mouse activation occurs on press, touch/pen activation on release.
+    // Keep these listeners for interruptions and devices that reject autoplay.
+    const resume = () => {
+      if (this.audioEnabled) this.audioTarget?.unlockAudio();
+    };
+    window.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') resume(); }, true);
+    window.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') resume(); }, true);
+    window.addEventListener('keydown', e => { if (!e.repeat) resume(); }, true);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) resume(); });
 
     // Experiment Switcher Popover
     this.elBtnExpMenu.addEventListener('click', e => {
@@ -281,7 +297,6 @@ export class LabShell {
     });
     document.querySelectorAll<HTMLButtonElement>('[data-speed]').forEach(btn => {
       btn.addEventListener('click', () => {
-        this.activeExperiment?.unlockAudio();
         this.setSpeed(parseFloat(btn.dataset.speed!));
       });
     });
@@ -315,12 +330,12 @@ export class LabShell {
     });
 
     document.getElementById('toggle-audio')!.addEventListener('click', e => {
-      if (!this.activeExperiment) return;
-      this.activeExperiment.unlockAudio();
+      this.audioEnabled = !this.audioEnabled;
       const btn = e.currentTarget as HTMLElement;
-      const next = !btn.classList.contains('active');
-      btn.classList.toggle('active', next);
-      this.activeExperiment.setAudioEnabled(next);
+      btn.classList.toggle('active', this.audioEnabled);
+      btn.setAttribute('aria-pressed', String(this.audioEnabled));
+      this.audioTarget?.setAudioEnabled(this.audioEnabled);
+      resume();
     });
 
     document.getElementById('toggle-pip')!.addEventListener('click', e => {
@@ -362,7 +377,6 @@ export class LabShell {
 
   public togglePlay(): void {
     if (!this.activeExperiment) return;
-    this.activeExperiment.unlockAudio();
     this.activeExperiment.togglePlay();
     this.syncPlayUI(this.activeExperiment.getTelemetry().playing);
     this.host.requestRender(4);
@@ -370,7 +384,6 @@ export class LabShell {
 
   public triggerSingleStep(): void {
     if (!this.activeExperiment) return;
-    this.activeExperiment.unlockAudio();
     this.activeExperiment.triggerSingleStep();
     const tel = this.activeExperiment.getTelemetry();
     this.syncSwitchUI(tel.switchClosed);
@@ -396,7 +409,6 @@ export class LabShell {
 
   public toggleSwitch(): void {
     if (!this.activeExperiment) return;
-    this.activeExperiment.unlockAudio();
     this.activeExperiment.toggleSwitch();
     this.syncSwitchUI(this.activeExperiment.getTelemetry().switchClosed);
     this.host.requestRender(12);

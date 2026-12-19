@@ -1,0 +1,16 @@
+battery_series_contacts = union([
+    _bat_bridge,
+    _bat_red_plate,
+    _bat_red_lug,
+    _bat_black_plate,
+    _bat_black_lug
+  ])
+  | mat("machined_brass", color=(0.76, 0.58, 0.22), metallic=0.92, roughness=0.28)
+  | group("realistic_battery")
+
+battery_contact_buttons = union([
+    cyl(2.1, 0.45, segs=20, axis=y, at=(_bat_neg, _bat_y + 18.60, _bat_z + 11.8)),
+    cyl(2.1, 0.45, segs=20, axis=y, at=(_bat_pos, _bat_y - 18.60, _bat_z + 11.8))
+  ])
+  | mat("machined_brass", color=(0.76, 0.58, 0.22), metallic=0.92, roughness=0.28)
+  | group("battery_polarity_unit")

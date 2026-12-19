@@ -4,22 +4,24 @@
   "experiments": {
     "ampere-force": {
       "cad": {
-        "sha256": "0257faaca15c11d221acd9668db966c32f39c3a7b1a9197a7f04d40ef48d501b",
+        "sha256": "4779cebda8debc97f867ca42f43da93115e9dac3f3a87d6c397211bc16963a61",
         "watertightParts": 62,
-        "clearanceChecks": 34,
+        "clearanceChecks": 46,
         "contacts": [
           "conductor_rod_body, metal_rails",
           "switch_blade, switch_contacts",
-          "battery_output_straps, battery_outer_leaves"
+          "battery_pigtail_red, battery_series_contacts",
+          "battery_pigtail_black, battery_series_contacts",
+          "battery_contact_buttons, battery_series_contacts"
         ]
       },
       "models": [
         {
           "path": "public/models/ampere-force.glb",
-          "sha256": "bb3adfbcb4d47dffd7fef6dac5baba4f4e032edae8e054b0067b9c476a193475",
-          "bytes": 3030996,
-          "triangles": 47946,
-          "trianglesWithInstances": 47946,
+          "sha256": "3d5505325b2a8ab9ec525f102784acb5a7d56dea9ee7330ea141474040c5cbb7",
+          "bytes": 3045352,
+          "triangles": 48984,
+          "trianglesWithInstances": 48984,
           "belowTargetRange": false,
           "preservedNodes": 15,
           "webpImages": 67,
@@ -29,39 +31,41 @@
           "warnings": 0
         }
       ],
-      "staticReceivers": 30
+      "staticReceivers": 34
     },
     "coil-in-magnetic-field": {
       "cad": {
-        "sha256": "e8ebd939e0faad15a705a6dc77c43abc7df555a037f82dc065e3e8e883e2f178",
+        "sha256": "f9750c775884c88d5e8be8dc63fe160ac64cb74f4169e7306614a4d327c178fc",
         "watertightParts": 61,
-        "clearanceChecks": 29,
+        "clearanceChecks": 45,
         "contacts": [
           "switch_blade, switch_contacts",
-          "battery_output_straps, battery_outer_leaves"
+          "battery_pigtail_red, battery_series_contacts",
+          "battery_pigtail_black, battery_series_contacts",
+          "bearing_forks, bearing_stands"
         ]
       },
       "models": [
         {
           "path": "public/models/coil-in-magnetic-field.glb",
-          "sha256": "a97c181ba4936b59e3dbdf92bd2dcae1db01ed0fa6be2a91a1ffbadeba5becb3",
-          "bytes": 2971144,
-          "triangles": 45178,
-          "trianglesWithInstances": 45850,
+          "sha256": "3de7f8f3d2f2b7ddf7c31590f9e787673b4c81343543173c6876e59d3f5c6dd0",
+          "bytes": 2948256,
+          "triangles": 46520,
+          "trianglesWithInstances": 47192,
           "belowTargetRange": false,
-          "preservedNodes": 13,
-          "webpImages": 67,
+          "preservedNodes": 17,
+          "webpImages": 66,
           "materials": 29,
-          "normalMapped": 23,
+          "normalMapped": 22,
           "errors": 0,
           "warnings": 0
         }
       ],
-      "staticReceivers": 40
+      "staticReceivers": 39
     },
     "electric-bell": {
       "cad": {
-        "sha256": "ef371e174835b5df70266dea4ef5bd4110d7b1e4c3d4e53db4809ac148a0671c",
+        "sha256": "6f800a59ab8a91f3826f8b5694dc5b0a2dbb15586e9dde734b203443a9745bb7",
         "watertightParts": 58,
         "clearanceChecks": 12,
         "contacts": [
@@ -101,7 +105,7 @@
     },
     "electromagnetic-relay": {
       "cad": {
-        "sha256": "708960b466207201b6acea64a8de1be9be507e8ff5914405692ca048c97d68cf",
+        "sha256": "b17680cf2a24b73af9e6356f7110b12de846147aba05991753b6bd1360698096",
         "watertightParts": 66,
         "clearanceChecks": 16,
         "contacts": [

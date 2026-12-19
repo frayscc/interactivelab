@@ -36,7 +36,7 @@ async function sheet(name, files, w = 680, cut = 0) {
 const ids = [bell, relay, rod, coil];
 await sheet(
   'batteries',
-  ids.map((i) => photo(i, 'battery')),
+  ids.map((i) => photo(i, i === rod || i === coil ? 'terminals' : 'battery')),
   720,
 );
 await sheet(
@@ -60,3 +60,13 @@ await sheet(
   ].flatMap(([id, view]) => ['before', 'after'].map((k) => photo(id, view, k))),
   704,
 );
+
+const [oldView, newView] = await Promise.all(
+  ['before', 'after'].map(async (k) => JSON.parse(await readFile(dir + 'connections-' + k + '.json'))),
+);
+assert.deepEqual(oldView.views, newView.views);
+assert.deepEqual(oldView.vector, newView.vector);
+assert.deepEqual(oldView.flow, newView.flow);
+const compare = (id, key) => [photo(id, key, 'before'), photo(id, key)];
+await sheet('terminals', [...compare(rod, 'terminals'), ...compare(coil, 'terminals')], 736);
+await sheet('clear-coil', [...compare(coil, 'flow'), ...compare(coil, 'bore')], 736);

@@ -24,8 +24,8 @@
       },
       "switch": {
         "frames": [
-          20,
-          34
+          22,
+          36
         ],
         "intermediate": {
           "size": [
@@ -59,8 +59,8 @@
       },
       "cutaway": {
         "frames": [
-          57,
-          81
+          59,
+          83
         ],
         "intermediate": {
           "size": [
@@ -94,8 +94,8 @@
       },
       "schematic": {
         "frames": [
-          107,
-          133
+          109,
+          135
         ],
         "intermediate": {
           "size": [
@@ -143,7 +143,7 @@
           "switchPose": 0
         },
         "frame": 18,
-        "sha256": "8a3628d395af458ee21c1c1dfa2d83bdaaa779ea82b1ca7626db71f2a4d4cf8b"
+        "sha256": "ea70e1b83e51bddd4cc9145fcd6d2205cc3893736bdb318fe745cc54e9e53b5f"
       },
       "switch": {
         "frames": [
@@ -175,14 +175,14 @@
           "switchPose": 0
         },
         "departure": {
-          "pixels": 24671,
-          "max": 180
+          "pixels": 23768,
+          "max": 192
         },
         "returned": {
           "pixels": 0,
           "max": 0
         },
-        "sha256": "8a3628d395af458ee21c1c1dfa2d83bdaaa779ea82b1ca7626db71f2a4d4cf8b"
+        "sha256": "ea70e1b83e51bddd4cc9145fcd6d2205cc3893736bdb318fe745cc54e9e53b5f"
       },
       "battery": {
         "frames": [
@@ -214,14 +214,14 @@
           "switchPose": 0
         },
         "departure": {
-          "pixels": 68172,
-          "max": 183
+          "pixels": 55457,
+          "max": 179
         },
         "returned": {
           "pixels": 0,
           "max": 0
         },
-        "sha256": "8a3628d395af458ee21c1c1dfa2d83bdaaa779ea82b1ca7626db71f2a4d4cf8b"
+        "sha256": "ea70e1b83e51bddd4cc9145fcd6d2205cc3893736bdb318fe745cc54e9e53b5f"
       },
       "magnet": {
         "frames": [
@@ -253,14 +253,14 @@
           "switchPose": 0
         },
         "departure": {
-          "pixels": 109557,
+          "pixels": 109507,
           "max": 184
         },
         "returned": {
           "pixels": 0,
           "max": 0
         },
-        "sha256": "8a3628d395af458ee21c1c1dfa2d83bdaaa779ea82b1ca7626db71f2a4d4cf8b"
+        "sha256": "ea70e1b83e51bddd4cc9145fcd6d2205cc3893736bdb318fe745cc54e9e53b5f"
       },
       "cutaway": {
         "frames": [
@@ -292,14 +292,14 @@
           "switchPose": 0
         },
         "departure": {
-          "pixels": 1289543,
+          "pixels": 1289574,
           "max": 234
         },
         "returned": {
           "pixels": 0,
           "max": 0
         },
-        "sha256": "8a3628d395af458ee21c1c1dfa2d83bdaaa779ea82b1ca7626db71f2a4d4cf8b"
+        "sha256": "ea70e1b83e51bddd4cc9145fcd6d2205cc3893736bdb318fe745cc54e9e53b5f"
       },
       "schematic": {
         "frames": [
@@ -331,14 +331,14 @@
           "switchPose": 0
         },
         "departure": {
-          "pixels": 1987584,
+          "pixels": 1987550,
           "max": 248
         },
         "returned": {
           "pixels": 0,
           "max": 0
         },
-        "sha256": "8a3628d395af458ee21c1c1dfa2d83bdaaa779ea82b1ca7626db71f2a4d4cf8b"
+        "sha256": "ea70e1b83e51bddd4cc9145fcd6d2205cc3893736bdb318fe745cc54e9e53b5f"
       }
     },
     "coil-in-magnetic-field": {
@@ -353,7 +353,7 @@
           "switchPose": 0
         },
         "frame": 6,
-        "sha256": "d67b4a72b715f8a87595d19a4b06b572e0cbd93320684483e6e42878eb54c002"
+        "sha256": "377e9aa96c832d766211bb280ccc76987f0feb72b8cb33866c0e908133758c6c"
       },
       "equilibrium": {
         "frames": [
@@ -379,14 +379,14 @@
           "switchPose": 0
         },
         "departure": {
-          "pixels": 57853,
-          "max": 229
+          "pixels": 54646,
+          "max": 204
         },
         "returned": {
           "pixels": 0,
           "max": 0
         },
-        "sha256": "d67b4a72b715f8a87595d19a4b06b572e0cbd93320684483e6e42878eb54c002"
+        "sha256": "377e9aa96c832d766211bb280ccc76987f0feb72b8cb33866c0e908133758c6c"
       },
       "beyond": {
         "frames": [
@@ -412,14 +412,14 @@
           "switchPose": 0
         },
         "departure": {
-          "pixels": 45373,
-          "max": 212
+          "pixels": 46053,
+          "max": 196
         },
         "returned": {
           "pixels": 0,
           "max": 0
         },
-        "sha256": "d67b4a72b715f8a87595d19a4b06b572e0cbd93320684483e6e42878eb54c002"
+        "sha256": "377e9aa96c832d766211bb280ccc76987f0feb72b8cb33866c0e908133758c6c"
       },
       "interrupt": {
         "frames": [
@@ -445,14 +445,14 @@
           "switchPose": 0
         },
         "departure": {
-          "pixels": 45373,
-          "max": 212
+          "pixels": 46053,
+          "max": 196
         },
         "returned": {
           "pixels": 0,
           "max": 0
         },
-        "sha256": "d67b4a72b715f8a87595d19a4b06b572e0cbd93320684483e6e42878eb54c002"
+        "sha256": "377e9aa96c832d766211bb280ccc76987f0feb72b8cb33866c0e908133758c6c"
       },
       "cutaway": {
         "frames": [
@@ -478,14 +478,14 @@
           "switchPose": 0
         },
         "departure": {
-          "pixels": 1377407,
-          "max": 236
+          "pixels": 1377683,
+          "max": 237
         },
         "returned": {
           "pixels": 0,
           "max": 0
         },
-        "sha256": "d67b4a72b715f8a87595d19a4b06b572e0cbd93320684483e6e42878eb54c002"
+        "sha256": "377e9aa96c832d766211bb280ccc76987f0feb72b8cb33866c0e908133758c6c"
       },
       "schematic": {
         "frames": [
@@ -511,14 +511,14 @@
           "switchPose": 0
         },
         "departure": {
-          "pixels": 2066829,
+          "pixels": 2068152,
           "max": 247
         },
         "returned": {
           "pixels": 0,
           "max": 0
         },
-        "sha256": "d67b4a72b715f8a87595d19a4b06b572e0cbd93320684483e6e42878eb54c002"
+        "sha256": "377e9aa96c832d766211bb280ccc76987f0feb72b8cb33866c0e908133758c6c"
       }
     }
   },

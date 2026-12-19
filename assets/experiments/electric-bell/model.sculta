@@ -515,7 +515,10 @@ _bat_neg = x_cell2
 _bat_px = 0.0
 _bat_py = 0.0
 _bat_pz = 0.0
-# @use battery positive=left negative=right group=realistic_battery
+_spring_end = 18.9
+_spring_span = 6.45
+# @use battery positive=left negative=right group=realistic_battery cell_group=realistic_battery
+# @use battery-fixed
 
 # Fixed 3D Schematic Dual-Cell Series Battery Symbol (Top Blue - / Bottom Red +)
 schem_battery_neg = union([
@@ -555,32 +558,7 @@ _bp_all   = _bp_red + _bp_black
 
 # @use fluted-cap
 
-binding_posts_insulators = union([
-    cyl(5.1, 2.3, segs=36, at=(x, y, z_board + 1.15)) | bevel(top_rim, 0.45, segs=2)
-    for (x, y) in _bp_all
-  ])
-  | mat("bakelite_black", color=(0.05, 0.05, 0.06), metallic=0.0, roughness=0.34)
-  | group("realistic_wiring")
-
-binding_posts_brass = union([
-    union([
-      cyl(3.2, 4.2, segs=28, at=(x, y, z_board + 4.4)),
-      cyl(4.45, 0.75, segs=32, at=(x, y, z_post_clamp - 0.75)) | bevel(outer_rim, 0.18, segs=1),
-      cyl(4.45, 0.75, segs=32, at=(x, y, z_post_clamp + 0.85)) | bevel(outer_rim, 0.18, segs=1),
-      cyl(1.80, 10.2, segs=24, at=(x, y, z_board + 7.4)) | bevel(top_rim, 0.25, segs=1)
-    ])
-    for (x, y) in _bp_all
-  ])
-  | mat("machined_brass", color=(0.76, 0.58, 0.22), metallic=0.92, roughness=0.28)
-  | group("realistic_wiring")
-
-binding_posts_caps_red = union([knurled_post_cap(x, y, z_board + 6.4) for (x, y) in _bp_red])
-  | mat("crimson_bakelite", color=(0.64, 0.08, 0.08), metallic=0.0, roughness=0.26)
-  | group("realistic_wiring")
-
-binding_posts_caps_black = union([knurled_post_cap(x, y, z_board + 6.4) for (x, y) in _bp_black])
-  | mat("bakelite_black", color=(0.06, 0.06, 0.07), metallic=0.0, roughness=0.28)
-  | group("realistic_wiring")
+# @use compact-posts prefix=binding_posts group=realistic_wiring
 
 # -----------------------------------------------------------------------------
 # 10. GRAVITY-DRAPED FLEXIBLE PVC WIRES + CRIMP TERMINAL LUGS (ZERO CLIPPING!)

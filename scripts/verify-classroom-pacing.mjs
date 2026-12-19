@@ -1,7 +1,7 @@
 // Synthetic clocks are for scheduling regressions, not hardware results.
 import assert from 'node:assert/strict';
 import { createServer } from 'vite';
-const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom' });
+const vite = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' });
 try {
   const { ClassroomPacer } = await vite.ssrLoadModule('/src/core/ClassroomPacer.ts');
   for (const hz of [30, 59.94, 60, 60.0024, 75, 90, 120, 144, 165]) {

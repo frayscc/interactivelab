@@ -152,7 +152,9 @@ export class CoilInMagneticFieldExperiment implements ExperimentModule {
 
       if ((obj as THREE.Mesh).isMesh) {
         const mesh = obj as THREE.Mesh;
-        mesh.castShadow = true;
+        // Clear fork ears and rotating couplers must not project solid bars
+        // over the twin wires, including before the studio HDRI is ready.
+        mesh.castShadow = n !== 'coil_insulators' && n !== 'bearing_forks';
         mesh.receiveShadow = true;
         const compId = this.resolveComponentId(mesh);
         if (compId) {

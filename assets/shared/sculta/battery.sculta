@@ -20,16 +20,16 @@ _bat_walls = union([
 battery_holder = _bat_base
   | add(_bat_walls)
   | mat("bakelite_black", color=(0.05, 0.05, 0.06), metallic=0.0, roughness=0.38)
-  | group("{{group}}", pivot=(_bat_px, _bat_py, _bat_pz))
+  | group("{{group}}")
 
 # Sleek wrapped cylindrical dry-cell jackets (full sleeve length including metallic copper band in UV!)
 battery_cell_{{positive}}_body = cyl(5.75, 28.4, segs=48, axis=y, at=(_bat_pos, _bat_y - 2.1, _bat_z + 11.8))
   | mat("battery_label_1", color=(0.12, 0.20, 0.34), metallic=0.22, roughness=0.30)
-  | group("{{group}}")
+  | group("{{cell_group}}", pivot=(_bat_px, _bat_py, _bat_pz))
 
 battery_cell_{{negative}}_body = cyl(5.75, 28.4, segs=48, axis=y, at=(_bat_neg, _bat_y + 2.1, _bat_z + 11.8))
   | mat("battery_label_2", color=(0.12, 0.20, 0.34), metallic=0.22, roughness=0.30)
-  | group("{{group}}")
+  | group("{{cell_group}}")
 
 # Authentic rolled metal crimp rims, stepped end discs & raised positive button pips
 def cell_pos_end(xc, yc, dir_y) = (
@@ -54,13 +54,13 @@ battery_cells_metal_ends = union([
     cell_pos_end(_bat_neg, _bat_y + 16.3,  1.0)
   ])
   | mat("nickel_steel", color=(0.76, 0.78, 0.81), metallic=0.93, roughness=0.22)
-  | group("{{group}}")
+  | group("{{cell_group}}")
 
 # Gleaming nickel-plated steel conical helical springs (rear series and front output)
 _spring_series_l = tube([
   (
     _bat_pos + (3.65 - 1.55 * i / 72) * cos(2 * pi * 4.2 * i / 72),
-    _bat_y + 18.9 - 6.45 * i / 72,
+    _bat_y + _spring_end - _spring_span * i / 72,
     _bat_z + 11.8 + (3.65 - 1.55 * i / 72) * sin(2 * pi * 4.2 * i / 72)
   )
   for i in range(73)
@@ -69,7 +69,7 @@ _spring_series_l = tube([
 _spring_out_r = tube([
   (
     _bat_neg + (3.65 - 1.55 * i / 72) * cos(2 * pi * 4.2 * i / 72),
-    _bat_y - 18.9 + 6.45 * i / 72,
+    _bat_y - _spring_end + _spring_span * i / 72,
     _bat_z + 11.8 + (3.65 - 1.55 * i / 72) * sin(2 * pi * 4.2 * i / 72)
   )
   for i in range(73)
@@ -77,17 +77,11 @@ _spring_out_r = tube([
 
 battery_neg_springs = union([_spring_series_l, _spring_out_r])
   | mat("nickel_steel", color=(0.78, 0.80, 0.84), metallic=0.94, roughness=0.20)
-  | group("{{group}}")
+  | group("{{cell_group}}")
 
-# Stamped sheet-brass series bar & terminal tabs
-battery_series_contacts = union([
-    box(21.8, 0.75, 8.6, at=(x_bat_c, _bat_y + 19.2, _bat_z + 11.8)) | bevel(top_rim, 0.2, segs=1),
-    cyl(2.1, 0.75, segs=20, axis=y, at=(_bat_neg, _bat_y + 18.5, _bat_z + 11.8)),
-    box(7.8, 0.75, 8.6, at=(_bat_pos, _bat_y - 19.2, _bat_z + 11.8)) | bevel(top_rim, 0.2, segs=1),
-    cyl(2.1, 0.75, segs=20, axis=y, at=(_bat_pos, _bat_y - 18.5, _bat_z + 11.8)),
-    box(2.6, 3.2, 0.75, at=(_bat_pos, _bat_y - 20.7, _bat_z + 9.4)),
-    box(7.8, 0.75, 8.6, at=(_bat_neg, _bat_y - 19.2, _bat_z + 11.8)) | bevel(top_rim, 0.2, segs=1),
-    box(2.6, 3.2, 0.75, at=(_bat_neg, _bat_y - 20.7, _bat_z + 9.4))
-  ])
-  | mat("machined_brass", color=(0.76, 0.58, 0.22), metallic=0.92, roughness=0.28)
-  | group("{{group}}")
+# Stamped series bridge and two independent front tabs
+_bat_bridge = box(21.8, 0.75, 8.6, at=(x_bat_c, _bat_y + 19.2, _bat_z + 11.8)) | bevel(top_rim, 0.2, segs=1)
+_bat_red_plate = box(7.8, 0.75, 8.6, at=(_bat_pos, _bat_y - 19.2, _bat_z + 11.8)) | bevel(top_rim, 0.2, segs=1)
+_bat_red_lug = box(2.6, 3.2, 0.75, at=(_bat_pos, _bat_y - 20.7, _bat_z + 9.4))
+_bat_black_plate = box(7.8, 0.75, 8.6, at=(_bat_neg, _bat_y - 19.2, _bat_z + 11.8)) | bevel(top_rim, 0.2, segs=1)
+_bat_black_lug = box(2.6, 3.2, 0.75, at=(_bat_neg, _bat_y - 20.7, _bat_z + 9.4))

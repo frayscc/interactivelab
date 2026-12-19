@@ -7,7 +7,7 @@
 #                B points horizontally Right -> Left) + Front & Rear U-Clevis Bearing Stands
 #                + Rotating Single-Turn Rectangular Copper Coil abcd (pivot at (-42, 10, 54))
 #                + Front Insulated Binding Post Block (connected via real-time flexible leads)
-#   - Back-Right Zone: 3V Series Battery Pack (2x AA, Left Red + / Right Blue -)
+#   - Back-Right Zone: 3V series battery pack with two front posts (red +, black −)
 #   - Front-Right Zone: J2352 Laboratory Knife Switch S (True U-clevis hinge,
 #                       vertical-plane UP/DOWN blade, axial horizontal red handle)
 #   - Single Clean Perimeter Series Loop: ZERO wire crossovers, ZERO clipping, ZERO floating!
@@ -82,7 +82,7 @@ base_corner_screws = union([
   | mat("machined_brass", color=(0.74, 0.54, 0.20), metallic=0.90, roughness=0.30)
   | group("realistic_baseboard")
 
-# Aged etched brass Chinese nameplate ("通电线圈转动演示仪")
+# Etched experiment title
 _np_x = -62.0
 _np_y = -68.5
 nameplate = box(64.0, 16.0, 1.2, at=(_np_x, _np_y, z_board + 0.6))
@@ -249,27 +249,39 @@ magnet_mount_screws = union([
 _rear_clevis = union([
     box(14.0, 12.0, 3.0, at=(x_coil_c, y_brg_b, z_sub + 1.5)) | bevel(top_rim, 0.4, segs=1),
     box(6.0, 6.4, z_axis - z_sub - 7.5, at=(x_coil_c, y_brg_b, z_sub + 3.0 + (z_axis - z_sub - 7.5) / 2)) | bevel(vertical, 0.6, segs=1),
-    # U-clevis saddle + front/rear twin ears along Y
-    box(9.6, 8.2, 3.0, at=(x_coil_c, y_brg_b, z_axis - 5.2)) | bevel(all, 0.3, segs=1),
-    box(9.6, 2.2, 11.2, at=(x_coil_c, y_brg_b - 2.9, z_axis + 0.4)) | bevel(top_rim, 0.5, segs=1),
-    box(9.6, 2.2, 11.2, at=(x_coil_c, y_brg_b + 2.9, z_axis + 0.4)) | bevel(top_rim, 0.5, segs=1)
-  ]) | cut(cyl(1.68, 14.0, segs=32, axis=y, at=(x_coil_c, y_brg_b, z_axis)))
+    box(9.6, 8.2, 3.0, at=(x_coil_c, y_brg_b, z_axis - 5.2)) | bevel(all, 0.3, segs=1)
+  ])
 
 # Front bearing stand at y_brg_f = -21.0 (supports front insulated sleeve r=2.40 inside bore r=2.53)
 _front_clevis = union([
     box(14.0, 11.0, 3.0, at=(x_coil_c, y_brg_f, z_sub + 1.5)) | bevel(top_rim, 0.4, segs=1),
     box(6.4, 6.0, z_axis - z_sub - 8.2, at=(x_coil_c, y_brg_f, z_sub + 3.0 + (z_axis - z_sub - 8.2) / 2)) | bevel(vertical, 0.6, segs=1),
-    # U-clevis saddle + front/rear twin ears along Y
-    box(10.8, 7.6, 3.0, at=(x_coil_c, y_brg_f, z_axis - 5.8)) | bevel(all, 0.3, segs=1),
-    box(10.8, 2.0, 12.2, at=(x_coil_c, y_brg_f - 2.6, z_axis + 0.3)) | bevel(top_rim, 0.5, segs=1),
-    box(10.8, 2.0, 12.2, at=(x_coil_c, y_brg_f + 2.6, z_axis + 0.3)) | bevel(top_rim, 0.5, segs=1)
-  ]) | cut(cyl(2.53, 14.0, segs=32, axis=y, at=(x_coil_c, y_brg_f, z_axis)))
+    box(10.8, 7.6, 3.0, at=(x_coil_c, y_brg_f, z_axis - 5.8)) | bevel(all, 0.3, segs=1)
+  ])
 
 bearing_stands = union([_rear_clevis, _front_clevis])
   | mat("machined_brass", color=(0.76, 0.56, 0.20), metallic=0.90, roughness=0.28)
   | group("shared_coil_frame")
 
 # -----------------------------------------------------------------------------
+# Clear bearing ears seat on the brass saddles. The bores retain their
+# working clearance for the front two-wire sleeve and rear steel spindle.
+_front_fork = union([
+    box(10.8, 2.0, 10.7, at=(x_coil_c, y_brg_f + side * 2.6, z_axis + 1.05))
+      | bevel(top_rim, 0.5, segs=3) | bevel(vertical, 0.18, segs=2)
+    for side in [-1, 1]
+  ]) | cut(cyl(2.53, 14.0, segs=32, axis=y, at=(x_coil_c, y_brg_f, z_axis)))
+
+_rear_fork = union([
+    box(9.6, 2.2, 9.7, at=(x_coil_c, y_brg_b + side * 2.9, z_axis + 1.15))
+      | bevel(top_rim, 0.5, segs=3) | bevel(vertical, 0.18, segs=2)
+    for side in [-1, 1]
+  ]) | cut(cyl(1.68, 14.0, segs=32, axis=y, at=(x_coil_c, y_brg_b, z_axis)))
+
+bearing_forks = union([_front_fork, _rear_fork])
+  | mat("clear_polycarbonate", color=(0.73, 0.89, 0.96), metallic=0.0, roughness=0.13)
+  | group("shared_coil_frame")
+
 # Thin stationary bush flanges and paired foot screws on each clevis.
 bearing_bushes = union([
     pipe(3.72, 2.53, 0.42, segs=32, axis=y, at=(x_coil_c, -24.81, z_axis)),
@@ -327,7 +339,7 @@ _rear_coupling = union([
     cyl(2.45, 2.2, segs=28, axis=y, at=(x_coil_c, 33.45, z_axis))
   ]) | cut(cyl(0.96, 12.0, segs=24, axis=x, at=(x_coil_c, y_coil_b, z_axis)))
 coil_insulators = union([_front_sleeve, _rear_coupling])
-  | mat("bakelite_black", color=(0.08, 0.08, 0.09), metallic=0.0, roughness=0.38)
+  | mat("clear_polycarbonate", color=(0.73, 0.89, 0.96), metallic=0.0, roughness=0.13)
   | group("moving_coil")
 
 coil_shaft = union([
@@ -390,22 +402,23 @@ coil_flex_d = tube(bezier([
   | group("moving_flex")
 
 # -----------------------------------------------------------------------------
-# 6. BACK-RIGHT ZONE: 3V SERIES BATTERY PACK (Left = Red +, Right = Blue -)
+# 6. BACK-RIGHT ZONE: 3V SERIES BATTERY PACK (Left = Red +, Right = Black -)
 # -----------------------------------------------------------------------------
 _bat_y = y_bat_c
-_bat_z = z_board + 3.5
+_bat_z = z_board
 _bat_pos = x_cell1
 _bat_neg = x_cell2
 _bat_px = 0.0
 _bat_py = 0.0
 _bat_pz = 0.0
-# @use battery positive=left negative=right group=realistic_battery
+_spring_end = 18.9
+_spring_span = 6.45
+# @use battery positive=left negative=right group=realistic_battery cell_group=realistic_battery
+# @use battery-fixed
+# @use battery-posts
+# @use compact-posts prefix=battery_posts group=realistic_battery
 
-# @use battery-tray pos_sign=-1 group=realistic_battery
-# @use indicators group=realistic_battery
 wire_power_crimps = union([
-    crimp(x_bat_c - 24.5, y_bat_c, z_board + 13.0, 180),
-    crimp(x_bat_c + 24.5, y_bat_c, z_board + 13.0, 0),
     crimp(x_sw_h - 6.5, y_sw_c, z_board + 12.7, 180),
     crimp(x_sw_j, y_sw_c + 8.5, z_board + 12.7, 0)
   ])
@@ -452,9 +465,9 @@ coil_crimps = union([
   | group("realistic_wiring")
 
 wire_bat_pos_to_coil_d = tube(bezier([
-    (44.5, 36.0, 26.0), (32.5, 36.0, 26.0), (32.0, 18.0, 14.35), (32.0, 9.0, 14.35)
+    (x_cell1 - 7.0, _bat_post_y, z_post_clamp), (52.2, _bat_post_y, z_post_clamp), (48.5, -2.0, 14.35), (43.0, -6.0, 14.35)
   ], segs=20) + bezier([
-    (32.0, 9.0, 14.35), (32.0, -9.0, 14.35), (29.0, -30.0, 25.4), (16.0, -34.0, 25.4)
+    (43.0, -6.0, 14.35), (32.0, -14.0, 14.35), (29.0, -30.0, 25.4), (16.0, -34.0, 25.4)
   ], segs=20) + bezier([
     (16.0, -34.0, 25.4), (3.0, -38.0, 25.4), (-16.0, -37.0, 25.5), (-25.0, -37.0, 25.5)
   ], segs=16), r=1.12)
@@ -472,9 +485,9 @@ wire_coil_a_to_sw = tube(bezier([
   | group("realistic_wiring")
 
 wire_sw_to_bat_neg = tube(bezier([
-    (89.0, -25.5, 25.7), (104.0, -25.5, 25.7), (117.0, -14.0, 14.35), (118.0, 1.0, 14.35)
+    (89.0, -25.5, 25.7), (104.0, -25.5, 25.7), (112.0, -21.6, 14.35), (112.0, -10.0, 14.35)
   ], segs=22) + bezier([
-    (118.0, 1.0, 14.35), (119.0, 16.0, 14.35), (122.0, 36.0, 26.0), (107.5, 36.0, 26.0)
+    (112.0, -10.0, 14.35), (112.0, 1.6, 14.35), (99.0, _bat_post_y, z_post_clamp), (x_cell2 + 7.0, _bat_post_y, z_post_clamp)
   ], segs=22), r=1.12)
   | mat("wire_insulation_black", color=(0.07, 0.07, 0.08), metallic=0.0, roughness=0.54)
   | group("realistic_wiring")
@@ -522,7 +535,23 @@ clearance(coil_joint_ferrules, bearing_stands)
 clearance(coil_shaft, coil_winding)
 clearance(coil_winding, magnet_pedestals)
 
-clearance(battery_output_straps, battery_outer_leaves)
+clearance(wire_bat_pos_to_coil_d, base_board)
+clearance(wire_bat_pos_to_coil_d, battery_holder)
+clearance(wire_sw_to_bat_neg, battery_holder)
+clearance(wire_bat_pos_to_coil_d, battery_posts_caps_red)
+clearance(wire_sw_to_bat_neg, battery_posts_caps_black)
+clearance(wire_sw_to_bat_neg, switch_base)
+clearance(wire_bat_pos_to_coil_d, switch_base)
 clearance(coil_winding, bearing_bushes)
 clearance(coil_insulators, bearing_bushes)
 clearance(coil_shaft, bearing_bushes)
+clearance(battery_pigtail_red, battery_series_contacts)
+clearance(battery_pigtail_black, battery_series_contacts)
+clearance(battery_pigtail_red, battery_posts_caps_red)
+clearance(battery_pigtail_black, battery_posts_caps_black)
+clearance(bearing_forks, bearing_stands)
+clearance(coil_winding, bearing_forks)
+clearance(coil_insulators, bearing_forks)
+clearance(coil_shaft, bearing_forks)
+clearance(coil_flex_a, bearing_forks)
+clearance(coil_flex_d, bearing_forks)

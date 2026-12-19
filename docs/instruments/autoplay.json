@@ -1,0 +1,178 @@
+{
+  "cases": [
+    {
+      "id": "electric-bell",
+      "gesture": null,
+      "before": {
+        "id": "electric-bell",
+        "activated": false,
+        "enabled": true,
+        "states": [
+          "running"
+        ],
+        "peak": 0
+      },
+      "signal": {
+        "id": "electric-bell",
+        "activated": false,
+        "enabled": true,
+        "states": [
+          "running"
+        ],
+        "peak": 0.24129606783390045
+      }
+    },
+    {
+      "id": "electromagnetic-relay",
+      "gesture": null,
+      "before": {
+        "id": "electromagnetic-relay",
+        "activated": false,
+        "enabled": true,
+        "states": [
+          "running"
+        ],
+        "peak": 0
+      },
+      "signal": {
+        "id": "electromagnetic-relay",
+        "activated": true,
+        "enabled": true,
+        "states": [
+          "running"
+        ],
+        "peak": 0.06412818282842636
+      }
+    },
+    {
+      "id": "ampere-force",
+      "gesture": null,
+      "before": {
+        "id": "ampere-force",
+        "activated": false,
+        "enabled": true,
+        "states": [
+          "running"
+        ],
+        "peak": 0
+      },
+      "signal": {
+        "id": "ampere-force",
+        "activated": true,
+        "enabled": true,
+        "states": [
+          "running"
+        ],
+        "peak": 0.025653189048171043
+      }
+    },
+    {
+      "id": "coil-in-magnetic-field",
+      "gesture": null,
+      "before": {
+        "id": "coil-in-magnetic-field",
+        "activated": false,
+        "enabled": true,
+        "states": [
+          "running"
+        ],
+        "peak": 0
+      },
+      "signal": {
+        "id": "coil-in-magnetic-field",
+        "activated": true,
+        "enabled": true,
+        "states": [
+          "running"
+        ],
+        "peak": 0.0552123486995697
+      }
+    },
+    {
+      "id": "electric-bell",
+      "gesture": "pointer",
+      "before": {
+        "id": "electric-bell",
+        "activated": false,
+        "enabled": true,
+        "states": [
+          "suspended"
+        ],
+        "peak": 0
+      },
+      "signal": {
+        "id": "electric-bell",
+        "activated": true,
+        "enabled": true,
+        "states": [
+          "running"
+        ],
+        "peak": 0.15669465065002441
+      }
+    },
+    {
+      "id": "electric-bell",
+      "gesture": "touch",
+      "before": {
+        "id": "electric-bell",
+        "activated": false,
+        "enabled": true,
+        "states": [
+          "suspended"
+        ],
+        "peak": 0
+      },
+      "signal": {
+        "id": "electric-bell",
+        "activated": true,
+        "enabled": true,
+        "states": [
+          "running"
+        ],
+        "peak": 0.005919523537158966
+      }
+    },
+    {
+      "id": "electric-bell",
+      "gesture": "key",
+      "before": {
+        "id": "electric-bell",
+        "activated": false,
+        "enabled": true,
+        "states": [
+          "suspended"
+        ],
+        "peak": 0
+      },
+      "signal": {
+        "id": "electric-bell",
+        "activated": true,
+        "enabled": true,
+        "states": [
+          "running"
+        ],
+        "peak": 0.1894027590751648
+      },
+      "muted": {
+        "id": "electric-bell",
+        "activated": true,
+        "enabled": false,
+        "states": [
+          "running"
+        ],
+        "peak": 0
+      },
+      "restored": {
+        "id": "electric-bell",
+        "activated": true,
+        "enabled": true,
+        "states": [
+          "running"
+        ],
+        "peak": 0.025653189048171043
+      }
+    }
+  ],
+  "errors": [],
+  "browser": "159.0.8154.58"
+}

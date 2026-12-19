@@ -1,0 +1,71 @@
+{
+  "browser": "159.0.8154.58",
+  "views": {
+    "ampere-force": {
+      "terminals": [
+        78,
+        29,
+        24
+      ],
+      "reversed": [
+        78,
+        29,
+        24
+      ]
+    },
+    "coil-in-magnetic-field": {
+      "terminals": [
+        76,
+        27,
+        24
+      ],
+      "transparent": [
+        -42,
+        7,
+        54
+      ],
+      "flow": [
+        -42,
+        7,
+        54
+      ],
+      "bore": [
+        -42,
+        -15,
+        54
+      ]
+    }
+  },
+  "vector": {
+    "terminals": [
+      25,
+      -76,
+      106
+    ],
+    "reversed": [
+      25,
+      -76,
+      106
+    ],
+    "transparent": [
+      54,
+      -56,
+      81
+    ],
+    "flow": [
+      54,
+      -56,
+      81
+    ],
+    "bore": [
+      29,
+      -14,
+      50
+    ]
+  },
+  "errors": [],
+  "flow": {
+    "angle": 0.40252618955701897,
+    "current": 0.8920816208352677
+  }
+}

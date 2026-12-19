@@ -1,5 +1,9 @@
 [
   "moving_coil",
+  "coil_insulators",
+  "bearing_forks",
+  "bearing_stands",
+  "coil_winding",
   "moving_flex",
   "coil_flex_a",
   "coil_flex_d",

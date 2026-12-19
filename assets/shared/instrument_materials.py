@@ -38,7 +38,7 @@ def prepare_instrument(sculta_glb, tex_dir, exp_id, moving):
     bake_benchmark_plywood_baseboard(bm.find_mesh_by_prefix("base_board"), hidden, tex_dir)
     apply_etched_nameplate(bm.find_mesh_by_prefix("nameplate"), tex_dir)
     cells = [bm.find_mesh_by_prefix(f"battery_cell_{side}_body") for side in ("left", "right")]
-    # CAD carries polarity. The reversible tray has the positive-end-forward
+    # CAD carries polarity. The reversible cells start with the positive-end-forward
     # jacket in its right bay, so relying on the side here would swap labels.
     by_polarity = {cell.data.materials[0].name.split(".")[0]: cell for cell in cells}
     apply_upright_battery_sleeves(by_polarity["battery_label_1"], by_polarity["battery_label_2"], tex_dir)

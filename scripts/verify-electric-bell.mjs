@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createServer } from 'vite';
 
-const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom' });
+const vite = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' });
 try {
   const { BellPhysics, BELL_KINEMATICS } = await vite.ssrLoadModule('/src/experiments/electric-bell/physics.ts');
   const { FAULT_DEFINITIONS } = await vite.ssrLoadModule('/src/experiments/electric-bell/topology.ts');

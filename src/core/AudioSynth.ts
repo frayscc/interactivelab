@@ -1,34 +1,54 @@
-/**
- * InteractiveLab Base Web Audio Synthesizer.
- * Provides lazy AudioContext unlocking, DynamicsCompressor mastering,
- * slow-motion pitch scaling, and mechanical switch/contact tick synthesis.
- */
+// Keep the browser's playback permission and a single output across experiment
+// changes. Each instrument owns its gain, so disposing it silences its voices.
+let output: { ctx: AudioContext; compressor: DynamicsCompressorNode } | undefined;
+
+function getOutput() {
+  if (output && output.ctx.state !== 'closed') return output;
+  const AudioCtx = window.AudioContext ??
+    (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+  if (!AudioCtx) return;
+  const ctx = new AudioCtx();
+  const compressor = ctx.createDynamicsCompressor();
+  compressor.threshold.value = -14;
+  compressor.knee.value = 18;
+  compressor.ratio.value = 4;
+  compressor.connect(ctx.destination);
+  return output = { ctx, compressor };
+}
+
 export class AudioSynthBase {
   protected ctx: AudioContext | null = null;
   protected masterGain: GainNode | null = null;
-  public enabled = true;
-  public unlocked = false;
+  private audible = true;
+
+  public get enabled(): boolean {
+    return this.audible;
+  }
+
+  public set enabled(value: boolean) {
+    this.audible = value;
+    if (this.masterGain && this.ctx) {
+      this.masterGain.gain.setTargetAtTime(value ? 0.42 : 0, this.ctx.currentTime, 0.005);
+    }
+  }
 
   public unlock(): void {
-    if (!this.ctx) {
-      const AudioCtx =
-        window.AudioContext ||
-        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      this.ctx = new AudioCtx();
-      this.masterGain = this.ctx.createGain();
-      this.masterGain.gain.value = 0.42;
-
-      const comp = this.ctx.createDynamicsCompressor();
-      comp.threshold.value = -14;
-      comp.knee.value = 18;
-      comp.ratio.value = 4;
-      this.masterGain.connect(comp);
-      comp.connect(this.ctx.destination);
+    if (!this.enabled || this.ctx?.state === 'running') return;
+    try {
+      const bus = getOutput();
+      if (!bus) return;
+      if (this.ctx !== bus.ctx) {
+        this.ctx = bus.ctx;
+        this.masterGain = bus.ctx.createGain();
+        this.masterGain.gain.value = 0.42;
+        this.masterGain.connect(bus.compressor);
+      }
+      // A policy-blocked resume may remain pending until a trusted gesture.
+      // Never delay mounting, queue past strikes or assume it has succeeded.
+      if (bus.ctx.state !== 'running') void bus.ctx.resume().catch(() => {});
+    } catch {
+      // Some browsers deny context creation itself. Retry on the next input.
     }
-    if (this.ctx.state === 'suspended') {
-      void this.ctx.resume();
-    }
-    this.unlocked = true;
   }
 
   public getPitchMultiplier(speed: number): number {
@@ -54,9 +74,7 @@ export class AudioSynthBase {
   }
 
   public dispose(): void {
-    if (this.ctx && this.ctx.state !== 'closed') {
-      void this.ctx.close();
-    }
+    this.masterGain?.disconnect();
     this.ctx = null;
     this.masterGain = null;
   }

@@ -7,41 +7,61 @@ import sharp from 'sharp';
 const base = process.env.LAB_URL || 'http://localhost:5183';
 const folder = 'docs/instruments/';
 const tag = process.argv.includes('--before') ? 'before' : 'after';
-const views = {
-  'electric-bell': { battery: [-94, -32.5, 24.8], plate: [76.5, -62.5, 14], knife: [-94, 14, 26] },
-  'electromagnetic-relay': {
-    battery: [-102, -34, 24.8],
-    plate: [-4, -68, 14],
-    knife: [-102, 22, 26],
-    relay: [-3, 6, 43],
-    lamps: [91, 16, 32],
-  },
-  'ampere-force': {
-    battery: [78, 38, 28.3],
-    plate: [-54, -67, 14],
-    knife: [84, -22, 26],
-    rod: [-52, 8, 43],
-    slide: [18, -48, 29],
-  },
-  'coil-in-magnetic-field': {
-    battery: [76, 36, 28.3],
-    plate: [-62, -68.5, 14],
-    knife: [74, -34, 26],
-    joint: [-42, -28, 41],
-    magnet: [-42, 10, 51],
-  },
-};
-const vector = {
-  battery: [21, -54, 84],
-  plate: [1, -16, 51],
-  knife: [30, -55, 70],
-  relay: [47, -87, 69],
-  lamps: [31, -88, 98],
-  rod: [58, -118, 78],
-  slide: [28, -79, 58],
-  joint: [12, -52, 48],
-  magnet: [32, -103, 72],
-};
+const movie = process.argv.includes('--movie');
+const connections = movie || process.argv.includes('--connections');
+const views = connections
+  ? {
+      'ampere-force': { terminals: [78, 29, 24], reversed: [78, 29, 24] },
+      'coil-in-magnetic-field': {
+        terminals: [76, 27, 24],
+        transparent: [-42, 7, 54],
+        flow: [-42, 7, 54],
+        bore: [-42, -15, 54],
+      },
+    }
+  : {
+      'electric-bell': { battery: [-94, -32.5, 24.8], plate: [76.5, -62.5, 14], knife: [-94, 14, 26] },
+      'electromagnetic-relay': {
+        battery: [-102, -34, 24.8],
+        plate: [-4, -68, 14],
+        knife: [-102, 22, 26],
+        relay: [-3, 6, 43],
+        lamps: [91, 16, 32],
+      },
+      'ampere-force': {
+        battery: [78, 38, 28.3],
+        plate: [-54, -67, 14],
+        knife: [84, -22, 26],
+        rod: [-52, 8, 43],
+        slide: [18, -48, 29],
+      },
+      'coil-in-magnetic-field': {
+        battery: [76, 36, 28.3],
+        plate: [-62, -68.5, 14],
+        knife: [74, -34, 26],
+        joint: [-42, -28, 41],
+        magnet: [-42, 10, 51],
+      },
+    };
+const vector = connections
+  ? {
+      terminals: [25, -76, 106],
+      reversed: [25, -76, 106],
+      transparent: [54, -56, 81],
+      flow: [54, -56, 81],
+      bore: [29, -14, 50],
+    }
+  : {
+      battery: [21, -54, 84],
+      plate: [1, -16, 51],
+      knife: [30, -55, 70],
+      relay: [47, -87, 69],
+      lamps: [31, -88, 98],
+      rod: [58, -118, 78],
+      slide: [28, -79, 58],
+      joint: [12, -52, 48],
+      magnet: [32, -103, 72],
+    };
 const browser = await chromium.launch({
   channel: 'chrome',
   args: process.platform === 'darwin' ? ['--use-angle=metal'] : [],
@@ -50,6 +70,7 @@ const report = { browser: browser.version(), views, vector, errors: [] };
 try {
   await mkdir(folder, { recursive: true });
   for (const [id, presets] of Object.entries(views)) {
+    if (movie && id !== 'coil-in-magnetic-field') continue;
     if (process.env.ONLY && !process.env.ONLY.includes(id)) continue;
     const p = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
     p.on('pageerror', (e) => report.errors.push(e.message));
@@ -89,7 +110,29 @@ try {
     await p.addStyleTag({
       content: 'body>*:not(#stage-container),#labels-layer{visibility:hidden!important}',
     });
-    for (const [key, xyz] of Object.entries({ overview: null, ...presets })) {
+    // Reset flies the camera back to the overview. Wait before the first
+    // macro as well, otherwise the next animation tick overrides our pose.
+    await p.waitForTimeout(750);
+    await p.waitForFunction(() => window.__INTERACTIVE_LAB.getDiagnostics().isIdle);
+    for (const [key, xyz] of Object.entries(connections ? presets : { overview: null, ...presets })) {
+      if (movie && key !== 'transparent') continue;
+      if (key === 'reversed') {
+        await p.evaluate(() => window.__INTERACTIVE_LAB.toggleCurrentPolarity());
+        await p.waitForFunction(() => window.__INTERACTIVE_LAB.physics.batteryFlipT === 1);
+      }
+      if (key === 'flow') {
+        // Sample the real fixed-step solver at the same time after closure.
+        // Pause before the next animation frame so the two versions line up.
+        report.flow = await p.evaluate(() => {
+          const lab = window.__INTERACTIVE_LAB;
+          document.querySelector('#toggle-current').click();
+          lab.toggleSwitch();
+          lab.physics.step(0.04);
+          lab.physics.setPlaying(false);
+          return { angle: lab.getThetaDeg(), current: lab.physics.currentNorm };
+        });
+        assert.ok(report.flow.current > 0.8);
+      }
       if (xyz)
         await p.evaluate(
           ({ xyz, v }) => {
@@ -103,6 +146,49 @@ try {
         );
       await p.waitForTimeout(440);
       await p.waitForFunction(() => window.__INTERACTIVE_LAB.getDiagnostics().isIdle);
+      if (xyz) {
+        const target = await p.evaluate(() => window.__INTERACTIVE_LAB.host.controls.target.toArray());
+        assert.ok(
+          [xyz[0], xyz[2], -xyz[1]].every((x, i) => Math.abs(target[i] * 1000 - x) < 0.001),
+          key,
+        );
+      }
+      if (movie) {
+        // Record just the live WebGL canvas, with the classroom slow motion
+        // factor. No audio, post-drawn indicators or retiming.
+        const data = await p.evaluate(async () => {
+          const lab = window.__INTERACTIVE_LAB;
+          const stream = document.querySelector('#webgl-canvas').captureStream(30);
+          const recorder = new MediaRecorder(stream, {
+            mimeType: 'video/webm;codecs=vp9',
+            videoBitsPerSecond: 6500000,
+          });
+          const chunks = [];
+          recorder.ondataavailable = (e) => chunks.push(e.data);
+          const done = new Promise((resolve) => {
+            recorder.onstop = resolve;
+          });
+          document.querySelector('#toggle-current').click();
+          lab.physics.setSpeed(0.2);
+          recorder.start();
+          lab.host.requestRender(6);
+          await new Promise((r) => setTimeout(r, 400));
+          lab.toggleSwitch();
+          await new Promise((r) => setTimeout(r, 6200));
+          recorder.stop();
+          await done;
+          stream.getTracks().forEach((t) => t.stop());
+          const file = new FileReader();
+          const result = new Promise((resolve, reject) => {
+            file.onload = () => resolve(file.result.split(',')[1]);
+            file.onerror = () => reject(file.error);
+          });
+          file.readAsDataURL(new Blob(chunks));
+          return result;
+        });
+        await writeFile(process.env.MOVIE_PATH || 'coil-current.webm', Buffer.from(data, 'base64'));
+        continue;
+      }
       const out = folder + id + '-' + tag + '-' + key + '.webp';
       await sharp(await p.screenshot())
         .resize(1440)
@@ -113,7 +199,11 @@ try {
     await p.close();
   }
   assert.deepEqual(report.errors, []);
-  if (!process.env.ONLY) await writeFile(folder + tag + '.json', JSON.stringify(report, null, 2) + '\n');
+  if (!movie && !process.env.ONLY)
+    await writeFile(
+      folder + (connections ? 'connections-' : '') + tag + '.json',
+      JSON.stringify(report, null, 2) + '\n',
+    );
 } finally {
   await browser.close();
 }

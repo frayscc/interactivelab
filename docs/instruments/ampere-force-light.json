@@ -1,6 +1,6 @@
 {
-  "staticTriangles": 36494,
-  "materials": 16,
+  "staticTriangles": 38124,
+  "materials": 18,
   "noSourceUV": [
     "rheostat_porcelain"
   ],
@@ -8,14 +8,11 @@
   "samples": 128,
   "seed": 21,
   "excluded": [
-    "battery_badge_neg",
-    "battery_badge_pos",
     "battery_cell_left_body",
     "battery_cell_right_body",
     "battery_cells_metal_ends",
-    "battery_holder",
+    "battery_contact_buttons",
     "battery_neg_springs",
-    "battery_output_straps",
     "conductor_rod_body",
     "conductor_rod_caps",
     "magnet_pole_n",
@@ -33,10 +30,10 @@
     "switch_blade",
     "switch_handle"
   ],
-  "device": "GPU",
+  "device": "CPU",
   "env": 0.42,
-  "indirectMax": 1.629694938659668,
-  "skyMax": 0.5849888324737549,
+  "indirectMax": 1.5880067348480225,
+  "skyMax": 0.6257120966911316,
   "meshes": [
     [
       "base_board",
@@ -64,29 +61,49 @@
       1991831906
     ],
     [
-      "battery_outer_cap_black",
+      "battery_crimps",
+      1464,
+      320440029
+    ],
+    [
+      "battery_holder",
+      876,
+      -1230212896
+    ],
+    [
+      "battery_pigtail_black",
+      1284,
+      -466203376
+    ],
+    [
+      "battery_pigtail_red",
+      1284,
+      -466203376
+    ],
+    [
+      "battery_posts_brass",
+      5928,
+      -1777200333
+    ],
+    [
+      "battery_posts_caps_black",
       3216,
-      -1871069001
+      1179062567
     ],
     [
-      "battery_outer_cap_red",
+      "battery_posts_caps_red",
       3216,
-      824621696
+      -170065007
     ],
     [
-      "battery_outer_leaves",
-      264,
-      -18423898
+      "battery_posts_insulators",
+      1704,
+      -1405615522
     ],
     [
-      "battery_outer_posts",
-      5244,
-      -598600985
-    ],
-    [
-      "battery_outer_tray",
-      810,
-      1767421784
+      "battery_series_contacts",
+      276,
+      1556947213
     ],
     [
       "magnet_cradle_pad",
@@ -145,18 +162,18 @@
     ],
     [
       "wire_bat_to_sw",
-      8820,
-      -652961764
+      8388,
+      598644845
     ],
     [
       "wire_crimps",
-      5856,
-      -1746214986
+      4392,
+      -1223737648
     ],
     [
       "wire_rail_b_to_bat",
-      2652,
-      -445012331
+      2940,
+      -1519995565
     ],
     [
       "metal_rails",
@@ -189,7 +206,7 @@
       165695048
     ]
   ],
-  "glb": "bb3adfbcb4d47dffd7fef6dac5baba4f4e032edae8e054b0067b9c476a193475",
-  "sha256": "ae3220285afa44e04da7728f2cf02b7cf6130f5aaed04e1400fa3f9761909b76",
-  "bytes": 1001856
+  "glb": "3d5505325b2a8ab9ec525f102784acb5a7d56dea9ee7330ea141474040c5cbb7",
+  "sha256": "61574576de8da1df2c905887cfc79655627a3bafceb1462c92f7f56e622177c1",
+  "bytes": 972662
 }

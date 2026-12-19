@@ -1,0 +1,28 @@
+# Front exits align with the two stamped tabs. Leave room for the short drop
+# into the clamp and for the external leads to leave on opposite sides.
+z_post_clamp = z_board + 4.6
+_bat_post_y = _bat_y - 32.0
+_bp_red = [(_bat_pos, _bat_post_y)]
+_bp_black = [(_bat_neg, _bat_post_y)]
+_bp_all = _bp_red + _bp_black
+
+def battery_drop(xp) = tube([(xp, _bat_y - 22.30, _bat_z + 9.4)] + bezier([
+    (xp, _bat_y - 22.60, _bat_z + 9.4),
+    (xp, _bat_y - 24.55, _bat_z + 9.4),
+    (xp, _bat_y - 24.65, z_post_clamp),
+    (xp, _bat_y - 27.70, z_post_clamp)
+  ], segs=16), r=1.05)
+
+battery_pigtail_red = battery_drop(_bat_pos)
+  | mat("wire_insulation_red", color=(0.68, 0.09, 0.09), metallic=0.0, roughness=0.32)
+  | group("realistic_battery")
+battery_pigtail_black = battery_drop(_bat_neg)
+  | mat("wire_insulation_black", color=(0.07, 0.07, 0.08), metallic=0.0, roughness=0.54)
+  | group("realistic_battery")
+
+battery_crimps = union([
+    crimp(x_cell1, _bat_post_y, z_post_clamp, 180),
+    crimp(x_cell2, _bat_post_y, z_post_clamp, 0)
+  ])
+  | mat("stamped_nickel", color=(0.76, 0.78, 0.81), metallic=0.93, roughness=0.22)
+  | group("realistic_battery")

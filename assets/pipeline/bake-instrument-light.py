@@ -44,7 +44,8 @@ for obj in list(scene.objects):
         continue
     name = obj.name
     assert name in original, name
-    if moving_object(obj):
+    # The diffuse proxy would turn the transparent bearing ears opaque.
+    if moving_object(obj) or name == 'bearing_forks':
         excluded.append(name)
         bpy.data.objects.remove(obj, do_unlink=True)
         continue

@@ -115,6 +115,9 @@ function localReflections(
       receiversSet.add(mesh.material);
       continue;
     }
+    // The simplified probe pass forces its proxies opaque. Clear parts must
+    // leave the conductor visible in the reflected image too.
+    if (mesh.material.name.startsWith('clear_polycarbonate')) continue;
     const mat = mesh.material.clone();
     // Do not sample logarithmic irradiance as linear light in the simple
     // reflection pass. Each clone uses the live, unoccluded environment.
@@ -257,6 +260,7 @@ export function createClassroomStudio(
     if (patched.has(mat)) continue;
     patched.add(mat);
     softenReceiver(mat);
+    const clear = mat.name.startsWith('clear_polycarbonate');
     const lamp = mat.name.startsWith('glass_');
     if (lamp) {
       mat.color.multiplyScalar(0.24);
@@ -265,11 +269,33 @@ export function createClassroomStudio(
     const local = probes.find((p) => p.receiversSet.has(mat));
     const prev = mat.onBeforeCompile,
       key = mat.customProgramCacheKey();
-    mat.customProgramCacheKey = () => key + (local ? '-local' : '-sky') + (lamp ? '-glass' : '');
+    mat.customProgramCacheKey = () => key + (local ? '-local' : '-sky') + (lamp ? '-glass' : '') + (clear ? '-clear' : '');
     mat.onBeforeCompile = (shader, r) => {
       prev.call(mat, shader, r);
       shader.uniforms.bellSunSteps = count;
       shader.fragmentShader = 'uniform int bellSunSteps;\n' + diskLights(shader.fragmentShader, 16, 5);
+      if (clear) {
+        // Keep the copper's position undistorted. Accentuate only the
+        // grazing rim and small reflected highlights of the polished edges.
+        shader.vertexShader = 'varying vec3 polymerNormal;\n' + shader.vertexShader.replace(
+          '#include <beginnormal_vertex>',
+          '#include <beginnormal_vertex>\npolymerNormal = normal;',
+        );
+        shader.fragmentShader = 'varying vec3 polymerNormal;\n' + shader.fragmentShader.replace(
+          '#include <opaque_fragment>',
+          `
+          vec3 axis = abs(normalize(polymerNormal));
+          float bevel = 1. - smoothstep(.90, .999, max(max(axis.x,axis.y),axis.z));
+          float rim = pow(1.0 - saturate(abs(dot(normal, normalize(vViewPosition)))), 2.2);
+          float glint = smoothstep(.06, .80, max(max(totalSpecular.r, totalSpecular.g), totalSpecular.b));
+          float edge = max(max(rim, .58 * bevel), glint * .8);
+          outgoingLight = .47 * totalDiffuse + 2.2 * totalSpecular + totalEmissiveRadiance
+                        + vec3(.35, .57, .65) * edge;
+          diffuseColor.a = mix(diffuseColor.a * 1.15, .82, edge);
+          #include <opaque_fragment>
+          `,
+        );
+      }
       if (lamp) {
         // Translucent glass is brightest when viewed through the centre.
         // Keep the actual reflected studio highlights, including on dark lamps.

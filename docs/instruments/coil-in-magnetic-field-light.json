@@ -1,15 +1,14 @@
 {
-  "staticTriangles": 36398,
-  "materials": 25,
+  "staticTriangles": 36780,
+  "materials": 22,
   "noSourceUV": [
-    "battery_badge_neg",
-    "battery_badge_pos",
     "magnet_pole_letters"
   ],
   "size": 1536,
   "samples": 128,
   "seed": 21,
   "excluded": [
+    "bearing_forks",
     "coil_boot_a",
     "coil_boot_d",
     "coil_flex_a",
@@ -25,10 +24,10 @@
     "switch_blade",
     "switch_handle"
   ],
-  "device": "GPU",
+  "device": "CPU",
   "env": 0.42,
-  "indirectMax": 1.8662883043289185,
-  "skyMax": 0.6963784098625183,
+  "indirectMax": 1.7951889038085938,
+  "skyMax": 0.617205023765564,
   "meshes": [
     [
       "base_board",
@@ -56,69 +55,64 @@
       1166140932
     ],
     [
-      "battery_badge_neg",
-      108,
-      -1882050944
-    ],
-    [
-      "battery_badge_pos",
-      300,
-      -260351464
-    ],
-    [
       "battery_cell_left_body",
       564,
-      215375822
+      -1084096398
     ],
     [
       "battery_cell_right_body",
       564,
-      215375822
+      -1084096398
     ],
     [
       "battery_cells_metal_ends",
       5772,
-      -1849196183
+      -1364152339
+    ],
+    [
+      "battery_crimps",
+      11952,
+      1894088288
     ],
     [
       "battery_holder",
       876,
-      -1671659864
+      478807352
     ],
     [
-      "battery_neg_springs",
-      10488,
-      1291186972
+      "battery_pigtail_black",
+      1284,
+      -156191280
     ],
     [
-      "battery_outer_cap_black",
+      "battery_pigtail_red",
+      1284,
+      -466203376
+    ],
+    [
+      "battery_posts_brass",
+      5928,
+      -1401028733
+    ],
+    [
+      "battery_posts_caps_black",
       3216,
-      1227175504
+      53638676
     ],
     [
-      "battery_outer_cap_red",
+      "battery_posts_caps_red",
       3216,
-      -701478841
+      -798463772
     ],
     [
-      "battery_outer_leaves",
-      264,
-      -18423898
+      "battery_posts_insulators",
+      1704,
+      -415418318
     ],
     [
-      "battery_outer_posts",
-      5244,
-      -1875748887
-    ],
-    [
-      "battery_outer_tray",
-      810,
-      -1867344064
-    ],
-    [
-      "battery_output_straps",
-      948,
-      1684228990
+      "battery_series_contacts",
+      756,
+      692131776
     ],
     [
       "coil_sub_base",
@@ -152,18 +146,18 @@
     ],
     [
       "coil_crimps",
-      4392,
-      87615421
+      2928,
+      -2143678849
     ],
     [
       "wire_bat_pos_to_coil_d",
       4092,
-      -138564508
+      -1463895301
     ],
     [
       "wire_coil_a_to_sw",
       7032,
-      -1157177469
+      704012020
     ],
     [
       "bearing_bushes",
@@ -172,8 +166,8 @@
     ],
     [
       "bearing_stands",
-      4488,
-      -1533752164
+      2352,
+      -1923953475
     ],
     [
       "coil_binding_post_cap_black",
@@ -223,15 +217,15 @@
     [
       "magnet_pole_n",
       1668,
-      -837976881
+      988309265
     ],
     [
       "magnet_pole_s",
       1668,
-      -1604453167
+      864227983
     ]
   ],
-  "glb": "a97c181ba4936b59e3dbdf92bd2dcae1db01ed0fa6be2a91a1ffbadeba5becb3",
-  "sha256": "a1bfb3ab46b9970d58d1ebaf31c22a30d7ab398ab805544934c9ce760debc767",
-  "bytes": 975884
+  "glb": "3de7f8f3d2f2b7ddf7c31590f9e787673b4c81343543173c6876e59d3f5c6dd0",
+  "sha256": "7a16e638c5d78cec29a1a38384e937dc95ebc774e2b93f25bad133571c45363d",
+  "bytes": 976564
 }

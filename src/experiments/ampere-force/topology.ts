@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { batteryPigtail } from '../../core/BatteryLeads';
 import type { CameraPose } from '../../core/types';
 
 /**
@@ -36,8 +37,11 @@ export const AMPERE_DIMENSIONS = {
   // Back-Right Zone: Reversible 3V Series Battery Pack
   xBatC: 78.0,
   yBatC: 38.0,
-  xBatPostL: 53.5,
-  xBatPostR: 102.5,
+  xBatPostL: 71.2,
+  xBatPostR: 84.8,
+  yBatPost: 6.0,
+  zBatClamp: 17.6,
+  zBatCenter: 24.8,
 
   // Front-Right Zone: J2352 Knife Switch S
   xSwC: 84.0,
@@ -142,7 +146,7 @@ const D = AMPERE_DIMENSIONS;
 type PointMm = readonly [number, number, number];
 
 // Both assemblies must clear their seats before they can turn. The battery
-// passes above the terminal nuts and the magnet slides out past the left rail
+// clears the fixed cell partitions and the magnet slides out past the left rail
 // supports before rotating, then returns along the same line.
 export const CHANGEOVER = {
   batteryLiftMm: 19,
@@ -170,9 +174,8 @@ function cubic(a: PointMm, b: PointMm, c: PointMm, d: PointMm): THREE.CubicBezie
 // Exact Sculta control polygons. The fixed leads share immutable curves so
 // moving the rod or wiper does not resample the jacket centerlines.
 const toClip = [
-  cubic([109.5, 38, 26], [120, 38, 26], [122, 26, 14.2], [122, 17, 14.2]),
-  cubic([122, 17, 14.2], [122, 11, 14.2], [121, 3, 14.2], [119, -2, 14.2]),
-  cubic([119, -2, 14.2], [116, -9.5, 14.2], [111, -13.5, 25.7], [99, -13.5, 25.7]),
+  cubic([91.8, 6, 17.6], [98, 6, 17.6], [100.5, 6, 15.1], [104, 5.3, 15.1]),
+  cubic([104, 5.3, 15.1], [116.5, 2.8, 15.1], [117, -13.5, 25.7], [99, -13.5, 25.7]),
 ];
 const toB = [
   cubic([65.5, -29, 25.7], [65.5, -43, 25.7], [63, -47, 14.2], [60, -57, 14.2]),
@@ -184,15 +187,17 @@ const toFront = [
   cubic([-16.8, -30, 26.5], [-16.8, -24, 25], [-9, -27, 27.3], [-9, -21, 27.3]),
 ];
 const toLeft = [
-  cubic([-2, 30, 27.3], [11, 30, 27.3], [10, 39, 14.2], [20, 41, 14.2]),
-  cubic([20, 41, 14.2], [29, 42.8, 14.2], [34, 38, 26], [46.5, 38, 26]),
+  cubic([-2, 30, 27.3], [12, 30, 27.3], [20, 15, 14.2], [32, 10, 14.2]),
+  cubic([32, 10, 14.2], [44, 5, 14.2], [54, 6, 17.6], [64.2, 6, 17.6]),
 ];
+const toLeftTab = [batteryPigtail(D.xBatPostL, D.yBatC, D.zBoard, false)];
+const fromRightTab = [batteryPigtail(D.xBatPostR, D.yBatC, D.zBoard)];
 
 export function buildRealisticCurrentLoop(
-  xRodMm: number, xWiperMm: number, reversed = false,
+  xRodMm: number, xWiperMm: number,
 ): THREE.CurvePath<THREE.Vector3> {
   const loop = new THREE.CurvePath<THREE.Vector3>();
-  const right = s2t(D.xBatPostR, D.yBatC, 26);
+  const right = s2t(D.xBatPostR, D.yBatPost, D.zBatClamp);
   let tip = right;
   const line = (x: number, y: number, z: number) => {
     const end = s2t(x, y, z);
@@ -238,23 +243,21 @@ export function buildRealisticCurrentLoop(
   line(-9, D.yRailB, 27.3);
   lead(toLeft);
 
-  // Left spring -> output strap -> two opposing cells in series -> right
-  // spring. The cartridge moves the series link to the front when reversed.
-  const front = D.yBatC + (reversed ? 1 : -1) * 21.95;
-  const back = D.yBatC + (reversed ? -1 : 1) * 19.2;
-  line(D.xBatPostL, D.yBatC, 26);
-  line(D.xBatPostL, D.yBatC, 19.85);
-  line(D.xBatC - 19.6, D.yBatC, 19.85);
-  line(D.xBatC - 16, D.yBatC, 25.9);
-  line(D.xBatC - 15.65, front, 25.9);
-  line(D.xBatC - 6.8, front, 25.9);
-  line(D.xBatC - 6.8, back, 28.3);
-  line(D.xBatC + 6.8, back, 28.3);
-  line(D.xBatC + 6.8, front, 25.9);
-  line(D.xBatC + 15.65, front, 25.9);
-  line(D.xBatC + 16, D.yBatC, 25.9);
-  line(D.xBatC + 19.6, D.yBatC, 19.85);
-  line(D.xBatPostR, D.yBatC, 19.85);
+  // Only the cell pair exchanges places. Both end tabs and the rear
+  // bridge remain fixed. Signed current controls direction on this path.
+  const front = D.yBatC - 19.2;
+  const back = D.yBatC + 19.2;
+  line(D.xBatPostL, D.yBatPost, D.zBatClamp);
+  lead(toLeftTab);
+  line(D.xBatPostL, D.yBatC - 22.3, D.zBoard + 9.4);
+  line(D.xBatPostL, front, D.zBoard + 9.4);
+  line(D.xBatPostL, front, D.zBatCenter);
+  line(D.xBatPostL, back, D.zBatCenter);
+  line(D.xBatPostR, back, D.zBatCenter);
+  line(D.xBatPostR, front, D.zBatCenter);
+  line(D.xBatPostR, front, D.zBoard + 9.4);
+  line(D.xBatPostR, D.yBatC - 22.3, D.zBoard + 9.4);
+  lead(fromRightTab);
   loop.add(new THREE.LineCurve3(tip, right));
   return loop;
 }

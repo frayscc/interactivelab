@@ -52,11 +52,32 @@ export class CoilOverlays {
     // 1. Current chevrons
     const curGeo = createSleekChevronGeometry(0.0048, 0.0018, 0.00062);
     this.currentMat = new THREE.MeshBasicMaterial({
-      color: 0xf59e0b,
+      color: 0xffcd22,
+      toneMapped: false,
       transparent: true,
       opacity: 0.94,
     });
+    // The path follows the conductor centreline. Offset only its annotation
+    // to the near surface and face its wings toward each camera (also PIP).
+    // Keep the exact 3D tangent and depth testing, so poles still occlude it.
+    this.currentMat.onBeforeCompile = shader => {
+      shader.vertexShader = shader.vertexShader.replace('#include <project_vertex>', `
+        vec4 mvPosition = modelViewMatrix * instanceMatrix[3];
+        vec3 along = mat3(modelViewMatrix) * instanceMatrix[1].xyz;
+        vec3 view = normalize(-mvPosition.xyz);
+        vec3 width = cross(along, view);
+        float size = length(along);
+        width = length(width) > 0.0001 ? normalize(width) : normalize(mat3(modelViewMatrix) * instanceMatrix[0].xyz);
+        vec3 face = normalize(cross(width, along));
+        mvPosition.xyz += along * position.y + width * position.x * size
+                        + face * (0.00122 + position.z * size);
+        gl_Position = projectionMatrix * mvPosition;
+      `);
+    };
     this.currentInstanced = new THREE.InstancedMesh(curGeo, this.currentMat, CURRENT_CHEVRON_COUNT);
+    // Draw after the transparent insulating sleeves, still depth-tested
+    // against actual metal and the magnetic poles.
+    this.currentInstanced.renderOrder = 2;
     this.currentInstanced.frustumCulled = false;
     this.root.add(this.currentInstanced);
 

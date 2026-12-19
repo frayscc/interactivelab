@@ -80,7 +80,9 @@ async function readFinishes() {
 }
 
 function selectFinish(catalog, material, part) {
-  // Respect the sleeve's CAD polarity even when the tray is mirrored.
+  // These are the bell's compact binding posts, grouped with the power supply.
+  if (part.startsWith('battery_posts_')) part = part.replace('battery_posts_', 'binding_posts_');
+  // Respect the sleeve's CAD polarity even when the holder is mirrored.
   if (catalog.has(material + '.' + part)) return catalog.get(material + '.' + part);
   if (material === 'crimson_bakelite') return catalog.get('crimson_bakelite.binding_posts_caps_red');
   if (
@@ -88,7 +90,7 @@ function selectFinish(catalog, material, part) {
     /cap_black|caps_black|switch_post_caps|work_power_cap_neg/.test(part)
   )
     return catalog.get('bakelite_black.binding_posts_caps_black');
-  if (material === 'machined_brass' && /binding_posts$|outer_posts$|work_power_posts$/.test(part))
+  if (material === 'machined_brass' && /binding_posts$|work_power_posts$/.test(part))
     return catalog.get('machined_brass.binding_posts_brass');
   if (material === 'stamped_nickel' && part !== 'battery_cells_metal_ends')
     return catalog.get('nickel_steel'); // No circular die pattern on crimp sleeves.
@@ -138,13 +140,22 @@ async function verifyHardware() {
       ['battery_cell_left_body', id === 'ampere-force' ? 'battery_right_mat' : 'battery_left_mat'],
       ['battery_cell_right_body', id === 'ampere-force' ? 'battery_left_mat' : 'battery_right_mat'],
       ['battery_cells_metal_ends', 'stamped_nickel'],
-      ['battery_neg_springs', 'nickel_steel'],
+      // Static crimps and springs share a material and parent on the coil.
+      // verify-coil-leads checks both helices in this joined mesh.
+      [id === 'coil-in-magnetic-field' ? 'battery_crimps' : 'battery_neg_springs', 'nickel_steel'],
       ['battery_holder', 'bakelite_black.battery_holder'],
       ['switch_base', 'bakelite_black'],
       ['switch_blade', 'machined_brass.switch_blade'],
       ['switch_contacts', 'machined_brass.switch_contacts'],
       ['switch_handle', 'crimson_bakelite.switch_handle'],
     ]);
+    if (id !== 'electromagnetic-relay') {
+      required.set('battery_posts_brass', 'machined_brass.binding_posts_brass');
+      required.set('battery_posts_caps_red', 'crimson_bakelite.binding_posts_caps_red');
+      required.set('battery_posts_caps_black', 'bakelite_black.binding_posts_caps_black');
+      required.set('battery_pigtail_red', 'wire_insulation_red');
+      required.set('battery_pigtail_black', 'wire_insulation_black');
+    }
     for (const node of model.getRoot().listNodes()) {
       const part = canonical(node.getName());
       for (const prim of node.getMesh()?.listPrimitives() ?? []) {

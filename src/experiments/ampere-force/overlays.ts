@@ -57,7 +57,6 @@ export class AmpereForceOverlays {
   private currentMat: THREE.MeshBasicMaterial;
   private currentOffset = 0;
   private lastLoopRodMm = -999;
-  private lastReversed = false;
   private lastLoopWiperMm = -999;
   private cachedRealLoop: THREE.CurvePath<THREE.Vector3>;
   private cachedSchemLoop: THREE.CurvePath<THREE.Vector3>;
@@ -202,10 +201,8 @@ export class AmpereForceOverlays {
     const curVisible = showCurrent && !changingBattery && currentMag > 0.05;
     this.currentInstanced.visible = curVisible;
     if (curVisible) {
-      if (physics.currentReversed !== this.lastReversed ||
-          Math.abs(xRodMm - this.lastLoopRodMm) > 0.08 || Math.abs(xWiperMm - this.lastLoopWiperMm) > 0.08) {
-        this.lastReversed = physics.currentReversed;
-        this.cachedRealLoop = buildRealisticCurrentLoop(xRodMm, xWiperMm, this.lastReversed);
+      if (Math.abs(xRodMm - this.lastLoopRodMm) > 0.08 || Math.abs(xWiperMm - this.lastLoopWiperMm) > 0.08) {
+        this.cachedRealLoop = buildRealisticCurrentLoop(xRodMm, xWiperMm);
         this.cachedSchemLoop = buildSchematicCurrentLoop(xRodMm, xWiperMm);
         this.lastLoopRodMm = xRodMm;
         this.lastLoopWiperMm = xWiperMm;

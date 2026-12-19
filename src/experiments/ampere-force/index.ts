@@ -360,7 +360,8 @@ export class AmpereForceExperiment implements ExperimentModule {
       this.labelPoleS.set(x, y - dy, z - dz);
     }
 
-    // Lift above the fixed terminal nuts, turn, then reseat both contacts.
+    // The case, front leads and rear series bridge remain fixed. Roll the
+    // lifted cell pair around its longitudinal axis (CAD Y, Three.js -Z).
     const batAngle = turnAngle(this.physics.batteryFlipT);
     const batLift = withdrawal(this.physics.batteryFlipT) * CHANGEOVER.batteryLiftMm;
     if (this.batteryPolarityNode) {
@@ -369,7 +370,7 @@ export class AmpereForceExperiment implements ExperimentModule {
         this.batteryPolarityBasePos.y + batLift * 0.001,
         this.batteryPolarityBasePos.z
       );
-      this.batteryPolarityNode.rotation.y = batAngle;
+      this.batteryPolarityNode.rotation.z = -batAngle;
     }
     if (this.schemBatPolarityNode) {
       this.schemBatPolarityNode.rotation.y = batAngle;
