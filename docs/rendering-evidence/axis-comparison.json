@@ -1,0 +1,43 @@
+{
+  "logs": [],
+  "tests": {
+    "axis-flip": {
+      "params": "axis=flip",
+      "anisotropy": 0.19,
+      "roughness": 1,
+      "maeFromA": 24.674575818584927,
+      "maeFromB": 20.38809305463323
+    },
+    "axis-project": {
+      "params": "axis=project",
+      "anisotropy": 0.19,
+      "roughness": 1,
+      "maeFromA": 24.654790641129697,
+      "maeFromB": 20.3420564731952
+    },
+    "axis-low": {
+      "params": "axis=project&strength=.045",
+      "anisotropy": 0.045,
+      "roughness": 1,
+      "maeFromA": 21.016970770219988,
+      "maeFromB": 11.496664991842552
+    },
+    "production": {
+      "maeFromA": 0,
+      "maeFromB": 27.195190795260366
+    },
+    "no-anisotropy": {
+      "maeFromA": 21.079172332374117,
+      "maeFromB": 9.236541382795691
+    },
+    "no-probe": {
+      "maeFromA": 1.6879017967466248,
+      "maeFromB": 28.620695672746397
+    },
+    "studio-hdri": {
+      "maeFromA": 36.77057252046975,
+      "maeFromB": 22.510903339224498
+    }
+  },
+  "hdriChangeUnderGlobalReflectionMAE": 38.06779055563168
+}

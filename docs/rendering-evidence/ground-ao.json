@@ -1,0 +1,62 @@
+{
+  "source": "assets/experiments/electric-bell/build/rendering-spike/decoded.glb",
+  "output": "scripts/rendering-spike/ground-ao.png",
+  "bytes": 42882,
+  "resolution": [
+    512,
+    512
+  ],
+  "encoding": "linear grayscale PNG, white = unoccluded",
+  "worldCenterThree": [
+    0,
+    -0.0036,
+    0
+  ],
+  "worldSpanMeters": 0.38,
+  "imageRight": "+X",
+  "imageUp": "-Z",
+  "aoRadiusMeters": 0.05,
+  "engine": "Cycles, Ambient Occlusion node via EMIT pass",
+  "samples": 64,
+  "aoNodeSamples": 16,
+  "seed": 21,
+  "bakeSeconds": 2.459161749924533,
+  "device": "GPU",
+  "devices": [
+    "Apple M4 (GPU - 10 cores)"
+  ],
+  "stationaryMeshes": 34,
+  "excludedMoving": [
+    "bell_dome",
+    "contact_screw.001",
+    "armature_bar",
+    "armature_rivets",
+    "contact_leaf_strip",
+    "contact_pad",
+    "hammer_ball",
+    "hammer_rod",
+    "spring_strip",
+    "switch_blade",
+    "switch_handle"
+  ],
+  "excludedSchematic": [
+    "coil_bridge",
+    "schem_battery_neg",
+    "schem_battery_pos",
+    "schem_battery_series_link",
+    "schem_switch_nodes"
+  ],
+  "minimumEdgeVisibility": 1.0,
+  "visibilityAlongXAtZ0": {
+    "0mm": 0.0029296875,
+    "120mm": 0.0517578125,
+    "127mm": 0.4296875,
+    "128mm": 0.5029296875,
+    "129mm": 0.5244140625,
+    "133mm": 0.66015625,
+    "138mm": 0.7626953125,
+    "148mm": 0.8984375,
+    "158mm": 0.951171875,
+    "178mm": 1.0
+  }
+}

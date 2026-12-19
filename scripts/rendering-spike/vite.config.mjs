@@ -1,0 +1,63 @@
+import { defineConfig } from "vite";
+import path from "node:path";
+
+// This server alone can opt the bell into the study profile. Keep the application's
+// imports, production build, other experiments and baseline function body intact.
+const bellStudio = path.resolve("src/experiments/electric-bell/studio.ts");
+const preview = {
+  name: "electric-bell-fidelity-preview",
+  enforce: "pre",
+  transform(source, id) {
+    if (id === path.resolve("src/core/StageHost.ts")) {
+      // A 60 Hz morph can stall between LabShell's .002 target tolerance
+      // and the stage's .0005 per-frame cutoff. Preserve fractional steps
+      // exclusively while the bell preview owns the stage.
+      const cutoff = "Math.abs(m - this.morphValue) < 0.0005";
+      if (!source.includes(cutoff)) this.error("Stage morph filter changed");
+      return source.replace(
+        cutoff,
+        "Math.abs(m - this.morphValue) < (this.studioProfile?.tableMaterial.userData.bellPreview ? 1e-7 : 0.0005)",
+      );
+    }
+    if (id !== bellStudio) return;
+    const hook = "export function createBellStudio(";
+    if (!source.includes(hook)) this.error("Bell studio entry point changed");
+    return (
+      source.replace(hook, "function baselineStudio(") +
+      `
+      import { createPreviewStudio, previewEnabled, diagnosticStudio } from "/scripts/rendering-spike/fidelity.ts";
+      export function createBellStudio(renderer, model) {
+        if (!previewEnabled) {
+          const studio = baselineStudio(renderer, model);
+          diagnosticStudio(model);
+          return studio;
+        }
+        return createPreviewStudio(renderer, model, {
+          createDiffuserTexture, captureEnvironment, captureLocalReflections, disposeStudioCapture
+        });
+      }
+    `
+    );
+  },
+};
+export default defineConfig({
+  plugins: [preview],
+  resolve: { dedupe: ["three"] },
+  server: { port: 5176, strictPort: true },
+  cacheDir: path.resolve("node_modules/.vite-spike"),
+  optimizeDeps: {
+    entries: [
+      "scripts/rendering-spike/index.html",
+      "scripts/rendering-spike/path.html",
+    ],
+    include: [
+      "three",
+      "three/addons/loaders/RGBELoader.js",
+      "three/addons/loaders/EXRLoader.js",
+      "three/addons/postprocessing/EffectComposer.js",
+      "three/addons/postprocessing/RenderPass.js",
+      "three/addons/postprocessing/GTAOPass.js",
+      "three/addons/postprocessing/OutputPass.js",
+    ],
+  },
+});

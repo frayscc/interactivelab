@@ -1,0 +1,94 @@
+{
+  "browser": "159.0.8154.58",
+  "logs": [],
+  "initMs": 203.70000004768372,
+  "convertedAttributes": 173,
+  "overview": {
+    "1": {
+      "samples": 1,
+      "ms": 253.69999998807907,
+      "frames": 6
+    },
+    "8": {
+      "samples": 8,
+      "ms": 450.30000001192093,
+      "frames": 28
+    },
+    "32": {
+      "samples": 32,
+      "ms": 1676.699999988079,
+      "frames": 96
+    }
+  },
+  "hammer": {
+    "1": {
+      "samples": 1,
+      "ms": 49.09999996423721,
+      "frames": 4
+    },
+    "8": {
+      "samples": 8,
+      "ms": 579.2000000476837,
+      "frames": 28
+    },
+    "32": {
+      "samples": 32,
+      "ms": 2151.399999976158,
+      "frames": 96
+    }
+  },
+  "orbit": {
+    "ms": 2512.2999999523163,
+    "count": 141,
+    "samples": 0.25
+  },
+  "mechanical": {
+    "updateMs": 16.599999964237213,
+    "samples": 0,
+    "physics": {
+      "switchClosed": false,
+      "mechanicalContactClosed": true,
+      "circuitClosed": false,
+      "playing": false,
+      "simSpeed": 1,
+      "effectiveSpeed": 1,
+      "theta": 0,
+      "thetaStrike": 0.044,
+      "thetaContactBreak": 0.006753246753246753,
+      "thetaNormalized": 0,
+      "omega": 0,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "topology": {
+        "batteryVoltageV": 3,
+        "totalResistanceOhm": 6,
+        "currentAmp": 0,
+        "switchClosed": false,
+        "mechanicalContactClosed": true,
+        "wireContinuity": true,
+        "contactConductive": true,
+        "circuitClosed": false,
+        "targetCurrentNorm": 0,
+        "leftPole": "NONE",
+        "rightPole": "NONE",
+        "statusSummary": "电源开关 S 断开"
+      },
+      "currentLevel": 0,
+      "magnetism": 0,
+      "sparkIntensity": 0,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "switchAngle": 0.92,
+      "stage": -1,
+      "mechanicalState": "rest",
+      "strikeCount": 0,
+      "isStepping": false,
+      "targetStage": null
+    }
+  },
+  "open": {
+    "samples": 16,
+    "ms": 1054.0999999642372,
+    "frames": 64
+  }
+}

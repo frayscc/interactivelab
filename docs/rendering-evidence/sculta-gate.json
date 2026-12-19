@@ -1,0 +1,19 @@
+{
+  "strictExit": 0,
+  "watertightParts": 58,
+  "clearance": [
+    "query: clearance(hammer_ball, bell_dome): CLEAR min_dist=6.2144 closest_a=[78.000,21.100,27.000] closest_b=[78.203,14.889,27.000]",
+    "query: clearance(_hammer_at_strike, bell_dome): CLEAR min_dist=0.0109 closest_a=[78.033,14.894,27.000] closest_b=[78.033,14.883,27.000]",
+    "query: clearance(bell_dome, base_board): CLEAR min_dist=1.6000 closest_a=[91.649,-39.751,14.600] closest_b=[91.649,-39.751,13.000]",
+    "query: clearance(hammer_spring, coil_flanges): CLEAR min_dist=11.4831 closest_a=[26.332,17.663,27.002] closest_b=[25.667,6.200,27.107]",
+    "query: clearance(armature_bar, u_core): CLEAR min_dist=4.3000 closest_a=[19.375,14.500,31.022] closest_b=[19.375,10.200,31.022]",
+    "query: clearance(contact_screw, contact_pad): CONTACT (min_dist=0.0000, aabb_gap=[-8.781,0.000,-8.781])",
+    "query: clearance(realistic_wires_pos, battery_holder): CLEAR min_dist=1.1181 closest_a=[-100.800,-54.461,21.370] closest_b=[-100.800,-53.650,20.600]",
+    "query: clearance(realistic_wires_neg, battery_holder): CLEAR min_dist=1.1181 closest_a=[-87.200,-54.461,21.370] closest_b=[-87.200,-53.650,20.600]",
+    "query: clearance(realistic_wires_pos, switch_base): CLEAR min_dist=0.4016 closest_a=[-93.251,28.646,17.799] closest_b=[-93.251,28.600,17.400]",
+    "query: clearance(realistic_wires_pos, base_board): CLEAR min_dist=0.1200 closest_a=[-118.200,-46.000,13.120] closest_b=[-118.200,-46.000,13.000]",
+    "query: clearance(realistic_wires_neg, base_board): CLEAR min_dist=0.1200 closest_a=[-28.002,-64.600,13.120] closest_b=[-28.002,-64.600,13.000]",
+    "query: clearance(switch_handle, binding_posts_caps_red): CLEAR min_dist=3.4983 closest_a=[-93.873,36.600,25.963] closest_b=[-93.734,39.797,24.550]"
+  ],
+  "critiqueWarnings": 145
+}

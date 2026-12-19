@@ -1,0 +1,96 @@
+{
+  "browser": "159.0.8154.58",
+  "logs": [
+    "warning: WARNING: Multiple instances of Three.js being imported.",
+    "TypeError: Failed to fetch"
+  ],
+  "initMs": 295.2000000476837,
+  "overview": {
+    "1": {
+      "samples": 1,
+      "ms": 3018.099999964237,
+      "frames": 6
+    },
+    "8": {
+      "samples": 8,
+      "ms": 463,
+      "frames": 28
+    },
+    "32": {
+      "samples": 32,
+      "ms": 1584.800000011921,
+      "frames": 96
+    }
+  },
+  "hammer": {
+    "1": {
+      "samples": 1,
+      "ms": 49.90000003576279,
+      "frames": 4
+    },
+    "8": {
+      "samples": 8,
+      "ms": 525,
+      "frames": 28
+    },
+    "32": {
+      "samples": 32,
+      "ms": 1965.5,
+      "frames": 96
+    }
+  },
+  "orbit": {
+    "ms": 2503.599999964237,
+    "count": 151,
+    "samples": 0.25
+  },
+  "mechanical": {
+    "updateMs": 21.69999998807907,
+    "samples": 0,
+    "physics": {
+      "switchClosed": false,
+      "mechanicalContactClosed": true,
+      "circuitClosed": false,
+      "playing": false,
+      "simSpeed": 1,
+      "effectiveSpeed": 1,
+      "theta": 0,
+      "thetaStrike": 0.044,
+      "thetaContactBreak": 0.006753246753246753,
+      "thetaNormalized": 0,
+      "omega": 0,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "topology": {
+        "batteryVoltageV": 3,
+        "totalResistanceOhm": 6,
+        "currentAmp": 0,
+        "switchClosed": false,
+        "mechanicalContactClosed": true,
+        "wireContinuity": true,
+        "contactConductive": true,
+        "circuitClosed": false,
+        "targetCurrentNorm": 0,
+        "leftPole": "NONE",
+        "rightPole": "NONE",
+        "statusSummary": "电源开关 S 断开"
+      },
+      "currentLevel": 0,
+      "magnetism": 0,
+      "sparkIntensity": 0,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "switchAngle": 0.92,
+      "stage": -1,
+      "mechanicalState": "rest",
+      "strikeCount": 0,
+      "isStepping": false,
+      "targetStage": null
+    }
+  },
+  "open": {
+    "samples": 16,
+    "ms": 1038.5,
+    "frames": 64
+  }
+}

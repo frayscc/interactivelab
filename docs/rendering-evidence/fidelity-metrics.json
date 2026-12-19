@@ -1,0 +1,1660 @@
+{
+  "browser": "159.0.8154.58",
+  "view": "overview",
+  "seconds": 5,
+  "logs": [],
+  "tests": {
+    "baseline": {
+      "mountMs": 232.4000000357628,
+      "drawingBuffer": [
+        1440,
+        900
+      ],
+      "exposure": 1.1,
+      "camera": {
+        "id": "overview",
+        "label": "全景",
+        "pos": [
+          0.036,
+          0.278,
+          0.258
+        ],
+        "target": [
+          0,
+          0.018,
+          0.004
+        ]
+      },
+      "lights": [
+        {
+          "type": "HemisphereLight",
+          "color": [
+            0.9301108583738498,
+            0.9215818562755338,
+            0.8879231178794776
+          ],
+          "intensity": 0.12,
+          "position": [
+            0,
+            1,
+            0
+          ],
+          "groundColor": [
+            0.45641102317066595,
+            0.407240211891531,
+            0.3515325994898463
+          ]
+        },
+        {
+          "type": "DirectionalLight",
+          "color": [
+            1,
+            0.9386857284565036,
+            0.8468732315065057
+          ],
+          "intensity": 2.35,
+          "position": [
+            -0.32,
+            0.55,
+            -0.28
+          ]
+        },
+        {
+          "type": "DirectionalLight",
+          "color": [
+            0.9046611743890203,
+            0.9215818562755338,
+            0.9646862478936612
+          ],
+          "intensity": 0.36,
+          "position": [
+            0.2,
+            0.22,
+            0.32
+          ]
+        }
+      ],
+      "visibleMeshes": 45,
+      "materials": [
+        {
+          "name": "bell_dome",
+          "matrix": [
+            0.029199999757111073,
+            0,
+            0,
+            0,
+            0,
+            0.029199999757111073,
+            0,
+            0,
+            0,
+            0,
+            0.029199999757111073,
+            0,
+            0.07899999991059303,
+            0.02880000090226531,
+            0.014099999330937862,
+            1
+          ],
+          "material": "polished_brass.001",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "roughness": 1,
+          "metalness": 1,
+          "normalScale": [
+            0.7200000286102295,
+            0.7200000286102295
+          ],
+          "anisotropy": 0.19,
+          "clearcoat": 0,
+          "clearcoatRoughness": 0,
+          "ior": 1.5,
+          "hasAO": true,
+          "aoIntensity": 1,
+          "hasTangent": true,
+          "indices": 17856
+        },
+        {
+          "name": "base_board",
+          "matrix": [
+            0.12800000607967377,
+            0,
+            0,
+            0,
+            0,
+            0.12800000607967377,
+            0,
+            0,
+            0,
+            0,
+            0.12800000607967377,
+            0,
+            0,
+            0.006500000134110451,
+            0,
+            1
+          ],
+          "material": "walnut_wood.001",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "roughness": 1,
+          "metalness": 1,
+          "normalScale": [
+            0.6499999761581421,
+            0.6499999761581421
+          ],
+          "anisotropy": 0,
+          "clearcoat": 0.26,
+          "clearcoatRoughness": 0.36,
+          "ior": 1.48,
+          "hasAO": true,
+          "aoIntensity": 1,
+          "hasTangent": true,
+          "indices": 3882
+        },
+        {
+          "name": "coil_bobbin_left",
+          "matrix": [
+            0.030284468084573746,
+            0,
+            0,
+            0,
+            0,
+            0.030284468084573746,
+            0,
+            0,
+            0,
+            0,
+            0.030284468084573746,
+            0,
+            -0.0040000006556510925,
+            0.026999999769032,
+            0.012499999720603228,
+            1
+          ],
+          "material": "enameled_copper.001",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "roughness": 1,
+          "metalness": 1,
+          "normalScale": [
+            0.8799999952316284,
+            0.8799999952316284
+          ],
+          "anisotropy": 0,
+          "clearcoat": 0.5,
+          "clearcoatRoughness": 0.17,
+          "ior": 1.58,
+          "hasAO": true,
+          "aoIntensity": 1,
+          "hasTangent": true,
+          "indices": 12768
+        }
+      ],
+      "groundLoad": [],
+      "strike": {
+        "switchClosed": true,
+        "mechanicalContactClosed": false,
+        "circuitClosed": false,
+        "playing": false,
+        "simSpeed": 1,
+        "effectiveSpeed": 1,
+        "theta": 0.044,
+        "thetaStrike": 0.044,
+        "thetaContactBreak": 0.006753246753246753,
+        "thetaNormalized": 1,
+        "omega": 0,
+        "screwOffsetMm": 0,
+        "faultMode": "none",
+        "topology": {
+          "batteryVoltageV": 3,
+          "totalResistanceOhm": 6,
+          "currentAmp": 0,
+          "switchClosed": true,
+          "mechanicalContactClosed": false,
+          "wireContinuity": true,
+          "contactConductive": false,
+          "circuitClosed": false,
+          "targetCurrentNorm": 0,
+          "leftPole": "NONE",
+          "rightPole": "NONE",
+          "statusSummary": "机械触点分离 · 回路断开"
+        },
+        "currentLevel": 0,
+        "magnetism": 0.11476552060456463,
+        "sparkIntensity": 0.03212156180804315,
+        "bellVib": 0.99675,
+        "bellVibPhase": 9.900000000000013,
+        "switchAngle": 0,
+        "stage": 2,
+        "mechanicalState": "striking",
+        "strikeCount": 1,
+        "isStepping": false,
+        "targetStage": null
+      },
+      "open": {
+        "switchClosed": false,
+        "mechanicalContactClosed": true,
+        "circuitClosed": false,
+        "playing": false,
+        "simSpeed": 1,
+        "effectiveSpeed": 1,
+        "theta": 0,
+        "thetaStrike": 0.044,
+        "thetaContactBreak": 0.006753246753246753,
+        "thetaNormalized": 0,
+        "omega": 0,
+        "screwOffsetMm": 0,
+        "faultMode": "none",
+        "topology": {
+          "batteryVoltageV": 3,
+          "totalResistanceOhm": 6,
+          "currentAmp": 0,
+          "switchClosed": false,
+          "mechanicalContactClosed": true,
+          "wireContinuity": true,
+          "contactConductive": true,
+          "circuitClosed": false,
+          "targetCurrentNorm": 0,
+          "leftPole": "NONE",
+          "rightPole": "NONE",
+          "statusSummary": "电源开关 S 断开"
+        },
+        "currentLevel": 0,
+        "magnetism": 0,
+        "sparkIntensity": 0,
+        "bellVib": 0,
+        "bellVibPhase": 0,
+        "switchAngle": 0.92,
+        "stage": -1,
+        "mechanicalState": "rest",
+        "strikeCount": 1,
+        "isStepping": false,
+        "targetStage": null
+      },
+      "running": {
+        "motion": "running",
+        "strikeDelta": 42,
+        "fps": 60.00199342170836,
+        "intervals": {
+          "n": 301,
+          "max": 16.800000000000182,
+          "mean": 16.666112956810633,
+          "p95": 16.700000000000728
+        },
+        "cpu": {
+          "n": 302,
+          "max": 2.800000011920929,
+          "mean": 0.7622516559843986,
+          "p95": 2.100000023841858
+        },
+        "gpu": {
+          "n": 301,
+          "max": 7.836333,
+          "mean": 4.251926983388703,
+          "p95": 7.532375
+        },
+        "gpuRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "diagnostics": {
+          "drawCalls": 46,
+          "triangles": 72226,
+          "geometries": 46,
+          "textures": 44,
+          "dpr": 1,
+          "isIdle": false,
+          "pipEnabled": false
+        },
+        "physics": {
+          "switchClosed": true,
+          "mechanicalContactClosed": true,
+          "circuitClosed": true,
+          "playing": true,
+          "simSpeed": 1,
+          "effectiveSpeed": 1,
+          "theta": 0.005699000860084929,
+          "thetaStrike": 0.044,
+          "thetaContactBreak": 0.006753246753246753,
+          "thetaNormalized": 0.12952274682011203,
+          "omega": 1.038664812251394,
+          "screwOffsetMm": 0,
+          "faultMode": "none",
+          "topology": {
+            "batteryVoltageV": 3,
+            "totalResistanceOhm": 6,
+            "currentAmp": 0.5,
+            "switchClosed": true,
+            "mechanicalContactClosed": true,
+            "wireContinuity": true,
+            "contactConductive": true,
+            "circuitClosed": true,
+            "targetCurrentNorm": 1,
+            "leftPole": "N",
+            "rightPole": "S",
+            "statusSummary": "3.0 V 通路"
+          },
+          "currentLevel": 0.9954416886026283,
+          "magnetism": 0.8840760612015504,
+          "sparkIntensity": 0,
+          "bellVib": 0.4930000000000039,
+          "bellVibPhase": 1207.950000000002,
+          "switchAngle": 0,
+          "stage": 1,
+          "mechanicalState": "attracting",
+          "strikeCount": 43,
+          "isStepping": false,
+          "targetStage": null
+        },
+        "resource": [
+          {
+            "duration": 26.19999998807907,
+            "transferSize": 3320408
+          }
+        ],
+        "probeUpdatesIncludingReset": 0
+      },
+      "orbit": {
+        "motion": "orbit",
+        "strikeDelta": 0,
+        "fps": 60.00199342170837,
+        "intervals": {
+          "n": 301,
+          "max": 16.80000000000109,
+          "mean": 16.66611295681063,
+          "p95": 16.700000000000728
+        },
+        "cpu": {
+          "n": 302,
+          "max": 2.199999988079071,
+          "mean": 0.6132450342573077,
+          "p95": 1.600000023841858
+        },
+        "gpu": {
+          "n": 301,
+          "max": 9.163625,
+          "mean": 3.046881966777408,
+          "p95": 3.661791
+        },
+        "gpuRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "diagnostics": {
+          "drawCalls": 46,
+          "triangles": 72226,
+          "geometries": 46,
+          "textures": 44,
+          "dpr": 1,
+          "isIdle": false,
+          "pipEnabled": false
+        },
+        "physics": {
+          "switchClosed": true,
+          "mechanicalContactClosed": true,
+          "circuitClosed": true,
+          "playing": false,
+          "simSpeed": 1,
+          "effectiveSpeed": 1,
+          "theta": 0,
+          "thetaStrike": 0.044,
+          "thetaContactBreak": 0.006753246753246753,
+          "thetaNormalized": 0,
+          "omega": 0,
+          "screwOffsetMm": 0,
+          "faultMode": "none",
+          "topology": {
+            "batteryVoltageV": 3,
+            "totalResistanceOhm": 6,
+            "currentAmp": 0.5,
+            "switchClosed": true,
+            "mechanicalContactClosed": true,
+            "wireContinuity": true,
+            "contactConductive": true,
+            "circuitClosed": true,
+            "targetCurrentNorm": 1,
+            "leftPole": "N",
+            "rightPole": "S",
+            "statusSummary": "3.0 V 通路"
+          },
+          "currentLevel": 0,
+          "magnetism": 0,
+          "sparkIntensity": 0,
+          "bellVib": 0,
+          "bellVibPhase": 0,
+          "switchAngle": 0,
+          "stage": 0,
+          "mechanicalState": "rest",
+          "strikeCount": 43,
+          "isStepping": false,
+          "targetStage": null
+        },
+        "resource": [
+          {
+            "duration": 26.19999998807907,
+            "transferSize": 3320408
+          }
+        ],
+        "probeUpdatesIncludingReset": 0
+      }
+    },
+    "fidelity": {
+      "mountMs": 218.79999995231628,
+      "drawingBuffer": [
+        1440,
+        900
+      ],
+      "exposure": 1.42,
+      "camera": {
+        "id": "overview",
+        "label": "全景",
+        "pos": [
+          0.036,
+          0.278,
+          0.258
+        ],
+        "target": [
+          0,
+          0.018,
+          0.004
+        ]
+      },
+      "lights": [
+        {
+          "type": "DirectionalLight",
+          "color": [
+            1,
+            0.9473065367320066,
+            0.8631572134510892
+          ],
+          "intensity": 2.3,
+          "position": [
+            -0.27,
+            0.6,
+            -0.12
+          ]
+        },
+        {
+          "type": "DirectionalLight",
+          "color": [
+            0.8148465722120952,
+            0.8879231178794776,
+            1
+          ],
+          "intensity": 0.39,
+          "position": [
+            0.25,
+            0.18,
+            0.22
+          ]
+        },
+        {
+          "type": "HemisphereLight",
+          "color": [
+            1,
+            0.9734452903978066,
+            0.9215818562755338
+          ],
+          "intensity": 0.066,
+          "position": [
+            0,
+            1,
+            0
+          ],
+          "groundColor": [
+            0.48514994004665124,
+            0.3712376804636741,
+            0.24620132669705552
+          ]
+        }
+      ],
+      "visibleMeshes": 45,
+      "materials": [
+        {
+          "name": "bell_dome",
+          "matrix": [
+            0.029199999757111073,
+            0,
+            0,
+            0,
+            0,
+            0.029199999757111073,
+            0,
+            0,
+            0,
+            0,
+            0.029199999757111073,
+            0,
+            0.07899999991059303,
+            0.02880000090226531,
+            0.014099999330937862,
+            1
+          ],
+          "material": "polished_brass.001",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "roughness": 0.94,
+          "metalness": 1,
+          "normalScale": [
+            0.7200000286102295,
+            0.7200000286102295
+          ],
+          "anisotropy": 0.045,
+          "clearcoat": 0,
+          "clearcoatRoughness": 0,
+          "ior": 1.5,
+          "hasAO": true,
+          "aoIntensity": 1.48,
+          "hasTangent": true,
+          "indices": 17856
+        },
+        {
+          "name": "base_board",
+          "matrix": [
+            0.12800000607967377,
+            0,
+            0,
+            0,
+            0,
+            0.12800000607967377,
+            0,
+            0,
+            0,
+            0,
+            0.12800000607967377,
+            0,
+            0,
+            0.006500000134110451,
+            0,
+            1
+          ],
+          "material": "walnut_wood.001",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "roughness": 1,
+          "metalness": 1,
+          "normalScale": [
+            0.6499999761581421,
+            0.6499999761581421
+          ],
+          "anisotropy": 0,
+          "clearcoat": 0.14,
+          "clearcoatRoughness": 0.42,
+          "ior": 1.48,
+          "hasAO": true,
+          "aoIntensity": 1.23,
+          "hasTangent": true,
+          "indices": 3882
+        },
+        {
+          "name": "coil_bobbin_left",
+          "matrix": [
+            0.030284468084573746,
+            0,
+            0,
+            0,
+            0,
+            0.030284468084573746,
+            0,
+            0,
+            0,
+            0,
+            0.030284468084573746,
+            0,
+            -0.0040000006556510925,
+            0.026999999769032,
+            0.012499999720603228,
+            1
+          ],
+          "material": "enameled_copper.001",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "roughness": 1,
+          "metalness": 1,
+          "normalScale": [
+            0.8799999952316284,
+            0.8799999952316284
+          ],
+          "anisotropy": 0,
+          "clearcoat": 0.48,
+          "clearcoatRoughness": 0.8,
+          "ior": 1.58,
+          "hasAO": true,
+          "aoIntensity": 1,
+          "hasTangent": true,
+          "indices": 12768
+        }
+      ],
+      "groundLoad": [
+        {
+          "bytes": 42882,
+          "duration": 1.399999976158142
+        }
+      ],
+      "strike": {
+        "switchClosed": true,
+        "mechanicalContactClosed": false,
+        "circuitClosed": false,
+        "playing": false,
+        "simSpeed": 1,
+        "effectiveSpeed": 1,
+        "theta": 0.044,
+        "thetaStrike": 0.044,
+        "thetaContactBreak": 0.006753246753246753,
+        "thetaNormalized": 1,
+        "omega": 0,
+        "screwOffsetMm": 0,
+        "faultMode": "none",
+        "topology": {
+          "batteryVoltageV": 3,
+          "totalResistanceOhm": 6,
+          "currentAmp": 0,
+          "switchClosed": true,
+          "mechanicalContactClosed": false,
+          "wireContinuity": true,
+          "contactConductive": false,
+          "circuitClosed": false,
+          "targetCurrentNorm": 0,
+          "leftPole": "NONE",
+          "rightPole": "NONE",
+          "statusSummary": "机械触点分离 · 回路断开"
+        },
+        "currentLevel": 0,
+        "magnetism": 0.11476552060456463,
+        "sparkIntensity": 0.03212156180804315,
+        "bellVib": 0.99675,
+        "bellVibPhase": 9.900000000000013,
+        "switchAngle": 0,
+        "stage": 2,
+        "mechanicalState": "striking",
+        "strikeCount": 1,
+        "isStepping": false,
+        "targetStage": null
+      },
+      "open": {
+        "switchClosed": false,
+        "mechanicalContactClosed": true,
+        "circuitClosed": false,
+        "playing": false,
+        "simSpeed": 1,
+        "effectiveSpeed": 1,
+        "theta": 0,
+        "thetaStrike": 0.044,
+        "thetaContactBreak": 0.006753246753246753,
+        "thetaNormalized": 0,
+        "omega": 0,
+        "screwOffsetMm": 0,
+        "faultMode": "none",
+        "topology": {
+          "batteryVoltageV": 3,
+          "totalResistanceOhm": 6,
+          "currentAmp": 0,
+          "switchClosed": false,
+          "mechanicalContactClosed": true,
+          "wireContinuity": true,
+          "contactConductive": true,
+          "circuitClosed": false,
+          "targetCurrentNorm": 0,
+          "leftPole": "NONE",
+          "rightPole": "NONE",
+          "statusSummary": "电源开关 S 断开"
+        },
+        "currentLevel": 0,
+        "magnetism": 0,
+        "sparkIntensity": 0,
+        "bellVib": 0,
+        "bellVibPhase": 0,
+        "switchAngle": 0.92,
+        "stage": -1,
+        "mechanicalState": "rest",
+        "strikeCount": 1,
+        "isStepping": false,
+        "targetStage": null
+      },
+      "running": {
+        "motion": "running",
+        "strikeDelta": 42,
+        "fps": 60.003189538314324,
+        "intervals": {
+          "n": 301,
+          "max": 16.800000000000182,
+          "mean": 16.665780730897012,
+          "p95": 16.700000000000728
+        },
+        "cpu": {
+          "n": 302,
+          "max": 3,
+          "mean": 0.9006622508661637,
+          "p95": 2.199999988079071
+        },
+        "gpu": {
+          "n": 301,
+          "max": 9.404125,
+          "mean": 5.047174471760802,
+          "p95": 5.646041
+        },
+        "gpuRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "diagnostics": {
+          "drawCalls": 46,
+          "triangles": 72226,
+          "geometries": 46,
+          "textures": 46,
+          "dpr": 1,
+          "isIdle": false,
+          "pipEnabled": false
+        },
+        "physics": {
+          "switchClosed": true,
+          "mechanicalContactClosed": true,
+          "circuitClosed": true,
+          "playing": true,
+          "simSpeed": 1,
+          "effectiveSpeed": 1,
+          "theta": 0.005049835352427807,
+          "thetaStrike": 0.044,
+          "thetaContactBreak": 0.006753246753246753,
+          "thetaNormalized": 0.11476898528245018,
+          "omega": 0.9581431150923516,
+          "screwOffsetMm": 0,
+          "faultMode": "none",
+          "topology": {
+            "batteryVoltageV": 3,
+            "totalResistanceOhm": 6,
+            "currentAmp": 0.5,
+            "switchClosed": true,
+            "mechanicalContactClosed": true,
+            "wireContinuity": true,
+            "contactConductive": true,
+            "circuitClosed": true,
+            "targetCurrentNorm": 1,
+            "leftPole": "N",
+            "rightPole": "S",
+            "statusSummary": "3.0 V 通路"
+          },
+          "currentLevel": 0.9945443832094448,
+          "magnetism": 0.8731578624367388,
+          "sparkIntensity": 0,
+          "bellVib": 0.49625000000000385,
+          "bellVibPhase": 1207.800000000002,
+          "switchAngle": 0,
+          "stage": 1,
+          "mechanicalState": "attracting",
+          "strikeCount": 43,
+          "isStepping": false,
+          "targetStage": null
+        },
+        "resource": [
+          {
+            "duration": 24.400000035762787,
+            "transferSize": 300
+          }
+        ],
+        "probeUpdatesIncludingReset": 303
+      },
+      "orbit": {
+        "motion": "orbit",
+        "strikeDelta": 0,
+        "fps": 60.003189538314324,
+        "intervals": {
+          "n": 301,
+          "max": 16.80000000000109,
+          "mean": 16.665780730897012,
+          "p95": 16.799999999999272
+        },
+        "cpu": {
+          "n": 302,
+          "max": 2.5,
+          "mean": 0.8880794693697367,
+          "p95": 2.099999964237213
+        },
+        "gpu": {
+          "n": 301,
+          "max": 4.688333,
+          "mean": 4.003135056478405,
+          "p95": 4.460666
+        },
+        "gpuRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+        "diagnostics": {
+          "drawCalls": 46,
+          "triangles": 72226,
+          "geometries": 46,
+          "textures": 46,
+          "dpr": 1,
+          "isIdle": false,
+          "pipEnabled": false
+        },
+        "physics": {
+          "switchClosed": true,
+          "mechanicalContactClosed": true,
+          "circuitClosed": true,
+          "playing": false,
+          "simSpeed": 1,
+          "effectiveSpeed": 1,
+          "theta": 0,
+          "thetaStrike": 0.044,
+          "thetaContactBreak": 0.006753246753246753,
+          "thetaNormalized": 0,
+          "omega": 0,
+          "screwOffsetMm": 0,
+          "faultMode": "none",
+          "topology": {
+            "batteryVoltageV": 3,
+            "totalResistanceOhm": 6,
+            "currentAmp": 0.5,
+            "switchClosed": true,
+            "mechanicalContactClosed": true,
+            "wireContinuity": true,
+            "contactConductive": true,
+            "circuitClosed": true,
+            "targetCurrentNorm": 1,
+            "leftPole": "N",
+            "rightPole": "S",
+            "statusSummary": "3.0 V 通路"
+          },
+          "currentLevel": 0,
+          "magnetism": 0,
+          "sparkIntensity": 0,
+          "bellVib": 0,
+          "bellVibPhase": 0,
+          "switchAngle": 0,
+          "stage": 0,
+          "mechanicalState": "rest",
+          "strikeCount": 43,
+          "isStepping": false,
+          "targetStage": null
+        },
+        "resource": [
+          {
+            "duration": 24.400000035762787,
+            "transferSize": 300
+          }
+        ],
+        "probeUpdatesIncludingReset": 0
+      }
+    },
+    "webgpu-base": {
+      "warmup": {
+        "revision": "187",
+        "timestampSupport": true,
+        "fps": 60.00300015000751,
+        "intervals": {
+          "n": 120,
+          "max": 16.799999999999955,
+          "mean": 16.66583333333333,
+          "p95": 16.700000000000045
+        },
+        "cpu": {
+          "n": 121,
+          "max": 2,
+          "mean": 0.712396690175553,
+          "p95": 1.199999988079071
+        },
+        "gpu": {
+          "n": 30,
+          "max": 3.907565,
+          "mean": 2.5629025999999997,
+          "p95": 3.1053689999999996
+        },
+        "physics": {
+          "switchClosed": true,
+          "mechanicalContactClosed": false,
+          "circuitClosed": false,
+          "playing": true,
+          "simSpeed": 1,
+          "effectiveSpeed": 1,
+          "theta": 0.017641506822047424,
+          "thetaStrike": 0.044,
+          "thetaContactBreak": 0.006753246753246753,
+          "thetaNormalized": 0.40094333686471423,
+          "omega": -0.7813765563810965,
+          "screwOffsetMm": 0,
+          "faultMode": "none",
+          "topology": {
+            "batteryVoltageV": 3,
+            "totalResistanceOhm": 6,
+            "currentAmp": 0,
+            "switchClosed": true,
+            "mechanicalContactClosed": false,
+            "wireContinuity": true,
+            "contactConductive": false,
+            "circuitClosed": false,
+            "targetCurrentNorm": 0,
+            "leftPole": "NONE",
+            "rightPole": "NONE",
+            "statusSummary": "机械触点分离 · 回路断开"
+          },
+          "currentLevel": 0,
+          "magnetism": 0,
+          "sparkIntensity": 0,
+          "bellVib": 0.6620000000000026,
+          "bellVibPhase": 483.8999999999723,
+          "switchAngle": 0,
+          "stage": 4,
+          "mechanicalState": "rebounding",
+          "strikeCount": 17,
+          "isStepping": false,
+          "targetStage": null
+        },
+        "strikeDelta": 17,
+        "memory": {
+          "attributes": 175,
+          "attributesSize": 2018624,
+          "geometries": 47,
+          "indexAttributes": 46,
+          "indexAttributesSize": 432300,
+          "indirectStorageAttributes": 0,
+          "indirectStorageAttributesSize": 0,
+          "programs": 31,
+          "programsSize": 242822,
+          "readbackBuffers": 0,
+          "readbackBuffersSize": 0,
+          "renderTargets": 4,
+          "storageAttributes": 0,
+          "storageAttributesSize": 0,
+          "textures": 84,
+          "texturesSize": 267638409,
+          "uniformBuffers": 100,
+          "uniformBuffersSize": 28864,
+          "total": 270361019
+        }
+      },
+      "running": {
+        "revision": "187",
+        "timestampSupport": true,
+        "fps": 60.00240009600384,
+        "intervals": {
+          "n": 300,
+          "max": 16.800000000000182,
+          "mean": 16.666,
+          "p95": 16.700000000000728
+        },
+        "cpu": {
+          "n": 301,
+          "max": 3,
+          "mean": 0.7744186047303716,
+          "p95": 2.200000047683716
+        },
+        "gpu": {
+          "n": 30,
+          "max": 3.7617320000000003,
+          "mean": 2.644781766666667,
+          "p95": 3.7214850000000004
+        },
+        "physics": {
+          "switchClosed": true,
+          "mechanicalContactClosed": true,
+          "circuitClosed": true,
+          "playing": true,
+          "simSpeed": 1,
+          "effectiveSpeed": 1,
+          "theta": 0.004693953738737034,
+          "thetaStrike": 0.044,
+          "thetaContactBreak": 0.006753246753246753,
+          "thetaNormalized": 0.10668076678947805,
+          "omega": -0.8612988404808362,
+          "screwOffsetMm": 0,
+          "faultMode": "none",
+          "topology": {
+            "batteryVoltageV": 3,
+            "totalResistanceOhm": 6,
+            "currentAmp": 0.5,
+            "switchClosed": true,
+            "mechanicalContactClosed": true,
+            "wireContinuity": true,
+            "contactConductive": true,
+            "circuitClosed": true,
+            "targetCurrentNorm": 1,
+            "leftPole": "N",
+            "rightPole": "S",
+            "statusSummary": "3.0 V 通路"
+          },
+          "currentLevel": 0.41671554936944166,
+          "magnetism": 0.07393490202015202,
+          "sparkIntensity": 0,
+          "bellVib": 0.5807500000000032,
+          "bellVibPhase": 1203.8999999999996,
+          "switchAngle": 0,
+          "stage": 4,
+          "mechanicalState": "rebounding",
+          "strikeCount": 63,
+          "isStepping": false,
+          "targetStage": null
+        },
+        "strikeDelta": 42,
+        "memory": {
+          "attributes": 175,
+          "attributesSize": 2018624,
+          "geometries": 47,
+          "indexAttributes": 46,
+          "indexAttributesSize": 432300,
+          "indirectStorageAttributes": 0,
+          "indirectStorageAttributesSize": 0,
+          "programs": 31,
+          "programsSize": 242822,
+          "readbackBuffers": 0,
+          "readbackBuffersSize": 0,
+          "renderTargets": 4,
+          "storageAttributes": 0,
+          "storageAttributesSize": 0,
+          "textures": 84,
+          "texturesSize": 267638409,
+          "uniformBuffers": 100,
+          "uniformBuffersSize": 28864,
+          "total": 270361019
+        }
+      },
+      "orbit": {
+        "revision": "187",
+        "timestampSupport": true,
+        "fps": 60.00120002400046,
+        "intervals": {
+          "n": 300,
+          "max": 16.80000000000109,
+          "mean": 16.666333333333338,
+          "p95": 16.799999999999272
+        },
+        "cpu": {
+          "n": 301,
+          "max": 3.300000011920929,
+          "mean": 2.053488371776188,
+          "p95": 3.099999964237213
+        },
+        "gpu": {
+          "n": 30,
+          "max": 3.6556100000000002,
+          "mean": 2.8383984000000004,
+          "p95": 3.333782
+        },
+        "physics": {
+          "switchClosed": true,
+          "mechanicalContactClosed": true,
+          "circuitClosed": true,
+          "playing": false,
+          "simSpeed": 1,
+          "effectiveSpeed": 1,
+          "theta": 0,
+          "thetaStrike": 0.044,
+          "thetaContactBreak": 0.006753246753246753,
+          "thetaNormalized": 0,
+          "omega": 0,
+          "screwOffsetMm": 0,
+          "faultMode": "none",
+          "topology": {
+            "batteryVoltageV": 3,
+            "totalResistanceOhm": 6,
+            "currentAmp": 0.5,
+            "switchClosed": true,
+            "mechanicalContactClosed": true,
+            "wireContinuity": true,
+            "contactConductive": true,
+            "circuitClosed": true,
+            "targetCurrentNorm": 1,
+            "leftPole": "N",
+            "rightPole": "S",
+            "statusSummary": "3.0 V 通路"
+          },
+          "currentLevel": 0,
+          "magnetism": 0,
+          "sparkIntensity": 0,
+          "bellVib": 0,
+          "bellVibPhase": 0,
+          "switchAngle": 0,
+          "stage": 0,
+          "mechanicalState": "rest",
+          "strikeCount": 67,
+          "isStepping": false,
+          "targetStage": null
+        },
+        "strikeDelta": 0,
+        "memory": {
+          "attributes": 175,
+          "attributesSize": 2018624,
+          "geometries": 47,
+          "indexAttributes": 46,
+          "indexAttributesSize": 432300,
+          "indirectStorageAttributes": 0,
+          "indirectStorageAttributesSize": 0,
+          "programs": 31,
+          "programsSize": 242822,
+          "readbackBuffers": 0,
+          "readbackBuffersSize": 0,
+          "renderTargets": 4,
+          "storageAttributes": 0,
+          "storageAttributesSize": 0,
+          "textures": 84,
+          "texturesSize": 267638409,
+          "uniformBuffers": 100,
+          "uniformBuffersSize": 28864,
+          "total": 270361019
+        }
+      }
+    },
+    "webgpu-gtao": {
+      "warmup": {
+        "revision": "187",
+        "timestampSupport": true,
+        "fps": 58.5,
+        "intervals": {
+          "n": 117,
+          "max": 66.60000000000036,
+          "mean": 17.094017094017094,
+          "p95": 16.799999999999272
+        },
+        "cpu": {
+          "n": 118,
+          "max": 4.600000023841858,
+          "mean": 1.647457630452463,
+          "p95": 2.800000011920929
+        },
+        "gpu": {
+          "n": 30,
+          "max": 20.216816,
+          "mean": 2.1695626999999997,
+          "p95": 13.796792
+        },
+        "physics": {
+          "switchClosed": true,
+          "mechanicalContactClosed": false,
+          "circuitClosed": false,
+          "playing": true,
+          "simSpeed": 1,
+          "effectiveSpeed": 1,
+          "theta": 0.029256723561434047,
+          "thetaStrike": 0.044,
+          "thetaContactBreak": 0.006753246753246753,
+          "thetaNormalized": 0.6649255354871375,
+          "omega": -0.6318049296980581,
+          "screwOffsetMm": 0,
+          "faultMode": "none",
+          "topology": {
+            "batteryVoltageV": 3,
+            "totalResistanceOhm": 6,
+            "currentAmp": 0,
+            "switchClosed": true,
+            "mechanicalContactClosed": false,
+            "wireContinuity": true,
+            "contactConductive": false,
+            "circuitClosed": false,
+            "targetCurrentNorm": 0,
+            "leftPole": "NONE",
+            "rightPole": "NONE",
+            "statusSummary": "机械触点分离 · 回路断开"
+          },
+          "currentLevel": 0,
+          "magnetism": 0,
+          "sparkIntensity": 0,
+          "bellVib": 0.7465000000000019,
+          "bellVibPhase": 479.9999999999729,
+          "switchAngle": 0,
+          "stage": 2,
+          "mechanicalState": "rebounding",
+          "strikeCount": 84,
+          "isStepping": false,
+          "targetStage": null
+        },
+        "strikeDelta": 17,
+        "memory": {
+          "attributes": 176,
+          "attributesSize": 2018648,
+          "geometries": 47,
+          "indexAttributes": 46,
+          "indexAttributesSize": 432300,
+          "indirectStorageAttributes": 0,
+          "indirectStorageAttributesSize": 0,
+          "programs": 54,
+          "programsSize": 476778,
+          "readbackBuffers": 0,
+          "readbackBuffersSize": 0,
+          "renderTargets": 6,
+          "storageAttributes": 0,
+          "storageAttributesSize": 0,
+          "textures": 89,
+          "texturesSize": 294854509,
+          "uniformBuffers": 195,
+          "uniformBuffersSize": 57168,
+          "total": 297839403
+        }
+      },
+      "running": {
+        "revision": "187",
+        "timestampSupport": true,
+        "fps": 59.802392095683835,
+        "intervals": {
+          "n": 299,
+          "max": 33.29999999999927,
+          "mean": 16.72173913043478,
+          "p95": 16.799999999999272
+        },
+        "cpu": {
+          "n": 300,
+          "max": 3.899999976158142,
+          "mean": 1.5926666657129924,
+          "p95": 2.800000011920929
+        },
+        "gpu": {
+          "n": 30,
+          "max": 21.978915999999998,
+          "mean": 4.388096899999999,
+          "p95": 21.25326
+        },
+        "physics": {
+          "switchClosed": true,
+          "mechanicalContactClosed": true,
+          "circuitClosed": true,
+          "playing": true,
+          "simSpeed": 1,
+          "effectiveSpeed": 1,
+          "theta": 0.004693953738737034,
+          "thetaStrike": 0.044,
+          "thetaContactBreak": 0.006753246753246753,
+          "thetaNormalized": 0.10668076678947805,
+          "omega": -0.8612988404808362,
+          "screwOffsetMm": 0,
+          "faultMode": "none",
+          "topology": {
+            "batteryVoltageV": 3,
+            "totalResistanceOhm": 6,
+            "currentAmp": 0.5,
+            "switchClosed": true,
+            "mechanicalContactClosed": true,
+            "wireContinuity": true,
+            "contactConductive": true,
+            "circuitClosed": true,
+            "targetCurrentNorm": 1,
+            "leftPole": "N",
+            "rightPole": "S",
+            "statusSummary": "3.0 V 通路"
+          },
+          "currentLevel": 0.41671554936944166,
+          "magnetism": 0.07393490202015202,
+          "sparkIntensity": 0,
+          "bellVib": 0.5807500000000032,
+          "bellVibPhase": 1203.8999999999996,
+          "switchAngle": 0,
+          "stage": 4,
+          "mechanicalState": "rebounding",
+          "strikeCount": 130,
+          "isStepping": false,
+          "targetStage": null
+        },
+        "strikeDelta": 42,
+        "memory": {
+          "attributes": 176,
+          "attributesSize": 2018648,
+          "geometries": 47,
+          "indexAttributes": 46,
+          "indexAttributesSize": 432300,
+          "indirectStorageAttributes": 0,
+          "indirectStorageAttributesSize": 0,
+          "programs": 54,
+          "programsSize": 476778,
+          "readbackBuffers": 0,
+          "readbackBuffersSize": 0,
+          "renderTargets": 6,
+          "storageAttributes": 0,
+          "storageAttributesSize": 0,
+          "textures": 89,
+          "texturesSize": 294854509,
+          "uniformBuffers": 195,
+          "uniformBuffersSize": 57168,
+          "total": 297839403
+        }
+      },
+      "orbit": {
+        "revision": "187",
+        "timestampSupport": true,
+        "fps": 59.40237609504381,
+        "intervals": {
+          "n": 297,
+          "max": 33.400000000001455,
+          "mean": 16.83434343434343,
+          "p95": 16.799999999999272
+        },
+        "cpu": {
+          "n": 298,
+          "max": 4,
+          "mean": 0.832214763700562,
+          "p95": 2.400000035762787
+        },
+        "gpu": {
+          "n": 30,
+          "max": 20.794976,
+          "mean": 3.5732261666666663,
+          "p95": 20.631141999999997
+        },
+        "physics": {
+          "switchClosed": true,
+          "mechanicalContactClosed": true,
+          "circuitClosed": true,
+          "playing": false,
+          "simSpeed": 1,
+          "effectiveSpeed": 1,
+          "theta": 0,
+          "thetaStrike": 0.044,
+          "thetaContactBreak": 0.006753246753246753,
+          "thetaNormalized": 0,
+          "omega": 0,
+          "screwOffsetMm": 0,
+          "faultMode": "none",
+          "topology": {
+            "batteryVoltageV": 3,
+            "totalResistanceOhm": 6,
+            "currentAmp": 0.5,
+            "switchClosed": true,
+            "mechanicalContactClosed": true,
+            "wireContinuity": true,
+            "contactConductive": true,
+            "circuitClosed": true,
+            "targetCurrentNorm": 1,
+            "leftPole": "N",
+            "rightPole": "S",
+            "statusSummary": "3.0 V 通路"
+          },
+          "currentLevel": 0,
+          "magnetism": 0,
+          "sparkIntensity": 0,
+          "bellVib": 0,
+          "bellVibPhase": 0,
+          "switchAngle": 0,
+          "stage": 0,
+          "mechanicalState": "rest",
+          "strikeCount": 134,
+          "isStepping": false,
+          "targetStage": null
+        },
+        "strikeDelta": 0,
+        "memory": {
+          "attributes": 176,
+          "attributesSize": 2018648,
+          "geometries": 47,
+          "indexAttributes": 46,
+          "indexAttributesSize": 432300,
+          "indirectStorageAttributes": 0,
+          "indirectStorageAttributesSize": 0,
+          "programs": 54,
+          "programsSize": 476778,
+          "readbackBuffers": 0,
+          "readbackBuffersSize": 0,
+          "renderTargets": 6,
+          "storageAttributes": 0,
+          "storageAttributesSize": 0,
+          "textures": 89,
+          "texturesSize": 294854509,
+          "uniformBuffers": 195,
+          "uniformBuffersSize": 57168,
+          "total": 297839403
+        }
+      }
+    },
+    "webgpu-ssr": {
+      "warmup": {
+        "revision": "187",
+        "timestampSupport": true,
+        "fps": 52.50262513125662,
+        "intervals": {
+          "n": 105,
+          "max": 66.70000000000073,
+          "mean": 19.046666666666646,
+          "p95": 33.39999999999782
+        },
+        "cpu": {
+          "n": 106,
+          "max": 3.5,
+          "mean": 1.2075471698113207,
+          "p95": 2.700000047683716
+        },
+        "gpu": {
+          "n": 30,
+          "max": 113.46751800000001,
+          "mean": 44.54067280000001,
+          "p95": 103.92387199999999
+        },
+        "physics": {
+          "switchClosed": true,
+          "mechanicalContactClosed": false,
+          "circuitClosed": false,
+          "playing": true,
+          "simSpeed": 1,
+          "effectiveSpeed": 1,
+          "theta": 0.029651601642495334,
+          "thetaStrike": 0.044,
+          "thetaContactBreak": 0.006753246753246753,
+          "thetaNormalized": 0.6739000373294395,
+          "omega": -0.6248078197622178,
+          "screwOffsetMm": 0,
+          "faultMode": "none",
+          "topology": {
+            "batteryVoltageV": 3,
+            "totalResistanceOhm": 6,
+            "currentAmp": 0,
+            "switchClosed": true,
+            "mechanicalContactClosed": false,
+            "wireContinuity": true,
+            "contactConductive": false,
+            "circuitClosed": false,
+            "targetCurrentNorm": 0,
+            "leftPole": "NONE",
+            "rightPole": "NONE",
+            "statusSummary": "机械触点分离 · 回路断开"
+          },
+          "currentLevel": 0,
+          "magnetism": 0,
+          "sparkIntensity": 0,
+          "bellVib": 0.7497500000000019,
+          "bellVibPhase": 479.8499999999729,
+          "switchAngle": 0,
+          "stage": 2,
+          "mechanicalState": "rebounding",
+          "strikeCount": 151,
+          "isStepping": false,
+          "targetStage": null
+        },
+        "strikeDelta": 17,
+        "memory": {
+          "attributes": 176,
+          "attributesSize": 2018648,
+          "geometries": 47,
+          "indexAttributes": 46,
+          "indexAttributesSize": 432300,
+          "indirectStorageAttributes": 0,
+          "indirectStorageAttributesSize": 0,
+          "programs": 70,
+          "programsSize": 692337,
+          "readbackBuffers": 0,
+          "readbackBuffersSize": 0,
+          "renderTargets": 10,
+          "storageAttributes": 0,
+          "storageAttributesSize": 0,
+          "textures": 98,
+          "texturesSize": 351442289,
+          "uniformBuffers": 246,
+          "uniformBuffersSize": 80976,
+          "total": 354666550
+        }
+      },
+      "running": {
+        "revision": "187",
+        "timestampSupport": true,
+        "fps": 51.60206408256331,
+        "intervals": {
+          "n": 258,
+          "max": 33.5,
+          "mean": 19.37906976744186,
+          "p95": 33.400000000001455
+        },
+        "cpu": {
+          "n": 259,
+          "max": 3,
+          "mean": 0.8799227805211277,
+          "p95": 1.5
+        },
+        "gpu": {
+          "n": 30,
+          "max": 109.45395300000001,
+          "mean": 24.77649243333333,
+          "p95": 106.68449399999999
+        },
+        "physics": {
+          "switchClosed": true,
+          "mechanicalContactClosed": true,
+          "circuitClosed": true,
+          "playing": true,
+          "simSpeed": 1,
+          "effectiveSpeed": 1,
+          "theta": 0.004693953738737034,
+          "thetaStrike": 0.044,
+          "thetaContactBreak": 0.006753246753246753,
+          "thetaNormalized": 0.10668076678947805,
+          "omega": -0.8612988404808362,
+          "screwOffsetMm": 0,
+          "faultMode": "none",
+          "topology": {
+            "batteryVoltageV": 3,
+            "totalResistanceOhm": 6,
+            "currentAmp": 0.5,
+            "switchClosed": true,
+            "mechanicalContactClosed": true,
+            "wireContinuity": true,
+            "contactConductive": true,
+            "circuitClosed": true,
+            "targetCurrentNorm": 1,
+            "leftPole": "N",
+            "rightPole": "S",
+            "statusSummary": "3.0 V 通路"
+          },
+          "currentLevel": 0.41671554936944166,
+          "magnetism": 0.07393490202015202,
+          "sparkIntensity": 0,
+          "bellVib": 0.5807500000000032,
+          "bellVibPhase": 1203.8999999999996,
+          "switchAngle": 0,
+          "stage": 4,
+          "mechanicalState": "rebounding",
+          "strikeCount": 197,
+          "isStepping": false,
+          "targetStage": null
+        },
+        "strikeDelta": 42,
+        "memory": {
+          "attributes": 176,
+          "attributesSize": 2018648,
+          "geometries": 47,
+          "indexAttributes": 46,
+          "indexAttributesSize": 432300,
+          "indirectStorageAttributes": 0,
+          "indirectStorageAttributesSize": 0,
+          "programs": 70,
+          "programsSize": 692337,
+          "readbackBuffers": 0,
+          "readbackBuffersSize": 0,
+          "renderTargets": 10,
+          "storageAttributes": 0,
+          "storageAttributesSize": 0,
+          "textures": 98,
+          "texturesSize": 351442289,
+          "uniformBuffers": 246,
+          "uniformBuffersSize": 80976,
+          "total": 354666550
+        }
+      },
+      "orbit": {
+        "revision": "187",
+        "timestampSupport": true,
+        "fps": 53.20212808512338,
+        "intervals": {
+          "n": 266,
+          "max": 33.5,
+          "mean": 18.79624060150377,
+          "p95": 33.39999999999418
+        },
+        "cpu": {
+          "n": 267,
+          "max": 2.300000011920929,
+          "mean": 0.7528089867548996,
+          "p95": 1.0999999642372131
+        },
+        "gpu": {
+          "n": 30,
+          "max": 85.168244,
+          "mean": 13.869999566666667,
+          "p95": 83.199896
+        },
+        "physics": {
+          "switchClosed": true,
+          "mechanicalContactClosed": true,
+          "circuitClosed": true,
+          "playing": false,
+          "simSpeed": 1,
+          "effectiveSpeed": 1,
+          "theta": 0,
+          "thetaStrike": 0.044,
+          "thetaContactBreak": 0.006753246753246753,
+          "thetaNormalized": 0,
+          "omega": 0,
+          "screwOffsetMm": 0,
+          "faultMode": "none",
+          "topology": {
+            "batteryVoltageV": 3,
+            "totalResistanceOhm": 6,
+            "currentAmp": 0.5,
+            "switchClosed": true,
+            "mechanicalContactClosed": true,
+            "wireContinuity": true,
+            "contactConductive": true,
+            "circuitClosed": true,
+            "targetCurrentNorm": 1,
+            "leftPole": "N",
+            "rightPole": "S",
+            "statusSummary": "3.0 V 通路"
+          },
+          "currentLevel": 0,
+          "magnetism": 0,
+          "sparkIntensity": 0,
+          "bellVib": 0,
+          "bellVibPhase": 0,
+          "switchAngle": 0,
+          "stage": 0,
+          "mechanicalState": "rest",
+          "strikeCount": 201,
+          "isStepping": false,
+          "targetStage": null
+        },
+        "strikeDelta": 0,
+        "memory": {
+          "attributes": 176,
+          "attributesSize": 2018648,
+          "geometries": 47,
+          "indexAttributes": 46,
+          "indexAttributesSize": 432300,
+          "indirectStorageAttributes": 0,
+          "indirectStorageAttributesSize": 0,
+          "programs": 70,
+          "programsSize": 692337,
+          "readbackBuffers": 0,
+          "readbackBuffersSize": 0,
+          "renderTargets": 10,
+          "storageAttributes": 0,
+          "storageAttributesSize": 0,
+          "textures": 98,
+          "texturesSize": 351442289,
+          "uniformBuffers": 246,
+          "uniformBuffersSize": 80976,
+          "total": 354666550
+        }
+      }
+    }
+  }
+}

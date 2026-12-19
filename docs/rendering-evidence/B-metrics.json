@@ -1,0 +1,37 @@
+{
+  "mode": "B",
+  "device": "GPU",
+  "deviceNames": [
+    "Apple M4 (GPU - 10 cores)"
+  ],
+  "samples": 128,
+  "lensMm": 39.2502326965332,
+  "sensorFit": "VERTICAL",
+  "sensorHeightMm": 24,
+  "exposureEV": 0.137503519654274,
+  "matchedMeshes": 45,
+  "hiddenMeshes": [
+    "coil_bridge",
+    "schem_battery_neg",
+    "schem_battery_pos",
+    "schem_battery_series_link",
+    "schem_switch_nodes"
+  ],
+  "views": {
+    "overview": {
+      "seconds": 13.86099275003653
+    },
+    "battery": {
+      "seconds": 12.229797666950617
+    },
+    "contact": {
+      "seconds": 11.308746750000864
+    },
+    "magnet": {
+      "seconds": 13.11249641602626
+    },
+    "hammer": {
+      "seconds": 11.437648374994751
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "browser": "159.0.8154.58",
+  "logs": [],
+  "initMs": 202,
+  "convertedAttributes": 173,
+  "coatDisabled": 14,
+  "overview": {
+    "1": {
+      "samples": 1,
+      "ms": 634.6999999880791,
+      "frames": 6
+    },
+    "8": {
+      "samples": 8,
+      "ms": 746.6999999880791,
+      "frames": 28
+    },
+    "32": {
+      "samples": 32,
+      "ms": 2992,
+      "frames": 96
+    },
+    "128": {
+      "samples": 128,
+      "ms": 12249.100000023842,
+      "frames": 384
+    }
+  },
+  "hammer": {
+    "1": {
+      "samples": 1,
+      "ms": 64,
+      "frames": 4
+    },
+    "8": {
+      "samples": 8,
+      "ms": 960.5,
+      "frames": 28
+    },
+    "32": {
+      "samples": 32,
+      "ms": 3536.5,
+      "frames": 96
+    },
+    "128": {
+      "samples": 128,
+      "ms": 15043,
+      "frames": 384
+    }
+  },
+  "orbit": {
+    "ms": 2517.400000035763,
+    "count": 82,
+    "samples": 0.25
+  },
+  "mechanical": {
+    "updateMs": 16.899999976158142,
+    "samples": 0,
+    "physics": {
+      "switchClosed": false,
+      "mechanicalContactClosed": true,
+      "circuitClosed": false,
+      "playing": false,
+      "simSpeed": 1,
+      "effectiveSpeed": 1,
+      "theta": 0,
+      "thetaStrike": 0.044,
+      "thetaContactBreak": 0.006753246753246753,
+      "thetaNormalized": 0,
+      "omega": 0,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "topology": {
+        "batteryVoltageV": 3,
+        "totalResistanceOhm": 6,
+        "currentAmp": 0,
+        "switchClosed": false,
+        "mechanicalContactClosed": true,
+        "wireContinuity": true,
+        "contactConductive": true,
+        "circuitClosed": false,
+        "targetCurrentNorm": 0,
+        "leftPole": "NONE",
+        "rightPole": "NONE",
+        "statusSummary": "电源开关 S 断开"
+      },
+      "currentLevel": 0,
+      "magnetism": 0,
+      "sparkIntensity": 0,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "switchAngle": 0.92,
+      "stage": -1,
+      "mechanicalState": "rest",
+      "strikeCount": 0,
+      "isStepping": false,
+      "targetStage": null
+    }
+  },
+  "open": {
+    "samples": 16,
+    "ms": 1999.199999988079,
+    "frames": 64
+  }
+}

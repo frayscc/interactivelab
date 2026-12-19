@@ -1,0 +1,222 @@
+{
+  "vertices": 3738,
+  "indices": 17856,
+  "triangles": 5952,
+  "normalUnitMaxError": 0.0014610674690332948,
+  "tangentUnitMaxError": 0.0013925253939607307,
+  "normalTangentMaxAbsDot": 0.002356975771865971,
+  "invalidHandedness": 0,
+  "degenerateFaces": 0,
+  "opposingFaceNormal": 0,
+  "uvDegenerateFaces": 0,
+  "uvOrientation": {
+    "positiveFaces": 2112,
+    "negativeFaces": 3840,
+    "positiveTangentWCorners": 11520,
+    "negativeTangentWCorners": 6336,
+    "cornersOppositeW": 17856,
+    "allThreeCornersOppositeW": 5952,
+    "note": "Compare sign(det(dUV)) with tangent.w for faces wound with N. V is flipped on Blender glTF export. Opposite signs alone do not imply invalid tangents or a broken normal map."
+  },
+  "material": {
+    "name": "polished_brass.001",
+    "gltfExtensions": [],
+    "baseColor": {
+      "texCoord": 0,
+      "offset": [
+        0,
+        0
+      ],
+      "rotation": 0,
+      "scale": [
+        1,
+        1
+      ]
+    },
+    "normal": {
+      "texCoord": 0,
+      "offset": [
+        0,
+        0
+      ],
+      "rotation": 0,
+      "scale": [
+        1,
+        1
+      ]
+    },
+    "metallicRoughness": {
+      "texCoord": 0,
+      "offset": [
+        0,
+        0
+      ],
+      "rotation": 0,
+      "scale": [
+        1,
+        1
+      ]
+    },
+    "ao": {
+      "texCoord": 0,
+      "offset": [
+        0,
+        0
+      ],
+      "rotation": 0,
+      "scale": [
+        1,
+        1
+      ]
+    },
+    "threeRevision": "170",
+    "anisotropy": 0.19,
+    "anisotropyRotation": 0,
+    "anisotropyMap": {
+      "size": [
+        128,
+        128
+      ],
+      "texCoord": 0,
+      "flipY": false,
+      "uvMatrix": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "restPose": {
+    "hierarchy": [
+      {
+        "name": "bell_dome",
+        "scale": [
+          0.029199999757111073,
+          0.029199999757111073,
+          0.029199999757111073
+        ]
+      },
+      {
+        "name": "bell_gong",
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "determinant": 0.00002489708737870956,
+    "localBoundsCenter": [
+      0,
+      0,
+      0
+    ],
+    "worldBoundsCenterM": [
+      0.07899999991059303,
+      0.02880000090226531,
+      0.014099999330937862
+    ],
+    "worldAxis": [
+      0,
+      1,
+      0
+    ],
+    "worldDiameterM": 0.058399999514222145
+  },
+  "axisErrorDegrees": {
+    "reference": "Unoriented circular tangent Q = normalize((position - center) cross Y), with B = normalize(N cross T) * tangent.w. Error = acos(abs(dot(normalize(T*x + B*y), Q))).",
+    "methods": "analytic = (-dv, du) at UV0 relative to (0.5, 0.5). productionMip0 = bilinear production RG decoded to [-1,1]. FlipR negates x only. projected = (dot(Q,T), dot(Q,B)).",
+    "limits": "Rest-pose vertex estimates for the exterior UV island only. Includes duplicate seam vertices. Excludes pixel weighting, mip selection, fragment interpolation, normal perturbation, vibration and BRDF evaluation. The outer UV band approximates shoulder and rim location. Evaluating the actual curvature and optical response requires further measurements.",
+    "bands": "UV radius from (0.5, 0.5). Exterior 0.015 to 0.48 inclusive. Crown below 0.40. Shoulder and rim at or above 0.40.",
+    "exterior": {
+      "vertices": 2208,
+      "analytic": {
+        "median": 45.12677550508646,
+        "p95": 85.36626715825666,
+        "max": 89.90740459815058
+      },
+      "analyticFlipR": {
+        "median": 2.627529428685098,
+        "p95": 31.653997711785287,
+        "max": 34.878229700734245
+      },
+      "productionMip0": {
+        "median": 45.15040249828677,
+        "p95": 85.36626715825666,
+        "max": 89.93784859818517
+      },
+      "flipRMip0": {
+        "median": 2.6594569830386448,
+        "p95": 31.694810453060377,
+        "max": 34.96042320538668
+      },
+      "projected": {
+        "median": 0.02278053434627134,
+        "p95": 0.057304090533930846,
+        "max": 0.08851937941355402
+      }
+    },
+    "crown": {
+      "vertices": 1248,
+      "analytic": {
+        "median": 44.9858790916837,
+        "p95": 84.57510878490623,
+        "max": 89.90740459815058
+      },
+      "analyticFlipR": {
+        "median": 0.5422963778621326,
+        "p95": 6.908458276314059,
+        "max": 9.678755902525358
+      },
+      "productionMip0": {
+        "median": 45.07691335125078,
+        "p95": 84.57492730315401,
+        "max": 89.93784859818517
+      },
+      "flipRMip0": {
+        "median": 0.5316811933653364,
+        "p95": 6.942205511841737,
+        "max": 9.763170533851925
+      },
+      "projected": {
+        "median": 0.024380710906273736,
+        "p95": 0.0602041641274177,
+        "max": 0.08851937941355402
+      }
+    },
+    "shoulderAndRim": {
+      "vertices": 960,
+      "analytic": {
+        "median": 45.12677550508646,
+        "p95": 85.62386825929248,
+        "max": 89.88474304522333
+      },
+      "analyticFlipR": {
+        "median": 18.735042362366357,
+        "p95": 33.77639533568391,
+        "max": 34.878229700734245
+      },
+      "productionMip0": {
+        "median": 45.18437983590381,
+        "p95": 85.59156355509681,
+        "max": 89.89978275583456
+      },
+      "flipRMip0": {
+        "median": 18.683417404572346,
+        "p95": 33.91187255148532,
+        "max": 34.96042320538668
+      },
+      "projected": {
+        "median": 0.019221553251717507,
+        "p95": 0.05190280051680418,
+        "max": 0.07857151090315141
+      }
+    }
+  }
+}

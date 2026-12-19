@@ -1,0 +1,391 @@
+# InteractiveLab 照片级拟真渲染技术验证
+
+**技术验证已完成，电铃增强预览待人工审阅。正式架构迁移已暂停。**
+
+基线 `f107ff5`（V8），实验分支 `experiment/rendering-fidelity-spike`，验证日期 2026-12-18 至 12-19。范围为直流电铃。现有产品源代码、UI/UX、物理状态机、其他实验与生产 GLB 均沿用基线。
+
+## 1. 决策摘要
+
+**确认采用 Three.js WebGL 2 与 Cycles 静态遮蔽烘焙的组合。** 以电铃独立预览 F 作为下一步生产评审样本。课堂交互继续使用现有光栅渲染、实时阴影和原物理状态机。离线 Cycles 用于高质量静帧、材质校准和小型静态遮蔽贴图。保留 WebGPU/TSL 的升级选项，并把浏览器路径追踪作为未来暂停后静态特写的独立候选。现有证据不足以启动引擎迁移。
+
+- 黄铜铃罩宽而不自然的条形高光，首要可控因素是运行时各向异性方向与强度及摄影棚反射。在固定几何、同机位、同纹理下，仅关闭 `anisotropy=0.19` 就能显著收敛该高光。关闭 normal map 或局部探针的影响小得多。曲面数值检查通过，但原方向图与实际切线基底不匹配。根据 CAD 旋转轴投影圆周方向后，外壁顶点轴向误差中位数从 45.15° 降至 0.023°。在修正后的方向场上进一步降低强度，减少了残留的环形高光。
+- Cycles B 在相同 GLB 上显示真实的线圈铜色反射、螺母与碗沿的遮挡、板面接触阴影与局部反射视差。WebGL 的局部探针能近似邻近环境，却无法逐像素计算随视点及运动而改变的互反射。
+- 优化后的 Cycles C 软箱光照改善阴影过渡、物件色彩和金属明暗层次。扫描粗糙度的对照显示通用钢板扫描直接用于旋压黄铜过于斑驳。现有程序化工艺纹理为可用基础，需要实物校准和特定工艺的扫描数据。
+- Apple M4 上生产 WebGL 2 及各向异性消融保持约 60 FPS。WebGPU r187 的基础光栅渲染同样达到 60 FPS，且复现宽高光。全分辨率 GTAO 和半分辨率 SSR 的成本明显增加。路径追踪支持几何解码后的静态高品质反射，动态刷新时累计采样会被清零，旧版清漆材质存在兼容缺陷。
+
+### 1.1 建议审阅的效果
+
+启动第 10 节的 5176 服务后，可直接打开 [电铃增强预览 F](http://localhost:5176/?exp=electric-bell&look=fidelity) 和 [生产基线 A](http://localhost:5176/?exp=electric-bell)。两者使用同一套课堂界面、交互、物理求解器和生产 GLB。关闭预览仅需移除 URL 中的 `look=fidelity`。审阅页也可离线阅读下列截图。
+
+**M4 上全景敲击与相机旋转均约 60 FPS。** 最终 F 敲击时 GPU 均值为 5.05 ms，对应基线为 4.25 ms。5 秒内都完成 42 次敲击。新增一张 42,882 B 的静态桌面 AO，模型加该图共 3,362,990 B。主渲染仍是 WebGL 2，未启用全屏 GTAO、SSR 或路径追踪。
+
+三列从左至右为生产基线 A、最终实时预览 F 和离线柔光棚 C-opt。
+
+![同一模型五个机位，从左至右为原版 WebGL、增强预览 F、离线 Cycles C](rendering-evidence/fidelity-comparison.jpg)
+
+| 实时 F 五个机位 | 重点观察 | 尚存差距 |
+|---|---|---|
+| [实物全景](rendering-evidence/fidelity-overview.webp) | 底板投影边缘柔化，木板正面与夹层更易区分，铭牌对比提高 | 板侧缺少离线渲染的多次反弹，部分位置仍偏暗 |
+| [黄铜与小锤](rendering-evidence/fidelity-hammer.webp) | 车削纹和圆周方向一致，左侧出现铜线反射，锤球下方反射金色铃罩 | 螺帽和下沿的环境反射依然简化，局部探针不能恢复逐像素多次反射 |
+| [绕组与铁芯](rendering-evidence/fidelity-magnet.webp) | 清漆高光沿线匝变化，保留暗铁表面微孔，支脚与板面间有明暗过渡 | 近景匝线轮廓仍取决于现有低模包络 |
+| [触点及螺钉](rendering-evidence/fidelity-contact.webp) | 顶面反光收敛，弹簧与触点保持可辨识 | 金属侧壁仍显均匀，接触区缺少精确遮挡反射 |
+| [电池与底板](rendering-evidence/fidelity-battery.webp) | 木纹和电池文字在斜视下更清楚，导线投影随距离变化 | 端帽与电池盒的相互反射弱于 Cycles |
+
+另有 [2880×1800 Cycles 离线精修静帧](rendering-evidence/C-print-overview.webp)。保持 C-opt 同一模型、全景机位和扫描混合，条光及补光调整到 2.05 W、1.05 W，曝光 −0.79 EV。最高 256 samples、自适应阈值 0.008，M4 Metal 用时 82.80 s。[渲染记录](rendering-evidence/C-print-metrics.json) 供查验。这张图用于静态展示，排除在 1440×900 统一比较之外。
+
+## 2. 可复现的统一条件
+
+| 项目 | 实测条件 |
+|---|---|
+| 设备 | Mac mini Apple M4，10 核 GPU / 10 核 CPU，16 GB 统一内存，60 Hz 显示刷新 |
+| 浏览器 | Chrome 159.0.8154.58，Playwright 独立会话，真实 ANGLE Metal / 原生 WebGPU 后端，DPR 1 |
+| 离线 | Blender 5.3.1，Cycles Metal GPU 10 核，128 samples，降噪，12 总反弹、6 diffuse、8 glossy |
+| 输入 | `public/models/electric-bell.glb`，3,320,108 B，79,156 三角面，37 张纹理，45 个实物可见网格，72,224 可见三角面（另有桌面） |
+| 哈希 | `0d9887b6be9c0d581f635e63cd28eac6e3db2b92a9f44caba878ef07120448b5` |
+| 机位 | 直接复用 `ElectricBellExperiment.meta.cameraPresets` 五个生产机位（全景 / 敲击 / 电磁铁 / 触点 / 电池），1440×900，垂直 FOV 34°，Blender 24 mm 垂直感光面对应 39.250 mm 焦距 |
+| 物理 | 闭合开关、静止衔铁 θ=0，暂停且叠加层/标注不参与 A/B/C 光学截图。性能测试采用正常 1× 运行或相机旋转，机械动作使用原 `BellPhysics` |
+| 时间 | 5 s rAF 采样，预先挂载、预热并独立串行测量，Windows 普通教学电脑未验证 |
+
+A 组使用真实 `StageHost` + `ElectricBellExperiment.mount/syncVisuals` + `createBellStudio/upgradeBellMaterials`，隔离页面仅移除教学 UI 干扰以便逐像素比对，额外用实际产品页面验证 UI。曝光 1.10，AgX/sRGB，主光/补光 2.35/0.36，半球 0.12，环境强度 1.05。256² HDR PMREM 以及铃罩/锤球静态局部探针为原有配置，2048² PCF 阴影和浏览器标准 MSAA 保留。
+
+B 组从最终 Web GLB 直接解出 Meshopt、将 WebP 无损解码为 PNG，保留 UV、法线、金属度、粗糙度与所有几何属性。共匹配 45 个可见网格。重建 V8 摄影棚四块有限角度 HDR 发光面为 1024×512 线性 RGBE 环境，使用同方向同 RGB 的太阳光、同一桌面几何与曝光倍数 `log2(1.10)=0.1375 EV`。导入运行时清漆、IOR、粗糙度、法线比例，铃罩使用相同 0.19 各向异性及由 UV 导出的切向旋转近似。Cycles 求解真实遮挡/互反射。glTF AO 由路径追踪的遮挡替代，半球光 0.12 与桌面环境强度 0.62 没有逐项等价实现。太阳光角直径 0.004 rad 与 WebGL shadow-map PCF 并不数值等价。AgX 同名色调映射存在实现差异，UV 各向异性权重边沿渐变、导入采样和纹理过滤亦存在差异。因此 A/B 是匹配条件的实用比较，仍包含材质模型与渲染器实现差异。
+
+C 组保留 B 的模型与机位。初版 `C-<机位>` 使用项目已有 Poly Haven 1K 实拍环境、矩形区域光和四类材质的扫描粗糙度混合（0.22/0.35）。`C-light-*` 保持初版 C 光照与曝光，仅去掉扫描层用于独立验证。最终优化 `C-opt-*` 将实拍环境强度降至 0.22，区域光主光/条光/填光 12/2.5/1.3 W，曝光 −0.42 EV，铜线/黄铜粗糙度扫描混合分别降到 0.06/0.08，铁芯 0.22、木板 0.15，避免通用扫描破坏旋压与漆包线的工艺纹理。所有版本使用同一输入几何。
+
+[相机、照明、可见网格与材质快照](rendering-evidence/scene.json) · [源资产哈希及验证器](rendering-evidence/asset.json) · [B 渲染记录](rendering-evidence/B-metrics.json) · [C 最终渲染记录](rendering-evidence/C-opt-metrics.json)
+
+## 3. A / B / C 渲染对照
+
+各行依次为生产 A、受控 Cycles B、最终 C（C-opt）。点击表格中的链接可查看全分辨率 1440×900 的实际渲染图。下表与总览图均源自渲染输出，未使用生成式参考图。
+
+![五个同机位的 A/B/C 对照](rendering-evidence/ABC-comparison.jpg)
+
+| 机位 | A WebGL 2 | B Cycles 受控 | C Cycles 优质布光与材质 |
+|---|---|---|---|
+| 全景 | [A](rendering-evidence/production-overview.webp) | [B](rendering-evidence/B-overview.webp) | [C](rendering-evidence/C-opt-overview.webp) |
+| 黄铜铃罩 / 锤球 | [A](rendering-evidence/production-hammer.webp) | [B](rendering-evidence/B-hammer.webp) | [C](rendering-evidence/C-opt-hammer.webp) |
+| 漆包线 / 铁芯 | [A](rendering-evidence/production-magnet.webp) | [B](rendering-evidence/B-magnet.webp) | [C](rendering-evidence/C-opt-magnet.webp) |
+| 接线柱及触点 | [A](rendering-evidence/production-contact.webp) | [B](rendering-evidence/B-contact.webp) | [C](rendering-evidence/C-opt-contact.webp) |
+| 电池及底板 | [A](rendering-evidence/production-battery.webp) | [B](rendering-evidence/B-battery.webp) | [C](rendering-evidence/C-opt-battery.webp) |
+
+实际图像观察如下。
+
+| 视觉指标 | A | B | C 最终 |
+|---|---|---|---|
+| 金属反射 | 铃罩宽条高光、橙色下沿较均匀。镜球反射偏灰 | 高光更集中，左侧有铜线真实反射，锤球可见铃罩 | 面积光方向明确，条光轮廓和侧缘黄色更自然，仍需依据真实黄铜照片校色 |
+| 间接光照/接触阴影 | 局部 AO 与 PCF，软阴影有些平 | 线圈下方、触点底座、支脚、铃罩更可信。太阳光影较硬 | 大面积光使接触处保留遮挡并形成连续柔和半影 |
+| 微观加工 | 车削、匝纹、木纹可辨，镜面光带干扰观察 | 相同纹理在正确的金属互反射下更有层次 | 适度扫描变化丰富表面，通用粗糙图仍可能过度做旧 |
+| 边缘及近景 | 紧固件与匝纹具备可信轮廓，局部反射夸张 | 同轮廓、纹理可读取，接触处更有厚度 | 同轮廓，柔光减少反差，极近处仍可辨识低模和重复纹理 |
+| 旋转一致性 | 宏观稳定，静态探针有视差近似 | 逐像素真实反射，单图离线 | 逐像素真实反射，单图离线 |
+
+仓库与本任务输入中没有指定的商业摄影参考原图，无法进行实物照片的色彩/高光尺寸标定及接近程度评分。B/C 可作为同模型内部比较基准。视觉排序为本机人工/AI 逐图观察，未进行多人盲评、相机光度计实测或主观分数编造。
+
+## 4. 黄铜铃罩异常高光定位
+
+![铃罩逐因素消融](rendering-evidence/brass-ablation.jpg)
+
+使用生产 `MeshPhysicalMaterial`，在基线基础上分别调整表中参数。实拍 HDRI 组还需移除局部探针以显示新的全局环境，另用无探针组作为其对照。固定铃罩区域椭圆 ROI 排除中心螺母，记录 853,821 个 RGB 通道样本的平均绝对差（MAE，量程 0–255）。差值描述改变程度，真实感排序仍依据实际高光形状与 B/C 图像。
+
+| 单因素 | MAE | 肉眼观察 / 归因 |
+|---|---:|---|
+| 移除铃罩局部探针（保留全局 PMREM） | 1.69 | 异常条状高光仍在。当前探针中心采样与全局环境在此角度相近 |
+| 关闭各向异性 0.19 → 0 | 21.08 | 明显收敛为较连续的高光，接近 B 的反射形态。强度与切向贴图/BRDF 需共同校准 |
+| 移除 normal map（原比例 0.72） | 1.15 | 微车削纹消失，主要高光带仍保留 |
+| 仅用均一 roughness 0.34 | 12.26 | 光带扩散及亮度变化较大，ORM 空间变化具有影响 |
+| 换成实拍 studio_small_09（铃罩使用全局 HDRI） | 36.77 | 高光方向、面积及邻近材质亮度变化突出。包含光源与局部探针选择两项差异 |
+| AgX → Neutral | 23.53 | 色彩更饱和、黄色更重。宽光带仍然存在 |
+| B Cycles | 27.20 | 真实近邻反射和更加集中高光，同时含跨实现差异 |
+
+网格细查（[原始统计](rendering-evidence/dome-geometry.json)）中，铃罩含 3,738 顶点、5,952 三角面，退化面 0、反向面顶点法线 0、UV 退化面 0、非法切线手性 0。法线单位长度最大误差 0.00146，切线 0.00139，最大 |N·T|=0.00236，符合压缩量化的小误差量级。该检查排除明显数值/拓扑异常，但无法证明所有曲率和 UV 导数在可见高光区都完美，切向方向场的物理校准仍需要实拍参考。V8 历史测试中 256²→512² PMREM 的三机位平均像素差 <0.02/255，见 [既有验证](visual-benchmark.md)。
+
+### 4.1 旋压方向的补充验证
+
+检查法线长度和切线的正负号只能排查数值异常。原 GLB 铃罩的 UV0 不含旋转和缩放变换，局部 Y 轴穿过中心，静止时为正向均匀缩放。5,952 面的 UV 有向面积符号与三个角点的 `tangent.w` 均相反。单看这一现象无法判断 GLB 是否错误，因此保留原法线贴图和全部几何属性，直接测量方向图在模型表面实际指向何处。
+
+设真实圆周方向为 `Q = normalize((-z, 0, x))`，副切向为 `B = normalize(N × T) × w`。用方向图 RG 在 T、B 上重建轴线，对照 Q，误差取方向相反时等价的锐角。新着色器直接使用 `(Q·T, Q·B)`，保留 B 通道的边缘衰减。下表是静止模型顶点处的估算，原方向图按 128² 第零级双线性采样。结果不包含透视插值、缩小采样、凹凸法线和振动，角度不能换算为拟真度。
+
+| 方向算法 | 外壁 2,208 顶点中位 / P95 | 肩部及边缘 960 顶点中位 / P95 |
+|---|---:|---:|
+| 原方向图 | 45.15° / 85.37° | 45.18° / 85.59° |
+| 仅反转 R | 2.66° / 31.69° | 18.68° / 33.91° |
+| 几何圆周投影 | 0.023° / 0.057° | 0.019° / 0.052° |
+
+![生产方向图、反转通道、几何投影及低强度的同角度对照](rendering-evidence/brass-direction.jpg)
+
+同光照、同纹理、同曝光的浏览器截图对照中，原 A、[仅反转 R](rendering-evidence/axis-flip-hammer.webp)、[圆周投影且强度 0.19](rendering-evidence/axis-project-hammer.webp)、[圆周投影且强度 0.045](rendering-evidence/axis-low-hammer.webp)、完全关闭各向异性与 B 的同一区域 MAE 依次为 **27.20、20.39、20.34、11.50、9.24**。强度 0.19 的修正版仍出现环形高光。关闭各向异性最接近 B 的这个局部图像，低值 0.045 用于验证保留旋压方向的折中效果，两者均有价值。尚无实物测量证明 0.045 是准确的材料常数。用全局反射的两张图单独比较 HDRI，MAE 为 38.07。可见光场也有显著影响。
+
+[方向与网格检查](rendering-evidence/dome-geometry.json) · [方向对照原始数据](rendering-evidence/axis-comparison.json) · [方向投影代码](../scripts/rendering-spike/spun-brass.ts)
+
+[关闭各向异性特写](rendering-evidence/no-anisotropy-hammer.webp) · [去局部探针](rendering-evidence/no-probe-hammer.webp) · [去法线图](rendering-evidence/no-normal-hammer.webp) · [均一粗糙度](rendering-evidence/flat-roughness-hammer.webp) · [Neutral](rendering-evidence/neutral-hammer.webp)
+
+**结论优先级**
+
+1. 各向异性 BRDF/方向场、反射光源形状与粗糙度分布，是铃罩异常宏观高光的主要可控因素。实测 WebGL 即可改变，渲染器更换缺少必要性证据。
+2. 实时光栅的局部遮挡、近邻反射与真实多次反弹不足，解释 A/B 的全局真实感差距。仅提高 PMREM 分辨率带来的收益有限。
+3. 色调映射显著改变色相及对比，保留 AgX 作为可复现的课堂基准。法线纹理和现有几何在常用机位保留，后续重点检查极近景磨损、纹理重复和形状准确性。
+
+[数值消融原始数据](rendering-evidence/brass-diff.json) · [全景各向异性关闭](rendering-evidence/no-anisotropy-overview.webp) · [固定旋转机位对照 A](rendering-evidence/production-orbit.webp) / [关闭各向异性](rendering-evidence/no-anisotropy-orbit.webp)
+
+## 5. 现有技术路线实际验证
+
+![实时候选路线与路径追踪](rendering-evidence/realtime-comparison.jpg)
+
+### 5.1 Three.js WebGL 2 增强
+
+- 实拍 HDRI（已有 1K HDR 浮点源，不进行新增下载）使金属光带更复杂，摄影棚亮度分布仍须针对仪器校准。较低粗糙度的集中反射更受光源形状影响。生产 V8 256² 半浮点 PMREM 与局部 256² CubeCamera 反射已经较成熟。现有探针的反射视差与动态对象排除是它的边界。[全景](rendering-evidence/studio-hdri-overview.webp) · [特写](rendering-evidence/studio-hdri-hammer.webp)
+- 试验 `anisotropy=0` 保留法线图、粗糙图和局部反射，实际全景及旋转仍保持原始模型工艺，得到更集中的宽光带。已进一步验证几何圆周投影与低强度组合，见 4.1。[全景](rendering-evidence/no-anisotropy-overview.webp) · [旋转](rendering-evidence/no-anisotropy-orbit.webp)
+- 运行 WebGL `GTAOPass` + `EffectComposer` + `OutputPass`，12 mm 半径、16 samples、0.65 混合。增强底板、支柱及铁芯周边的接触暗部，效果克制，无法生成铜色的真实互反射。未配置 MSAA 的 composer 边缘有明显锯齿。实测 4× MSAA 解决大部分，成本见性能表。[GTAO](rendering-evidence/gtao-overview.webp) · [GTAO + 4×MSAA](rendering-evidence/gtao-msaa-overview.webp)
+- 保留已烘焙 AO、高质量 PBR 与交互时现有阴影失效机制。高模到低模已有车削和绕组高分辨率高度场烘焙成果。避免为每匝漆包线替换成复杂实体而突破三角面预算。光照烘焙另见 5.3。真实扫描的效果见第 6 节。
+
+### 5.2 Three.js WebGPU + TSL
+
+用同一个 Meshopt/WebP GLB、相同相机和原 `BellPhysics` 测试 WebGPU 实例。保留 runtime material upgrades、方向光与 2048² 阴影。环境为 B 组重建的 HDR equirect，WebGPU 基础版使用全局反射，局部探针移植待做，故与 A 存在此差异。后处理以 TSL MRT 提供 color/normal/depth/metalness/roughness，GTAO 12 mm、16 samples、SSR 半分辨率、0.15 m 最大距离、0.003 m 厚度，SSR 强度 0.65。SSR 的混合为本轮试验，尚未做基于 BRDF 能量的完整 specular 替换与历史稳定化。
+
+| 验证 | 结果 |
+|---|---|
+| r170 初试 | 真实 WebGPUBackend，压缩 GLB 上出现重复 AO/铭牌/UV 采样痕迹，GTAO MRT pipeline 验证告警与无效输出。直接升级后端的兼容风险有实图，具体内部成因待进一步追踪。[r170 纹理异常](rendering-evidence/gpu-r170-base-overview.webp) · [GTAO 失败图](rendering-evidence/gpu-r170-gtao-overview.webp) · [原始日志](rendering-evidence/gpu-r170-metrics.json) |
+| r187 独立新版 | 正确加载同一 GLB 纹理和几何，运行 switch/armature/gong 的原物理逻辑，基本反射和 A 相近。各向异性宽高光仍存在。新版本身不会自动改变 BRDF 的参数问题。[全景](rendering-evidence/gpu-base-overview.webp) · [特写](rendering-evidence/gpu-base-hammer.webp) · [开关断开](rendering-evidence/gpu-open.webp) |
+| GTAO | 支脚暗部与轮廓对比改善轻微，仍无法替代真实全局间接光。[全景](rendering-evidence/gpu-gtao-overview.webp) |
+| GTAO + SSR | 个别可见边缘的反射增强。屏幕外板面/对象与遮挡的真实反射仍不完整，近景无法稳定复现 B 的完整环境。额外开销明显且有随相机变化的帧时间波动。[全景](rendering-evidence/gpu-ssr-overview.webp) · [特写](rendering-evidence/gpu-ssr-hammer.webp) · [旋转机位](rendering-evidence/gpu-ssr-orbit.webp) |
+
+本轮 WebGPU 仅验证物理求解与关键运动件、glTF PBR 与 TSL 后处理。完整产品 `StageHost` 的 PIP、发光叠层、可逆 StudioProfile、按需渲染与动态 DPR 尚未移植。新版日志无 WebGPU 验证错误，独立 Vite 测试入口出现重复 Three.js 实例的警告（见原始 JSON），需在任何正式升级中消除重复依赖。Three.js 官方说明 WebGPU 提供节点材质、MRT 和后端回退，WebGL 仍适用于纯 WebGL2 应用。[WebGPURenderer 文档](https://threejs.org/manual/pages/webgpurenderer) · [后处理文档](https://threejs.org/manual/pages/webgpu-postprocessing.html)
+
+### 5.3 Cycles 静态烘焙 + 实时渲染混合
+
+实测使用原底板 UV，将 Cycles 的 `DIFFUSE/INDIRECT`（关闭 Color、Direct）烘焙到线性 EXR。场景仅保留静态装配，隐藏运动衔铁、接触螺钉、触点片、弹簧、锤杆锤球、闸刀、铃罩振动体等 11 个运动网格及所有原理图网格。运行时底板使用 `lightMap`（UV0，0.7 强度），原实时阴影/反射和纹理均保留。测试采用 Blender UV/Three EXR 扫描线转换。未修改生产 GLB。
+
+| 输出 | 尺寸 / 时间 / 资源 |
+|---|---|
+| 1024² float EXR | 64 samples，4.36 s，12,599,710 B，超过课堂资源预算 |
+| 512² half-float ZIP EXR | 64 samples，2.82 s，1,041,107 B，约 1.04 MB。生产 GLB 仍为原 3.32 MB，合计约 4.36 MB 资源，因此正式接入需要压缩及预算分配 |
+
+板面柔和光照变化可见、收益小于 B 的真正动态互反射。开关抬起及敲击阶段 θ=0.044 rad 的实际截图没有明显静态错误的开关或锤杆阴影残影。现有动态节点实时更新阴影。仍应在正式接入前对多角度、全部运动阶段和不同曝光下的间接光图进行校准，扣除环境漫反射的重复贡献，保证 LUT/图集线性范围准确。
+
+[512² 全景](rendering-evidence/hybrid-small-overview.webp) · [断开](rendering-evidence/hybrid-small-open.webp) · [生产敲击](rendering-evidence/production-strike.webp) / [混合敲击](rendering-evidence/hybrid-small-strike.webp) · [512² 烘焙记录](rendering-evidence/hybrid-bake-small.json) · [1024² 烘焙记录](rendering-evidence/hybrid-bake.json)
+
+Cycles 可烘焙纹理、AO 和间接光。生产 V8 既有 AO 与法线高度场沿用。局部反射环境预计算已经通过 A 现有 CubeCamera 探针实现，它必须避免运动件进入静态捕捉。后续预览 F 在现有探针上尝试了针对绕组所在平面的局部视差修正。后续可把静态部件的漫反射与近邻静态反射按需求预计算，并让开关、锤球、衔铁、振动铃罩维持实时解算。参考 [Blender Cycles Baking](https://docs.blender.org/manual/en/5.0/render/cycles/baking.html)。
+
+### 5.4 浏览器路径追踪
+
+使用与 Three.js r170 兼容的 `three-gpu-pathtracer 0.0.23` / `three-mesh-bvh 0.8.3`，同 GLB、相机、重建 HDRI、Runtime PBR。跨反射使用 6 bounces，1440×900，2×2 tiles，1024² 内部纹理阵列。逐项兼容性验证结果如下。
+
+1. 原始量化 GLB 在旧版 BVH 合并路径中导致错误几何（黑色轮廓），将可见网格的 173 个 attribute 以原 normalized 值转换为浮点，位置、拓扑和纹理不变，轮廓恢复。该问题与合并世界矩阵后维持整数存储相符。[量化输入失败图](rendering-evidence/path-quantized-overview-32.webp) · [日志](rendering-evidence/path-quantized-metrics.json)
+2. 原版清漆在此组合使 14 个有清漆材料的网格显示为黑色。关闭其 coat 与 coat normal（保留其他全部图和因子）恢复板面、线圈、电池、绝缘件。本轮路径追踪图属于兼容性消融，不能当作完全一致 BRDF 的 B 替代。详见 [清漆失败图](rendering-evidence/path-float-coat-overview-32.webp) 和 [保留清漆失败记录](rendering-evidence/path-float-coat-metrics.json)。铃罩各向异性在此旧实现未得到验证。
+3. 静止后，原始路径追踪产生类似 B 的真实近邻反射和接触遮挡，128 samples 仍可见噪声。相机旋转时每帧调用 `updateCamera` 清零样本。2×2 tile 的一次交互帧仅累计 0.25 sample，画面回退至栅格预览。打开闸刀重建 scene/BVH 后必须重新收敛，原物理状态正常。
+
+| 机位 | 1 spp | 8 spp | 32 spp | 128 spp（逐级实测累计时间） |
+|---|---:|---:|---:|---:|
+| 全景 | 0.63 s | +0.75 s | +2.99 s | +12.25 s，合计约 16.62 s |
+| 铃罩 | 0.06 s | +0.96 s | +3.54 s | +15.04 s，合计约 19.60 s |
+
+| 交互 | 测量 |
+|---|---|
+| 场景初次 BVH/材质构建 CPU | 202 ms（不含生产 GLB mount、渲染编译） |
+| 旋转相机持续 2.52 s | 82 次提交，约 32.6 次/s，每次重置至 0.25 spp，期间主要栅格预览 |
+| 断开开关 | `setScene` + GL finish 16.90 ms。重采样到 16 spp 2.00 s，θ=0，电路断开 |
+
+![路径追踪全景 128 spp](rendering-evidence/path-overview-128.webp)
+
+[1 spp](rendering-evidence/path-overview-1.webp) · [8 spp](rendering-evidence/path-overview-8.webp) · [32 spp](rendering-evidence/path-overview-32.webp) · [黄铜特写 128 spp](rendering-evidence/path-hammer-128.webp) · [旋转时](rendering-evidence/path-orbit.webp) · [断开开关重采样](rendering-evidence/path-open.webp) · [原始计时](rendering-evidence/path-metrics.json)
+
+维护者已将 WebGL path tracer 旧实现置于 legacy 路径，当前主线是 WebGPU 版本，接口支持变换、相机和环境更新。新版 WebGPU path tracer 本轮未实测，不能假设相同清漆缺陷或性能。[项目仓库及维护状态](https://github.com/gkjohnson/three-gpu-pathtracer) · [WebGPU API](https://github.com/gkjohnson/three-gpu-pathtracer/blob/main/src/webgpu/API.md)。适用方向为暂停时用户主动触发的高画质静态模式，需要现代版本的材质兼容及降噪验证后才能发布。持续动态课堂主路径需稳定栅格渲染。
+
+### 5.5 最终预览 F 的实现与取舍
+
+1. **灯光和表面材质**。基于生产的线性 HDR 捕获与 256² PMREM，调整五块主光、条光和反光板。主投影光位置为 (−0.27, 0.60, −0.12) m，强度 2.30，补光 0.39、半球光 0.066，AgX 曝光 1.42。相对[较低主光的第一版](rendering-evidence/fidelity-first-overview.webp)，底板前方的投影变短。铃罩粗糙度乘 0.94，圆周方向投影并采用各向异性 0.045。漆包线的清漆强度为 0.48，清漆粗糙度取原 ORM 绿通道的 0.8 倍。木板清漆强度 0.14，粗糙度 0.42，沿用原 AO。电池、铭牌和木纹的彩色纹理采取最高 8× 各向异性过滤，独立于金属 BRDF 参数。[预览光照与材质](../scripts/rendering-spike/fidelity.ts)
+2. **固定物的烘焙遮蔽**。用原始 34 个静态网格对桌面烘焙 512²、跨度 380 mm、半径 50 mm 的线性可见度图，排除 11 个运动网格与 5 个原理网格。M4 用时 2.46 s，灰度 PNG 42,882 B。侧边向外 0 / 10 / 30 mm 的环境可见度约 0.50 / 0.76 / 0.95。[烘焙记录及排除列表](rendering-evidence/ground-ao.json) · [重建脚本](../scripts/rendering-spike/ground-ao.py) · [独立纹理](../scripts/rendering-spike/ground-ao.png)。本方案舍弃附加 1.04 MB 的底板间接光图，避免超出资源预算或重复累加漫反射。
+3. **实时投影**。仅在木板、桌面两个大接收面上使用正交光源的接触硬化软阴影，16 次寻找遮挡深度，最多 48 次滤波。根据遮挡距离调整半影，并保留实时阴影失效机制。其他零件继续用原 PCF。依据铃罩实时包围盒计算开口圆盘遮挡近似，补足铃罩下方的间接光暗部，不在木板上烘焙运动件。[软阴影](../scripts/rendering-spike/soft-shadow.ts)
+4. **邻近反射**。铃罩对线圈方向应用局部平面视差修正。锤球处新增 192² 半浮点投影纹理，使用原 GLB 铃罩与螺帽几何，按两件实际世界矩阵重绘受影响的反射区域。运动时增加两次物体绘制，相机单独旋转时复用原捕获。该辅助通道采用无各向异性的简化 BRDF，省略二次投影，反射边界和极近视差仍有近似。螺帽和锤杆分别复用相邻局部探针。尝试把相同探针用于较远的触点及铁芯时，出现不自然的棕色，已撤回。[反射与遮蔽代码](../scripts/rendering-spike/local-light.ts)
+
+![恢复硬阴影、取消桌面遮蔽、取消局部增强与运动姿态的实际结果](rendering-evidence/fidelity-variants.jpg)
+
+[原 PCF](rendering-evidence/fidelity-hard-overview.webp) · [去桌面 AO](rendering-evidence/fidelity-noGround-overview.webp) · [去局部增强](rendering-evidence/fidelity-noLocal-hammer.webp) · [去线圈视差](rendering-evidence/fidelity-noParallax-magnet.webp) · [开关断开](rendering-evidence/fidelity-open.webp) · [敲击 θ=0.044 rad](rendering-evidence/fidelity-strike.webp) · [固定旋转位置](rendering-evidence/fidelity-orbit.webp)
+
+检查原始 PNG 时，复测基线全景与第一天 A 的 SHA-256 完全一致。为避免只选对 F 有利的部位，下面同时列出两个离线参考与所有取样矩形的平均绝对 RGB 差值。矩形坐标见[取样脚本](../scripts/rendering-spike/fidelity-diff.mjs)及[原始数据](rendering-evidence/fidelity-diff.json)。本表矩形与第 4 节单因素椭圆不同，数值不可直接混用。
+
+| 区域 | A 对 B | F 对 B | A 对 C-opt | 第一版 F 对 C-opt | 最终 F 对 C-opt |
+|---|---:|---:|---:|---:|---:|
+| 全景主体 | 18.60 | 29.13 | 33.51 | 28.42 | 22.58 |
+| 铃罩 | 27.32 | 50.41 | 60.68 | 49.67 | 41.62 |
+| 锤球 | 15.89 | 30.75 | 37.81 | 29.18 | 25.82 |
+| 绕组 | 25.50 | 40.17 | 41.96 | 35.54 | 32.26 |
+| 触点 | 23.62 | 30.62 | 32.85 | 29.60 | 27.28 |
+| 电池 | 23.72 | 33.95 | 35.84 | 30.38 | 25.40 |
+| 底板下沿及桌面 | 25.95 | 36.53 | 38.88 | 40.41 | 25.27 |
+
+最终 F 在七个取样区域都比 A 更接近优质布光 C-opt，同时距离沿用旧布光的 B 更远。亮度和色彩也会推动该指标，不能将差值下降换算为真实感提升百分比。去掉桌面 AO，桌面矩形差值为 8.39。关闭局部增强时锤球矩形差值为 5.92。仅去掉线圈视差时，铃罩中央矩形差值仅 0.034，变化集中在侧缘。视差修正的优先级低于方向修正、软阴影和动态反射。[初版取样](rendering-evidence/fidelity-first-diff.json)
+
+## 6. 材质资产管线选择
+
+![相同 C 光照下有无扫描粗糙图及最终 C](rendering-evidence/scan-material-comparison.jpg)
+
+使用 C-light 与初版 C 相同的光源和曝光，独立比较新扫描层。查看 [黄铜 C-light](rendering-evidence/C-light-hammer.webp) / [C-scan](rendering-evidence/C-hammer.webp)。[电磁铁 C-light](rendering-evidence/C-light-magnet.webp) / [C-scan](rendering-evidence/C-magnet.webp)。[木板 C-light](rendering-evidence/C-light-battery.webp) / [C-scan](rendering-evidence/C-battery.webp)。
+
+| 目标材质 | 现有资产观察 / 扫描试验 | 下一次材质制作校准 |
+|---|---|---|
+| 黄铜铃罩 | 原程序化车削纹在 B、C-light 中连续可见。混合 35% 通用机加工钢板粗糙图产生不合工艺的交错粗划痕。C-opt 8% 混合使变化弱化 | 取实际旋压黄铜样件，多角度光源分离 base color/roughness/normal/anisotropy，匹配圆周细纹和氧化尺度 |
+| 铸铁 U 形芯 | 原点蚀与粗糙度已有凹凸，扫描层增强了不规则性但在强填光下饱和/灰度改变明显 | 吸收适合喷砂铸铁的真实微孔扫描，保持暗铁色与哑光而且横截面边缘符合实物 |
+| 漆包铜线 | 原低模包络 + 44 匝高分辨率高度场反射在 B 中比 A 更有光泽和深度。通用金属扫描不适合大幅覆盖连续漆层 | 获取实际漆包线粗糙度及清漆 IOR。保持匝间遮挡、圆截面法线，优先改善反射光场和 coat 参数 |
+| 木板 | 原 2K 木纹已经混用真实木纹和程序化胶合层。扫描层改变较温和，间接阴影差异更明显 | 匹配浅橡/榉木实拍，区分板正面、层压胶线、端面和轻度清漆。试验优先保持真实纤维连续性 |
+
+程序化材质目前是局部真实磨损与 BRDF 校准的限制之一，当前 A/B 对照、黄铜消融以及 C-light/C 的差异证明光照与反射求解同样重要。现有对照支持优先校准材质、光场和遮蔽。
+
+| 工具/方法 | 评估及证据级别 |
+|---|---|
+| Blender 程序化 + 烘焙 | **已实测**，已有共享老化材质库、物理加工纹理和高模细节代理，自动化/AI 编写脚本/维护成本低。C 模式直接验证可控混合与同资产不同光源。 |
+| 专业扫描 PBR | **已实测**项目现有授权扫描 roughness 与 HDRI。优先工艺相符的真实扫描、少量混合、可追溯光学参数，禁止把通用磨划痕覆盖整件仪器。 |
+| Substance 3D Painter | **官方能力核实，未实机使用**。高低模 normal/AO/curvature、Texture Set、cage 与智能材质适合少量复杂专用教具的手工加工，软件订阅与 .spp 管理会增加交付成本。 [Adobe 烘焙工具](https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/baking/how-to-bake-mesh-maps) |
+| Material Maker | **官方能力核实，未实机使用**。节点式 PBR 图、可导出纹理、开放 MIT 代码。适合可重用的材料生成与 GLTF 管线衔接，AI/批量脚本化效率需试用。社区图源各自核验许可。 [官网](https://www.materialmaker.org/) · [项目许可](https://github.com/RodZill4/material-maker) |
+| 实物照片材质重建 | **未实测**缺少实际电铃样件照片。可用交叉偏振及不同方向光，避免将高光阴影烘进 base color。Substance Sampler Image to Material 可从照片推断多通道，仍须标定高反射金属参数及使用授权。 [Adobe Sampler](https://experienceleague.adobe.com/en/docs/substance-3d-sampler/using/filters/tools/image-to-material) |
+| 高模到低模 | **已有实证** V8 车削、绕组高分辨率法线及 AO。本次 A/B/C 复用，无需重新建模。真正改变轮廓的螺钉、弹簧及接触间隙仍用 CAD 实体。 |
+| HDRI 采集 | **使用并验证已有 HDRI。未自行采集**。若获取真实摄影棚，可按曝光包围拼接线性 HDR（校准白平衡和曝光），记录相机、方位及光源尺寸并与实验世界尺度匹配。 |
+
+外部资产均为仓库原有的 CC0 Poly Haven `studio_small_09`、`american_walnut_veneer`、`metal_plate`、`metal_plate_02`。扫描源具体图均在 `assets/shared/pbr/`，各版本图像为本次渲染生成。无新增未知授权下载，无使用第三方产品照片作为贴图。许可和原始来源见 [现有资产授权清单](asset-licenses.md) · [Poly Haven CC0 许可](https://polyhaven.com/en/license)。
+
+## 7. 性能与资源评测
+
+每个实时组均针对 M4 的真实 Metal 后端及 1440×900、DPR 1。WebGL 实验调用生产 StageHost 每帧采样，使用 `EXT_disjoint_timer_query_webgl2` GPU elapsed query，采集 CPU 渲染与物理提交耗时。WebGPU r187 另以 `queue.onSubmittedWorkDone()` 限制提交积压的 rAF 采样，并在另一轮 30 帧逐帧 resolve WebGPU timestamp（多 render pass 的总耗时），避免把异步提交速度直接视为显示完成速度。WebGPU 的多 pass 时间可能计入不同渲染上下文与 GPU 等待，特别是 SSR 的 timestamp 波动较大，应结合帧间隔观察，不能将二者直接互推。初轮未加队列栅栏的结果独立保留。以下 WebGPU FPS 采用加栅栏结果，WebGL 的 FPS 是 rAF 提交频率。两者的提交方式不同，未测显示器端到端延迟。
+
+### 7.1 用于决策的统一全景复测
+
+各组从相同全景开始，运行及旋转分别为 5 秒。每个 WebGPU 管线额外做 2 秒运行预热和独立查询，WebGL 已经完成所有机位、敲击和断开截图。测量过程恢复闭合并复位，独立入口不绘制教学 UI。GPU 查询值均另列方法局限。
+
+| 方案 | 运行 / 旋转 FPS | 帧间隔 P95 运行 / 旋转 ms | 运行 CPU 均值 / P95 ms | 运行 GPU 均值 / P95 ms | 5 秒敲击 |
+|---|---:|---:|---:|---:|---:|
+| A WebGL 2 | 60.00 / 60.00 | 16.70 / 16.70 | 0.76 / 2.10 | 4.25 / 7.53 | 42 |
+| **F WebGL 2 增强** | **60.00 / 60.00** | **16.70 / 16.80** | 0.90 / 2.20 | 5.05 / 5.65 | 42 |
+| r187 WebGPU 基础 | 60.00 / 60.00 | 16.70 / 16.80 | 0.77 / 2.20 | 2.64 / 3.72 | 42 |
+| r187 GTAO | 59.80 / 59.40 | 16.80 / 16.80 | 1.59 / 2.80 | 4.39 / 21.25¹ | 42 |
+| r187 GTAO + SSR | 51.60 / 53.20 | 33.40 / 33.40 | 0.88 / 1.50 | 24.78 / 106.68¹ | 42 |
+
+¹ WebGPU 多通道时间戳与栅栏帧间隔不一致，保留异常值便于追查，仅用帧间隔判断其短时稳定性。F 旋转时 GPU 均值 / P95 为 4.00 / 4.46 ms，A 为 3.05 / 3.66 ms。F 运行时动态反射更新 303 次（含测量后复位），仅旋转时为 0 次。主场景仍有 46 次绘制和 72,226 个三角面，额外的反射通道单独渲染，未包含在末次主场景计数内。纹理对象由 44 个增至 46 个。两次本地挂载分别为 232.4 / 218.8 ms，F 的 AO 预载另计 1.4 ms，不能由此推断冷加载速度提升。
+
+[最终同机位测量](rendering-evidence/fidelity-metrics.json) · [第一版同机位测量](rendering-evidence/fidelity-first-metrics.json)。第一版全景 A/F 运行 GPU 均值为 3.59 / 4.69 ms，同样达到 60 FPS。前一轮切换到 WebGPU GTAO/SSR 后直接采样，仅 38.80 / 29.80 FPS，5 秒内 28 / 25 次敲击。重测增加预热后恢复到 42 次。测量器把单帧传入物理求解器的时间限制在 50 ms，长帧可能损失模拟时间。两轮结果提示缓存、首次管线建立和 GPU 排队对短测有影响，当前无法分离各因素。本机能以接近 60 FPS 的速度运行预热后的 WebGPU GTAO，但它没有修正各向异性方向，SSR 的 P95 仍较高。
+
+### 7.2 各项消融和早期筛选
+
+下表来自较早的独立测试。A 的运行采样从电池机位开始，其他表中方案从电磁铁机位开始。初轮 WebGL 旋转为 5 秒，WebGPU 旋转为 3 秒。该表用于记录变化范围，跨路线决策优先使用 7.1 同机位数据。
+
+| 方案（正常 1×） | FPS | rAF P95 (ms) | CPU 均值 / P95 (ms) | GPU 均值 / P95 (ms) | 5 s 敲击数 |
+|---|---:|---:|---:|---:|---:|
+| A 生产 WebGL 2 | 60.00 | 16.80 | 1.72 / 2.40 | 3.31 / 3.70 | 42 |
+| WebGL 2 各向异性关闭 | 60.00 | 16.70 | 1.55 / 2.30 | 3.31 / 4.16 | 42 |
+| WebGL 2 实拍 HDRI | 60.00 | 16.70 | 1.85 / 2.60 | 3.57 / 4.14 | 42 |
+| WebGL 2 GTAO | 60.00 | 16.70 | 2.04 / 3.00 | 11.12 / 12.83 | 42 |
+| WebGL 2 GTAO + 4× MSAA | 60.00 | 16.80 | 1.49 / 2.80 | 11.31 / 14.10 | 42 |
+| WebGL 2 混合 512² | 60.00 | 16.70 | 1.76 / 2.60 | 4.70 / 7.66 | 42 |
+| WebGL 2 混合 1024² | 60.00 | 16.80 | 1.91 / 2.90 | 4.70 / 7.18 | 42 |
+| WebGPU r187 base | 60.00 | 16.70 | 2.11 / 3.30 | 3.11 / 3.44 | 42 |
+| WebGPU r187 GTAO | 33.09 | 33.40 | 2.57 / 3.50 | 8.44 / 28.19 | 42 |
+| WebGPU r187 GTAO+SSR | 30.00 | 33.40 | 2.77 / 3.70 | 120.14 / 159.44 | 42 |
+
+相机旋转的独立采样，A WebGL 60.00 FPS，rAF P95 16.70 ms，GPU 2.69/3.01 ms。WebGPU base 60.00 FPS、P95 16.70 ms。GTAO+SSR 53.00 FPS、P95 33.30 ms。路径追踪在旋转时主要回退栅格预览，静态收敛时间见 5.4。离线渲染每个机位 B 11.31–13.86 s，最终 C 约 11.7–14.5 s，不能用于实时机械循环。
+
+| 资源 / 加载 | 实测结果 |
+|---|---|
+| 原 GLB | 3.32 MB，79,156 triangles。Vite 本地获取 25.5 ms（包含服务端响应与本机文件缓存，不能外推学校网络） |
+| 基线 A 首次模型挂载 | 250.3 ms（独立入口、未计整站 shell/Vite 依赖下载） |
+| WebGPU r187 初始化 + GLB/HDR + 首次 draw + 设备队列完成 | 初轮约 4,103.2 ms。缓存/预热轮约 195.9 ms，同机重复加载与着色器缓存有明显区别 |
+| A WebGL 资源 | 运行时 `renderer.info.memory` 报告几何/纹理对象数 46/44。WebGL 无可用的精确总 GPU 字节 API。生产 V8 先前估算两个 256² PMREM 约新增 12 MiB，实际进程 GPU 内存未验证 |
+| WebGPU r187 memory estimate（renderer.info.memory.total） | base 270.4 MB、GTAO 297.8 MB、GTAO+SSR 354.7 MB（顺序试验已分配资源估计，包括先前未全部释放的测试资源，并非系统真实独占 VRAM） |
+| 独立入口JS 打包（min+gzip） | WebGL reference 817,710 B / 223,670 B，F 829,351 B / 228,214 B，新增 gzip 4,544 B。WebGPU r187 1,041,790 B / 291,887 B，path-tracer 1,018,380 B / 281,214 B。对应本轮验证页面。不含 GLB/HDR/EXR 以及真实产品内容 |
+| 原产品 `npm run build` | JS 317.69 KB + Three chunk 545.84 KB，gzip 95.00 KB + 139.33 KB。Vite 原有 >500 KB chunk 提示 |
+| 混合附加资源 | 512² 线性 half ZIP EXR 约 1.04 MB。1024² float EXR 约 12.60 MB。512² lightmap 在解码后至少占用约 2 MiB RGBA half-float 基础层，mip 与附加资源视 WebGL 实现而异，未直接测量字节 |
+| 路径追踪额外资源 | 1024² 纹理数组及累积 target + BVH，GPU 内存未直接测量，首帧编译和 BVH 时间见 5.4 |
+
+各项实测在同一 M4 上进行，数值受浏览器刷新率、采样、着色器缓存以及测试页面负载影响。GPU 与 rAF 时间口径如上。普通 Windows 教学电脑、低内存机器、Safari/Edge/Firefox 的定量性能与 GPU 内存均 **未验证**。新方案完整的跨实验切换释放、动态 DPR、长期循环及首次网络冷启动仍待测。已有生产 V8 真实浏览器测试及按需渲染记录见 [visual-benchmark](visual-benchmark.md)。
+
+[WebGL 原始采样](rendering-evidence/webgl-metrics.json) · [额外消融和 MSAA](rendering-evidence/extra-metrics.json) · [EXR 混合采样](rendering-evidence/final-capture-metrics.json) · [WebGPU r187 同步采样](rendering-evidence/gpu-metrics.json) · [WebGPU 早期异步提交采样](rendering-evidence/gpu-submission-metrics.json) · [JS 包大小](rendering-evidence/bundle-sizes.json)
+
+## 8. 技术路线对比及替代引擎预评估
+
+| 路线 | 画质 / 光照及交互潜力 | M4 实测与浏览器兼容 | 资源 / 部署 | 迁移及维护 | 决策 |
+|---|---|---|---|---|---|
+| WebGL 2 + 精确 PBR | 各向异性/光场可校准、传统 IBL 与 AO、动态影子稳定。多次反弹及近邻视差受限 | 实测 60 FPS，MSAA/GTAO 可选择 | 现有 3.32 MB GLB 与静态容器部署 | 极低，复用全部 Sculta/Cycles、TypeScript、AI 自动化与实验模板 | **首选课堂主路径** |
+| WebGPU + TSL | 现代节点材质、计算/TSL/MRT、GTAO/SSR。同模型高光仍需材质修正 | r187 基础 60 FPS，预热后全景 GTAO 59.80、加 SSR 51.60 FPS。r170 有实际兼容缺陷，其他浏览器未测 | 验证 JS gzip 增约 68 KB，GPU 估计分配更高。仍可以静态部署 | 中高，升级 Three 并重新验证 StageHost、节点材质与所有实验 | 保留下一阶段可选研究 |
+| Cycles + WebGL 混合 | F 组合采用静态桌面 AO、实时软阴影、动态锤球反射。另有间接光 EXR 消融 | 512² 60 FPS，5 s 42 次敲击，实际断开/敲击图 | F 仅新增 42,882 B 贴图，间接光 EXR 另需约 1.04 MB | 低至中，增加自动化 bake/metadata/光图接入，资源预算及色彩回归 | **选择 F 的轻量 AO 路线** |
+| 独立路径追踪 | 静态互反射、GI、可选高画质，动态重置采样 | 128 spp 约 17–20 s。旧版 coat 缺陷，未验 Windows | 验证 JS gzip 约 281 KB，阵列纹理及 BVH 内存待测。可本机静态部署 | 中高，浮点几何派生、兼容性、worker、降噪/暂停切换与释放 | 仅静态高画质研发候选 |
+| 迁移其他引擎 | 官方支持多种 PBR/光照及浏览器渲染，未获得同模型优于 Three 的证据 | 未实测 | 未实测 | 高，重写共享舞台和全部实验渲染层，AI 开发流程再验证 | 当前暂缓 |
+
+阶段三的完整同 GLB 替代引擎最小场景以 Three.js 存在明确无法合理克服的画质瓶颈为触发条件。本轮已找到 WebGL 可修复的铃罩问题，且静态混合渲染有可用路径，因此条件暂未满足。以下是基于截至 2026-12-18 官方能力与源码许可的预评估，表中性能、加载时间、实际反射质量和 Windows 兼容均未实测。只有当后续量化验收仍无法达标时才需要在同 GLB 上运行候选引擎的最小场景。
+
+| 候选 | 浏览器与 PBR/反射/动态机械 | 许可、部署和迁移量评估 |
+|---|---|---|
+| Babylon.js + WebGPU | WebGL/WebGPU 后端，glTF PBR，SSR 可用，节点渲染图与标准化引擎功能丰富。动态轴心与动画可映射原状态机，GI/SSR 的场景特定质量必须独立验证。 | Apache-2.0 开源，许可可商用并保留通知。JavaScript/TS 和浏览器部署路径接近当前项目，AI 辅助较容易接入，仍须重写场景、材质、叠加层和 picking、PIP 等引擎接口。若触发迁移条件，应优先试验。[规格](https://www.babylonjs.com/specifications/) · [SSR](https://doc.babylonjs.com/typedoc/classes/BABYLON.SSRRenderingPipeline) · [许可](https://github.com/BabylonJS/Babylon.js/blob/master/license.md) |
+| PlayCanvas | WebGL 2/WebGPU 回退，metallic/roughness PBR，可通过 npm 直接编写 TS/JS 场景。引擎/编辑器生态具备快速资产迭代潜质。小型动态教具的反射质量、Meshopt/WebP glTF 扩展细节、SSR/光照成本需证据。 | MIT 引擎，常规浏览器静态部署。可以选择引擎代码优先的 AI 工作流，现有 Three 模型/交互接口需要适配。官方编辑器/托管服务另有产品条件，未纳入预算。[图形能力](https://developer.playcanvas.com/en/user-manual/graphics/) · [引擎](https://developer.playcanvas.com/user-manual/engine/) · [许可](https://github.com/playcanvas/engine/blob/main/LICENSE) |
+| Unity Web | Unity 6 当前官方文档提供 WebGPU 配置及 WebGL2 回退。可用 PBR、烘焙和动态 Transform。实际 Web 平台渲染管线/GI、复杂后处理、内存、WASM 体积与低配加载必须实测，glTF 导入工具链转换待验。 | 商业专有引擎，需按适用订阅及许可核对项目用途。C#、编辑器工程、WASM 构建与现有 TS/Sculta/Blender 自动化有较大衔接成本，AI 辅助流程及多实验交付成本需重新评估。[WebGPU 设置](https://docs.unity.com/en-us/engine/6000.6/manual/platform-specific/webgl/develop/graphics/web-gpu/enable) · [Unity 计划](https://unity.com/pricing) |
+| Unreal Engine + Pixel Streaming | 服务器运行高品质引擎，端侧 WebRTC 解码，能支持互动但引入网络延迟、视频压缩及并发 GPU 需求。与本地浏览器模型交付的性能口径不同。 | 教育及商业授权有用途与收入条件，需核对适用 Epic EULA。服务器 GPU、信令/TURN、并发会话、带宽、运维成本高。现有 Docker 静态部署无法直接获得流式渲染。需整体重构资产和交互，不适合作为当前课堂交付投资。[Pixel Streaming](https://dev.epicgames.com/documentation/en-us/unreal-engine/getting-started-with-pixel-streaming-in-unreal-engine) · [硬件要求](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-pixel-streaming-reference) · [授权](https://www.unrealengine.com/license) |
+
+其他照片级方法如 3D Gaussian Splatting/NeRF 可以表示拍摄环境，其直接采集的辐射场无法自然承担透明/原理模式、可拆分机械运动及准确电路结构的统一事实源。对于研究项目需要先确认可编辑的装置表示和物理/教学可视化融合能力。本轮未获取扫描场景，也未进行此类实测。
+
+## 9. 人工审阅后的实施路径及迁移范围
+
+| 步骤 | 实施范围（预估） | 验收与技术风险 |
+|---|---|---|
+| 1. 将 F 的圆周投影、PBR 与摄影棚参数移入电铃独立材质配置 | `electric-bell/studio.ts` 和 `assets/experiments/electric-bell/bake.py` 的局部材质/环境参数。用五个生产机位比较 | 以实拍黄铜样件校准各向异性方向场/强度，固定曝光与色调，在 0 和 0.045 之间依据实拍样件选择。纹理保留细车削层与漆包线清漆。确保近景和旋转稳定、GLB ≤3.5 MB，CPU/GPU预算与 V8 持平或在可接受范围 |
+| 2. 混合光照最小产品验证 | 资产烘焙脚本及电铃独立可逆 StudioProfile。附加静态遮蔽图的缓存和释放 | 优先使用已经验证的 512² 桌面 AO，暂缓额外 EXR。隐藏所有 motion/schematic，重复测静止、开关抬起、Step/满行程、暂停及原理模式，校准漫反射叠加，消灭所有预烘焙动态残影 |
+| 3. 条件式实时增强 | 优先验证 F 现有的两个接收面的软阴影和按姿态更新的锤球反射，暂缓默认全屏 GTAO。需适配按需渲染/DPR 和 PIP | WebGL GTAO+MSAA 约 3.4× 基线 GPU 均值，必须用 Windows 教室 GPU 验证 FPS/P95 与画质收益，默认由实际设备自适应。次级效果可在性能预算不足时关闭。 |
+| 4. WebGPU 下一轮候选 | 独立升级 Three 依赖与单实验渲染适配层，必要时改核心 StageHost、材质切换/PMREM、节点叠加、PIP、动态 DPR、Picking | r170 实际失败，r187 base 实际成功。TSL 及 WebGPU 后端回退需验证全部原有工作流、浏览器支持与 GLB 兼容。禁止为了新 API 牺牲可辨识性或普通 Windows 上的 60 Hz。GPU timestamp 需 DevTools/系统追踪复核。 |
+| 5. 可选高画质暂停模式 | 隔离 path tracer 和 BVH 工作线程，转换量化 attrs 后保持原物理模型。暂停及静态相机时累计、移动立即恢复稳定栅格 | 旧版 coat 不兼容、新版 WebGPU path tracer 与 OIDN/时域降噪未测。验证静态等待时间与像素稳定性，评估生命周期内存、回退和清理。本轮暂不发布。 |
+| 6. 替代引擎触发条件 | 若上述改善对实拍参考仍达不到经认可的指标，则 Babylon.js / PlayCanvas 各构造一个仅含同一 GLB 的最小场景，再决策 | 复用 `BellPhysics` 与 GLB，不迁移整个产品。按同机位、相同 BRDF、共同设备和 全部视觉与性能指标重复 A/B，预先记录资源、许可、开发及维护成本。 |
+
+F 的投影校正与软阴影通过 Three r170 的着色器片段插入，Vite 仅对实验预览做局部注入。升级 Three 时需复核片段名称、法线约定与阴影相机范围。生产接入应改成有类型的电铃专属材质与渲染钩子，移除开发服务器注入，并补齐材质释放、切换与放大镜回归。正式迁移仅在人工审阅通过后进行。以当前实现估计，方案 1 的源代码改动集中在电铃材质、灯光和资产脚本，方案 2 额外涉及桌面遮蔽图加载、释放和烘焙元数据。WebGPU 或替代引擎将影响共享 `StageHost` 与全部实验渲染适配器，属于涉及核心架构的改动。物理拓扑与固定步长求解可复用。人天、外部软件订阅与部署费用尚未报价或实测，以具体技术方案另行估算。
+
+## 10. 验收、未解决问题与复现
+
+- 资产验证重新执行 Sculta strict，58 个 WT=ok/NM=0/B=0。12 项 clearance 为 11 CLEAR + 1 预期触点 CONTACT。导线至底板 0.12 mm，静止锤球至铃罩 6.2144 mm，满行程击锤 0.0109 mm。通用 critique 145 条启发式 WARN，与历史数量相符。最终 GLB validator 0 Errors / 0 Warnings。[Sculta 校验记录](rendering-evidence/sculta-gate.json)
+- `node scripts/verify-electric-bell.mjs` 通过完整循环、单步五阶段、通断、慢放 0.2×/0.1×/0.05× 与六种故障。`npm run build` 通过。产品实际页面 [实物](rendering-evidence/ui-overview.webp)、[开关断开](rendering-evidence/ui-open.webp)、[3D 原理](rendering-evidence/ui-schematic.webp)、[显示面板](rendering-evidence/ui-controls.webp) 已截图核验，控制台 0 errors。原始日志 [UI smoke test](rendering-evidence/ui-metrics.json)。
+- 在 F 的实际产品界面复测 [全景](rendering-evidence/fidelity-ui-overview.webp)、[断开](rendering-evidence/fidelity-ui-open.webp)、[原理模式](rendering-evidence/fidelity-ui-schematic.webp)、[交互面板](rendering-evidence/fidelity-ui-controls.webp) 与 [暂停复位](rendering-evidence/fidelity-ui-reset.webp)，浏览器控制台 0 errors。[界面总览](rendering-evidence/fidelity-ui.jpg)
+- **按需渲染复测**。基线全新页面暂停复位可以空闲，[12 次采样](rendering-evidence/idle-check.json) 中后 11 次为 true。经过实物 → 原理 → 实物 → 暂停复位时，基线在 0.003254 附近停住，连续 6 秒仍未进入空闲。原因是 60 Hz 插值单步约 0.000434，小于 `StageHost` 忽略变化的 0.0005，但总残差仍大于界面结束条件 0.002。仅在预览 F 持有舞台时，实验 Vite 配置将舍弃阈值降至 1e−7，保留完整过渡。复测到达 1 和 0，复位后约 1 秒起连续 11 次空闲。生产代码的原问题仍存在，待单独审阅。[基线记录](rendering-evidence/ui-metrics.json) · [预览修正前](rendering-evidence/fidelity-ui-before-idle-fix.json) · [预览修正后](rendering-evidence/fidelity-ui-metrics.json)
+- 未解决问题包括商业摄影目标原图的实物标定、旋压材质的实际方向依赖 BRDF、局部探针真实反射视差、光图的生产纹理压缩和资源预算、路径追踪材料兼容和收敛/降噪、WebGPU 各后处理查询的开销波动、Windows 教室设备与浏览器兼容、完整产品真实网络冷加载、长时间运行及生命周期 GPU 内存。所有未测项均没有填写推测数值。
+- 本机首次 UI 切换原始采样另见 [UI 初始日志](rendering-evidence/ui-initial-metrics.json)。生产版本保留在原分支 `feature/electric-bell-visual-benchmark`（`f107ff5`）。所有 spike 文件在 `scripts/rendering-spike/`、本报告及 `docs/rendering-evidence/`。生产源文件、生产依赖和 GLB 未改动。完整分辨率 PNG 由脚本生成并本机保留，审阅用 WebP quality 96 与 JPEG 联系表纳入分支以减轻 Git 体积。几何、性能和像素差原始 JSON 纳入分支。仅保留报告引用的审阅图和原始日志。离线 GLB 解码件、HDR、EXR 中间文件在已忽略的 `assets/experiments/electric-bell/build/rendering-spike/`。
+
+只看增强预览时，在仓库根目录安装下列两套依赖，启动 5176 即可。预览需要的生产 GLB 和静态 AO 已随分支提供。重做各条路线时，按以下顺序执行完整流程。本机 Node 24.16.0，几何检查直接加载 TypeScript 源文件，需要支持类型剥离的 Node，推荐 22.18 或更高。为避免 GPU 竞争，在各个渲染和计时任务间串行执行。
+
+```bash
+npm ci
+npm ci --prefix scripts/rendering-spike
+npm run assets:sculta -- --exp electric-bell
+node scripts/rendering-spike/prepare.mjs
+node scripts/rendering-spike/geometry-check.mjs
+blender -b -t 4 --python-exit-code 1 --python scripts/rendering-spike/studio-hdr.py
+# 开终端一（WebGL 和 path）
+npx vite --config scripts/rendering-spike/vite.config.mjs --port 5176
+# 开终端二（WebGPU r187）
+npx vite --config scripts/rendering-spike/vite-gpu.config.mjs --port 5177
+```
+
+另开终端进行浏览器截图、离线渲染和测量。默认 Playwright 使用已安装 Chrome，`--use-angle=metal` 为本机 M4 测试参数。
+
+```bash
+node scripts/rendering-spike/capture.mjs --baseline-only
+blender -b -t 4 --python-exit-code 1 --python scripts/rendering-spike/ground-ao.py
+blender -b -t 6 --python-exit-code 1 --python scripts/rendering-spike/cycles.py -- B
+blender -b -t 6 --python-exit-code 1 --python scripts/rendering-spike/cycles.py -- C
+blender -b -t 6 --python-exit-code 1 --python scripts/rendering-spike/cycles.py -- C-light hammer magnet battery
+blender -b -t 6 --python-exit-code 1 --python scripts/rendering-spike/cycles.py -- C-opt
+blender -b -t 6 --python-exit-code 1 --python scripts/rendering-spike/cycles.py -- C-print overview
+blender -b -t 6 --python-exit-code 1 --python scripts/rendering-spike/cycles.py -- BAKE
+blender -b -t 6 --python-exit-code 1 --python scripts/rendering-spike/cycles.py -- BAKE-small
+node scripts/rendering-spike/capture.mjs
+node scripts/rendering-spike/extra-capture.mjs
+node scripts/rendering-spike/gpu-capture.mjs
+node scripts/rendering-spike/path-capture.mjs --quantized --coat
+node scripts/rendering-spike/path-capture.mjs --coat
+node scripts/rendering-spike/path-capture.mjs
+node scripts/rendering-spike/final-capture.mjs
+node scripts/rendering-spike/ui-capture.mjs
+node scripts/rendering-spike/ui-capture.mjs --preview
+node scripts/rendering-spike/idle-check.mjs
+node scripts/rendering-spike/image-diff.mjs
+node scripts/rendering-spike/axis-capture.mjs
+node scripts/rendering-spike/fidelity-capture.mjs
+node scripts/rendering-spike/fidelity-diff.mjs
+node scripts/rendering-spike/contact-sheet.mjs
+node scripts/rendering-spike/publish-evidence.mjs
+node scripts/rendering-spike/bundle-size.mjs
+node scripts/verify-electric-bell.mjs
+npm run build
+```
+
+r170 失败原型源代码为 `gpu-r170.ts`，如需复现旧版对应的纹理错误，可停止 r187 的 5177 服务，再用 `vite-gpu-r170.config.mjs` 启动 5177 并打开 `/scripts/rendering-spike/gpu-r170.html`。各试验页面互相隔离且没有生产入口链接。实验专用 Vite 配置仅在本地测试进程中注入预览。关闭该服务或移除 `look=fidelity` 即恢复原场景。由本轮的视觉和性能证据进行人工审阅后，再决定是否开启下一阶段生产改动。

@@ -1,0 +1,46 @@
+{
+  "reference": {
+    "chunks": [
+      {
+        "name": "assets/index-DJqcxv6J.js",
+        "bytes": 817710,
+        "gzip": 223670
+      }
+    ],
+    "jsBytes": 817710,
+    "gzipBytes": 223670
+  },
+  "fidelity": {
+    "chunks": [
+      {
+        "name": "assets/index-6Sp07ur5.js",
+        "bytes": 829351,
+        "gzip": 228214
+      }
+    ],
+    "jsBytes": 829351,
+    "gzipBytes": 228214
+  },
+  "webgpu-r187": {
+    "chunks": [
+      {
+        "name": "assets/gpu-hTyuCIGn.js",
+        "bytes": 1041790,
+        "gzip": 291887
+      }
+    ],
+    "jsBytes": 1041790,
+    "gzipBytes": 291887
+  },
+  "path-tracer": {
+    "chunks": [
+      {
+        "name": "assets/path-BCrJFJ81.js",
+        "bytes": 1018380,
+        "gzip": 281214
+      }
+    ],
+    "jsBytes": 1018380,
+    "gzipBytes": 281214
+  }
+}

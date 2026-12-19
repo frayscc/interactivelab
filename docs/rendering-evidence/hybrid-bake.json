@@ -1,0 +1,23 @@
+{
+  "seconds": 4.355536250048317,
+  "bytes": 12599710,
+  "samples": 64,
+  "resolution": [
+    1024,
+    1024
+  ],
+  "excluded": [
+    "bell_dome",
+    "contact_screw.001",
+    "armature_bar",
+    "armature_rivets",
+    "contact_leaf_strip",
+    "contact_pad",
+    "hammer_ball",
+    "hammer_rod",
+    "spring_strip",
+    "switch_blade",
+    "switch_handle"
+  ],
+  "device": "GPU"
+}

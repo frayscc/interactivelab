@@ -1,0 +1,93 @@
+{
+  "method": "Absolute mean of RGB differences, 8-bit sRGB samples in fixed rectangular crops of the original PNG files. Values measure similarity to a chosen rendering. They are not perceptual or photographic ground truth.",
+  "comparisons": {
+    "assembly": {
+      "view": "overview",
+      "left": 160,
+      "top": 240,
+      "width": 1040,
+      "height": 450,
+      "AtoB": 18.602,
+      "FtoB": 22.484,
+      "AtoC": 33.508,
+      "FtoC": 28.423,
+      "omitGround": 0.123,
+      "standardPCF": 1.718
+    },
+    "brass": {
+      "view": "hammer",
+      "left": 215,
+      "top": 485,
+      "width": 675,
+      "height": 410,
+      "AtoB": 27.324,
+      "FtoB": 43.889,
+      "AtoC": 60.678,
+      "FtoC": 49.674,
+      "omitLocal": 0.099,
+      "omitParallax": 0.024
+    },
+    "chrome": {
+      "view": "hammer",
+      "left": 788,
+      "top": 244,
+      "width": 104,
+      "height": 107,
+      "AtoB": 15.893,
+      "FtoB": 24.71,
+      "AtoC": 37.807,
+      "FtoC": 29.182,
+      "omitLocal": 5.891,
+      "omitParallax": 0
+    },
+    "windings": {
+      "view": "magnet",
+      "left": 330,
+      "top": 250,
+      "width": 695,
+      "height": 300,
+      "AtoB": 25.499,
+      "FtoB": 30.135,
+      "AtoC": 41.957,
+      "FtoC": 35.543
+    },
+    "contact": {
+      "view": "contact",
+      "left": 615,
+      "top": 150,
+      "width": 424,
+      "height": 455,
+      "AtoB": 23.622,
+      "FtoB": 22.106,
+      "AtoC": 32.847,
+      "FtoC": 29.596
+    },
+    "battery": {
+      "view": "battery",
+      "left": 370,
+      "top": 252,
+      "width": 490,
+      "height": 445,
+      "AtoB": 23.724,
+      "FtoB": 25.328,
+      "AtoC": 35.84,
+      "FtoC": 30.375
+    },
+    "table": {
+      "view": "overview",
+      "left": 240,
+      "top": 700,
+      "width": 330,
+      "height": 108,
+      "AtoB": 25.947,
+      "FtoB": 25.625,
+      "AtoC": 38.882,
+      "FtoC": 40.407,
+      "omitGround": 11.41,
+      "standardPCF": 2.267
+    }
+  },
+  "original": "53df71891fae94b43f9aa05e535f97bcdad0409b01de30b00660d9fca1ed099b",
+  "repeated": "53df71891fae94b43f9aa05e535f97bcdad0409b01de30b00660d9fca1ed099b",
+  "identicalPanorama": true
+}

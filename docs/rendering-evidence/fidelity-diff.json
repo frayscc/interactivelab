@@ -1,0 +1,93 @@
+{
+  "method": "Absolute mean of RGB differences, 8-bit sRGB samples in fixed rectangular crops of the original PNG files. Values measure similarity to a chosen rendering. They are not perceptual or photographic ground truth.",
+  "comparisons": {
+    "assembly": {
+      "view": "overview",
+      "left": 160,
+      "top": 240,
+      "width": 1040,
+      "height": 450,
+      "AtoB": 18.602,
+      "FtoB": 29.129,
+      "AtoC": 33.508,
+      "FtoC": 22.576,
+      "omitGround": 0.114,
+      "standardPCF": 0.92
+    },
+    "brass": {
+      "view": "hammer",
+      "left": 215,
+      "top": 485,
+      "width": 675,
+      "height": 410,
+      "AtoB": 27.324,
+      "FtoB": 50.414,
+      "AtoC": 60.678,
+      "FtoC": 41.622,
+      "omitLocal": 0.087,
+      "omitParallax": 0.034
+    },
+    "chrome": {
+      "view": "hammer",
+      "left": 788,
+      "top": 244,
+      "width": 104,
+      "height": 107,
+      "AtoB": 15.893,
+      "FtoB": 30.749,
+      "AtoC": 37.807,
+      "FtoC": 25.816,
+      "omitLocal": 5.922,
+      "omitParallax": 0
+    },
+    "windings": {
+      "view": "magnet",
+      "left": 330,
+      "top": 250,
+      "width": 695,
+      "height": 300,
+      "AtoB": 25.499,
+      "FtoB": 40.173,
+      "AtoC": 41.957,
+      "FtoC": 32.261
+    },
+    "contact": {
+      "view": "contact",
+      "left": 615,
+      "top": 150,
+      "width": 424,
+      "height": 455,
+      "AtoB": 23.622,
+      "FtoB": 30.616,
+      "AtoC": 32.847,
+      "FtoC": 27.278
+    },
+    "battery": {
+      "view": "battery",
+      "left": 370,
+      "top": 252,
+      "width": 490,
+      "height": 445,
+      "AtoB": 23.724,
+      "FtoB": 33.952,
+      "AtoC": 35.84,
+      "FtoC": 25.4
+    },
+    "table": {
+      "view": "overview",
+      "left": 240,
+      "top": 700,
+      "width": 330,
+      "height": 108,
+      "AtoB": 25.947,
+      "FtoB": 36.53,
+      "AtoC": 38.882,
+      "FtoC": 25.273,
+      "omitGround": 8.393,
+      "standardPCF": 1.807
+    }
+  },
+  "original": "53df71891fae94b43f9aa05e535f97bcdad0409b01de30b00660d9fca1ed099b",
+  "repeated": "53df71891fae94b43f9aa05e535f97bcdad0409b01de30b00660d9fca1ed099b",
+  "identicalPanorama": true
+}

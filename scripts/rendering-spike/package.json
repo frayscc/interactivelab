@@ -1,0 +1,13 @@
+{
+  "name": "interactivelab-rendering-spike",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "playwright": "1.57.0",
+    "three": "0.170.0",
+    "three-gpu-pathtracer": "0.0.23",
+    "three-mesh-bvh": "0.8.3",
+    "three-next": "npm:three@0.187.0",
+    "xatlas-web": "0.1.0"
+  }
+}

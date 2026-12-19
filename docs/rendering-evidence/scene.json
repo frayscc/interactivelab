@@ -1,0 +1,2033 @@
+{
+  "dims": [
+    1440,
+    900
+  ],
+  "fov": 34,
+  "near": 0.005,
+  "far": 4,
+  "views": {
+    "overview": {
+      "id": "overview",
+      "label": "全景",
+      "pos": [
+        0.036,
+        0.278,
+        0.258
+      ],
+      "target": [
+        0,
+        0.018,
+        0.004
+      ]
+    },
+    "battery": {
+      "id": "battery",
+      "label": "电池",
+      "pos": [
+        -0.044,
+        0.118,
+        0.124
+      ],
+      "target": [
+        -0.094,
+        0.025,
+        0.032
+      ]
+    },
+    "contact": {
+      "id": "contact",
+      "label": "触点",
+      "pos": [
+        0.052,
+        0.082,
+        0.008
+      ],
+      "target": [
+        0.014,
+        0.027,
+        -0.038
+      ]
+    },
+    "magnet": {
+      "id": "magnet",
+      "label": "电磁铁",
+      "pos": [
+        0.022,
+        0.132,
+        0.092
+      ],
+      "target": [
+        -0.004,
+        0.026,
+        0.01
+      ]
+    },
+    "hammer": {
+      "id": "hammer",
+      "label": "敲击",
+      "pos": [
+        0.112,
+        0.105,
+        0.054
+      ],
+      "target": [
+        0.078,
+        0.028,
+        -0.006
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "name": "bell_dome",
+      "matrix": [
+        0.029199999757111073,
+        0,
+        0,
+        0,
+        0,
+        0.029199999757111073,
+        0,
+        0,
+        0,
+        0,
+        0.029199999757111073,
+        0,
+        0.07899999991059303,
+        0.02880000090226531,
+        0.014099999330937862,
+        1
+      ],
+      "material": "polished_brass.001",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.7200000286102295,
+        0.7200000286102295
+      ],
+      "anisotropy": 0.19,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1.5,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 17856
+    },
+    {
+      "name": "contact_locknut001",
+      "matrix": [
+        0.005600000265985727,
+        0,
+        0,
+        0,
+        0,
+        0.005600000265985727,
+        0,
+        0,
+        0,
+        0,
+        0.005600000265985727,
+        0,
+        0.013999999966472387,
+        0.027000000700354576,
+        -0.0509249996393919,
+        1
+      ],
+      "material": "machined_brass.005",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.4300000071525574,
+        0.4300000071525574
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1.5,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 552
+    },
+    {
+      "name": "contact_screw001",
+      "matrix": [
+        0.015800001099705696,
+        0,
+        0,
+        0,
+        0,
+        0.015800001099705696,
+        0,
+        0,
+        0,
+        0,
+        0.015800001099705696,
+        0,
+        0.0139999995008111,
+        0.026999999769032,
+        -0.04780000261962414,
+        1
+      ],
+      "material": "knurled_brass.001",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.4000000059604645,
+        0.4000000059604645
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1.5,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 28134
+    },
+    {
+      "name": "armature_bar",
+      "matrix": [
+        0.026200000196695328,
+        0,
+        0,
+        0,
+        0,
+        0.026200000196695328,
+        0,
+        0,
+        0,
+        0,
+        0.026200000196695328,
+        0,
+        -0.0040000006556510925,
+        0.026999999769032,
+        -0.017749999649822712,
+        1
+      ],
+      "material": "soft_iron.001",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.3199999928474426,
+        0.3199999928474426
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1.5,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 276
+    },
+    {
+      "name": "armature_rivets",
+      "matrix": [
+        0.03377510141581297,
+        0,
+        0,
+        0,
+        0,
+        0.03377510141581297,
+        0,
+        0,
+        0,
+        0,
+        0.03377510141581297,
+        0,
+        0.015175101347267628,
+        0.026999999769032,
+        -0.01949822623282671,
+        1
+      ],
+      "material": "machined_brass.005",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.4300000071525574,
+        0.4300000071525574
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1.5,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 5556
+    },
+    {
+      "name": "contact_leaf_strip",
+      "matrix": [
+        0.011550000170245767,
+        0,
+        0,
+        0,
+        0,
+        0.011550000170245767,
+        0,
+        0,
+        0,
+        0,
+        0.011550000170245767,
+        0,
+        0.008050000062212348,
+        0.026999999769032,
+        -0.026274999603629112,
+        1
+      ],
+      "material": "phosphor_bronze.001",
+      "color": [
+        0.5382355451583862,
+        0.27383843064308167,
+        0.05497173219919205
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.20000000298023224,
+        0.20000000298023224
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1.5,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 564
+    },
+    {
+      "name": "contact_pad",
+      "matrix": [
+        0.0022499999031424522,
+        0,
+        0,
+        0,
+        0,
+        0.0022499999031424522,
+        0,
+        0,
+        0,
+        0,
+        0.0022499999031424522,
+        0,
+        0.0139999995008111,
+        0.026999999769032,
+        -0.031050000339746475,
+        1
+      ],
+      "material": "silver_contact.001",
+      "color": [
+        0.7677687406539917,
+        0.7874122858047485,
+        0.8275708556175232
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        1,
+        -1
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1.5,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": false,
+      "indices": 1008
+    },
+    {
+      "name": "hammer_ball",
+      "matrix": [
+        0.004250001162290573,
+        0,
+        0,
+        0,
+        0,
+        0.004250001162290573,
+        0,
+        0,
+        0,
+        0,
+        0.004250001162290573,
+        0,
+        0.07799999788403511,
+        0.026999999769032,
+        -0.025349999777972698,
+        1
+      ],
+      "material": "polished_chrome.001",
+      "color": [
+        0.7105664610862732,
+        0.7484140992164612,
+        0.7874122858047485
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.07999999821186066,
+        0.07999999821186066
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1.5,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 5520
+    },
+    {
+      "name": "hammer_rod",
+      "matrix": [
+        0.028203818015754223,
+        0,
+        0,
+        0,
+        0,
+        0.028203818015754223,
+        0,
+        0,
+        0,
+        0,
+        0.028203818015754223,
+        0,
+        0.04989999998360872,
+        0.027000012807548046,
+        -0.022014042362570763,
+        1
+      ],
+      "material": "nickel_steel.007",
+      "color": [
+        0.6038273572921753,
+        0.6382831931114197,
+        0.6920710802078247
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.14000000059604645,
+        0.14000000059604645
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1.5,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 13296
+    },
+    {
+      "name": "spring_strip",
+      "matrix": [
+        0.042500000447034836,
+        0,
+        0,
+        0,
+        0,
+        0.042500000447034836,
+        0,
+        0,
+        0,
+        0,
+        0.042500000447034836,
+        0,
+        -0.020500000566244125,
+        0.027000000700354576,
+        -0.021499999798834324,
+        1
+      ],
+      "material": "blued_spring_steel.001",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.2199999988079071,
+        0.2199999988079071
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1.5,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 132
+    },
+    {
+      "name": "base_board",
+      "matrix": [
+        0.12800000607967377,
+        0,
+        0,
+        0,
+        0,
+        0.12800000607967377,
+        0,
+        0,
+        0,
+        0,
+        0.12800000607967377,
+        0,
+        0,
+        0.006500000134110451,
+        0,
+        1
+      ],
+      "material": "walnut_wood.001",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.6499999761581421,
+        0.6499999761581421
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0.26,
+      "clearcoatRoughness": 0.36,
+      "ior": 1.48,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 3882
+    },
+    {
+      "name": "base_corner_screws",
+      "matrix": [
+        0.11994999647140503,
+        0,
+        0,
+        0,
+        0,
+        0.11994999647140503,
+        0,
+        0,
+        0,
+        0,
+        0.11994999647140503,
+        0,
+        0,
+        0.012546999845653772,
+        0,
+        1
+      ],
+      "material": "machined_brass.005",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.4300000071525574,
+        0.4300000071525574
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1.5,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 5568
+    },
+    {
+      "name": "base_feet",
+      "matrix": [
+        0.11999999731779099,
+        0,
+        0,
+        0,
+        0,
+        0.11999999731779099,
+        0,
+        0,
+        0,
+        0,
+        0.11999999731779099,
+        0,
+        0,
+        -0.0017500000540167093,
+        0,
+        1
+      ],
+      "material": "matte_rubber.001",
+      "color": [
+        0.011645430698990822,
+        0.011645430698990822,
+        0.0134117491543293
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.23999999463558197,
+        0.23999999463558197
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1.5,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 1728
+    },
+    {
+      "name": "nameplate",
+      "matrix": [
+        0.027500001713633537,
+        0,
+        0,
+        0,
+        0,
+        0.027500001713633537,
+        0,
+        0,
+        0,
+        0,
+        0.027500001713633537,
+        0,
+        0.07650000043213367,
+        0.013460000045597553,
+        0.0625,
+        1
+      ],
+      "material": "engraved_brass.001",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.20000000298023224,
+        0.20000000298023224
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1.5,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 276
+    },
+    {
+      "name": "battery_cell_left_body",
+      "matrix": [
+        0.014199999161064625,
+        0,
+        0,
+        0,
+        0,
+        0.014199999161064625,
+        0,
+        0,
+        0,
+        0,
+        0.014199999161064625,
+        0,
+        -0.10080000013113022,
+        0.02479999978095293,
+        0.03459999989718199,
+        1
+      ],
+      "material": "battery_left_mat",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        1,
+        -1
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0.18,
+      "clearcoatRoughness": 0.3,
+      "ior": 1.48,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": false,
+      "indices": 564
+    },
+    {
+      "name": "battery_cell_right_body",
+      "matrix": [
+        0.014199999161064625,
+        0,
+        0,
+        0,
+        0,
+        0.014199999161064625,
+        0,
+        0,
+        0,
+        0,
+        0.014199999161064625,
+        0,
+        -0.08720000088214874,
+        0.02479999978095293,
+        0.03039999958127737,
+        1
+      ],
+      "material": "battery_right_mat",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        1,
+        -1
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0.18,
+      "clearcoatRoughness": 0.3,
+      "ior": 1.48,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": false,
+      "indices": 564
+    },
+    {
+      "name": "battery_cells_metal_ends",
+      "matrix": [
+        0.018375000450760126,
+        0,
+        0,
+        0,
+        0,
+        0.018375000450760126,
+        0,
+        0,
+        0,
+        0,
+        0.018375000450760126,
+        0,
+        -0.09400000050663948,
+        0.02479999978095293,
+        0.032500000204890966,
+        1
+      ],
+      "material": "stamped_nickel",
+      "color": [
+        0.5704815983772278,
+        0.6038273572921753,
+        0.6382831931114197
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.3700000047683716,
+        0.3700000047683716
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1.5,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 5772
+    },
+    {
+      "name": "battery_holder",
+      "matrix": [
+        0.02119999984279275,
+        0,
+        0,
+        0,
+        0,
+        0.02119999984279275,
+        0,
+        0,
+        0,
+        0,
+        0.02119999984279275,
+        0,
+        -0.09399999678134918,
+        0.019899999722838402,
+        0.032500000204890966,
+        1
+      ],
+      "material": "bakelite_black.005",
+      "color": [
+        0.014349875040352345,
+        0.014930580742657185,
+        0.016964131966233253
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.2800000011920929,
+        0.2800000011920929
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0.12,
+      "clearcoatRoughness": 0.43,
+      "ior": 1.56,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 876
+    },
+    {
+      "name": "battery_neg_springs",
+      "matrix": [
+        0.01931904535740614,
+        0,
+        0,
+        0,
+        0,
+        0.01931904535740614,
+        0,
+        0,
+        0,
+        0,
+        0.01931904535740614,
+        0,
+        -0.09388193860650063,
+        0.024892590939998627,
+        0.03249999973922968,
+        1
+      ],
+      "material": "nickel_steel.007",
+      "color": [
+        0.6038273572921753,
+        0.6382831931114197,
+        0.6920710802078247
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.14000000059604645,
+        0.14000000059604645
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1.5,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 10488
+    },
+    {
+      "name": "battery_series_contacts",
+      "matrix": [
+        0.020937500055879354,
+        0,
+        0,
+        0,
+        0,
+        0.020937500055879354,
+        0,
+        0,
+        0,
+        0,
+        0.020937500055879354,
+        0,
+        -0.09400000050663948,
+        0.024800000712275505,
+        0.0338624999858439,
+        1
+      ],
+      "material": "machined_brass.005",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.4300000071525574,
+        0.4300000071525574
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1.5,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 756
+    },
+    {
+      "name": "bell_pillar",
+      "matrix": [
+        0.015000000596046448,
+        0,
+        0,
+        0,
+        0,
+        0.015000000596046448,
+        0,
+        0,
+        0,
+        0,
+        0.015000000596046448,
+        0,
+        0.07899999991059303,
+        0.02800000086426735,
+        0.014100000262260437,
+        1
+      ],
+      "material": "machined_brass.005",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.4300000071525574,
+        0.4300000071525574
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1.5,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 1944
+    },
+    {
+      "name": "contact_pillar",
+      "matrix": [
+        0.008299999637529254,
+        0,
+        0,
+        0,
+        0,
+        0.008299999637529254,
+        0,
+        0,
+        0,
+        0,
+        0.008299999637529254,
+        0,
+        0.013999999733641744,
+        0.018000000156462193,
+        -0.044200001284480095,
+        1
+      ],
+      "material": "bakelite_black.005",
+      "color": [
+        0.014349875040352345,
+        0.014930580742657185,
+        0.016964131966233253
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.2800000011920929,
+        0.2800000011920929
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0.12,
+      "clearcoatRoughness": 0.43,
+      "ior": 1.56,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 420
+    },
+    {
+      "name": "contact_pillar_screws",
+      "matrix": [
+        0.0074000004678964615,
+        0,
+        0,
+        0,
+        0,
+        0.0074000004678964615,
+        0,
+        0,
+        0,
+        0,
+        0.0074000004678964615,
+        0,
+        0.014000000432133675,
+        0.01575000025331974,
+        -0.044199999421834946,
+        1
+      ],
+      "material": "machined_brass.005",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.4300000071525574,
+        0.4300000071525574
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1.5,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 1248
+    },
+    {
+      "name": "coil_bobbin_left",
+      "matrix": [
+        0.030284468084573746,
+        0,
+        0,
+        0,
+        0,
+        0.030284468084573746,
+        0,
+        0,
+        0,
+        0,
+        0.030284468084573746,
+        0,
+        -0.0040000006556510925,
+        0.026999999769032,
+        0.012499999720603228,
+        1
+      ],
+      "material": "enameled_copper.001",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.8799999952316284,
+        0.8799999952316284
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0.5,
+      "clearcoatRoughness": 0.17,
+      "ior": 1.58,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 12768
+    },
+    {
+      "name": "coil_flanges",
+      "matrix": [
+        0.0333000011742115,
+        0,
+        0,
+        0,
+        0,
+        0.0333000011742115,
+        0,
+        0,
+        0,
+        0,
+        0.0333000011742115,
+        0,
+        -0.0040000006556510925,
+        0.02700000023469329,
+        0.012499999487772584,
+        1
+      ],
+      "material": "bakelite_black.005",
+      "color": [
+        0.014349875040352345,
+        0.014930580742657185,
+        0.016964131966233253
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.2800000011920929,
+        0.2800000011920929
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0.12,
+      "clearcoatRoughness": 0.43,
+      "ior": 1.56,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 8976
+    },
+    {
+      "name": "coil_lead_bushings",
+      "matrix": [
+        0.03241999913007021,
+        0,
+        0,
+        0,
+        0,
+        0.03241999913007021,
+        0,
+        0,
+        0,
+        0,
+        0.03241999913007021,
+        0,
+        -0.003999999724328518,
+        0.026999999769032,
+        0.013799999607726932,
+        1
+      ],
+      "material": "porcelain_ceramic.001",
+      "color": [
+        0.6738595366477966,
+        0.6209158897399902,
+        0.5070785284042358
+      ],
+      "roughness": 0.30000001192092896,
+      "metalness": 0,
+      "normalScale": [
+        1,
+        -1
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1.5,
+      "hasAO": false,
+      "aoIntensity": 1,
+      "hasTangent": false,
+      "indices": 3072
+    },
+    {
+      "name": "coil_real_jumper",
+      "matrix": [
+        0.0102999999653548,
+        0,
+        0,
+        0,
+        0,
+        0.0102999999653548,
+        0,
+        0,
+        0,
+        0,
+        0.0102999999653548,
+        0,
+        -0.003999999957159162,
+        0.026999999769032,
+        0.0291723208501935,
+        1
+      ],
+      "material": "real_coil_jumper.001",
+      "color": [
+        0.5542217493057251,
+        0.1259673833847046,
+        0.021980946883559227
+      ],
+      "roughness": 0.20000000298023224,
+      "metalness": 0.9100000262260437,
+      "normalScale": [
+        1,
+        -1
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1.5,
+      "hasAO": false,
+      "aoIntensity": 1,
+      "hasTangent": false,
+      "indices": 1638
+    },
+    {
+      "name": "core_strap",
+      "matrix": [
+        0.024500000290572643,
+        0,
+        0,
+        0,
+        0,
+        0.024500000290572643,
+        0,
+        0,
+        0,
+        0,
+        0.024500000290572643,
+        0,
+        -0.003999999724328518,
+        0.024050001055002213,
+        0.053999999538064,
+        1
+      ],
+      "material": "black_oxide_steel.001",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.25999999046325684,
+        0.25999999046325684
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1.5,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 852
+    },
+    {
+      "name": "core_strap_fasteners",
+      "matrix": [
+        0.023300000466406345,
+        0,
+        0,
+        0,
+        0,
+        0.023300000466406345,
+        0,
+        0,
+        0,
+        0,
+        0.023300000466406345,
+        0,
+        -0.003999999724328518,
+        0.016312500461935997,
+        0.05400000140070915,
+        1
+      ],
+      "material": "nickel_steel.007",
+      "color": [
+        0.6038273572921753,
+        0.6382831931114197,
+        0.6920710802078247
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.14000000059604645,
+        0.14000000059604645
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1.5,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 3360
+    },
+    {
+      "name": "spring_clamp_hardware",
+      "matrix": [
+        0.010425000451505184,
+        0,
+        0,
+        0,
+        0,
+        0.010425000451505184,
+        0,
+        0,
+        0,
+        0,
+        0.010425000451505184,
+        0,
+        -0.07099999859929085,
+        0.025525000877678394,
+        -0.020950000267475843,
+        1
+      ],
+      "material": "machined_brass.005",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.4300000071525574,
+        0.4300000071525574
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1.5,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 3492
+    },
+    {
+      "name": "spring_mount_base",
+      "matrix": [
+        0.009799998253583908,
+        0,
+        0,
+        0,
+        0,
+        0.009799998253583908,
+        0,
+        0,
+        0,
+        0,
+        0.009799998253583908,
+        0,
+        -0.07099999859929085,
+        0.018400000408291817,
+        -0.02150000026449561,
+        1
+      ],
+      "material": "bakelite_black.005",
+      "color": [
+        0.014349875040352345,
+        0.014930580742657185,
+        0.016964131966233253
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.2800000011920929,
+        0.2800000011920929
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0.12,
+      "clearcoatRoughness": 0.43,
+      "ior": 1.56,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 420
+    },
+    {
+      "name": "switch_base",
+      "matrix": [
+        0.015200000372715294,
+        0,
+        0,
+        0,
+        0,
+        0.015200000372715294,
+        0,
+        0,
+        0,
+        0,
+        0.015200000372715294,
+        0,
+        -0.09400000050663948,
+        0.015200000256299973,
+        -0.014000000315718353,
+        1
+      ],
+      "material": "bakelite_black.005",
+      "color": [
+        0.014349875040352345,
+        0.014930580742657185,
+        0.016964131966233253
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.2800000011920929,
+        0.2800000011920929
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0.12,
+      "clearcoatRoughness": 0.43,
+      "ior": 1.56,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 204
+    },
+    {
+      "name": "switch_contacts",
+      "matrix": [
+        0.01395000000957225,
+        0,
+        0,
+        0,
+        0,
+        0.01395000000957225,
+        0,
+        0,
+        0,
+        0,
+        0.01395000000957225,
+        0,
+        -0.09399999678134918,
+        0.02377147227525711,
+        -0.014000000008309144,
+        1
+      ],
+      "material": "machined_brass.005",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.4300000071525574,
+        0.4300000071525574
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1.5,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 4044
+    },
+    {
+      "name": "binding_posts_brass",
+      "matrix": [
+        0.07285000011324883,
+        0,
+        0,
+        0,
+        0,
+        0.07285000011324883,
+        0,
+        0,
+        0,
+        0,
+        0.07285000011324883,
+        0,
+        -0.03240000084042549,
+        0.02039999980479479,
+        0.008249998092651367,
+        1
+      ],
+      "material": "machined_brass.005",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.4300000071525574,
+        0.4300000071525574
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1.5,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 14820
+    },
+    {
+      "name": "binding_posts_caps_black",
+      "matrix": [
+        0.0734999980777502,
+        0,
+        0,
+        0,
+        0,
+        0.0734999980777502,
+        0,
+        0,
+        0,
+        0,
+        0.0734999980777502,
+        0,
+        -0.03239999897778034,
+        0.019125000573694706,
+        0.008249999955296516,
+        1
+      ],
+      "material": "bakelite_black.005",
+      "color": [
+        0.014349875040352345,
+        0.014930580742657185,
+        0.016964131966233253
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.2800000011920929,
+        0.2800000011920929
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0.12,
+      "clearcoatRoughness": 0.43,
+      "ior": 1.56,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 10692
+    },
+    {
+      "name": "binding_posts_caps_red",
+      "matrix": [
+        0.05645255371928215,
+        0,
+        0,
+        0,
+        0,
+        0.05645255371928215,
+        0,
+        0,
+        0,
+        0,
+        0.05645255371928215,
+        0,
+        -0.08740000054240227,
+        0.02232500072568655,
+        0.008250001817941666,
+        1
+      ],
+      "material": "crimson_bakelite.001",
+      "color": [
+        0.3546920716762543,
+        0.007850573398172855,
+        0.007850573398172855
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.25999999046325684,
+        0.25999999046325684
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0.12,
+      "clearcoatRoughness": 0.43,
+      "ior": 1.56,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 9648
+    },
+    {
+      "name": "realistic_wires_neg",
+      "matrix": [
+        0.06380024366080761,
+        0,
+        0,
+        0,
+        0,
+        0.06380024366080761,
+        0,
+        0,
+        0,
+        0,
+        0.06380024366080761,
+        0,
+        -0.02451975829899311,
+        0.020553784910589457,
+        0.03014901513233781,
+        1
+      ],
+      "material": "wire_insulation_black.001",
+      "color": [
+        0.01633814536035061,
+        0.017389101907610893,
+        0.02006887085735798
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.1599999964237213,
+        0.1599999964237213
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0.22,
+      "clearcoatRoughness": 0.28,
+      "ior": 1.54,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 6432
+    },
+    {
+      "name": "realistic_wires_pos",
+      "matrix": [
+        0.06408202182501554,
+        0,
+        0,
+        0,
+        0,
+        0.06408202182501554,
+        0,
+        0,
+        0,
+        0,
+        0.06408202182501554,
+        0,
+        -0.05551320035010576,
+        0.02055861009284854,
+        0.00412619486451149,
+        1
+      ],
+      "material": "wire_insulation_red.001",
+      "color": [
+        0.3931231200695038,
+        0.009264310821890831,
+        0.00854038167744875
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.1599999964237213,
+        0.1599999964237213
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0.22,
+      "clearcoatRoughness": 0.28,
+      "ior": 1.54,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 12804
+    },
+    {
+      "name": "wire_terminal_lugs",
+      "matrix": [
+        0.0722499992698431,
+        0,
+        0,
+        0,
+        0,
+        0.0722499992698431,
+        0,
+        0,
+        0,
+        0,
+        0.0722499992698431,
+        0,
+        -0.03239999897778034,
+        0.02264999970793724,
+        0.008249999955296516,
+        1
+      ],
+      "material": "nickel_steel.007",
+      "color": [
+        0.6038273572921753,
+        0.6382831931114197,
+        0.6920710802078247
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.14000000059604645,
+        0.14000000059604645
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1.5,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 4920
+    },
+    {
+      "name": "bell_cap_nut",
+      "matrix": [
+        0.005700003355741501,
+        0,
+        0,
+        0,
+        0,
+        0.005700003355741501,
+        0,
+        0,
+        0,
+        0,
+        0.005700003355741501,
+        0,
+        0.07899999991059303,
+        0.04570000059902668,
+        0.01409999979659915,
+        1
+      ],
+      "material": "nickel_steel.007",
+      "color": [
+        0.6038273572921753,
+        0.6382831931114197,
+        0.6920710802078247
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.14000000059604645,
+        0.14000000059604645
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1.5,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 5526
+    },
+    {
+      "name": "contact_bridge",
+      "matrix": [
+        0.005950000137090683,
+        0,
+        0,
+        0,
+        0,
+        0.005950000137090683,
+        0,
+        0,
+        0,
+        0,
+        0.005950000137090683,
+        0,
+        0.013650000095367432,
+        0.026999998837709427,
+        -0.044200001284480095,
+        1
+      ],
+      "material": "milled_brass",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.44999998807907104,
+        0.44999998807907104
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1.5,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 516
+    },
+    {
+      "name": "u_core",
+      "matrix": [
+        0.034880954306572676,
+        0,
+        0,
+        0,
+        0,
+        0.034880954306572676,
+        0,
+        0,
+        0,
+        0,
+        0.034880954306572676,
+        0,
+        -0.0040000006556510925,
+        0.026999999769032,
+        0.024680953938513994,
+        1
+      ],
+      "material": "cast_iron_core.001",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.550000011920929,
+        0.550000011920929
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1.5,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 3660
+    },
+    {
+      "name": "spring_mount_metal",
+      "matrix": [
+        0.007400002330541611,
+        0,
+        0,
+        0,
+        0,
+        0.007400002330541611,
+        0,
+        0,
+        0,
+        0,
+        0.007400002330541611,
+        0,
+        -0.0705999992787838,
+        0.026999999769032,
+        -0.0215000007301569,
+        1
+      ],
+      "material": "cast_steel_block.001",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.2800000011920929,
+        0.2800000011920929
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1.5,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 276
+    },
+    {
+      "name": "switch_blade",
+      "matrix": [
+        0.010599999921396375,
+        0,
+        0,
+        0,
+        0,
+        0.010599999921396375,
+        0,
+        0,
+        0,
+        0,
+        0.010599999921396375,
+        0,
+        -0.09400000050663948,
+        0.027000000700354576,
+        -0.015799999935552478,
+        1
+      ],
+      "material": "machined_brass.005",
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.4300000071525574,
+        0.4300000071525574
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0,
+      "clearcoatRoughness": 0,
+      "ior": 1.5,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 420
+    },
+    {
+      "name": "switch_handle",
+      "matrix": [
+        0.005299999378621578,
+        0,
+        0,
+        0,
+        0,
+        0.005299999378621578,
+        0,
+        0,
+        0,
+        0,
+        0.005299999378621578,
+        0,
+        -0.09399999678134918,
+        0.027000000700354576,
+        -0.03159999940544367,
+        1
+      ],
+      "material": "crimson_bakelite.001",
+      "color": [
+        0.3546920716762543,
+        0.007850573398172855,
+        0.007850573398172855
+      ],
+      "roughness": 1,
+      "metalness": 1,
+      "normalScale": [
+        0.25999999046325684,
+        0.25999999046325684
+      ],
+      "anisotropy": 0,
+      "clearcoat": 0.12,
+      "clearcoatRoughness": 0.43,
+      "ior": 1.56,
+      "hasAO": true,
+      "aoIntensity": 1,
+      "hasTangent": true,
+      "indices": 1152
+    }
+  ],
+  "mountMs": 250.29999995231628,
+  "toneMapping": 6,
+  "exposure": 1.1,
+  "environmentIntensity": 1.05,
+  "table": {
+    "color": [
+      0.4910208498384856,
+      0.48514994004665124,
+      0.46778379610254284
+    ],
+    "position": [
+      0,
+      -0.0036,
+      0
+    ]
+  },
+  "lights": [
+    {
+      "type": "HemisphereLight",
+      "color": [
+        0.9301108583738498,
+        0.9215818562755338,
+        0.8879231178794776
+      ],
+      "intensity": 0.12,
+      "position": [
+        0,
+        1,
+        0
+      ],
+      "groundColor": [
+        0.45641102317066595,
+        0.407240211891531,
+        0.3515325994898463
+      ]
+    },
+    {
+      "type": "DirectionalLight",
+      "color": [
+        1,
+        0.9386857284565036,
+        0.8468732315065057
+      ],
+      "intensity": 2.35,
+      "position": [
+        -0.32,
+        0.55,
+        -0.28
+      ]
+    },
+    {
+      "type": "DirectionalLight",
+      "color": [
+        0.9046611743890203,
+        0.9215818562755338,
+        0.9646862478936612
+      ],
+      "intensity": 0.36,
+      "position": [
+        0.2,
+        0.22,
+        0.32
+      ]
+    }
+  ],
+  "physics": {
+    "switchClosed": true,
+    "mechanicalContactClosed": true,
+    "circuitClosed": true,
+    "playing": false,
+    "simSpeed": 1,
+    "effectiveSpeed": 1,
+    "theta": 0,
+    "thetaStrike": 0.044,
+    "thetaContactBreak": 0.006753246753246753,
+    "thetaNormalized": 0,
+    "omega": 0,
+    "screwOffsetMm": 0,
+    "faultMode": "none",
+    "topology": {
+      "batteryVoltageV": 3,
+      "totalResistanceOhm": 6,
+      "currentAmp": 0.5,
+      "switchClosed": true,
+      "mechanicalContactClosed": true,
+      "wireContinuity": true,
+      "contactConductive": true,
+      "circuitClosed": true,
+      "targetCurrentNorm": 1,
+      "leftPole": "N",
+      "rightPole": "S",
+      "statusSummary": "3.0 V 通路"
+    },
+    "currentLevel": 0,
+    "magnetism": 0,
+    "sparkIntensity": 0,
+    "bellVib": 0,
+    "bellVibPhase": 0,
+    "switchAngle": 0,
+    "stage": 0,
+    "mechanicalState": "rest",
+    "strikeCount": 0,
+    "isStepping": false,
+    "targetStage": null
+  }
+}
