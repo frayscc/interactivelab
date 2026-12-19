@@ -1,0 +1,154 @@
+{
+  "url": "http://localhost:5176/scripts/rendering-spike/?wear=D&hybrid=D&optics=1",
+  "browser": "159.0.8154.58",
+  "logs": [],
+  "images": {
+    "reverse": {
+      "camera": {
+        "pos": [
+          0.06,
+          0.081,
+          -0.087
+        ],
+        "target": [
+          0.066,
+          0.032,
+          0
+        ]
+      },
+      "sha256": "0fac98c2bb27029db59996aa29159a34c77d96431dbf26b2e4d016c5df45e756"
+    }
+  },
+  "glb": "829f69e0c0dc05e2b566cc1ec5d925ecc340aae368ae4993de77feeff9a38e52",
+  "audit": {
+    "mode": "D",
+    "staticNames": [
+      "base_board",
+      "base_corner_screws",
+      "base_feet",
+      "battery_cell_left_body",
+      "battery_cell_right_body",
+      "battery_cells_metal_ends",
+      "battery_holder",
+      "battery_neg_springs",
+      "battery_series_contacts",
+      "bell_cap_nut",
+      "bell_pillar",
+      "binding_posts_brass",
+      "binding_posts_caps_black",
+      "binding_posts_caps_red",
+      "coil_bobbin_left",
+      "coil_flanges",
+      "coil_lead_bushings",
+      "coil_real_jumper",
+      "contact_bridge",
+      "contact_locknut001",
+      "contact_pillar",
+      "contact_pillar_screws",
+      "core_strap",
+      "core_strap_fasteners",
+      "nameplate",
+      "realistic_wires_neg",
+      "realistic_wires_pos",
+      "spring_clamp_hardware",
+      "spring_mount_base",
+      "spring_mount_metal",
+      "switch_base",
+      "switch_contacts",
+      "u_core",
+      "wire_terminal_lugs"
+    ],
+    "dynamicNames": [
+      "bell_dome",
+      "contact_screw001",
+      "armature_bar",
+      "armature_rivets",
+      "contact_leaf_strip",
+      "contact_pad",
+      "hammer_ball",
+      "hammer_rod",
+      "spring_strip",
+      "switch_blade",
+      "switch_handle"
+    ],
+    "updates": 7,
+    "probeUpdates": {
+      "dome": 1,
+      "hammer": 1,
+      "coilL": 1,
+      "coilR": 1,
+      "contact": 1,
+      "switch": 1,
+      "battery": 1
+    },
+    "atlas": 2048,
+    "probes": [
+      "dome",
+      "hammer",
+      "coilL",
+      "coilR",
+      "contact",
+      "switch",
+      "battery"
+    ],
+    "optics": [
+      "coilL",
+      "coilR",
+      "flangeL",
+      "flangeR",
+      "core",
+      "strap",
+      "spring",
+      "rod",
+      "armature",
+      "cap",
+      "flangeLF",
+      "flangeRF",
+      "flangeLB",
+      "flangeRB"
+    ]
+  },
+  "dims": [
+    1440,
+    900
+  ],
+  "exposure": 1.45,
+  "lights": [
+    {
+      "type": "DirectionalLight",
+      "color": [
+        1,
+        0.9473065367320066,
+        0.8879231178794776
+      ],
+      "intensity": 2.75,
+      "position": [
+        -0.292,
+        0.56,
+        -0.115
+      ]
+    },
+    {
+      "type": "DirectionalLight",
+      "color": [
+        0.7991027380100881,
+        0.8796223968851662,
+        1
+      ],
+      "intensity": 0.41,
+      "position": [
+        0.22,
+        0.17,
+        0.25
+      ]
+    }
+  ],
+  "environmentIntensity": 0.42,
+  "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "device": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+  "registration": {
+    "visible": 45,
+    "maxTransformDelta": 0,
+    "triangles": 72224
+  }
+}

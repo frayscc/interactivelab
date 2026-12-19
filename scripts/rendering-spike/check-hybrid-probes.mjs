@@ -8,10 +8,12 @@ import { EXRLoader } from "three/addons/loaders/EXRLoader.js";
 import { RGBELoader } from "three/addons/loaders/RGBELoader.js";
 import sharp from "sharp";
 
+const plus = process.env.OPTICS === "1";
+const series = plus ? "optics" : "hybrid";
 const root =
   process.env.PROBE_ROOT ??
-  "assets/experiments/electric-bell/build/rendering-spike/hybrid";
-const evidence = process.env.PROBE_LOG ?? "docs/rendering-evidence/hybrid";
+  "assets/experiments/electric-bell/build/rendering-spike/" + series;
+const evidence = process.env.PROBE_LOG ?? "docs/rendering-evidence/" + series;
 const loader = new EXRLoader().setDataType(THREE.FloatType);
 async function load(meta) {
   const bytes = await fs.readFile(path.join(root, meta.file));
@@ -63,7 +65,31 @@ const verified = await load(log.calibration);
 assert.equal(verified.width, axes.width);
 assert.equal(log.cameraVisibleLights.length, 0);
 assert.equal(log.motionExclusion.length, 11);
-assert.equal(log.captures.length, 7);
+assert.equal(log.captures.length, plus ? 14 : 7);
+if (plus) {
+  const prior = JSON.parse(
+    await fs.readFile(path.join(evidence, "../hybrid/probes.json"), "utf8"),
+  );
+  for (const key of [
+    "assetSHA256",
+    "hdrSHA256",
+    "paperSHA256",
+    "motionExclusion",
+    "rig",
+  ])
+    assert.deepEqual(log[key], prior[key]);
+  const ids = [...prior.probes, ...log.probes].map((p) => p.id);
+  assert.equal(new Set(ids).size, 19);
+  assert.equal(new Set(log.probes.map((p) => p.id)).size, 14);
+  for (const p of log.captures) {
+    const entry = log.probes.find((e) => e.id === p.id);
+    assert.ok(entry);
+    for (const [key, val] of Object.entries(entry))
+      assert.deepEqual(p[key], val);
+    for (const name of [...log.motionExclusion, ...p.receivers])
+      assert.ok(p.exclude.includes(name));
+  }
+}
 assert.deepEqual(
   JSON.parse(await fs.readFile(path.join(root, "probes.json"), "utf8")),
   { width: log.width, height: log.height, probes: log.probes },
@@ -141,6 +167,7 @@ for (const [i, probe] of log.captures.entries()) {
         );
       }
   assert.equal(peak, probe.peak);
+  if (plus) continue; // optics-probes.py already generated its own 14-image sheet.
   const input = await sharp(rgb, {
     raw: { width: img.width, height: img.height, channels: 3 },
   })
@@ -162,34 +189,36 @@ for (const [i, probe] of log.captures.entries()) {
     " static meshes + table</text></svg>";
   tiles.push({ input: Buffer.from(svg), left, top });
 }
-const notes =
-  '<svg width="' +
-  width +
-  '" height="' +
-  height +
-  '"><g font-family="sans-serif" fill="white" font-size="15"><text x="25" y="65">Cycles  /  ' +
-  log.width +
-  " × " +
-  log.height +
-  "  /  " +
-  log.samples +
-  ' spp max</text><text x="25" y="100">7 static probes  ·  11 moving meshes excluded</text><text x="25" y="135">EXR half-float, scene-linear</text><text x="25" y="170">Preview only  /  Reinhard + gamma 2.2</text></g></svg>';
-tiles.push({
-  input: Buffer.from(notes),
-  left: width + gutter,
-  top: 3 * (height + title) + title,
-});
-await sharp({
-  create: {
-    width: width * 2 + gutter,
-    height: 4 * (height + title),
-    channels: 3,
-    background: "#1c2422",
-  },
-})
-  .composite(tiles)
-  .jpeg({ quality: 94 })
-  .toFile(path.join(evidence, "probes.jpg"));
+if (!plus) {
+  const notes =
+    '<svg width="' +
+    width +
+    '" height="' +
+    height +
+    '"><g font-family="sans-serif" fill="white" font-size="15"><text x="25" y="65">Cycles  /  ' +
+    log.width +
+    " × " +
+    log.height +
+    "  /  " +
+    log.samples +
+    ' spp max</text><text x="25" y="100">7 static probes  ·  11 moving meshes excluded</text><text x="25" y="135">EXR half-float, scene-linear</text><text x="25" y="170">Preview only  /  Reinhard + gamma 2.2</text></g></svg>';
+  tiles.push({
+    input: Buffer.from(notes),
+    left: width + gutter,
+    top: 3 * (height + title) + title,
+  });
+  await sharp({
+    create: {
+      width: width * 2 + gutter,
+      height: 4 * (height + title),
+      channels: 3,
+      background: "#1c2422",
+    },
+  })
+    .composite(tiles)
+    .jpeg({ quality: 94 })
+    .toFile(path.join(evidence, "probes.jpg"));
+}
 await fs.writeFile(
   path.join(evidence, "probe-check.json"),
   JSON.stringify(

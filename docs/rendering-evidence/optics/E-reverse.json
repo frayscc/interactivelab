@@ -1,0 +1,85 @@
+{
+  "matchedMeshes": 45,
+  "maxMatrixError": 7.450580596923828e-09,
+  "visibleTriangles": 72224,
+  "materials": 34,
+  "hiddenMeshes": [
+    "coil_bridge",
+    "schem_battery_neg",
+    "schem_battery_pos",
+    "schem_battery_series_link",
+    "schem_switch_nodes"
+  ],
+  "blender": "5.3.1",
+  "device": "GPU",
+  "deviceNames": [
+    "Apple M4 (GPU - 10 cores)"
+  ],
+  "samples": 128,
+  "adaptiveThreshold": 0.00800000037997961,
+  "denoising": true,
+  "seed": 21,
+  "material": "C",
+  "assetSHA256": "829f69e0c0dc05e2b566cc1ec5d925ecc340aae368ae4993de77feeff9a38e52",
+  "hdrSHA256": "e7cfda5f4e98e623db12b8bfd0184e048488e4855d9c83e2751fb44a32e80c45",
+  "rig": {
+    "hdr": "/assets/shared/pbr/studio_small_09_1k.hdr",
+    "env": 0.42,
+    "exposure": 1.45,
+    "table": "#d6d9dc",
+    "tableRoughness": 0.82,
+    "key": {
+      "position": [
+        -0.292,
+        0.56,
+        -0.115
+      ],
+      "color": "#fff9f2",
+      "intensity": 2.75
+    },
+    "fill": {
+      "position": [
+        0.22,
+        0.17,
+        0.25
+      ],
+      "color": "#e7f1ff",
+      "intensity": 0.41
+    },
+    "paper": "/assets/experiments/electric-bell/build/rendering-spike/term-paper.png",
+    "paperSize": 0.66
+  },
+  "sunAngleDegrees": 21.515934291260784,
+  "exposureEV": 0.5360528826713562,
+  "fov": 34,
+  "lensMm": 39.2502326965332,
+  "width": 1440,
+  "height": 900,
+  "physics": {
+    "switchClosed": true,
+    "mechanicalContactClosed": true,
+    "circuitClosed": true,
+    "playing": false,
+    "switchAngle": 0,
+    "theta": 0,
+    "screwOffsetMm": 0,
+    "bellVib": 0,
+    "faultMode": "none"
+  },
+  "sceneSHA256": "feb1308a39b3da1ab6ffe9e680afeb86bbe7c2ec90d8f192f8bbb771f5283146",
+  "view": "reverse",
+  "camera": {
+    "pos": [
+      0.06,
+      0.081,
+      -0.087
+    ],
+    "target": [
+      0.066,
+      0.032,
+      0
+    ]
+  },
+  "seconds": 13.811283832998015,
+  "pngSHA256": "d07e58b6c7e12550bc152ac70b1a4bd93d85631b1f8de586d1cb46fc07604086"
+}

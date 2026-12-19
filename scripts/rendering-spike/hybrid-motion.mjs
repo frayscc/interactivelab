@@ -7,16 +7,23 @@ import fs from "node:fs/promises";
 import assert from "node:assert/strict";
 import sharp from "sharp";
 
+const plus = process.env.OPTICS === "1";
 const mode = process.argv[2] ?? "D";
+const oldSun = plus && process.env.OLD_SUN === "1";
+if (plus) assert.equal(mode, "D");
 assert.ok(["A", "B", "C", "D"].includes(mode));
-const out = process.env.MOTION_DIR || "docs/rendering-evidence/hybrid";
+const series = "docs/rendering-evidence/" + (plus ? "optics" : "hybrid");
+const out = process.env.MOTION_DIR || series + (oldSun ? "/oldSun" : "");
 const width = 1440,
   height = 900;
 const rig = JSON.parse(
   await fs.readFile("scripts/rendering-spike/term.json", "utf8"),
 );
 const url =
-  "http://localhost:5176/scripts/rendering-spike/?wear=D&hybrid=" + mode;
+  "http://localhost:5176/scripts/rendering-spike/?wear=D&hybrid=" +
+  mode +
+  (plus ? "&optics=1" : "") +
+  (oldSun ? "&oldSun" : "");
 await fs.mkdir(out, { recursive: true });
 const browser = await chromium.launch({
   channel: "chrome",
@@ -749,7 +756,11 @@ if (mode === "D") {
   await sheet(
     "motion-D",
     [
-      "D 组  ·  初始画面",
+      oldSun
+        ? "D+ 16 点  ·  初始画面"
+        : plus
+          ? "D+  ·  初始画面"
+          : "D 组  ·  初始画面",
       "运动或切换显示后",
       "回到相同姿态",
       "初始与回位的绝对差值 ×16",
@@ -794,9 +805,16 @@ if (mode === "D") {
       .toFile(out + "/motion-D-" + id + ".webp");
 }
 if (mode !== "A") {
-  const base = await fs.readFile(out + "/motion-A.json", "utf8").catch((e) => {
-    if (e.code !== "ENOENT") throw e;
-  });
+  const base = await fs
+    .readFile(
+      plus
+        ? "docs/rendering-evidence/hybrid/motion-D.json"
+        : out + "/motion-A.json",
+      "utf8",
+    )
+    .catch((e) => {
+      if (e.code !== "ENOENT") throw e;
+    });
   if (base) {
     const baseline = JSON.parse(base);
     for (const [name, s] of Object.entries(log.samples))
@@ -860,6 +878,17 @@ if (mode !== "A") {
 if (mode === "D") {
   // Every enabled cache must have been explicitly refreshed, even when an
   // earlier frame's image would coincidentally have been identical.
+  if (plus) {
+    const extra = JSON.parse(
+      await fs.readFile(series + "/probes.json", "utf8"),
+    );
+    assert.deepEqual(
+      log.end.optics,
+      extra.probes.map((p) => p.id),
+    );
+    for (const p of extra.probes)
+      for (const n of log.observed) assert.ok(p.exclude.includes(n));
+  }
   const zones = log.end.probes;
   for (const [id, s] of Object.entries(log.samples)) {
     const enabled = s.morph < 0.35;

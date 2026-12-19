@@ -1,0 +1,260 @@
+{
+  "regions": {
+    "overview": [
+      158,
+      248,
+      1100,
+      370
+    ],
+    "brass": [
+      358,
+      291,
+      706,
+      524
+    ],
+    "hammer": [
+      476,
+      260,
+      396,
+      377
+    ],
+    "lever": [
+      355,
+      293,
+      575,
+      350
+    ],
+    "magnet": [
+      364,
+      192,
+      677,
+      540
+    ],
+    "contact": [
+      408,
+      207,
+      577,
+      383
+    ],
+    "battery": [
+      219,
+      344,
+      545,
+      385
+    ],
+    "hero": [
+      271,
+      348,
+      930,
+      269
+    ]
+  },
+  "units": "Mean absolute 8-bit sRGB channel difference, fixed x/y/width/height. No registration or exposure fit.",
+  "glb": "829f69e0c0dc05e2b566cc1ec5d925ecc340aae368ae4993de77feeff9a38e52",
+  "oldBaselineMatches": [
+    "overview",
+    "brass",
+    "hammer",
+    "lever",
+    "magnet",
+    "contact",
+    "battery",
+    "hero",
+    "open",
+    "strike",
+    "print-hero",
+    "print-brass"
+  ],
+  "static": {
+    "overview": {
+      "D": 7.777,
+      "Dplus": 7.357
+    },
+    "brass": {
+      "D": 14.7338,
+      "Dplus": 11.6716
+    },
+    "hammer": {
+      "D": 12.821,
+      "Dplus": 10.0261
+    },
+    "lever": {
+      "D": 12.551,
+      "Dplus": 12.264
+    },
+    "magnet": {
+      "D": 11.7592,
+      "Dplus": 10.1105
+    },
+    "contact": {
+      "D": 11.2645,
+      "Dplus": 11.0558
+    },
+    "battery": {
+      "D": 8.7149,
+      "Dplus": 8.5231
+    },
+    "hero": {
+      "D": 10.1687,
+      "Dplus": 9.4022
+    }
+  },
+  "actions": {
+    "open": {
+      "D": 12.3107,
+      "Dplus": 11.935
+    },
+    "strike": {
+      "D": 13.1406,
+      "Dplus": 10.151
+    }
+  },
+  "print": {
+    "print-hero": {
+      "D": 10.2464,
+      "Dplus": 9.4217
+    },
+    "print-brass": {
+      "D": 14.8641,
+      "Dplus": 11.4056
+    }
+  },
+  "mean": {
+    "D": 11.2238,
+    "Dplus": 10.0513
+  },
+  "holdout": {
+    "reverse": {
+      "D": 11.3846,
+      "Dplus": 9.6282
+    }
+  },
+  "holdoutRegion": [
+    0,
+    0,
+    1440,
+    900
+  ],
+  "diagnosticRegions": {
+    "brassLobe": [
+      "brass",
+      [
+        460,
+        373,
+        277,
+        215
+      ]
+    ],
+    "nut": [
+      "brass",
+      [
+        618,
+        282,
+        204,
+        168
+      ]
+    ],
+    "ballRest": [
+      "hammer",
+      [
+        760,
+        236,
+        157,
+        146
+      ]
+    ],
+    "nutRest": [
+      "hammer",
+      [
+        454,
+        400,
+        208,
+        192
+      ]
+    ],
+    "ballStrike": [
+      "strike",
+      [
+        750,
+        288,
+        170,
+        155
+      ]
+    ],
+    "nutStrike": [
+      "strike",
+      [
+        454,
+        400,
+        208,
+        192
+      ]
+    ],
+    "winding": [
+      "magnet",
+      [
+        340,
+        225,
+        730,
+        325
+      ]
+    ],
+    "frontFlanges": [
+      "magnet",
+      [
+        353,
+        518,
+        687,
+        144
+      ]
+    ],
+    "heroWinding": [
+      "hero",
+      [
+        518,
+        281,
+        280,
+        188
+      ]
+    ]
+  },
+  "diagnostic": {
+    "brassLobe": {
+      "D": 9.0059,
+      "Dplus": 4.7215
+    },
+    "nut": {
+      "D": 14.5028,
+      "Dplus": 9.9437
+    },
+    "ballRest": {
+      "D": 6.6889,
+      "Dplus": 5.8709
+    },
+    "nutRest": {
+      "D": 15.8465,
+      "Dplus": 10.4512
+    },
+    "ballStrike": {
+      "D": 6.8545,
+      "Dplus": 6.7281
+    },
+    "nutStrike": {
+      "D": 15.7858,
+      "Dplus": 10.3951
+    },
+    "winding": {
+      "D": 13.3344,
+      "Dplus": 11.5402
+    },
+    "frontFlanges": {
+      "D": 10.3815,
+      "Dplus": 9.0988
+    },
+    "heroWinding": {
+      "D": 13.327,
+      "Dplus": 9.4501
+    }
+  },
+  "changePercent": -10.4466
+}

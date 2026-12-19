@@ -17,20 +17,27 @@ p.on("console", (m) => {
 });
 const preview = process.argv.includes("--preview");
 const term = process.argv.includes("--term");
-const hybrid = process.argv.includes("--hybrid");
+const plus = process.env.OPTICS === "1";
+const hybrid = plus || process.argv.includes("--hybrid");
 const prefix = hybrid
-  ? "hybrid/ui"
+  ? plus
+    ? "optics/ui"
+    : "hybrid/ui"
   : term
     ? "term/ui"
     : preview
       ? "fidelity-ui"
       : "ui";
-const result = hybrid ? { hybrid: "D" } : term ? { term } : { preview };
+const result = hybrid
+  ? { hybrid: plus ? "Dplus" : "D" }
+  : term
+    ? { term }
+    : { preview };
 try {
   await p.goto(
     "http://localhost:5176/?exp=electric-bell" +
       (hybrid
-        ? "&wear=D&hybrid=D"
+        ? "&wear=D&hybrid=D" + (plus ? "&optics=1" : "")
         : term
           ? "&wear=D"
           : preview
@@ -64,8 +71,14 @@ try {
     path: `docs/rendering-evidence/${prefix}-controls.png`,
   });
   await p.click("#btn-tray");
+  const start = Date.now();
   await p.click("#mode-schem");
-  await p.waitForTimeout(1200);
+  // Shader compilation can delay the transition. Observe completion in the
+  // real stage without advancing the clock or overriding the interpolation.
+  await p.waitForFunction(() => window.lastObservedMorph >= 0.999, undefined, {
+    timeout: 15000,
+  });
+  result.schematicTransitionMs = Date.now() - start;
   await p.screenshot({
     path: `docs/rendering-evidence/${prefix}-schematic.png`,
   });

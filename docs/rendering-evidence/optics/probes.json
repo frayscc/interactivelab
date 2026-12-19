@@ -1,0 +1,1463 @@
+{
+  "assetSHA256": "829f69e0c0dc05e2b566cc1ec5d925ecc340aae368ae4993de77feeff9a38e52",
+  "hdrSHA256": "e7cfda5f4e98e623db12b8bfd0184e048488e4855d9c83e2751fb44a32e80c45",
+  "paperSHA256": "b7bcc48030e101061b28b440114e1243f388e1794048b020fc05088308289d7b",
+  "blender": "5.3.1",
+  "device": "GPU",
+  "deviceNames": [
+    "Apple M4 (GPU - 10 cores)"
+  ],
+  "samples": 96,
+  "denoise": true,
+  "seed": 21,
+  "adaptiveThreshold": 0.00800000037997961,
+  "model": {
+    "matchedMeshes": 45,
+    "maxMatrixError": 7.450580596923828e-09,
+    "visibleTriangles": 72224,
+    "materials": 34,
+    "hiddenMeshes": [
+      "coil_bridge",
+      "schem_battery_neg",
+      "schem_battery_pos",
+      "schem_battery_series_link",
+      "schem_switch_nodes"
+    ]
+  },
+  "rig": {
+    "hdr": "/assets/shared/pbr/studio_small_09_1k.hdr",
+    "env": 0.42,
+    "exposure": 1.45,
+    "table": "#d6d9dc",
+    "tableRoughness": 0.82,
+    "key": {
+      "position": [
+        -0.292,
+        0.56,
+        -0.115
+      ],
+      "color": "#fff9f2",
+      "intensity": 2.75
+    },
+    "fill": {
+      "position": [
+        0.22,
+        0.17,
+        0.25
+      ],
+      "color": "#e7f1ff",
+      "intensity": 0.41
+    },
+    "paper": "/assets/experiments/electric-bell/build/rendering-spike/term-paper.png",
+    "paperSize": 0.66
+  },
+  "sunAngle": 21.515934291260784,
+  "cameraVisibleLights": [],
+  "motionExclusion": [
+    "armature_bar",
+    "armature_rivets",
+    "bell_dome",
+    "contact_leaf_strip",
+    "contact_pad",
+    "contact_screw001",
+    "hammer_ball",
+    "hammer_rod",
+    "spring_strip",
+    "switch_blade",
+    "switch_handle"
+  ],
+  "splitWorldX": -0.004,
+  "splitTriangles": {
+    "coil_bobbin_left_L": 2128,
+    "coil_bobbin_left_R": 2128,
+    "coil_flanges_L": 1496,
+    "coil_flanges_R": 1496
+  },
+  "calibration": {
+    "file": "probe-axes.exr",
+    "seconds": 0.139,
+    "bytes": 80433,
+    "sha256": "46eb5be4a5b17813dcee20ff1ba442258985e690d407c34410008e1daa5d2d32",
+    "peak": 4.0,
+    "mean": [
+      2.000023603439331,
+      2.0000014305114746,
+      2.0000667572021484
+    ]
+  },
+  "captures": [
+    {
+      "id": "coilL",
+      "position": [
+        -0.024,
+        0.027,
+        0.0125
+      ],
+      "file": "probe-coilL.exr",
+      "receivers": [
+        "coil_bobbin_left"
+      ],
+      "exclude": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "coil_bobbin_left",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip",
+        "switch_blade",
+        "switch_handle",
+        "u_core"
+      ],
+      "seconds": 13.35,
+      "bytes": 1810190,
+      "sha256": "f1dd814c34975af11b5afb9e94bca5bb8eb334ff504d9a37fefe4e3464aaa028",
+      "peak": 194.625,
+      "mean": [
+        0.33918967843055725,
+        0.25530004501342773,
+        0.20636750757694244
+      ],
+      "device": "GPU",
+      "includedMeshes": [
+        "base_board",
+        "base_corner_screws",
+        "base_feet",
+        "battery_cell_left_body",
+        "battery_cell_right_body",
+        "battery_cells_metal_ends",
+        "battery_holder",
+        "battery_neg_springs",
+        "battery_series_contacts",
+        "bell_cap_nut",
+        "bell_pillar",
+        "binding_posts_brass",
+        "binding_posts_caps_black",
+        "binding_posts_caps_red",
+        "coil_bobbin_left_R",
+        "coil_flanges",
+        "coil_lead_bushings",
+        "coil_real_jumper",
+        "contact_bridge",
+        "contact_locknut001",
+        "contact_pillar",
+        "contact_pillar_screws",
+        "core_strap",
+        "core_strap_fasteners",
+        "nameplate",
+        "realistic_wires_neg",
+        "realistic_wires_pos",
+        "spring_clamp_hardware",
+        "spring_mount_base",
+        "spring_mount_metal",
+        "switch_base",
+        "switch_contacts",
+        "wire_terminal_lugs"
+      ]
+    },
+    {
+      "id": "coilR",
+      "position": [
+        0.016,
+        0.027,
+        0.0125
+      ],
+      "file": "probe-coilR.exr",
+      "receivers": [
+        "coil_bobbin_left"
+      ],
+      "exclude": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "coil_bobbin_left",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip",
+        "switch_blade",
+        "switch_handle",
+        "u_core"
+      ],
+      "seconds": 8.485,
+      "bytes": 1802494,
+      "sha256": "345e9180297fde9e03245b9b22ea9c030966dc2d4e14f765a99036411a2fa063",
+      "peak": 195.625,
+      "mean": [
+        0.35918399691581726,
+        0.2762931287288666,
+        0.22341501712799072
+      ],
+      "device": "GPU",
+      "includedMeshes": [
+        "base_board",
+        "base_corner_screws",
+        "base_feet",
+        "battery_cell_left_body",
+        "battery_cell_right_body",
+        "battery_cells_metal_ends",
+        "battery_holder",
+        "battery_neg_springs",
+        "battery_series_contacts",
+        "bell_cap_nut",
+        "bell_pillar",
+        "binding_posts_brass",
+        "binding_posts_caps_black",
+        "binding_posts_caps_red",
+        "coil_bobbin_left_L",
+        "coil_flanges",
+        "coil_lead_bushings",
+        "coil_real_jumper",
+        "contact_bridge",
+        "contact_locknut001",
+        "contact_pillar",
+        "contact_pillar_screws",
+        "core_strap",
+        "core_strap_fasteners",
+        "nameplate",
+        "realistic_wires_neg",
+        "realistic_wires_pos",
+        "spring_clamp_hardware",
+        "spring_mount_base",
+        "spring_mount_metal",
+        "switch_base",
+        "switch_contacts",
+        "wire_terminal_lugs"
+      ]
+    },
+    {
+      "id": "flangeL",
+      "position": [
+        -0.024,
+        0.039799999999999995,
+        0.0125
+      ],
+      "file": "probe-flangeL.exr",
+      "receivers": [
+        "coil_flanges"
+      ],
+      "exclude": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "coil_flanges",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip",
+        "switch_blade",
+        "switch_handle"
+      ],
+      "seconds": 6.617,
+      "bytes": 1806488,
+      "sha256": "5409258e0e402b85a6d45f3ef185f972f875ad19800767824983bdb3e5ea8627",
+      "peak": 194.75,
+      "mean": [
+        0.38799232244491577,
+        0.23292690515518188,
+        0.2114560753107071
+      ],
+      "device": "GPU",
+      "includedMeshes": [
+        "base_board",
+        "base_corner_screws",
+        "base_feet",
+        "battery_cell_left_body",
+        "battery_cell_right_body",
+        "battery_cells_metal_ends",
+        "battery_holder",
+        "battery_neg_springs",
+        "battery_series_contacts",
+        "bell_cap_nut",
+        "bell_pillar",
+        "binding_posts_brass",
+        "binding_posts_caps_black",
+        "binding_posts_caps_red",
+        "coil_bobbin_left",
+        "coil_flanges_R",
+        "coil_lead_bushings",
+        "coil_real_jumper",
+        "contact_bridge",
+        "contact_locknut001",
+        "contact_pillar",
+        "contact_pillar_screws",
+        "core_strap",
+        "core_strap_fasteners",
+        "nameplate",
+        "realistic_wires_neg",
+        "realistic_wires_pos",
+        "spring_clamp_hardware",
+        "spring_mount_base",
+        "spring_mount_metal",
+        "switch_base",
+        "switch_contacts",
+        "u_core",
+        "wire_terminal_lugs"
+      ]
+    },
+    {
+      "id": "flangeR",
+      "position": [
+        0.016,
+        0.039799999999999995,
+        0.0125
+      ],
+      "file": "probe-flangeR.exr",
+      "receivers": [
+        "coil_flanges"
+      ],
+      "exclude": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "coil_flanges",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip",
+        "switch_blade",
+        "switch_handle"
+      ],
+      "seconds": 6.746,
+      "bytes": 1799603,
+      "sha256": "bae36043a6f83cb7268ad4d6095e497c80b19b04787711cce6017003ccec2c76",
+      "peak": 194.625,
+      "mean": [
+        0.40395089983940125,
+        0.24574126303195953,
+        0.21944952011108398
+      ],
+      "device": "GPU",
+      "includedMeshes": [
+        "base_board",
+        "base_corner_screws",
+        "base_feet",
+        "battery_cell_left_body",
+        "battery_cell_right_body",
+        "battery_cells_metal_ends",
+        "battery_holder",
+        "battery_neg_springs",
+        "battery_series_contacts",
+        "bell_cap_nut",
+        "bell_pillar",
+        "binding_posts_brass",
+        "binding_posts_caps_black",
+        "binding_posts_caps_red",
+        "coil_bobbin_left",
+        "coil_flanges_L",
+        "coil_lead_bushings",
+        "coil_real_jumper",
+        "contact_bridge",
+        "contact_locknut001",
+        "contact_pillar",
+        "contact_pillar_screws",
+        "core_strap",
+        "core_strap_fasteners",
+        "nameplate",
+        "realistic_wires_neg",
+        "realistic_wires_pos",
+        "spring_clamp_hardware",
+        "spring_mount_base",
+        "spring_mount_metal",
+        "switch_base",
+        "switch_contacts",
+        "u_core",
+        "wire_terminal_lugs"
+      ]
+    },
+    {
+      "id": "core",
+      "position": [
+        -0.004,
+        0.027,
+        0.046
+      ],
+      "file": "probe-core.exr",
+      "receivers": [
+        "u_core"
+      ],
+      "exclude": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip",
+        "switch_blade",
+        "switch_handle",
+        "u_core"
+      ],
+      "seconds": 7.74,
+      "bytes": 1768589,
+      "sha256": "014b60bf25f6c80191b601381a4aea72cf135a589ad9e83d8c6b4c1af4f7ebb4",
+      "peak": 13.3046875,
+      "mean": [
+        0.21465063095092773,
+        0.1503431349992752,
+        0.10578814148902893
+      ],
+      "device": "GPU",
+      "includedMeshes": [
+        "base_board",
+        "base_corner_screws",
+        "base_feet",
+        "battery_cell_left_body",
+        "battery_cell_right_body",
+        "battery_cells_metal_ends",
+        "battery_holder",
+        "battery_neg_springs",
+        "battery_series_contacts",
+        "bell_cap_nut",
+        "bell_pillar",
+        "binding_posts_brass",
+        "binding_posts_caps_black",
+        "binding_posts_caps_red",
+        "coil_bobbin_left",
+        "coil_flanges",
+        "coil_lead_bushings",
+        "coil_real_jumper",
+        "contact_bridge",
+        "contact_locknut001",
+        "contact_pillar",
+        "contact_pillar_screws",
+        "core_strap",
+        "core_strap_fasteners",
+        "nameplate",
+        "realistic_wires_neg",
+        "realistic_wires_pos",
+        "spring_clamp_hardware",
+        "spring_mount_base",
+        "spring_mount_metal",
+        "switch_base",
+        "switch_contacts",
+        "wire_terminal_lugs"
+      ]
+    },
+    {
+      "id": "strap",
+      "position": [
+        -0.004,
+        0.0341,
+        0.054
+      ],
+      "file": "probe-strap.exr",
+      "receivers": [
+        "core_strap"
+      ],
+      "exclude": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "core_strap",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip",
+        "switch_blade",
+        "switch_handle"
+      ],
+      "seconds": 7.44,
+      "bytes": 1707281,
+      "sha256": "77feca896efa794fc498b661ad8c4e180b526b4d550e9ed0b94c69c4c521e43b",
+      "peak": 194.625,
+      "mean": [
+        0.23675324022769928,
+        0.22851057350635529,
+        0.22766192257404327
+      ],
+      "device": "GPU",
+      "includedMeshes": [
+        "base_board",
+        "base_corner_screws",
+        "base_feet",
+        "battery_cell_left_body",
+        "battery_cell_right_body",
+        "battery_cells_metal_ends",
+        "battery_holder",
+        "battery_neg_springs",
+        "battery_series_contacts",
+        "bell_cap_nut",
+        "bell_pillar",
+        "binding_posts_brass",
+        "binding_posts_caps_black",
+        "binding_posts_caps_red",
+        "coil_bobbin_left",
+        "coil_flanges",
+        "coil_lead_bushings",
+        "coil_real_jumper",
+        "contact_bridge",
+        "contact_locknut001",
+        "contact_pillar",
+        "contact_pillar_screws",
+        "core_strap_fasteners",
+        "nameplate",
+        "realistic_wires_neg",
+        "realistic_wires_pos",
+        "spring_clamp_hardware",
+        "spring_mount_base",
+        "spring_mount_metal",
+        "switch_base",
+        "switch_contacts",
+        "u_core",
+        "wire_terminal_lugs"
+      ]
+    },
+    {
+      "id": "spring",
+      "position": [
+        -0.0205,
+        0.027,
+        -0.0215
+      ],
+      "file": "probe-spring.exr",
+      "receivers": [
+        "spring_strip"
+      ],
+      "exclude": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip",
+        "switch_blade",
+        "switch_handle"
+      ],
+      "seconds": 10.229,
+      "bytes": 1780621,
+      "sha256": "f9f728a961d39c9f7179098aaa6a862ab36e8e2c512db6689bcbca4c41713c3c",
+      "peak": 194.75,
+      "mean": [
+        0.376633882522583,
+        0.2903476655483246,
+        0.2347213476896286
+      ],
+      "device": "GPU",
+      "includedMeshes": [
+        "base_board",
+        "base_corner_screws",
+        "base_feet",
+        "battery_cell_left_body",
+        "battery_cell_right_body",
+        "battery_cells_metal_ends",
+        "battery_holder",
+        "battery_neg_springs",
+        "battery_series_contacts",
+        "bell_cap_nut",
+        "bell_pillar",
+        "binding_posts_brass",
+        "binding_posts_caps_black",
+        "binding_posts_caps_red",
+        "coil_bobbin_left",
+        "coil_flanges",
+        "coil_lead_bushings",
+        "coil_real_jumper",
+        "contact_bridge",
+        "contact_locknut001",
+        "contact_pillar",
+        "contact_pillar_screws",
+        "core_strap",
+        "core_strap_fasteners",
+        "nameplate",
+        "realistic_wires_neg",
+        "realistic_wires_pos",
+        "spring_clamp_hardware",
+        "spring_mount_base",
+        "spring_mount_metal",
+        "switch_base",
+        "switch_contacts",
+        "u_core",
+        "wire_terminal_lugs"
+      ]
+    },
+    {
+      "id": "rod",
+      "position": [
+        0.0366,
+        0.027,
+        -0.021115
+      ],
+      "file": "probe-rod.exr",
+      "receivers": [
+        "hammer_rod"
+      ],
+      "exclude": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip",
+        "switch_blade",
+        "switch_handle"
+      ],
+      "seconds": 7.002,
+      "bytes": 1761412,
+      "sha256": "e7519433d0bed6df22ce240ebf9727fc16eb4751a08426b94b285ab2065efc9f",
+      "peak": 194.625,
+      "mean": [
+        0.38907039165496826,
+        0.2978549301624298,
+        0.23478232324123383
+      ],
+      "device": "GPU",
+      "includedMeshes": [
+        "base_board",
+        "base_corner_screws",
+        "base_feet",
+        "battery_cell_left_body",
+        "battery_cell_right_body",
+        "battery_cells_metal_ends",
+        "battery_holder",
+        "battery_neg_springs",
+        "battery_series_contacts",
+        "bell_cap_nut",
+        "bell_pillar",
+        "binding_posts_brass",
+        "binding_posts_caps_black",
+        "binding_posts_caps_red",
+        "coil_bobbin_left",
+        "coil_flanges",
+        "coil_lead_bushings",
+        "coil_real_jumper",
+        "contact_bridge",
+        "contact_locknut001",
+        "contact_pillar",
+        "contact_pillar_screws",
+        "core_strap",
+        "core_strap_fasteners",
+        "nameplate",
+        "realistic_wires_neg",
+        "realistic_wires_pos",
+        "spring_clamp_hardware",
+        "spring_mount_base",
+        "spring_mount_metal",
+        "switch_base",
+        "switch_contacts",
+        "u_core",
+        "wire_terminal_lugs"
+      ]
+    },
+    {
+      "id": "armature",
+      "position": [
+        -0.004,
+        0.027,
+        -0.01775
+      ],
+      "file": "probe-armature.exr",
+      "receivers": [
+        "armature_bar"
+      ],
+      "exclude": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip",
+        "switch_blade",
+        "switch_handle"
+      ],
+      "seconds": 6.795,
+      "bytes": 1774746,
+      "sha256": "d5eaafbc2c8b85913502bbd53681f386b286166abded14e507db97862dea59df",
+      "peak": 194.75,
+      "mean": [
+        0.2954162061214447,
+        0.2153775691986084,
+        0.16052760183811188
+      ],
+      "device": "GPU",
+      "includedMeshes": [
+        "base_board",
+        "base_corner_screws",
+        "base_feet",
+        "battery_cell_left_body",
+        "battery_cell_right_body",
+        "battery_cells_metal_ends",
+        "battery_holder",
+        "battery_neg_springs",
+        "battery_series_contacts",
+        "bell_cap_nut",
+        "bell_pillar",
+        "binding_posts_brass",
+        "binding_posts_caps_black",
+        "binding_posts_caps_red",
+        "coil_bobbin_left",
+        "coil_flanges",
+        "coil_lead_bushings",
+        "coil_real_jumper",
+        "contact_bridge",
+        "contact_locknut001",
+        "contact_pillar",
+        "contact_pillar_screws",
+        "core_strap",
+        "core_strap_fasteners",
+        "nameplate",
+        "realistic_wires_neg",
+        "realistic_wires_pos",
+        "spring_clamp_hardware",
+        "spring_mount_base",
+        "spring_mount_metal",
+        "switch_base",
+        "switch_contacts",
+        "u_core",
+        "wire_terminal_lugs"
+      ]
+    },
+    {
+      "id": "cap",
+      "position": [
+        0.079,
+        0.045700000000000005,
+        0.0141
+      ],
+      "file": "probe-cap.exr",
+      "receivers": [
+        "bell_cap_nut"
+      ],
+      "exclude": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_cap_nut",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip",
+        "switch_blade",
+        "switch_handle"
+      ],
+      "seconds": 7.096,
+      "bytes": 1697765,
+      "sha256": "6b58c89015a5d790cd8d976b76030f678acf7307609ad8ccef0045858f145aa0",
+      "peak": 194.75,
+      "mean": [
+        0.41537681221961975,
+        0.32252153754234314,
+        0.24227581918239594
+      ],
+      "device": "GPU",
+      "includedMeshes": [
+        "base_board",
+        "base_corner_screws",
+        "base_feet",
+        "battery_cell_left_body",
+        "battery_cell_right_body",
+        "battery_cells_metal_ends",
+        "battery_holder",
+        "battery_neg_springs",
+        "battery_series_contacts",
+        "bell_pillar",
+        "binding_posts_brass",
+        "binding_posts_caps_black",
+        "binding_posts_caps_red",
+        "coil_bobbin_left",
+        "coil_flanges",
+        "coil_lead_bushings",
+        "coil_real_jumper",
+        "contact_bridge",
+        "contact_locknut001",
+        "contact_pillar",
+        "contact_pillar_screws",
+        "core_strap",
+        "core_strap_fasteners",
+        "nameplate",
+        "realistic_wires_neg",
+        "realistic_wires_pos",
+        "spring_clamp_hardware",
+        "spring_mount_base",
+        "spring_mount_metal",
+        "switch_base",
+        "switch_contacts",
+        "u_core",
+        "wire_terminal_lugs"
+      ]
+    },
+    {
+      "id": "flangeLF",
+      "position": [
+        -0.024,
+        0.027,
+        0.03145
+      ],
+      "file": "probe-flangeLF.exr",
+      "receivers": [
+        "coil_flanges"
+      ],
+      "exclude": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "coil_flanges",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip",
+        "switch_blade",
+        "switch_handle",
+        "u_core"
+      ],
+      "seconds": 7.458,
+      "bytes": 1723700,
+      "sha256": "ac27ab5c5a79fd231fcb47c3517ab980e7000d59103c20112d05b1a1a0daa154",
+      "peak": 27.109375,
+      "mean": [
+        0.27399224042892456,
+        0.19245892763137817,
+        0.15842945873737335
+      ],
+      "device": "GPU",
+      "includedMeshes": [
+        "base_board",
+        "base_corner_screws",
+        "base_feet",
+        "battery_cell_left_body",
+        "battery_cell_right_body",
+        "battery_cells_metal_ends",
+        "battery_holder",
+        "battery_neg_springs",
+        "battery_series_contacts",
+        "bell_cap_nut",
+        "bell_pillar",
+        "binding_posts_brass",
+        "binding_posts_caps_black",
+        "binding_posts_caps_red",
+        "coil_bobbin_left",
+        "coil_flanges_R",
+        "coil_lead_bushings",
+        "coil_real_jumper",
+        "contact_bridge",
+        "contact_locknut001",
+        "contact_pillar",
+        "contact_pillar_screws",
+        "core_strap",
+        "core_strap_fasteners",
+        "nameplate",
+        "realistic_wires_neg",
+        "realistic_wires_pos",
+        "spring_clamp_hardware",
+        "spring_mount_base",
+        "spring_mount_metal",
+        "switch_base",
+        "switch_contacts",
+        "wire_terminal_lugs"
+      ]
+    },
+    {
+      "id": "flangeRF",
+      "position": [
+        0.016,
+        0.027,
+        0.03145
+      ],
+      "file": "probe-flangeRF.exr",
+      "receivers": [
+        "coil_flanges"
+      ],
+      "exclude": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "coil_flanges",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip",
+        "switch_blade",
+        "switch_handle",
+        "u_core"
+      ],
+      "seconds": 7.146,
+      "bytes": 1731669,
+      "sha256": "caf20110f2f8ffe92148bdc707ba78f84dcc0b29b95a24bdc81d2f5b7ae9eaa6",
+      "peak": 27.109375,
+      "mean": [
+        0.27990809082984924,
+        0.19991204142570496,
+        0.1656651645898819
+      ],
+      "device": "GPU",
+      "includedMeshes": [
+        "base_board",
+        "base_corner_screws",
+        "base_feet",
+        "battery_cell_left_body",
+        "battery_cell_right_body",
+        "battery_cells_metal_ends",
+        "battery_holder",
+        "battery_neg_springs",
+        "battery_series_contacts",
+        "bell_cap_nut",
+        "bell_pillar",
+        "binding_posts_brass",
+        "binding_posts_caps_black",
+        "binding_posts_caps_red",
+        "coil_bobbin_left",
+        "coil_flanges_L",
+        "coil_lead_bushings",
+        "coil_real_jumper",
+        "contact_bridge",
+        "contact_locknut001",
+        "contact_pillar",
+        "contact_pillar_screws",
+        "core_strap",
+        "core_strap_fasteners",
+        "nameplate",
+        "realistic_wires_neg",
+        "realistic_wires_pos",
+        "spring_clamp_hardware",
+        "spring_mount_base",
+        "spring_mount_metal",
+        "switch_base",
+        "switch_contacts",
+        "wire_terminal_lugs"
+      ]
+    },
+    {
+      "id": "flangeLB",
+      "position": [
+        -0.024,
+        0.027,
+        -0.00645
+      ],
+      "file": "probe-flangeLB.exr",
+      "receivers": [
+        "coil_flanges"
+      ],
+      "exclude": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "coil_flanges",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip",
+        "switch_blade",
+        "switch_handle",
+        "u_core"
+      ],
+      "seconds": 7.489,
+      "bytes": 1626575,
+      "sha256": "c3bb29cc25b0a6250b973f22a48a97170669b2aeb3d92ce64e4bf18e12fae782",
+      "peak": 194.625,
+      "mean": [
+        0.30796927213668823,
+        0.20337265729904175,
+        0.15224026143550873
+      ],
+      "device": "GPU",
+      "includedMeshes": [
+        "base_board",
+        "base_corner_screws",
+        "base_feet",
+        "battery_cell_left_body",
+        "battery_cell_right_body",
+        "battery_cells_metal_ends",
+        "battery_holder",
+        "battery_neg_springs",
+        "battery_series_contacts",
+        "bell_cap_nut",
+        "bell_pillar",
+        "binding_posts_brass",
+        "binding_posts_caps_black",
+        "binding_posts_caps_red",
+        "coil_bobbin_left",
+        "coil_flanges_R",
+        "coil_lead_bushings",
+        "coil_real_jumper",
+        "contact_bridge",
+        "contact_locknut001",
+        "contact_pillar",
+        "contact_pillar_screws",
+        "core_strap",
+        "core_strap_fasteners",
+        "nameplate",
+        "realistic_wires_neg",
+        "realistic_wires_pos",
+        "spring_clamp_hardware",
+        "spring_mount_base",
+        "spring_mount_metal",
+        "switch_base",
+        "switch_contacts",
+        "wire_terminal_lugs"
+      ]
+    },
+    {
+      "id": "flangeRB",
+      "position": [
+        0.016,
+        0.027,
+        -0.00645
+      ],
+      "file": "probe-flangeRB.exr",
+      "receivers": [
+        "coil_flanges"
+      ],
+      "exclude": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "coil_flanges",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip",
+        "switch_blade",
+        "switch_handle",
+        "u_core"
+      ],
+      "seconds": 6.449,
+      "bytes": 1630241,
+      "sha256": "cc5ab1a03aa36068f432fecc575ff604471f8ffea66c2956e62fa6e110cc0db7",
+      "peak": 194.625,
+      "mean": [
+        0.308452844619751,
+        0.20492735505104065,
+        0.15313370525836945
+      ],
+      "device": "GPU",
+      "includedMeshes": [
+        "base_board",
+        "base_corner_screws",
+        "base_feet",
+        "battery_cell_left_body",
+        "battery_cell_right_body",
+        "battery_cells_metal_ends",
+        "battery_holder",
+        "battery_neg_springs",
+        "battery_series_contacts",
+        "bell_cap_nut",
+        "bell_pillar",
+        "binding_posts_brass",
+        "binding_posts_caps_black",
+        "binding_posts_caps_red",
+        "coil_bobbin_left",
+        "coil_flanges_L",
+        "coil_lead_bushings",
+        "coil_real_jumper",
+        "contact_bridge",
+        "contact_locknut001",
+        "contact_pillar",
+        "contact_pillar_screws",
+        "core_strap",
+        "core_strap_fasteners",
+        "nameplate",
+        "realistic_wires_neg",
+        "realistic_wires_pos",
+        "spring_clamp_hardware",
+        "spring_mount_base",
+        "spring_mount_metal",
+        "switch_base",
+        "switch_contacts",
+        "wire_terminal_lugs"
+      ]
+    }
+  ],
+  "width": 1024,
+  "height": 512,
+  "probes": [
+    {
+      "id": "coilL",
+      "position": [
+        -0.024,
+        0.027,
+        0.0125
+      ],
+      "file": "probe-coilL.exr",
+      "receivers": [
+        "coil_bobbin_left"
+      ],
+      "exclude": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "coil_bobbin_left",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip",
+        "switch_blade",
+        "switch_handle",
+        "u_core"
+      ]
+    },
+    {
+      "id": "coilR",
+      "position": [
+        0.016,
+        0.027,
+        0.0125
+      ],
+      "file": "probe-coilR.exr",
+      "receivers": [
+        "coil_bobbin_left"
+      ],
+      "exclude": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "coil_bobbin_left",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip",
+        "switch_blade",
+        "switch_handle",
+        "u_core"
+      ]
+    },
+    {
+      "id": "flangeL",
+      "position": [
+        -0.024,
+        0.039799999999999995,
+        0.0125
+      ],
+      "file": "probe-flangeL.exr",
+      "receivers": [
+        "coil_flanges"
+      ],
+      "exclude": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "coil_flanges",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip",
+        "switch_blade",
+        "switch_handle"
+      ]
+    },
+    {
+      "id": "flangeR",
+      "position": [
+        0.016,
+        0.039799999999999995,
+        0.0125
+      ],
+      "file": "probe-flangeR.exr",
+      "receivers": [
+        "coil_flanges"
+      ],
+      "exclude": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "coil_flanges",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip",
+        "switch_blade",
+        "switch_handle"
+      ]
+    },
+    {
+      "id": "core",
+      "position": [
+        -0.004,
+        0.027,
+        0.046
+      ],
+      "file": "probe-core.exr",
+      "receivers": [
+        "u_core"
+      ],
+      "exclude": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip",
+        "switch_blade",
+        "switch_handle",
+        "u_core"
+      ]
+    },
+    {
+      "id": "strap",
+      "position": [
+        -0.004,
+        0.0341,
+        0.054
+      ],
+      "file": "probe-strap.exr",
+      "receivers": [
+        "core_strap"
+      ],
+      "exclude": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "core_strap",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip",
+        "switch_blade",
+        "switch_handle"
+      ]
+    },
+    {
+      "id": "spring",
+      "position": [
+        -0.0205,
+        0.027,
+        -0.0215
+      ],
+      "file": "probe-spring.exr",
+      "receivers": [
+        "spring_strip"
+      ],
+      "exclude": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip",
+        "switch_blade",
+        "switch_handle"
+      ]
+    },
+    {
+      "id": "rod",
+      "position": [
+        0.0366,
+        0.027,
+        -0.021115
+      ],
+      "file": "probe-rod.exr",
+      "receivers": [
+        "hammer_rod"
+      ],
+      "exclude": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip",
+        "switch_blade",
+        "switch_handle"
+      ]
+    },
+    {
+      "id": "armature",
+      "position": [
+        -0.004,
+        0.027,
+        -0.01775
+      ],
+      "file": "probe-armature.exr",
+      "receivers": [
+        "armature_bar"
+      ],
+      "exclude": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip",
+        "switch_blade",
+        "switch_handle"
+      ]
+    },
+    {
+      "id": "cap",
+      "position": [
+        0.079,
+        0.045700000000000005,
+        0.0141
+      ],
+      "file": "probe-cap.exr",
+      "receivers": [
+        "bell_cap_nut"
+      ],
+      "exclude": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_cap_nut",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip",
+        "switch_blade",
+        "switch_handle"
+      ]
+    },
+    {
+      "id": "flangeLF",
+      "position": [
+        -0.024,
+        0.027,
+        0.03145
+      ],
+      "file": "probe-flangeLF.exr",
+      "receivers": [
+        "coil_flanges"
+      ],
+      "exclude": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "coil_flanges",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip",
+        "switch_blade",
+        "switch_handle",
+        "u_core"
+      ]
+    },
+    {
+      "id": "flangeRF",
+      "position": [
+        0.016,
+        0.027,
+        0.03145
+      ],
+      "file": "probe-flangeRF.exr",
+      "receivers": [
+        "coil_flanges"
+      ],
+      "exclude": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "coil_flanges",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip",
+        "switch_blade",
+        "switch_handle",
+        "u_core"
+      ]
+    },
+    {
+      "id": "flangeLB",
+      "position": [
+        -0.024,
+        0.027,
+        -0.00645
+      ],
+      "file": "probe-flangeLB.exr",
+      "receivers": [
+        "coil_flanges"
+      ],
+      "exclude": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "coil_flanges",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip",
+        "switch_blade",
+        "switch_handle",
+        "u_core"
+      ]
+    },
+    {
+      "id": "flangeRB",
+      "position": [
+        0.016,
+        0.027,
+        -0.00645
+      ],
+      "file": "probe-flangeRB.exr",
+      "receivers": [
+        "coil_flanges"
+      ],
+      "exclude": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "coil_flanges",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip",
+        "switch_blade",
+        "switch_handle",
+        "u_core"
+      ]
+    }
+  ]
+}

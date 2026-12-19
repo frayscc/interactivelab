@@ -1,0 +1,24 @@
+{
+  "revision": "170",
+  "transfer": "2 * (Blender ray direction + 1)",
+  "width": 256,
+  "height": 128,
+  "meanAbsoluteError": 0.0016149960997258151,
+  "maxAbsoluteError": 0.009870765701508244,
+  "verified": [
+    "coilL",
+    "coilR",
+    "flangeL",
+    "flangeR",
+    "core",
+    "strap",
+    "spring",
+    "rod",
+    "armature",
+    "cap",
+    "flangeLF",
+    "flangeRF",
+    "flangeLB",
+    "flangeRB"
+  ]
+}

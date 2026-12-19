@@ -5,10 +5,12 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { chromium } from "playwright";
 import sharp from "sharp";
-const dir = "docs/rendering-evidence/hybrid/";
+const plus = process.env.OPTICS === "1";
+const dir = "docs/rendering-evidence/" + (plus ? "optics" : "hybrid") + "/";
+const base = plus ? "Dplus" : "D";
 const json = async (name) =>
   JSON.parse(await fs.readFile(dir + name + ".json"));
-const d = await json("D"),
+const d = await json(base),
   ref = await json("difference");
 const raw = async (data, [left, top, width, height]) =>
   sharp(data)
@@ -35,16 +37,27 @@ const log = {
   samples: {},
 };
 try {
-  for (const flag of [
-    "",
-    "gain=0",
-    "noSky",
-    "noFillShadow",
-    "point",
-    "noLut",
-    "noDynamic",
-    "single",
-  ]) {
+  for (const flag of plus
+    ? [
+        "",
+        "oldSun",
+        "oldBasis",
+        "oldRays",
+        "noHits",
+        "oldProbes",
+        "noVisibility",
+        "singleFlange",
+      ]
+    : [
+        "",
+        "gain=0",
+        "noSky",
+        "noFillShadow",
+        "point",
+        "noLut",
+        "noDynamic",
+        "single",
+      ]) {
     const page = await browser.newPage({
       viewport: { width: 1440, height: 900 },
       deviceScaleFactor: 1,
@@ -84,7 +97,7 @@ try {
           region,
           await raw(dir + "../term/cycles-" + key + ".png", rect),
         ),
-        toFull: mae(region, await raw(dir + "D-" + key + ".png", rect)),
+        toFull: mae(region, await raw(dir + base + "-" + key + ".png", rect)),
       };
     }
     assert.deepEqual(errors, []);

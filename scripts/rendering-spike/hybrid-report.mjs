@@ -3,7 +3,9 @@ import fs from "node:fs/promises";
 import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import sharp from "sharp";
-const out = "docs/rendering-evidence/hybrid/";
+const plus = process.env.OPTICS === "1";
+const out = "docs/rendering-evidence/" + (plus ? "optics" : "hybrid") + "/";
+const original = plus ? "../hybrid/" : "";
 const read = (name) => fs.readFile(out + name);
 const load = async (name) => JSON.parse(await read(name + ".json"));
 const digest = (b) => createHash("sha256").update(b).digest("hex");
@@ -13,10 +15,16 @@ const rig = JSON.parse(
 );
 delete rig.views;
 const asset = (await load("../term/assets")).variants.C.sha256;
-const modes = ["A", "B", "C", "D"],
+const modes = plus ? ["D", "Dplus"] : ["A", "B", "C", "D"],
   all = [...modes, "E"];
 const shots = (id, view) =>
-  (id === "E" && !["open", "strike"].includes(view) ? "../term/cycles" : id) +
+  (view === "reverse"
+    ? id
+    : id === "E" && !["open", "strike"].includes(view)
+      ? "../term/cycles"
+      : id === "Dplus"
+        ? id
+        : original + id) +
   "-" +
   view;
 const reference = await load("../term/D");
@@ -49,17 +57,22 @@ async function pixels(id, view, rect) {
     assert.equal(ref.fov, 34);
     if (ref.poseSha256) {
       assert.equal(
-        digest(await read("pose-" + view + ".json")),
+        digest(await read(original + "pose-" + view + ".json")),
         ref.poseSha256,
       );
       assert.ok(ref.dynamicMatrixError < 1e-6);
-      await sw
-        .clone()
-        .webp({ quality: 96, effort: 5 })
-        .toFile(out + name + ".webp");
+      if (!plus)
+        await sw
+          .clone()
+          .webp({ quality: 96, effort: 5 })
+          .toFile(out + name + ".webp");
     }
   } else {
-    const log = await load(id + (scale === 2 ? "-print" : ""));
+    const log = await load(
+      view === "reverse"
+        ? id + "-reverse"
+        : (id === "Dplus" ? id : original + id) + (scale === 2 ? "-print" : ""),
+    );
     assert.deepEqual(log.logs, []);
     assert.equal(log.glb, asset);
     assert.equal(log.registration.visible, 45);
@@ -81,8 +94,9 @@ async function pixels(id, view, rect) {
     .raw()
     .toBuffer();
 }
-async function score(list, key, view) {
+async function score(list, key, view, crop, label = view) {
   const rect =
+    crop ??
     regions[
       view
         .replace("print-", "")
@@ -90,7 +104,7 @@ async function score(list, key, view) {
         .replace("strike", "hammer")
     ];
   const e = await pixels("E", view, rect);
-  const rec = (checks[key][view] = {});
+  const rec = (checks[key][label] = {});
   for (const mode of list) {
     const raw = await pixels(mode, view, rect);
     assert.equal(raw.length, e.length);
@@ -102,10 +116,39 @@ async function score(list, key, view) {
 for (const view of Object.keys(regions)) await score(modes, "static", view);
 for (const view of ["open", "strike"]) await score(modes, "actions", view);
 for (const view of ["print-hero", "print-brass"])
-  await score(["D"], "print", view);
+  await score(plus ? modes : ["D"], "print", view);
 for (const m of modes)
   checks.mean[m] = round(mean(Object.values(checks.static).map((v) => v[m])));
-checks.changePercent = round(100 * (checks.mean.D / checks.mean.A - 1));
+if (plus) {
+  const previous = await load("../hybrid/difference");
+  for (const group of ["static", "actions", "print"])
+    for (const [view, measurement] of Object.entries(checks[group])) {
+      assert.equal(measurement.D, previous[group][view].D);
+      checks.oldBaselineMatches.push(view);
+    }
+  // Chosen on inspection. Do not include these in the eight-view score.
+  checks.holdout = {};
+  checks.holdoutRegion = [0, 0, 1440, 900];
+  await score(modes, "holdout", "reverse", checks.holdoutRegion);
+  await sharp(await read("E-reverse.png"))
+    .webp({ quality: 96, effort: 5 })
+    .toFile(out + "E-reverse.webp");
+  checks.diagnosticRegions = {
+    brassLobe: ["brass", [460, 373, 277, 215]],
+    nut: ["brass", [618, 282, 204, 168]],
+    ballRest: ["hammer", [760, 236, 157, 146]],
+    nutRest: ["hammer", [454, 400, 208, 192]],
+    ballStrike: ["strike", [750, 288, 170, 155]],
+    nutStrike: ["strike", [454, 400, 208, 192]],
+    winding: ["magnet", [340, 225, 730, 325]],
+    frontFlanges: ["magnet", [353, 518, 687, 144]],
+    heroWinding: ["hero", [518, 281, 280, 188]],
+  };
+  checks.diagnostic = {};
+  for (const [label, [view, crop]] of Object.entries(checks.diagnosticRegions))
+    await score(modes, "diagnostic", view, crop, label);
+  checks.changePercent = round(100 * (checks.mean.Dplus / checks.mean.D - 1));
+} else checks.changePercent = round(100 * (checks.mean.D / checks.mean.A - 1));
 console.log(checks);
 await fs.writeFile(
   out + "difference.json",
@@ -115,8 +158,9 @@ const names = {
   A: "A   上轮 WebGL 2",
   B: "B   静态间接光",
   C: "C   加入局部反射",
-  D: "D   实时混合渲染",
-  E: "E   离线 Cycles",
+  D: plus ? "D    优化前" : "D   实时混合渲染",
+  Dplus: "D+    优化后",
+  E: plus ? "Cycles    离线参照" : "E   离线 Cycles",
 };
 async function sheet(file, columns, rows, w) {
   const gap = 4,
@@ -162,37 +206,63 @@ async function sheet(file, columns, rows, w) {
     .webp({ quality: 96, effort: 5 })
     .toFile(out + file + ".webp");
 }
-await sheet(
-  "five",
-  all,
-  [
-    ["hero", 90, 155, 1260, 605],
-    ["brass", 190, 114, 1060, 720],
-    ["magnet", 218, 135, 1000, 640],
-    ["lever", 227, 131, 980, 608],
-    ["battery", 128, 205, 978, 630],
-  ],
-  392,
-);
-await sheet(
-  "realtime-cycles",
-  ["D", "E"],
-  [
-    ["print-hero", 200, 300, 2480, 1240],
-    ["print-brass", 350, 235, 2200, 1300],
-    ["magnet", 176, 100, 1088, 600],
-  ],
-  800,
-);
-await sheet(
-  "motion-cycles",
-  ["D", "E"],
-  [
-    ["open", 178, 0, 1110, 711],
-    ["strike", 199, 100, 1060, 680],
-  ],
-  695,
-);
+if (plus) {
+  await sheet("reverse", all, [["reverse", 0, 0, 1440, 900]], 720);
+  await sheet(
+    "compare",
+    all,
+    [
+      ["print-hero", 200, 300, 2480, 1240],
+      ["print-brass", 350, 235, 2200, 1300],
+      ["strike", 255, 108, 850, 535],
+      ["magnet", 176, 100, 1088, 630],
+    ],
+    640,
+  );
+  await sheet(
+    "details",
+    all,
+    [
+      ["print-brass", 838, 505, 908, 670],
+      ["hammer", 402, 183, 610, 408],
+      ["strike", 402, 183, 610, 408],
+      ["magnet", 330, 252, 765, 402],
+    ],
+    610,
+  );
+} else {
+  await sheet(
+    "five",
+    all,
+    [
+      ["hero", 90, 155, 1260, 605],
+      ["brass", 190, 114, 1060, 720],
+      ["magnet", 218, 135, 1000, 640],
+      ["lever", 227, 131, 980, 608],
+      ["battery", 128, 205, 978, 630],
+    ],
+    392,
+  );
+  await sheet(
+    "realtime-cycles",
+    ["D", "E"],
+    [
+      ["print-hero", 200, 300, 2480, 1240],
+      ["print-brass", 350, 235, 2200, 1300],
+      ["magnet", 176, 100, 1088, 600],
+    ],
+    800,
+  );
+  await sheet(
+    "motion-cycles",
+    ["D", "E"],
+    [
+      ["open", 178, 0, 1110, 711],
+      ["strike", 199, 100, 1060, 680],
+    ],
+    695,
+  );
+}
 for (const view of ["overview", "open", "controls", "schematic", "reset"]) {
   const name = "ui-" + view;
   await sharp(await read(name + ".png"))

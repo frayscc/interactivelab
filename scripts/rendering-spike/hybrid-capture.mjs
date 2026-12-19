@@ -3,11 +3,18 @@ import fs from "node:fs/promises";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import sharp from "sharp";
-const out = "docs/rendering-evidence/hybrid";
+const enhanced = process.env.OPTICS === "1";
+const reverse = enhanced && process.env.REVERSE === "1";
+// Isolate the cost of direct light integration. Keep all other D+ optics.
+const oldSun = process.env.OLD_SUN === "1";
+if (oldSun) assert.ok(enhanced && !reverse && process.env.MEASURE === "1");
+const out = "docs/rendering-evidence/" + (enhanced ? "optics" : "hybrid");
 const load = async (p) => JSON.parse(await fs.readFile(p, "utf8"));
 const rig = await load("scripts/rendering-spike/term.json");
 const assets = await load(out + "/../term/assets.json");
 const snap = await load("docs/rendering-evidence/scene.json");
+if (reverse)
+  rig.views = { reverse: (await load(out + "/E-reverse.json")).camera };
 const poses = { ...snap.views, ...rig.views };
 const sha = (b) => createHash("sha256").update(b).digest("hex");
 const modes = process.argv.slice(2);
@@ -26,12 +33,23 @@ const browser = await chromium.launch({
   ],
 });
 try {
-  for (const mode of modes.length ? modes : ["A", "B", "C", "D"]) {
+  for (const route of enhanced
+    ? reverse
+      ? ["D", "Dplus"]
+      : ["Dplus"]
+    : modes.length
+      ? modes
+      : ["A", "B", "C", "D"]) {
+    const plus = route === "Dplus";
+    const mode = plus ? "D" : route;
     assert.ok(["A", "B", "C", "D"].includes(mode));
     const variant = "C";
-    const name = mode + (scale === 2 ? "-print" : "");
+    const name = (plus ? "Dplus" : mode) + (scale === 2 ? "-print" : "");
     const url =
-      "http://localhost:5176/scripts/rendering-spike/?wear=D&hybrid=" + mode;
+      "http://localhost:5176/scripts/rendering-spike/?wear=D&hybrid=" +
+      mode +
+      (plus ? "&optics=1" : "") +
+      (oldSun ? "&oldSun" : "");
     const page = await browser.newPage({
       viewport: { width, height },
       deviceScaleFactor: 1,
@@ -58,7 +76,7 @@ try {
 
     assert.equal(log.glb, assets.variants[variant].sha256);
     const views =
-      process.env.VIEWS?.split(",") ??
+      (reverse ? ["reverse"] : process.env.VIEWS?.split(",")) ??
       (scale === 2 ? ["hero", "brass"] : Object.keys(poses));
     {
       Object.assign(
@@ -124,7 +142,7 @@ try {
         if (motion === "running") assert.ok(m.strikeDelta > 0);
       }
       await fs.writeFile(
-        out + "/" + name + "-activity.json",
+        out + "/" + name + (oldSun ? "-oldSun" : "") + "-activity.json",
         JSON.stringify(log, null, 2) + "\n",
       );
       assert.deepEqual(log.logs, []);
@@ -156,10 +174,16 @@ try {
             ),
           };
         });
-        await fs.writeFile(
-          out + "/pose-" + view + ".json",
-          JSON.stringify(pose, null, 2) + "\n",
-        );
+        if (plus)
+          assert.deepEqual(
+            pose.matrices,
+            (await load(out + "/../hybrid/pose-" + view + ".json")).matrices,
+          );
+        else
+          await fs.writeFile(
+            out + "/pose-" + view + ".json",
+            JSON.stringify(pose, null, 2) + "\n",
+          );
       }
       const path = out + "/" + name + "-" + view;
       const img = await page.screenshot({ path: path + ".png" });
@@ -175,7 +199,7 @@ try {
         .toFile(path + ".webp");
     }
     for (const view of views) await capture(view);
-    if (!process.env.VIEWS && scale === 1) {
+    if (!reverse && !process.env.VIEWS && scale === 1) {
       await capture("strike");
       await capture("open");
     }
@@ -187,7 +211,7 @@ try {
       Object.keys(log.images).length,
     );
     await fs.writeFile(
-      out + "/" + name + ".json",
+      out + "/" + name + (reverse ? "-reverse" : "") + ".json",
       JSON.stringify(log, null, 2) + "\n",
     );
     assert.ok(!log.logs.some((s) => !s.startsWith("warning:")));

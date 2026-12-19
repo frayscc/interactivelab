@@ -1,5 +1,15 @@
 // Bell-only study. A deliberately uses the previous wear=D implementation unmodified.
 import * as T from "three";
+import {
+  refined,
+  splitCoils,
+  traced,
+  opticalShader,
+  windingRay,
+  windingVisibility,
+  flangeEnvironment,
+  packFaces,
+} from "./optics";
 import { EXRLoader } from "three/addons/loaders/EXRLoader.js";
 import { termRig } from "./term-webgl";
 import { liveReflections, type LiveSet, type Audit } from "./hybrid-live";
@@ -47,12 +57,24 @@ const sky =
 const manifest: Manifest = cyclesProbes
   ? await read("probes.json")
   : { probes: [] };
+const localRoot = root.replace("hybrid/", "optics/");
+const extra: Manifest = splitCoils
+  ? await fetch(localRoot + "probes.json").then((r) => r.json())
+  : { probes: [] };
+const allFields = [
+  ...extra.probes,
+  ...manifest.probes.filter((p) => !extra.probes.some((f) => f.id === p.id)),
+];
 const hdr = new Map<string, T.DataTexture>();
-for (const p of manifest.probes) {
-  const map = await new EXRLoader().loadAsync(root + p.file);
+async function loadField(p: Capture) {
+  const map = await new EXRLoader().loadAsync(
+    (extra.probes.includes(p) ? localRoot : root) + p.file,
+  );
   map.mapping = T.EquirectangularReflectionMapping;
   hdr.set(p.id, map);
 }
+if (refined) await Promise.all(allFields.map(loadField));
+else for (const p of allFields) await loadField(p);
 const dynamicNames = [
   "bell_dome",
   "contact_screw001",
@@ -68,7 +90,7 @@ const dynamicNames = [
 ];
 const names = Object.keys(source);
 const probeFor = (name: string) =>
-  manifest.probes.find((c) => c.receivers.includes(name))?.id;
+  allFields.find((c) => c.receivers.includes(name))?.id;
 
 export function installHybrid(
   renderer: T.WebGLRenderer,
@@ -91,7 +113,7 @@ export function installHybrid(
   if (cyclesProbes) {
     const generator = new T.PMREMGenerator(renderer);
     try {
-      for (const p of manifest.probes) {
+      for (const p of allFields) {
         if (dynamicNames.some((n) => !p.exclude.includes(n)))
           throw Error("Moving part in " + p.id);
         const t = hdr.get(p.id)!;
@@ -103,6 +125,7 @@ export function installHybrid(
       generator.dispose();
     }
   }
+  if (splitCoils) packFaces(renderer, probes);
   const audit: Audit = {
     mode,
     staticNames: names,
@@ -111,7 +134,8 @@ export function installHybrid(
     probeUpdates: {},
     forceRefresh() {},
     atlas: atlas.image.width,
-    probes: Array.from(probes.keys()),
+    probes: manifest.probes.map((p) => p.id),
+    ...(refined ? { optics: extra.probes.map((p) => p.id) } : {}),
   };
   Object.assign(window, { hybridAudit: audit });
   const byName = new Map<string, Mesh>();
@@ -158,7 +182,7 @@ export function installHybrid(
       if (live && name !== "base_board" && name !== "bell_dome")
         softenReceiver(final);
       if (live && name === "bell_dome") final.aoMapIntensity = 1;
-      patch(final, name, id, environment, probes, fade, overlays);
+      patch(final, name, id, environment, probes, fade, overlays, model);
     };
   }
   if (live) {
@@ -222,10 +246,11 @@ function patch(
   targets: Map<string, T.WebGLRenderTarget>,
   fade: { value: number },
   overlays: LiveSet | undefined,
+  model: T.Group,
 ) {
   const prev = m.onBeforeCompile;
   const key = m.customProgramCacheKey();
-  const right = id === "coilL";
+  const right = id === "coilL" || id === "flangeL";
   const dynamic = q.has("noDynamic") ? undefined : overlays?.forMesh.get(name);
   const dome = name === "bell_dome";
   const skyWeight = Number(q.get("sky") ?? ".9");
@@ -267,7 +292,9 @@ function patch(
       s.uniforms.outsideSky = { value: environment };
       if (right) {
         declarations += "uniform sampler2D rightEnv;\n";
-        s.uniforms.rightEnv = { value: targets.get("coilR")!.texture };
+        s.uniforms.rightEnv = {
+          value: targets.get(id === "flangeL" ? "flangeR" : "coilR")!.texture,
+        };
       }
       let body = `
         vec3 point=cameraPosition-vViewPosition*mat3(viewMatrix);
@@ -280,6 +307,8 @@ function patch(
         body +=
           "float blur=roughness*mix(1.,.66,smoothstep(.018,.12,length(ray-reflectVec)));\n";
       }
+      if (splitCoils && id === "coilL" && !q.has("noParallaxCoil"))
+        body += windingRay;
       body += `
         vec3 base=textureCubeUV(outsideSky,reflectVec,roughness).rgb * ${termRig!.env.toFixed(5)};
         vec3 localColor=textureCubeUV(envMap,ray,${live && dome && !q.has("flat") ? "blur" : "roughness"}).rgb;
@@ -291,10 +320,39 @@ function patch(
       if (right)
         body +=
           "if(point.x > -.004) localColor=textureCubeUV(rightEnv,ray,roughness).rgb;\n";
+      if (
+        splitCoils &&
+        id === "coilL" &&
+        !q.has("noParallaxCoil") &&
+        !q.has("noVisibility")
+      )
+        body += windingVisibility;
+      if (
+        id === "flangeL" &&
+        targets.has("flangeLF") &&
+        !q.has("singleFlange")
+      ) {
+        const faces = flangeEnvironment(targets, s.uniforms);
+        code = code.replace(
+          "#include <envmap_physical_pars_fragment>",
+          faces.helpers + "\n#include <envmap_physical_pars_fragment>",
+        );
+        declarations += faces.uniforms;
+        body += faces.code;
+      }
+      if (traced(name)) {
+        const optics = opticalShader(name, s.uniforms, targets, model);
+        code = code.replace(
+          "#include <envmap_physical_pars_fragment>",
+          optics.helpers + "\n#include <envmap_physical_pars_fragment>",
+        );
+        body += optics.code;
+      }
       if (dynamic) {
         const result = dynamic(s.uniforms);
         declarations += result.uniforms;
-        body += result.code;
+        if (!traced(name) || dome || name === "bell_cap_nut")
+          body += result.code;
       }
       body += "return mix(base,localColor,roomMix*" + local.toFixed(4) + ");";
       const env = T.ShaderChunk.envmap_physical_pars_fragment
@@ -351,7 +409,43 @@ function patch(
         ),
       );
     }
-    if (live && !q.has("point")) code = diskLights(code);
+    if (refined && m.metalnessMap && m.metalnessMap === m.roughnessMap) {
+      code = code.replace(
+        "#include <metalnessmap_fragment>",
+        T.ShaderChunk.metalnessmap_fragment.replace(
+          "texture2D( metalnessMap,",
+          "texture2D( roughnessMap,",
+        ),
+      );
+    }
+    if (
+      refined &&
+      !q.has("oldAO") &&
+      ["bell_dome", "coil_bobbin_left"].includes(name)
+    ) {
+      code = code
+        .replace("#include <aomap_fragment>", T.ShaderChunk.aomap_fragment)
+        .replace(
+          "reflectedLight.indirectSpecular *= computeSpecularOcclusion( dotNV, ambientOcclusion, material.roughness );",
+          "reflectedLight.indirectSpecular *= mix(computeSpecularOcclusion(dotNV,ambientOcclusion,material.roughness),1.,roomMix);",
+        );
+    }
+    if (refined && dome && !q.has("oldBasis")) {
+      // The r170 TBN is geometric. Reproject the lathe axis onto the normal
+      // AFTER normal mapping, so a scratch also bends the direct GGX lobe.
+      const line =
+        "material.anisotropyB = tbn[ 1 ] * anisotropyV.x - tbn[ 0 ] * anisotropyV.y;";
+      if (!code.includes(line))
+        throw Error("Unexpected Three.js anisotropy basis");
+      code = code.replace(
+        line,
+        `
+        material.anisotropyT=normalize(material.anisotropyT-normal*dot(normal,material.anisotropyT));
+        material.anisotropyB=normalize(cross(normal,material.anisotropyT));`,
+      );
+    }
+    if (live && !q.has("point"))
+      code = diskLights(code, refined && !q.has("oldSun") ? 96 : 16);
     s.fragmentShader = declarations + code;
   };
   if (lut) matchColor(m, lut);

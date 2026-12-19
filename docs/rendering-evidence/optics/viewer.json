@@ -1,0 +1,159 @@
+{
+  "url": "http://localhost:5176/docs/rendering-evidence/optics/",
+  "browser": "159.0.8154.58",
+  "pairs": 44,
+  "hd": [
+    "D,Dplus,hero",
+    "D,Dplus,brass",
+    "Dplus,E,hero",
+    "Dplus,E,brass",
+    "D,E,hero",
+    "D,E,brass",
+    "all,hero",
+    "all,brass"
+  ],
+  "errors": [],
+  "views": {
+    "D,Dplus": [
+      "hero",
+      "overview",
+      "brass",
+      "hammer",
+      "magnet",
+      "lever",
+      "contact",
+      "battery",
+      "open",
+      "strike",
+      "reverse"
+    ],
+    "Dplus,E": [
+      "hero",
+      "overview",
+      "brass",
+      "hammer",
+      "magnet",
+      "lever",
+      "contact",
+      "battery",
+      "open",
+      "strike",
+      "reverse"
+    ],
+    "D,E": [
+      "hero",
+      "overview",
+      "brass",
+      "hammer",
+      "magnet",
+      "lever",
+      "contact",
+      "battery",
+      "open",
+      "strike",
+      "reverse"
+    ],
+    "all": [
+      "hero",
+      "overview",
+      "brass",
+      "hammer",
+      "magnet",
+      "lever",
+      "contact",
+      "battery",
+      "open",
+      "strike",
+      "reverse"
+    ]
+  },
+  "zoom": [
+    {
+      "count": 2,
+      "zoom": [
+        2,
+        2,
+        0.3,
+        0.2489
+      ],
+      "pan": [
+        2,
+        2,
+        0.4,
+        0.4489
+      ]
+    },
+    {
+      "count": 3,
+      "zoom": [
+        2,
+        2,
+        0.2999,
+        0.2498
+      ],
+      "pan": [
+        2,
+        2,
+        0.3999,
+        0.4498
+      ]
+    }
+  ],
+  "mobile": {
+    "emulated": true,
+    "split": 70,
+    "pinch": [
+      2,
+      2,
+      0.5,
+      0.5
+    ],
+    "layouts": [
+      {
+        "width": 390,
+        "height": 844,
+        "stacked": true
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "stacked": false
+      }
+    ]
+  },
+  "preview": "http://localhost:5176/?exp=electric-bell&wear=D&hybrid=D&optics=1",
+  "localhostLoad": {
+    "readyMs": 2334.899999976158,
+    "navigation": 56.10000002384186,
+    "glb": 72.5
+  },
+  "optics": [
+    "coilL",
+    "coilR",
+    "flangeL",
+    "flangeR",
+    "core",
+    "strap",
+    "spring",
+    "rod",
+    "armature",
+    "cap",
+    "flangeLF",
+    "flangeRF",
+    "flangeLB",
+    "flangeRB"
+  ],
+  "beforeOrbit": {
+    "strikes": 5,
+    "updates": 117
+  },
+  "orbitDelta": {
+    "pixels": 576000,
+    "changed": 375568,
+    "threshold": 16
+  },
+  "afterOrbit": {
+    "strikes": 17,
+    "updates": 342
+  }
+}

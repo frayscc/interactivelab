@@ -1,4 +1,5 @@
 import * as T from "three";
+import { trace } from "./optics";
 type Mesh = T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>;
 type Patch = (u: Record<string, T.IUniform>) => {
   uniforms: string;
@@ -68,6 +69,9 @@ export function liveReflections(
       const copy = new T.Mesh(src.geometry, src.material.clone());
       if (copy.material instanceof T.MeshPhysicalMaterial)
         copy.material.anisotropy = 0;
+      // The precise sphere hit replaces this contribution on the bell in D+.
+      if (trace && id === "dome" && name === "hammer_ball")
+        copy.visible = false;
       copy.matrixAutoUpdate = false;
       scene.add(copy);
       return { src, copy };

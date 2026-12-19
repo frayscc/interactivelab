@@ -4,7 +4,9 @@
 
 基线 `f107ff5`（V8），实验分支 `experiment/rendering-fidelity-spike`，验证日期 2026-12-18 至 12-19。范围为直流电铃。现有产品源代码、UI/UX、物理状态机、其他实验与生产 GLB 均沿用基线。
 
-**本轮结果见第 12 节。** [直接操控 D 组电铃](http://localhost:5176/?exp=electric-bell&wear=D&hybrid=D) · [五组实渲拖动对照](http://localhost:5176/docs/rendering-evidence/hybrid/#D,E,hero) · [离线审阅页](rendering-evidence/hybrid/index.html) · [运动历史差异](rendering-evidence/hybrid/motion-refresh.webp)。保留现有 Three.js，建议优先审阅 Cycles 静态烘焙与实时反射、阴影结合的 D 组。
+**最新结果见第 13 节。** [D、D+、Cycles 三列对照](http://localhost:5176/docs/rendering-evidence/optics/#all,hero) · [最高画质交互](http://localhost:5176/?exp=electric-bell&wear=D&hybrid=D&optics=1) · [16 点交互](http://localhost:5176/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun) · [离线审阅](rendering-evidence/optics/index.html)。建议以 D+ 的近场反射作为下一步候选。最高画质不适合当前公网首屏，原因和实测数据见 13.5、13.6。
+
+**上一轮五组烘焙实验见第 12 节。** [直接操控 D 组电铃](http://localhost:5176/?exp=electric-bell&wear=D&hybrid=D) · [五组实渲拖动对照](http://localhost:5176/docs/rendering-evidence/hybrid/#D,E,hero) · [离线审阅页](rendering-evidence/hybrid/index.html) · [运动历史差异](rendering-evidence/hybrid/motion-refresh.webp)。保留现有 Three.js，建议优先审阅 Cycles 静态烘焙与实时反射、阴影结合的 D 组。
 
 **上一轮材质与布光见第 11 节。** 以一至两个学期的轻度使用为目标，建议采用 C 材质与 D 摄影环境。通过 [八机位拖动对照](rendering-evidence/term/index.html) 或 [本地服务预览](http://localhost:5176/docs/rendering-evidence/term/) 检查实际结果。第 1 至 10 节保留首轮实验的编号及结论。
 
@@ -624,3 +626,137 @@ node "$s/hybrid-motion.mjs" D
 MEASURE=1 node "$s/hybrid-capture.mjs"
 node "$s/check-hybrid-viewer.mjs"
 ```
+
+## 13. D+，金属近场反射与线圈互反射
+
+**建议用 D+ 审阅画质，公网首屏继续使用轻量版。** 从第 12 节 D 出发，保留 C 组轻度使用材质、D 组摄影环境和原来的电铃模型。与 Cycles 的八机位平均绝对误差从 11.22 降至 10.05，降幅 10.45%。最大的可见收益是铃罩亮斑里的车削纹、螺帽边缘的反射和线圈两侧的明暗关系。撞击瞬间的锤球仍有差距。所有改动都在实验入口和证据目录，未迁移正式架构。
+
+[三图并排](http://localhost:5176/docs/rendering-evidence/optics/#all,hero) · [D 和 D+ 分界线](http://localhost:5176/docs/rendering-evidence/optics/#D,Dplus,brass) · [D+ 对 Cycles](http://localhost:5176/docs/rendering-evidence/optics/#Dplus,E,strike) · [可离线打开的审阅页](rendering-evidence/optics/index.html) · [D+ 实时电铃](http://localhost:5176/?exp=electric-bell&wear=D&hybrid=D&optics=1) · [原 D](http://localhost:5176/?exp=electric-bell&wear=D&hybrid=D)
+
+点击图中的机位按钮切到「击锤碰铃」或「铃罩背面」，双击同步放大。交互预览中可切换「敲击」视角和 0.05× 慢放，抬起闸刀后复位，再从背面观察击锤与铃罩。对照页使用实渲截图，交互预览中所有网格和反射随相机、物理状态实时绘制。
+
+![左列 D，中列 D+，右列 Cycles。依次为全景、车削黄铜、撞击和绕组](rendering-evidence/optics/compare.webp)
+
+### 13.1 三个问题分别改了什么
+
+1. **铃罩高光和周围物体的倒影。** 旧 D 中，法线贴图改变了表面法线，车削切向量仍停留在原来的切平面上。D+ 将切向量投影到扰动后的切平面，重建各向异性基底。两盏有限角光源从每灯 16 点增加到 96 点。铃罩按每像素 96 条可见 GGX 微表面方向计算反射，入射方向分别与绕组和木板相交后再查局部环境。旧版高光里被压平的车削纹重新可见。
+2. **球、杆、螺帽和铃罩之间的遮挡。** 锤球和螺帽各用 64 条反射方向，锤杆用 24 条。每次绘制读取当前球心、铃罩振动变换和固定件的世界矩阵。反射光线与球、杆、垫圈、螺帽和钟形曲面近似求交，再估计反射点的照明。球中木板的主光遮挡随球移动。铃罩的实时立方体层排除了已由球面求交处理的锤球，避免出现两份轮廓。主视图继续绘制同一份 GLB 的三角面。解析形状仅用于次级光线。
+3. **漆包线、挡板和铁芯的互反射。** 旧 D 隐藏一侧绕组时会同时隐藏另一侧。仅在离线采集副本中按世界 X = −4 mm 拆分左右绕组和法兰，保留原始三角面、角点法线和 UV。采集本侧时保留对侧。实时按片元所在侧校正另一侧绕组的视差，判断绕组反射是否越过法兰看见摄影棚。外侧四个面另采集环境，减少黑色挡板外面的铜色污染。用同一张贴图存放四个预过滤环境，避免超出本次 WebGL 2 的纹理采样器上限。
+
+[离线采集脚本](../scripts/rendering-spike/optics-probes.py)沿用第 12 节的颜色校准和灯光，使用 Blender 5.3.1、Metal、96 采样上限、种子 21。14 张 1024 × 512 的半浮点 EXR 共 24,421,374 字节，渲染用时合计 110.04 秒。其中两张替换旧绕组探针，复用五张旧环境，合计 19 张静态环境。另保留七个随姿态更新的实时反射区域。没有新外部素材。[采集清单与校验值](rendering-evidence/optics/probes.json) · [探针展开图](rendering-evidence/optics/probes.jpg) · [着色器](../scripts/rendering-spike/optics.ts) · [接入点](../scripts/rendering-spike/hybrid.ts)
+
+### 13.2 同机位像素对照
+
+三列使用相同的 C 组 GLB，SHA-256 以 `829f69e0` 开头。浏览器与原记录的 45 个可见网格矩阵最大元素差为 0，三角面数为 72,224。相机垂直视角 34°。沿用第 12 节 D 的原始 PNG 和 Cycles E 的离线图，逐图检查哈希、机位、分辨率、资产、灯光配置与曝光。两个动作帧另核对 11 个运动网格的矩阵。截图没有后期调色或重新对齐。WebP 仅用于审阅。
+
+沿用前两轮固定矩形，统计未压缩 PNG 的 8 位 sRGB 通道平均绝对误差。越小表示越接近同机位 Cycles。降幅不能换算成主观真实感提升百分比。八机位等权，动作、高清图、诊断小区域和新增机位都单列。[D+ 记录](rendering-evidence/optics/Dplus.json) · [高清记录](rendering-evidence/optics/Dplus-print.json) · [矩形与误差](rendering-evidence/optics/difference.json)
+
+| 机位 | D 对 Cycles | D+ 对 Cycles | 误差降幅 |
+|---|---:|---:|---:|
+| 教学全景 | 7.78 | 7.36 | 5.40% |
+| 黄铜铃罩 | 14.73 | 11.67 | 20.78% |
+| 击锤静止 | 12.82 | 10.03 | 21.80% |
+| 闸刀 | 12.55 | 12.26 | 2.29% |
+| 线圈铁芯 | 11.76 | 10.11 | 14.02% |
+| 触点 | 11.26 | 11.06 | 1.85% |
+| 电池底板 | 8.71 | 8.52 | 2.20% |
+| 斜侧全景 | 10.17 | 9.40 | 7.54% |
+| **八机位等权** | **11.22** | **10.05** | **10.45%** |
+| 闸刀抬起 | 12.31 | 11.94 | 3.05% |
+| 击锤碰铃 | 13.14 | 10.15 | 22.75% |
+| 高清斜侧全景 | 10.25 | 9.42 | 8.05% |
+| 高清铃罩 | 14.86 | 11.41 | 23.27% |
+
+**局部细看。** 以下矩形在观察缺陷后选取，只作诊断。高光区 9.01 → 4.72，螺帽 14.50 → 9.94，绕组 13.33 → 11.54，前挡板 10.38 → 9.10。仅看锤球，静止时 6.69 → 5.87，撞击时 6.85 → 6.73，后者只改善 1.84%。撞击整幅特写的主要收益来自铃罩和螺帽。球面下缘仍偏亮，杆和弹簧的反射缺少细小的自遮挡。受分辨率、降噪与像素边缘影响，极小差异应谨慎解读。
+
+![局部同倍率放大，螺帽与高光、锤球静止、碰铃和铜线](rendering-evidence/optics/details.webp)
+
+**换方向验证。** 增设一个未用于调参的背面机位。三列使用同一相机和闭合静止姿态，比较整张 1440 × 900 图像，误差从 11.38 降到 9.63，降幅 15.43%。铃罩右边缘能看见线圈的铜红倒影，颜色还偏淡。靠近底板的反射和弹簧比 Cycles 亮。单一背面机位不能覆盖所有旋转角度。[D](rendering-evidence/optics/D-reverse.json) · [D+](rendering-evidence/optics/Dplus-reverse.json) · [Cycles](rendering-evidence/optics/E-reverse.json) · [同步查看](http://localhost:5176/docs/rendering-evidence/optics/#all,reverse)
+
+![新增背面机位，同一原始画幅的 D、D+ 和 Cycles](rendering-evidence/optics/reverse.webp)
+
+### 13.3 一次关闭一项来定位收益
+
+每次从完整 D+ 重新加载，仅通过实验开关撤回表中一项，八机位相机、裁切和材质相同。完整组重抓八张原始 PNG 的 SHA-256 与首次采集一致。各项存在相互影响，不能相加。[逐项测试及哈希](rendering-evidence/optics/ablation.json)
+
+| 改动 | 八景均值 | 铃罩 | 击锤 | 线圈 |
+|---|---:|---:|---:|---:|
+| 完整 D+ | 10.05 | 11.67 | 10.03 | 10.11 |
+| 直射光回到 16 点 `oldSun` | 10.22 | 11.86 | 10.31 | 10.20 |
+| 沿用扰动前的切线基底 `oldBasis` | 10.21 | 12.71 | 10.25 | 10.11 |
+| 恢复 D 的反射积分和球面合成 `oldRays` | 10.54 | 13.47 | 12.06 | 10.11 |
+| 仅关闭金属间的解析求交 `noHits` | 10.09 | 11.62 | 10.36 | 10.11 |
+| 退回旧的七张环境 `oldProbes` | 10.36 | 11.71 | 10.09 | 11.65 |
+| 不判断绕组越过挡板的可见性 `noVisibility` | 10.13 | 11.67 | 10.03 | 10.65 |
+| 法兰内外共用环境 `singleFlange` | 10.11 | 11.67 | 10.03 | 10.46 |
+
+铃罩的主要收益来自微表面反射积分和法线基底修正。近场求交对击锤更有效，单独关闭它时铃罩误差反而低了 0.05。应优先改进次级光线看到的螺帽轮廓、垫圈与锤球接触区域。线圈最依赖正确保留邻居的采集方式。这里依然使用预过滤静态环境、有限次求交和近似二次反射，不能得到任意视角的完整多次反弹。
+
+### 13.4 运动残影验收
+
+**在所测范围内未发现残影。** [48 个状态的姿态、帧缓冲和阴影记录](rendering-evidence/optics/motion-D.json)沿用 D 的测试事件和机位，URL 中的 `optics=1` 及 14 项附加环境标识 D+。对照旧 D 验证每个状态的姿态哈希。所有运动件都实际改变了世界变换，组合测试同时改变 11 个网格。覆盖闸刀及把手、衔铁及铆钉、动触片和触点、调节螺钉、弹片、锤杆及弹簧、锤球和振动中的铃罩。轴套和锤杆弹簧已分别合并在铆钉和锤杆网格中。
+
+- 34 个静态网格带有离线光照 UV。11 个运动网格未接入静态光图，离线采集前排除运动件、原理图节点和每个探针自身的接收面。当前帧按世界变换更新受影响的反射区域。所有采样均在当前姿态完成，不做跨帧颜色累积。
+- 开关连续抬起、直接跳转、五步循环、慢放、六种故障、单独振铃、暂停、相机转动、透视与 3D 原理切换及复位均纳入对照。正常渲染与强制清空重绘的颜色、4096² 主光阴影、2048² 补光阴影均为 0 差异。
+- 40 个反射开启状态，对七个动态立方体的六面共检查 61,931,520 个基础层纹素，差异为 0。另八个显示模式状态按设计关闭动态层。20 对不同运动历史回到同一姿态，颜色、阴影和启用的反射均一致。低分辨率 mip 仅通过最终画面间接核对。此检查覆盖给定的姿态、浏览器和驱动，不能排除未测角度的几何近似误差或屏幕拖影。
+
+![从左到右为起始状态、运动或切换、回位、回位差异放大 16 倍，末列全黑](rendering-evidence/optics/motion-D.webp)
+
+[课堂界面验收](rendering-evidence/optics/ui-metrics.json)与[审阅页验收](rendering-evidence/optics/viewer.json)均通过。前者检查[实物全景](rendering-evidence/optics/ui-overview.webp)、[开关断开](rendering-evidence/optics/ui-open.webp)、[交互面板](rendering-evidence/optics/ui-controls.webp)、[3D 原理](rendering-evidence/optics/ui-schematic.webp)和[复位](rendering-evidence/optics/ui-reset.webp)。一次固定等待 1.2 秒的抓图只到 0.965，已改为等待真实过渡完成，再次记录为 1，复位后进入空闲。后者检查 4 种组合 × 11 个画面，其中 8 组为高清，检查源图链接、同步缩放、平移、窄屏触控模拟，再进入实时预览旋转相机，敲击与反射持续更新。两项 Chrome 控制台均无错误。
+
+生产构建、实验 TypeScript 检查、物理单测通过。Sculta 在隔离目录使用原始源文件执行 strict 构建，六份输出与已有产物逐字节一致。11 项 CLEAR，1 项触点预期 CONTACT，另有 145 条既有启发式警告，无法据此声称全部零件都没有交叠。两份 GLB 经 gltf-validator 检查均为 0 错误和 0 警告，正式版 Three.js 分块仍有超过 500 kB 的构建提示。
+
+### 13.5 网络和本机等待时间
+
+**按当前方式全量加载会显著拖慢公网访问。** 正式版 GLB 未改动。D 与 D+ 共用同一份 45.50 MB 的实验模型，D+ 多出的 20.84 MB 主要是局部反射环境。下表使用十进制 MB，HTTP 总量含响应头，GLB 和其他资产列只算响应正文。其余约 3.04 MB 是本地开发服务的应用模块等。表中的默认页走同一实验服务，不带增强参数。
+
+| 页面与本地原始记录 | 请求数 | GLB | 其他资产 | HTTP 总量 | 本机首次可见 | 20 Mbps 模拟首次可见 |
+|---|---:|---:|---:|---:|---:|---:|
+| [默认](rendering-evidence/optics/load-baseline.json) | 56 | 3.32 MB | 1.62 MB | 8.00 MB | 0.58 秒 | [3.85 秒](rendering-evidence/optics/load-baseline-20mbps.json) |
+| [D](rendering-evidence/optics/load-D.json) | 72 | 45.50 MB | 41.10 MB | 89.67 MB | 1.98 秒 | [38.79 秒](rendering-evidence/optics/load-D-20mbps.json) |
+| [D+](rendering-evidence/optics/load-Dplus.json) | 85 | 45.50 MB | 61.94 MB | 110.51 MB | 2.56 秒 | [46.64 秒](rendering-evidence/optics/load-Dplus-20mbps.json) |
+
+Chrome 159，每次新建配置目录，禁用缓存及 Service Worker。本机每组 3 次取中位数。限速用 CDP 设置上下行 20 Mbps，延迟 50 ms，每组一次。以合成帧的电池、轭铁、铃罩三处与稳定画面相关度均达到 0.8、对比度至少达到最终值 10% 为首次可见。采样可能跳帧。D+ 本机挂载、首次可见、接近完整对比度分别为 1.70、2.56、2.81 秒。下载结束后仍有模型解析、环境预过滤、着色器准备和加载层过渡等开销，未将这些开销逐项分离。[冷启动采集方法](../scripts/rendering-spike/optics-load.mjs)
+
+D+ 限速时，19 张反射 EXR 合计 33.16 MB，间接光与天空两张 EXR 合计 17.49 MB。GLB 在导航后 26.81 秒才请求，45.70 秒下载完，46.64 秒看到电铃。即使完全消除串行等待，110.51 MB 在该带宽下仅传输就需要约 44.2 秒。相同 HDRI 还通过两个不同路径各取了一次，合计约 3.23 MB。以上是本机 Vite 的冷启动和限速模拟，未实测公网、校园网、生产压缩、缓存复访或多人同时访问。
+
+**部署建议。** 首屏先给可操作的轻量 GLB，最高画质按需请求，准备完成后在相同物理姿态原子切换。优先拆开模型请求和反射资源请求，去重 HDR，给版本化资产设置长期缓存。下一轮分开评估模型贴图的 KTX2 压缩、光照 UV 二进制化和保持线性动态范围的分辨率分级。用本节同机位和运动测试决定可接受的损失。本轮没有用压缩或降低清晰度换取加载时间，也没有改动生产首屏。
+
+### 13.6 画质优先版和交互开销
+
+Apple M4、Chrome 159、ANGLE Metal，1440 × 900、DPR 1，预热后分别连续敲击和暂停旋转各 5 秒。测帧未插入截图与像素回读。以帧间隔判断可见流畅度。D 来自第 12 节同机测试。
+
+| 实时入口与计时 | 响铃 FPS | 帧间隔 P95 | CPU 均值 | 5 秒敲击 | 旋转 FPS | 旋转 P95 |
+|---|---:|---:|---:|---:|---:|---:|
+| [原 D](rendering-evidence/hybrid/D-activity.json) | 60.0 | 16.7 ms | 1.26 ms | 42 | 60.0 | 16.7 ms |
+| [D+ 96 点](rendering-evidence/optics/Dplus-activity.json) | 18.8 | 66.7 ms | 2.40 ms | 38 | 22.7 | 50.1 ms |
+| [D+ 16 点](rendering-evidence/optics/Dplus-oldSun-activity.json) | 60.0 | 16.7 ms | 2.04 ms | 42 | 60.0 | 16.7 ms |
+
+最高采样的 GPU 查询均值为响铃 175.97 ms、旋转 83.24 ms，明显高于观察到的浏览器帧间隔。保留原始异步查询记录，不能直接将其倒数解释为 FPS。GPU 内存、长时温升与 Windows 设备均未验证。现有主循环和测试都将单帧物理推进限制在 50 ms，帧间隔持续超过该值会使模拟落后于墙钟。此次没有更改物理步进或用跳帧补偿。
+
+[最高画质](http://localhost:5176/?exp=electric-bell&wear=D&hybrid=D&optics=1)保留每灯 96 点。[交互对照](http://localhost:5176/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun)只将每灯直射积分恢复到 16 点，维持同一组材质、采集环境和近场反射。其八景误差为 10.22，下载量基本相同。[16 点运动复测](rendering-evidence/optics/oldSun/motion-D.json)也完成了 48 个状态和 20 对不同历史的回读对照，未见残影。16 点响铃时 GPU 查询均值 15.67 ms，旋转为 14.27 ms。推荐用 16 点入口看连续动作，用 96 点入口查看特写。本轮未加入自动切换。
+
+### 13.7 本机复现和回退
+
+分支 `experiment/rendering-fidelity-spike`。旧 D 保留在 `febd5b1`。在第 12 节产物基础上运行下列命令，需有对应的原始 PNG、姿态清单和本地构建资产，另一个终端运行 `npx vite --config scripts/rendering-spike/vite.config.mjs --port 5176`。可直接打开已保存的离线审阅页检查 WebP。完整重建时先按第 12 节生成基准渲染及哈希。
+
+```bash
+s=scripts/rendering-spike
+SAMPLES=96 blender -b -t 6 --python-exit-code 1 -P "$s/optics-probes.py"
+blender -b -t 6 --python-exit-code 1 -P "$s/optics-angle.py"
+OPTICS=1 node "$s/check-hybrid-probes.mjs"
+OPTICS=1 node "$s/hybrid-capture.mjs"
+OPTICS=1 REVERSE=1 node "$s/hybrid-capture.mjs"
+OPTICS=1 SCALE=2 node "$s/hybrid-capture.mjs"
+OPTICS=1 node "$s/ui-capture.mjs"
+OPTICS=1 node "$s/hybrid-report.mjs"
+OPTICS=1 node "$s/hybrid-motion.mjs" D
+OPTICS=1 MEASURE=1 node "$s/hybrid-capture.mjs"
+OPTICS=1 node "$s/check-hybrid-viewer.mjs"
+OPTICS=1 node "$s/hybrid-ablation.mjs"
+node "$s/optics-load.mjs" baseline D Dplus baseline-20mbps Dplus-20mbps D-20mbps
+OPTICS=1 MEASURE=1 OLD_SUN=1 node "$s/hybrid-capture.mjs"
+OPTICS=1 OLD_SUN=1 node "$s/hybrid-motion.mjs" D
+```
+
+[14 张新环境的 Three.js 回读](rendering-evidence/optics/probe-check.json)检查文件哈希、数值、方向校准和动态件排除记录。大型 EXR、实验 GLB 和 PNG 保留在本地忽略目录。去掉 `optics=1` 和可选的 `oldSun` 即回到 D。去掉全部增强参数回到默认电铃。**等待人工审阅，正式架构迁移和公网部署仍暂停。**
