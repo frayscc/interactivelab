@@ -1,0 +1,2547 @@
+{
+  "mode": "A",
+  "url": "http://localhost:5176/scripts/rendering-spike/?wear=D&hybrid=A",
+  "browser": "159.0.8154.58",
+  "width": 1440,
+  "height": 900,
+  "errors": [],
+  "samples": {
+    "hero-rest": {
+      "view": "hero",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0,
+      "stage": 0,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 0,
+      "moved": [],
+      "intermediate": 0,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "0b720716ff04c97f489664c7612ef190b12128640dd6b0223a5bd0624cef03f3",
+      "first": "a2b31df0df57e0ec0a7dd21a596c1ec10bf31c82063f8df348cea59be37e1737",
+      "shadow": "c5ed5b5c14404e06eb53dc6b4f3352ab6ba1d843136bd2816948c8e7c0b5094c"
+    },
+    "contact-rest": {
+      "view": "contact",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0,
+      "stage": 0,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 0,
+      "moved": [],
+      "intermediate": 0,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "e097a09cafc9a669234babd451afce360f5490fcf1083676cb193bc417549590",
+      "first": "1a49099d33b41aed8293a7c7d9ce8a4ffba80b606b4abfec086575c51fd9a58f",
+      "shadow": "c5ed5b5c14404e06eb53dc6b4f3352ab6ba1d843136bd2816948c8e7c0b5094c"
+    },
+    "hammer-rest": {
+      "view": "hammer",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0,
+      "stage": 0,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 0,
+      "moved": [],
+      "intermediate": 0,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "7e80bb8ac2eefa80e6c327f5b27d56e8980d12c24e0c8ed0dd771ea1aa161628",
+      "first": "954dfe4843e5f2c4eb659018effa944b53e29dff9ef65e653f8a23f92f3068d2",
+      "shadow": "c5ed5b5c14404e06eb53dc6b4f3352ab6ba1d843136bd2816948c8e7c0b5094c"
+    },
+    "lever-rest": {
+      "view": "lever",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0,
+      "stage": 0,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 0,
+      "moved": [],
+      "intermediate": 0,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "23016339d2b20ebb8f18dcfa9dc4b4c105db429d02b5827d38fafc4e9de53edb",
+      "first": "2c20c648084cf5fe6b4f477a67ad74829aa4f3dd5b71dda6d0a1f0a2f7e49c18",
+      "shadow": "c5ed5b5c14404e06eb53dc6b4f3352ab6ba1d843136bd2816948c8e7c0b5094c"
+    },
+    "switch-lift": {
+      "view": "lever",
+      "morph": 0,
+      "switchAngle": 0.5318750000000001,
+      "theta": 0,
+      "stage": -1,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 0,
+      "moved": [
+        "switch_blade",
+        "switch_handle"
+      ],
+      "intermediate": 3,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "b976ecc7240cb7101833bdf9d023df3a8c23c55cc52c3d1f2f40c0aa5c75041d",
+      "first": "52e5b631e48412d754f9aaa2f7cfd50bf274dae2062b0ff1d9e099c2b228da13",
+      "shadow": "c5f2fa4bfa6a09e9b383bbaa339dd4b2376de48713f9d2f0c09b26b38f5b762c"
+    },
+    "switch-open": {
+      "view": "lever",
+      "morph": 0,
+      "switchAngle": 0.92,
+      "theta": 0,
+      "stage": -1,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 0,
+      "moved": [
+        "switch_blade",
+        "switch_handle"
+      ],
+      "intermediate": 36,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 1092,
+        "max": 19
+      },
+      "depth": {
+        "pixels": 2706,
+        "max": 255
+      },
+      "pose": "feca2a7285f409366279aecbcbc8f998e5be50a68c1ded945be60899a410392b",
+      "first": "0e4314322fd6f9978fbbff9f3d5f2ae3be25a7bc86cf91a52662e0335f4a5d9e",
+      "shadow": "6dcf0e98896836d91dc2419b8fafbfbe957b238362e88013a520cbe1cbae2a33"
+    },
+    "switch-close": {
+      "view": "lever",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0,
+      "stage": -1,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 0,
+      "moved": [
+        "switch_blade",
+        "switch_handle"
+      ],
+      "intermediate": 72,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 1973,
+        "max": 25
+      },
+      "depth": {
+        "pixels": 3396,
+        "max": 255
+      },
+      "pose": "23016339d2b20ebb8f18dcfa9dc4b4c105db429d02b5827d38fafc4e9de53edb",
+      "first": "7db6dd8508ceae0ae5a9996d42de6afd9f617ea5d8ca733473c1db470e00a41e",
+      "shadow": "f9430474b88bca72f128f8717a0c5bbaf5c6da85e4a33d38400aa3ea3b773797"
+    },
+    "cell_reversed": {
+      "view": "contact",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0,
+      "stage": 1,
+      "screwOffsetMm": 0,
+      "faultMode": "cell_reversed",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 63.89999999999957,
+      "strikeCount": 0,
+      "moved": [],
+      "intermediate": 88,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "e097a09cafc9a669234babd451afce360f5490fcf1083676cb193bc417549590",
+      "first": "1a49099d33b41aed8293a7c7d9ce8a4ffba80b606b4abfec086575c51fd9a58f",
+      "shadow": "c5ed5b5c14404e06eb53dc6b4f3352ab6ba1d843136bd2816948c8e7c0b5094c"
+    },
+    "weak_battery": {
+      "view": "contact",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.01508834685176632,
+      "stage": 4,
+      "screwOffsetMm": 0,
+      "faultMode": "weak_battery",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 63.89999999999957,
+      "strikeCount": 0,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "contact_leaf_strip",
+        "contact_pad",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 104,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "2829d0e6b5128c8bd2dc58bdaaf668ce09779ab5f0ab7491be86f946afee5cdc",
+      "first": "5ac759f42a4e74d9825fe17c29d26d85e00edfed5507808ea0b1da04c37431c7",
+      "shadow": "cc969bffef533f83953c1aa2ac311bfc98572a310e694ee717f9c80b8ee8c30b"
+    },
+    "wire_broken": {
+      "view": "contact",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0,
+      "stage": 1,
+      "screwOffsetMm": 0,
+      "faultMode": "wire_broken",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 63.89999999999957,
+      "strikeCount": 0,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "contact_leaf_strip",
+        "contact_pad",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 120,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "e097a09cafc9a669234babd451afce360f5490fcf1083676cb193bc417549590",
+      "first": "1a49099d33b41aed8293a7c7d9ce8a4ffba80b606b4abfec086575c51fd9a58f",
+      "shadow": "c5ed5b5c14404e06eb53dc6b4f3352ab6ba1d843136bd2816948c8e7c0b5094c"
+    },
+    "contact_oxidized": {
+      "view": "contact",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0,
+      "stage": 1,
+      "screwOffsetMm": 0,
+      "faultMode": "contact_oxidized",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 63.89999999999957,
+      "strikeCount": 0,
+      "moved": [],
+      "intermediate": 136,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "e097a09cafc9a669234babd451afce360f5490fcf1083676cb193bc417549590",
+      "first": "1a49099d33b41aed8293a7c7d9ce8a4ffba80b606b4abfec086575c51fd9a58f",
+      "shadow": "c5ed5b5c14404e06eb53dc6b4f3352ab6ba1d843136bd2816948c8e7c0b5094c"
+    },
+    "screw_too_loose": {
+      "view": "contact",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0,
+      "stage": 2,
+      "screwOffsetMm": 1.4,
+      "faultMode": "screw_too_loose",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 63.89999999999957,
+      "strikeCount": 0,
+      "moved": [
+        "contact_screw001"
+      ],
+      "intermediate": 152,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "6548de81d46f47884511260d5fab64bc730666a2f100bbcf93bbd576c787aac3",
+      "first": "ae610f947e7a105f199fdddc2379e39cd887a97598acec33c574114791fe304e",
+      "shadow": "9f237a7f242a8cc4a25db96cf0a113bd9ce9a58cc891850609a7bbf93e376305"
+    },
+    "screw_too_tight": {
+      "view": "contact",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.044,
+      "stage": 1,
+      "screwOffsetMm": -3.2,
+      "faultMode": "screw_too_tight",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 63.89999999999957,
+      "strikeCount": 1,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 168,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 99157,
+        "max": 255
+      },
+      "pose": "f5af963a2580e413dd4d246854897db4ad1c255b4417facb13df60c4f9037f97",
+      "first": "c3d0cb32e7c900aeb634e53295d3af0671c11610b4b9faf3cd1cf677d5ad8df0",
+      "shadow": "065d57c8e21dc9d51a8a97e9ad3480e777e12e774eb5758fc3ffc4955953675a"
+    },
+    "screw_too_loose-jump": {
+      "view": "contact",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0,
+      "stage": 2,
+      "screwOffsetMm": 1.4,
+      "faultMode": "screw_too_loose",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 63.89999999999957,
+      "strikeCount": 1,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 168,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "6548de81d46f47884511260d5fab64bc730666a2f100bbcf93bbd576c787aac3",
+      "first": "ae610f947e7a105f199fdddc2379e39cd887a97598acec33c574114791fe304e",
+      "shadow": "9f237a7f242a8cc4a25db96cf0a113bd9ce9a58cc891850609a7bbf93e376305"
+    },
+    "screw_too_tight-jump": {
+      "view": "contact",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.044,
+      "stage": 1,
+      "screwOffsetMm": -3.2,
+      "faultMode": "screw_too_tight",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 63.89999999999957,
+      "strikeCount": 2,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 168,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "f5af963a2580e413dd4d246854897db4ad1c255b4417facb13df60c4f9037f97",
+      "first": "c3d0cb32e7c900aeb634e53295d3af0671c11610b4b9faf3cd1cf677d5ad8df0",
+      "shadow": "174216235b76156611751a5ae2ac5e5a71c8574fe83dbc85dc993438573bc2fd"
+    },
+    "screw-reset": {
+      "view": "contact",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0,
+      "stage": 0,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 2,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 168,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "e097a09cafc9a669234babd451afce360f5490fcf1083676cb193bc417549590",
+      "first": "1a49099d33b41aed8293a7c7d9ce8a4ffba80b606b4abfec086575c51fd9a58f",
+      "shadow": "c5ed5b5c14404e06eb53dc6b4f3352ab6ba1d843136bd2816948c8e7c0b5094c"
+    },
+    "step-1": {
+      "view": "contact",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.0046181794523487045,
+      "stage": 1,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 4.35,
+      "strikeCount": 2,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "contact_leaf_strip",
+        "contact_pad",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 174,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "e70dbd0d7ccc1066ce8803c90a826a79c2b31dcdc4a642381b49d1ec5db18512",
+      "first": "7fa4b3570b2db4f7378edfa96860021d21ac278b2965ca3e9542b069f10f54be",
+      "shadow": "ece823732ff16fbe14addbf14fa7d760397a0e9da38ec28356671bcae2416835"
+    },
+    "step-2": {
+      "view": "hammer",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.044,
+      "stage": 2,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0.99675,
+      "bellVibPhase": 9.900000000000013,
+      "strikeCount": 3,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 182,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "e0eeee4aa1acad5fd67e427261017bc20457d1fd66b68c22312aebe046499bf6",
+      "first": "4419dd9a520b6b6ceb443925dbb8518a6a060adbeec8d7c43d4367f2f6f30a35",
+      "shadow": "8b1b46a14bb398ff3b74ed70758eb2c98def41577ae7fa1a3fda42ea8178cb42"
+    },
+    "step-3": {
+      "view": "hammer",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.043999249097766674,
+      "stage": 3,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0.9837500000000001,
+      "bellVibPhase": 10.500000000000014,
+      "strikeCount": 3,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 182,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 34458,
+        "max": 8
+      },
+      "depth": {
+        "pixels": 111204,
+        "max": 255
+      },
+      "pose": "376c794b2b74304708c15842b2538501276fdbddba5da6a1ca2884860085e083",
+      "first": "93130670acf8e298959ee4b0cd18a2e6fd1461181df35c4413086ad7c8a8132e",
+      "shadow": "8b1b46a14bb398ff3b74ed70758eb2c98def41577ae7fa1a3fda42ea8178cb42"
+    },
+    "step-4": {
+      "view": "hammer",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.00006420189051508914,
+      "stage": 4,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0.5482500000000035,
+      "bellVibPhase": 30.599999999999888,
+      "strikeCount": 3,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 213,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "037acb19edce08c3e5bbaac281a9c2c65172916b3ae45b5ca3b056c7a2aa309c",
+      "first": "9349be9524c33ef0d31abed52fc66b0b22ace35f5d38b3df900a05f609dcd9c4",
+      "shadow": "63293f87c259fe8f57a64a6eea9898b20c5121a84b5a441b41e19e4bcb6069a5"
+    },
+    "step-0": {
+      "view": "hammer",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.0006134386613325849,
+      "stage": 0,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0.5287500000000036,
+      "bellVibPhase": 31.49999999999988,
+      "strikeCount": 3,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 214,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "df37652ff5fff9a7ed6f901a0348179008a02a61065b4971bf83959aa478a8a6",
+      "first": "15b92614d286703036022f9071fd7341823cdfe5a89634b81bae77657fb3fa20",
+      "shadow": "f6edb4ea9b4c9402524867f7152bed3b5af63ca0d8328400af5149b5fdf59e1c"
+    },
+    "sparse-1": {
+      "view": "contact",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.0046181794523487045,
+      "stage": 1,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 4.35,
+      "strikeCount": 3,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 214,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "e70dbd0d7ccc1066ce8803c90a826a79c2b31dcdc4a642381b49d1ec5db18512",
+      "first": "7fa4b3570b2db4f7378edfa96860021d21ac278b2965ca3e9542b069f10f54be",
+      "shadow": "ece823732ff16fbe14addbf14fa7d760397a0e9da38ec28356671bcae2416835"
+    },
+    "sparse-2": {
+      "view": "hammer",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.044,
+      "stage": 2,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0.99675,
+      "bellVibPhase": 9.900000000000013,
+      "strikeCount": 4,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 214,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "e0eeee4aa1acad5fd67e427261017bc20457d1fd66b68c22312aebe046499bf6",
+      "first": "4419dd9a520b6b6ceb443925dbb8518a6a060adbeec8d7c43d4367f2f6f30a35",
+      "shadow": "8b1b46a14bb398ff3b74ed70758eb2c98def41577ae7fa1a3fda42ea8178cb42"
+    },
+    "sparse-3": {
+      "view": "hammer",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.043999249097766674,
+      "stage": 3,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0.9837500000000001,
+      "bellVibPhase": 10.500000000000014,
+      "strikeCount": 4,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 214,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 34458,
+        "max": 8
+      },
+      "depth": {
+        "pixels": 111204,
+        "max": 255
+      },
+      "pose": "376c794b2b74304708c15842b2538501276fdbddba5da6a1ca2884860085e083",
+      "first": "93130670acf8e298959ee4b0cd18a2e6fd1461181df35c4413086ad7c8a8132e",
+      "shadow": "8b1b46a14bb398ff3b74ed70758eb2c98def41577ae7fa1a3fda42ea8178cb42"
+    },
+    "sparse-4": {
+      "view": "hammer",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.00006420189051508914,
+      "stage": 4,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0.5482500000000035,
+      "bellVibPhase": 30.599999999999888,
+      "strikeCount": 4,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 214,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "037acb19edce08c3e5bbaac281a9c2c65172916b3ae45b5ca3b056c7a2aa309c",
+      "first": "9349be9524c33ef0d31abed52fc66b0b22ace35f5d38b3df900a05f609dcd9c4",
+      "shadow": "63293f87c259fe8f57a64a6eea9898b20c5121a84b5a441b41e19e4bcb6069a5"
+    },
+    "sparse-0": {
+      "view": "hammer",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.0006134386613325849,
+      "stage": 0,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0.5287500000000036,
+      "bellVibPhase": 31.49999999999988,
+      "strikeCount": 4,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 214,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "df37652ff5fff9a7ed6f901a0348179008a02a61065b4971bf83959aa478a8a6",
+      "first": "15b92614d286703036022f9071fd7341823cdfe5a89634b81bae77657fb3fa20",
+      "shadow": "f6edb4ea9b4c9402524867f7152bed3b5af63ca0d8328400af5149b5fdf59e1c"
+    },
+    "step-reset": {
+      "view": "hammer",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0,
+      "stage": 0,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 4,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 214,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "7e80bb8ac2eefa80e6c327f5b27d56e8980d12c24e0c8ed0dd771ea1aa161628",
+      "first": "954dfe4843e5f2c4eb659018effa944b53e29dff9ef65e653f8a23f92f3068d2",
+      "shadow": "c5ed5b5c14404e06eb53dc6b4f3352ab6ba1d843136bd2816948c8e7c0b5094c"
+    },
+    "start": {
+      "view": "brass",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0,
+      "stage": 0,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": true,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 4,
+      "moved": [],
+      "intermediate": 214,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "296b374066d2b45ca534dc142f43ce30a91dc596771f88bdaa0275db3af1a7fb",
+      "first": "544fc0a2911396aabe4eefcf8352ada281045bbaab7758c2719d19123a500604",
+      "shadow": "c5ed5b5c14404e06eb53dc6b4f3352ab6ba1d843136bd2816948c8e7c0b5094c"
+    },
+    "continuous": {
+      "view": "brass",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.0439965453696012,
+      "stage": 2,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0.9837500000000001,
+      "bellVibPhase": 239.85000000000622,
+      "strikeCount": 13,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 274,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "fd684bd14de369c02f175f85a1bc82fae30a97bdcccd7746d121c31f3070e265",
+      "first": "880fc10ff6633106e400628784d94fb800f61959b1ff20efb4890bb768226d51",
+      "shadow": "15981b2a4e9f8ee593fc370b20dd5be039499002cfef8a95d89e414667dfbfc9"
+    },
+    "hold": {
+      "view": "brass",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.0439965453696012,
+      "stage": 2,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0.9837500000000001,
+      "bellVibPhase": 239.85000000000622,
+      "strikeCount": 13,
+      "moved": [],
+      "intermediate": 294,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "fd684bd14de369c02f175f85a1bc82fae30a97bdcccd7746d121c31f3070e265",
+      "first": "880fc10ff6633106e400628784d94fb800f61959b1ff20efb4890bb768226d51",
+      "shadow": "15981b2a4e9f8ee593fc370b20dd5be039499002cfef8a95d89e414667dfbfc9"
+    },
+    "slow": {
+      "view": "hammer",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.03992417582819429,
+      "stage": 2,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 0.05,
+      "bellVib": 0.8570000000000011,
+      "bellVibPhase": 245.70000000000644,
+      "strikeCount": 13,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 323,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 17221,
+        "max": 26
+      },
+      "depth": {
+        "pixels": 129503,
+        "max": 255
+      },
+      "pose": "8f57e187ca852f3e4630291b6920fcb7af8aea686c87cfe3ba4f19ebe317cd2d",
+      "first": "8d3b27c20763d6650e9307f540917ac9cc50cc786529c597fe8b9fe4841b60bb",
+      "shadow": "f7b77f35d58de1631347eaa8faf674f94d26fefcc2e8c3189e595de7154078b2"
+    },
+    "latched": {
+      "view": "hammer",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.044,
+      "stage": 2,
+      "screwOffsetMm": -3.2,
+      "faultMode": "screw_too_tight",
+      "playing": true,
+      "simSpeed": 1,
+      "bellVib": 0.8277500000000013,
+      "bellVibPhase": 15.900000000000027,
+      "strikeCount": 14,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 327,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 35907,
+        "max": 10
+      },
+      "depth": {
+        "pixels": 99070,
+        "max": 255
+      },
+      "pose": "eb9e40c95541efa6fa1df8e4dfd1a71309e951de4e69a3c3024d72b2302d9985",
+      "first": "b2ea56d9e724899ddfd6f14895d6e743f896457c2c17d80cc320cc45f5af7387",
+      "shadow": "065d57c8e21dc9d51a8a97e9ad3480e777e12e774eb5758fc3ffc4955953675a"
+    },
+    "vibrating-only": {
+      "view": "hammer",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.044,
+      "stage": 2,
+      "screwOffsetMm": -3.2,
+      "faultMode": "screw_too_tight",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0.740000000000002,
+      "bellVibPhase": 19.94999999999999,
+      "strikeCount": 14,
+      "moved": [
+        "bell_dome"
+      ],
+      "intermediate": 328,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 63201,
+        "max": 11
+      },
+      "depth": {
+        "pixels": 99433,
+        "max": 255
+      },
+      "pose": "25a374cfe69406d4fdf279ab03f2273c72a936785bfa4c055c4b354c75bf0660",
+      "first": "b65b8c7244af2a428df41374b0b72ce973ea851702c30470782f35ad993bb522",
+      "shadow": "5f072051e6a814405aff0b12b2008189646ca0eb5618c2aa8ed9b8fa05fbd2a6"
+    },
+    "cutaway": {
+      "view": "hero",
+      "morph": 0.52,
+      "switchAngle": 0,
+      "theta": 0.044,
+      "stage": 1,
+      "screwOffsetMm": -3.2,
+      "faultMode": "screw_too_tight",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0.3955000000000046,
+      "bellVibPhase": 35.84999999999984,
+      "strikeCount": 14,
+      "moved": [
+        "base_board",
+        "base_corner_screws",
+        "base_feet",
+        "battery_cell_left_body",
+        "battery_cell_right_body",
+        "battery_cells_metal_ends",
+        "battery_holder",
+        "battery_neg_springs",
+        "battery_series_contacts",
+        "bell_dome",
+        "bell_pillar",
+        "binding_posts_brass",
+        "binding_posts_caps_black",
+        "binding_posts_caps_red",
+        "coil_bobbin_left",
+        "coil_flanges",
+        "coil_lead_bushings",
+        "coil_real_jumper",
+        "contact_pillar",
+        "contact_pillar_screws",
+        "core_strap",
+        "core_strap_fasteners",
+        "nameplate",
+        "realistic_wires_neg",
+        "realistic_wires_pos",
+        "spring_clamp_hardware",
+        "spring_mount_base",
+        "switch_base",
+        "switch_contacts",
+        "wire_terminal_lugs"
+      ],
+      "intermediate": 332,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 4001,
+        "max": 8
+      },
+      "depth": {
+        "pixels": 98877,
+        "max": 255
+      },
+      "pose": "a4db8315083ed8e0c3941cc7974b1e2b2d1f2ed420e201d6701834de6db512d7",
+      "first": "1edcdd45c5fe0191fac3e55ff8245723992d9e3aa406a69a302f6dffa948763e",
+      "shadow": "b23d151669bad122d6c68936ff0a565924d6eb10474487dfb1d11bce695f6819"
+    },
+    "cutaway-return": {
+      "view": "hero",
+      "morph": 0.52,
+      "switchAngle": 0,
+      "theta": 0.044,
+      "stage": 1,
+      "screwOffsetMm": -3.2,
+      "faultMode": "screw_too_tight",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0.3955000000000046,
+      "bellVibPhase": 35.84999999999984,
+      "strikeCount": 14,
+      "moved": [],
+      "intermediate": 333,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "a4db8315083ed8e0c3941cc7974b1e2b2d1f2ed420e201d6701834de6db512d7",
+      "first": "0c7f81b47998fb6a72d71ad8bac6f7c3791eb865fb1aa2fc0ad17beb3a3f1fd7",
+      "shadow": "aed5dc556d092e0f28f0d057919809787276bff5f714c08884ff45624853c29d"
+    },
+    "schematic": {
+      "view": "hero",
+      "morph": 1,
+      "switchAngle": 0,
+      "theta": 0.044,
+      "stage": 1,
+      "screwOffsetMm": -3.2,
+      "faultMode": "screw_too_tight",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0.04775000000000554,
+      "bellVibPhase": 51.899999999999686,
+      "strikeCount": 14,
+      "moved": [
+        "base_board",
+        "base_corner_screws",
+        "base_feet",
+        "battery_cell_left_body",
+        "battery_cell_right_body",
+        "battery_cells_metal_ends",
+        "battery_holder",
+        "battery_neg_springs",
+        "battery_series_contacts",
+        "bell_dome",
+        "bell_pillar",
+        "binding_posts_brass",
+        "binding_posts_caps_black",
+        "binding_posts_caps_red",
+        "coil_bobbin_left",
+        "coil_flanges",
+        "coil_lead_bushings",
+        "coil_real_jumper",
+        "contact_pillar",
+        "contact_pillar_screws",
+        "core_strap",
+        "core_strap_fasteners",
+        "nameplate",
+        "realistic_wires_neg",
+        "realistic_wires_pos",
+        "spring_clamp_hardware",
+        "spring_mount_base",
+        "switch_base",
+        "switch_contacts",
+        "wire_terminal_lugs"
+      ],
+      "intermediate": 337,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 2128,
+        "max": 8
+      },
+      "depth": {
+        "pixels": 98988,
+        "max": 255
+      },
+      "pose": "98b7808d2d8a242360b2a83124062d9f49037e4f518e2c95c0ece45c4760fc5b",
+      "first": "7ffc988fcbe5e8d4e80728ab58b444cc1c7100a9e4c430f27efd2239fba7b8ce",
+      "shadow": "7df02549fc1609245ef73f268a0905bc16346c72f094d82a3de3455d9f0f4885"
+    },
+    "schematic-return": {
+      "view": "hero",
+      "morph": 1,
+      "switchAngle": 0,
+      "theta": 0.044,
+      "stage": 1,
+      "screwOffsetMm": -3.2,
+      "faultMode": "screw_too_tight",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0.04775000000000554,
+      "bellVibPhase": 51.899999999999686,
+      "strikeCount": 14,
+      "moved": [],
+      "intermediate": 338,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "98b7808d2d8a242360b2a83124062d9f49037e4f518e2c95c0ece45c4760fc5b",
+      "first": "c5ba7b581acaf2487bc47d73358ed5c9771f25b22cc502f6551159b1ceb3a8f8",
+      "shadow": "b74ffe91b01ec15e99cf6a07f59db910e2b24496e7f2766cc0b63862f98046c5"
+    },
+    "back-real": {
+      "view": "hero",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.044,
+      "stage": 1,
+      "screwOffsetMm": -3.2,
+      "faultMode": "screw_too_tight",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 67.94999999999972,
+      "strikeCount": 14,
+      "moved": [
+        "base_board",
+        "base_corner_screws",
+        "base_feet",
+        "battery_cell_left_body",
+        "battery_cell_right_body",
+        "battery_cells_metal_ends",
+        "battery_holder",
+        "battery_neg_springs",
+        "battery_series_contacts",
+        "bell_dome",
+        "bell_pillar",
+        "binding_posts_brass",
+        "binding_posts_caps_black",
+        "binding_posts_caps_red",
+        "coil_bobbin_left",
+        "coil_flanges",
+        "coil_lead_bushings",
+        "coil_real_jumper",
+        "contact_pillar",
+        "contact_pillar_screws",
+        "core_strap",
+        "core_strap_fasteners",
+        "nameplate",
+        "realistic_wires_neg",
+        "realistic_wires_pos",
+        "spring_clamp_hardware",
+        "spring_mount_base",
+        "switch_base",
+        "switch_contacts",
+        "wire_terminal_lugs"
+      ],
+      "intermediate": 342,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "42e5bc9d60a5506fe26c68d5b525cc48f7482cf4d18c2fc21aacefa4ba7cc527",
+      "first": "86d347cc7f56e5c18bc8e09b27ac0863ff044904493acf37046eec2b48a6ee0a",
+      "shadow": "174216235b76156611751a5ae2ac5e5a71c8574fe83dbc85dc993438573bc2fd"
+    },
+    "reset": {
+      "view": "hero",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0,
+      "stage": 0,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 14,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 342,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "0b720716ff04c97f489664c7612ef190b12128640dd6b0223a5bd0624cef03f3",
+      "first": "6b928ce7fc2aee56704a2ca1d1f547252bba112a205960c7cc1d5ae3bd46e313",
+      "shadow": "c5ed5b5c14404e06eb53dc6b4f3352ab6ba1d843136bd2816948c8e7c0b5094c"
+    },
+    "orbit-return": {
+      "view": "hero",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0,
+      "stage": 0,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 14,
+      "moved": [],
+      "intermediate": 344,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "0b720716ff04c97f489664c7612ef190b12128640dd6b0223a5bd0624cef03f3",
+      "first": "6b928ce7fc2aee56704a2ca1d1f547252bba112a205960c7cc1d5ae3bd46e313",
+      "shadow": "c5ed5b5c14404e06eb53dc6b4f3352ab6ba1d843136bd2816948c8e7c0b5094c"
+    },
+    "open-jump": {
+      "view": "lever",
+      "morph": 0,
+      "switchAngle": 0.92,
+      "theta": 0,
+      "stage": -1,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 14,
+      "moved": [
+        "switch_blade",
+        "switch_handle"
+      ],
+      "intermediate": 344,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "feca2a7285f409366279aecbcbc8f998e5be50a68c1ded945be60899a410392b",
+      "first": "a6a604fac002cc36beb5dae84345191f04ab919ea2cf158736ea1f4392c9dbf7",
+      "shadow": "ad9f0afb124bb2a95598b6e522ce3792c13e8a3bca73ff5d8e9ba2ef856d2687"
+    },
+    "close-jump": {
+      "view": "lever",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0,
+      "stage": -1,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 14,
+      "moved": [
+        "switch_blade",
+        "switch_handle"
+      ],
+      "intermediate": 344,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "23016339d2b20ebb8f18dcfa9dc4b4c105db429d02b5827d38fafc4e9de53edb",
+      "first": "ec1ca746202f5aef10c6e0c353ee623972847e12f6be7391daa8f4f6978916c5",
+      "shadow": "c5ed5b5c14404e06eb53dc6b4f3352ab6ba1d843136bd2816948c8e7c0b5094c"
+    },
+    "combined": {
+      "view": "hero",
+      "morph": 0,
+      "switchAngle": 0.23,
+      "theta": 0.040790465806252264,
+      "stage": -1,
+      "screwOffsetMm": -3.2,
+      "faultMode": "screw_too_tight",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0.866750000000001,
+      "bellVibPhase": 15.900000000000027,
+      "strikeCount": 15,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip",
+        "switch_blade",
+        "switch_handle"
+      ],
+      "intermediate": 348,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "bcf12d15aaa674f5e0d6140f665c848bbc219d9eae63a09077f9dd57b30c6264",
+      "first": "c7a187f29c8b78e561d918c46ab5af6191e234d2ef4f08b0b23eaeb7c9d1c2c3",
+      "shadow": "533f38993b414be9116c7eff4808cccecdd421cde8fa5faa6fee0ac0c0f81d5f"
+    },
+    "combined-return": {
+      "view": "hero",
+      "morph": 0,
+      "switchAngle": 0.23,
+      "theta": 0.040790465806252264,
+      "stage": -1,
+      "screwOffsetMm": -3.2,
+      "faultMode": "screw_too_tight",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0.866750000000001,
+      "bellVibPhase": 15.900000000000027,
+      "strikeCount": 16,
+      "moved": [],
+      "intermediate": 352,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "bcf12d15aaa674f5e0d6140f665c848bbc219d9eae63a09077f9dd57b30c6264",
+      "first": "c7a187f29c8b78e561d918c46ab5af6191e234d2ef4f08b0b23eaeb7c9d1c2c3",
+      "shadow": "533f38993b414be9116c7eff4808cccecdd421cde8fa5faa6fee0ac0c0f81d5f"
+    },
+    "cutaway-lift": {
+      "view": "lever",
+      "morph": 0.52,
+      "switchAngle": 0.5318750000000001,
+      "theta": 0,
+      "stage": -1,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 16,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "base_board",
+        "base_corner_screws",
+        "base_feet",
+        "battery_cell_left_body",
+        "battery_cell_right_body",
+        "battery_cells_metal_ends",
+        "battery_holder",
+        "battery_neg_springs",
+        "battery_series_contacts",
+        "bell_dome",
+        "bell_pillar",
+        "binding_posts_brass",
+        "binding_posts_caps_black",
+        "binding_posts_caps_red",
+        "coil_bobbin_left",
+        "coil_flanges",
+        "coil_lead_bushings",
+        "coil_real_jumper",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_pillar",
+        "contact_pillar_screws",
+        "contact_screw001",
+        "core_strap",
+        "core_strap_fasteners",
+        "hammer_ball",
+        "hammer_rod",
+        "nameplate",
+        "realistic_wires_neg",
+        "realistic_wires_pos",
+        "spring_clamp_hardware",
+        "spring_mount_base",
+        "spring_strip",
+        "switch_base",
+        "switch_blade",
+        "switch_contacts",
+        "switch_handle",
+        "wire_terminal_lugs"
+      ],
+      "intermediate": 355,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "f7707525a19d2505f3896619d014bdb30facd19022c1210bf6857e42ddc995d9",
+      "first": "e1087d80e6b5bc3b1eaad972f95364d685c0c06cb5c3bd494f2ca5856072c18b",
+      "shadow": "74a60fb9eb58d69909688a93976d3ad99a28c94e3c110c93be21176850f521bb"
+    },
+    "cutaway-late": {
+      "view": "lever",
+      "morph": 0.52,
+      "switchAngle": 0.5318750000000001,
+      "theta": 0,
+      "stage": -1,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 16,
+      "moved": [],
+      "intermediate": 358,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "f7707525a19d2505f3896619d014bdb30facd19022c1210bf6857e42ddc995d9",
+      "first": "e1087d80e6b5bc3b1eaad972f95364d685c0c06cb5c3bd494f2ca5856072c18b",
+      "shadow": "74a60fb9eb58d69909688a93976d3ad99a28c94e3c110c93be21176850f521bb"
+    },
+    "schematic-lift": {
+      "view": "lever",
+      "morph": 1,
+      "switchAngle": 0.7562597656250001,
+      "theta": 0,
+      "stage": -1,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 16,
+      "moved": [
+        "base_board",
+        "base_corner_screws",
+        "base_feet",
+        "battery_cell_left_body",
+        "battery_cell_right_body",
+        "battery_cells_metal_ends",
+        "battery_holder",
+        "battery_neg_springs",
+        "battery_series_contacts",
+        "bell_pillar",
+        "binding_posts_brass",
+        "binding_posts_caps_black",
+        "binding_posts_caps_red",
+        "coil_bobbin_left",
+        "coil_flanges",
+        "coil_lead_bushings",
+        "coil_real_jumper",
+        "contact_pillar",
+        "contact_pillar_screws",
+        "core_strap",
+        "core_strap_fasteners",
+        "nameplate",
+        "realistic_wires_neg",
+        "realistic_wires_pos",
+        "spring_clamp_hardware",
+        "spring_mount_base",
+        "switch_base",
+        "switch_blade",
+        "switch_contacts",
+        "switch_handle",
+        "wire_terminal_lugs"
+      ],
+      "intermediate": 361,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "14fb29d7738df26e2ef6badf847269e18107f95118712aaf341160d72c3bb881",
+      "first": "0b57248826ba751ff6016e5e698db3dfe935b145a9359265b3799084f618ab8b",
+      "shadow": "0dc7aee6649687580af3c2face5445549100f38a55117a37fe6d3896c302cb82"
+    },
+    "schematic-late": {
+      "view": "lever",
+      "morph": 1,
+      "switchAngle": 0.7562597656250001,
+      "theta": 0,
+      "stage": -1,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 16,
+      "moved": [],
+      "intermediate": 367,
+      "prior": {
+        "updates": null,
+        "probes": {}
+      },
+      "regular": {
+        "updates": null,
+        "probes": {}
+      },
+      "forced": {
+        "updates": null,
+        "probes": {}
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "14fb29d7738df26e2ef6badf847269e18107f95118712aaf341160d72c3bb881",
+      "first": "0b57248826ba751ff6016e5e698db3dfe935b145a9359265b3799084f618ab8b",
+      "shadow": "0dc7aee6649687580af3c2face5445549100f38a55117a37fe6d3896c302cb82"
+    }
+  },
+  "history": [
+    {
+      "a": "lever-rest",
+      "b": "switch-close",
+      "pose": true,
+      "rgba": false,
+      "shadow": false
+    },
+    {
+      "a": "screw_too_loose",
+      "b": "screw_too_loose-jump",
+      "pose": true,
+      "rgba": true,
+      "shadow": true
+    },
+    {
+      "a": "screw_too_tight",
+      "b": "screw_too_tight-jump",
+      "pose": true,
+      "rgba": true,
+      "shadow": false
+    },
+    {
+      "a": "contact-rest",
+      "b": "screw-reset",
+      "pose": true,
+      "rgba": true,
+      "shadow": true
+    },
+    {
+      "a": "step-1",
+      "b": "sparse-1",
+      "pose": true,
+      "rgba": true,
+      "shadow": true
+    },
+    {
+      "a": "step-2",
+      "b": "sparse-2",
+      "pose": true,
+      "rgba": true,
+      "shadow": true
+    },
+    {
+      "a": "step-3",
+      "b": "sparse-3",
+      "pose": true,
+      "rgba": true,
+      "shadow": true
+    },
+    {
+      "a": "step-4",
+      "b": "sparse-4",
+      "pose": true,
+      "rgba": true,
+      "shadow": true
+    },
+    {
+      "a": "step-0",
+      "b": "sparse-0",
+      "pose": true,
+      "rgba": true,
+      "shadow": true
+    },
+    {
+      "a": "hammer-rest",
+      "b": "step-reset",
+      "pose": true,
+      "rgba": true,
+      "shadow": true
+    },
+    {
+      "a": "continuous",
+      "b": "hold",
+      "pose": true,
+      "rgba": true,
+      "shadow": true
+    },
+    {
+      "a": "cutaway",
+      "b": "cutaway-return",
+      "pose": true,
+      "rgba": false,
+      "shadow": false
+    },
+    {
+      "a": "schematic",
+      "b": "schematic-return",
+      "pose": true,
+      "rgba": false,
+      "shadow": false
+    },
+    {
+      "a": "hero-rest",
+      "b": "reset",
+      "pose": true,
+      "rgba": false,
+      "shadow": true
+    },
+    {
+      "a": "hero-rest",
+      "b": "orbit-return",
+      "pose": true,
+      "rgba": false,
+      "shadow": true
+    },
+    {
+      "a": "switch-open",
+      "b": "open-jump",
+      "pose": true,
+      "rgba": false,
+      "shadow": false
+    },
+    {
+      "a": "lever-rest",
+      "b": "close-jump",
+      "pose": true,
+      "rgba": false,
+      "shadow": true
+    },
+    {
+      "a": "combined",
+      "b": "combined-return",
+      "pose": true,
+      "rgba": true,
+      "shadow": true
+    },
+    {
+      "a": "cutaway-lift",
+      "b": "cutaway-late",
+      "pose": true,
+      "rgba": true,
+      "shadow": true
+    },
+    {
+      "a": "schematic-lift",
+      "b": "schematic-late",
+      "pose": true,
+      "rgba": true,
+      "shadow": true
+    }
+  ],
+  "start": {
+    "device": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+    "w": 1440,
+    "h": 900,
+    "depth": [
+      2048,
+      2048
+    ],
+    "visible": 45,
+    "lightMapped": [],
+    "dynamic": {
+      "bell_dome": "bell_gong",
+      "contact_screw001": "contact_screw",
+      "armature_bar": "moving_armature",
+      "armature_rivets": "moving_armature",
+      "contact_leaf_strip": "moving_armature",
+      "contact_pad": "moving_armature",
+      "hammer_ball": "moving_armature",
+      "hammer_rod": "moving_armature",
+      "spring_strip": "moving_armature",
+      "switch_blade": "switch_lever",
+      "switch_handle": "switch_lever"
+    },
+    "audit": {}
+  },
+  "observed": [
+    "armature_bar",
+    "armature_rivets",
+    "bell_dome",
+    "contact_leaf_strip",
+    "contact_pad",
+    "contact_screw001",
+    "hammer_ball",
+    "hammer_rod",
+    "spring_strip",
+    "switch_blade",
+    "switch_handle"
+  ],
+  "end": {},
+  "summary": {
+    "checks": 48,
+    "forcedColorPixels": 194439,
+    "colorChanges": [
+      "switch-open",
+      "switch-close",
+      "step-3",
+      "sparse-3",
+      "slow",
+      "latched",
+      "vibrating-only",
+      "cutaway",
+      "schematic"
+    ],
+    "forcedShadowTexels": 853538,
+    "shadowChanges": [
+      "switch-open",
+      "switch-close",
+      "screw_too_tight",
+      "step-3",
+      "sparse-3",
+      "slow",
+      "latched",
+      "vibrating-only",
+      "cutaway",
+      "schematic"
+    ],
+    "historyChecks": 20,
+    "historyFailures": [
+      {
+        "a": "lever-rest",
+        "b": "switch-close",
+        "pose": true,
+        "rgba": false,
+        "shadow": false
+      },
+      {
+        "a": "screw_too_tight",
+        "b": "screw_too_tight-jump",
+        "pose": true,
+        "rgba": true,
+        "shadow": false
+      },
+      {
+        "a": "cutaway",
+        "b": "cutaway-return",
+        "pose": true,
+        "rgba": false,
+        "shadow": false
+      },
+      {
+        "a": "schematic",
+        "b": "schematic-return",
+        "pose": true,
+        "rgba": false,
+        "shadow": false
+      },
+      {
+        "a": "hero-rest",
+        "b": "reset",
+        "pose": true,
+        "rgba": false,
+        "shadow": true
+      },
+      {
+        "a": "hero-rest",
+        "b": "orbit-return",
+        "pose": true,
+        "rgba": false,
+        "shadow": true
+      },
+      {
+        "a": "switch-open",
+        "b": "open-jump",
+        "pose": true,
+        "rgba": false,
+        "shadow": false
+      },
+      {
+        "a": "lever-rest",
+        "b": "close-jump",
+        "pose": true,
+        "rgba": false,
+        "shadow": true
+      }
+    ],
+    "changed": [
+      "armature_bar",
+      "armature_rivets",
+      "bell_dome",
+      "contact_leaf_strip",
+      "contact_pad",
+      "contact_screw001",
+      "hammer_ball",
+      "hammer_rod",
+      "spring_strip",
+      "switch_blade",
+      "switch_handle"
+    ]
+  }
+}

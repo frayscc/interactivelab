@@ -1,0 +1,20 @@
+{
+  "url": "http://localhost:5176/docs/rendering-evidence/hybrid/",
+  "browser": "159.0.8154.58",
+  "pairs": 50,
+  "hd": [
+    "hero",
+    "brass"
+  ],
+  "errors": [],
+  "preview": "http://localhost:5176/?exp=electric-bell&wear=D&hybrid=D",
+  "localhostLoad": {
+    "readyMs": 1673,
+    "navigation": 32.60000002384186,
+    "glb": 62.10000002384186
+  },
+  "afterOrbit": {
+    "strikes": 7,
+    "updates": 232
+  }
+}

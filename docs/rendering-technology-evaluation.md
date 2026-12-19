@@ -4,7 +4,9 @@
 
 基线 `f107ff5`（V8），实验分支 `experiment/rendering-fidelity-spike`，验证日期 2026-12-18 至 12-19。范围为直流电铃。现有产品源代码、UI/UX、物理状态机、其他实验与生产 GLB 均沿用基线。
 
-**最新审阅看第 11 节。** 以一至两个学期的轻度使用为目标，建议采用 C 材质与 D 摄影环境。通过 [八机位拖动对照](rendering-evidence/term/index.html) 或 [本地服务预览](http://localhost:5176/docs/rendering-evidence/term/) 检查实际结果。第 1 至 10 节保留首轮实验的编号及结论。
+**本轮结果见第 12 节。** [直接操控 D 组电铃](http://localhost:5176/?exp=electric-bell&wear=D&hybrid=D) · [五组实渲拖动对照](http://localhost:5176/docs/rendering-evidence/hybrid/#D,E,hero) · [离线审阅页](rendering-evidence/hybrid/index.html) · [运动历史差异](rendering-evidence/hybrid/motion-refresh.webp)。保留现有 Three.js，建议优先审阅 Cycles 静态烘焙与实时反射、阴影结合的 D 组。
+
+**上一轮材质与布光见第 11 节。** 以一至两个学期的轻度使用为目标，建议采用 C 材质与 D 摄影环境。通过 [八机位拖动对照](rendering-evidence/term/index.html) 或 [本地服务预览](http://localhost:5176/docs/rendering-evidence/term/) 检查实际结果。第 1 至 10 节保留首轮实验的编号及结论。
 
 ## 1. 决策摘要
 
@@ -481,3 +483,144 @@ MEASURE=1 node scripts/rendering-spike/term-capture.mjs D gpu gtao
 ```
 
 原始 PNG、GLB 和中间纹理在本机保留，仓库保存生成脚本、WebP 复核图、合成对照和 JSON。去掉 `wear` 参数恢复生产基线，`?exp=electric-bell&look=fidelity` 恢复上轮 F。实验没有生产入口。下一步优先审阅 C 的磨损尺度、D 的布光和 Cycles 中的真实互反射，尤其关注临近金属对线圈和电池盒的影响。尚缺同一实物的受控照片与普通 Windows 设备数据。
+
+## 12. 电铃的 Cycles 烘焙与实时交互
+
+**建议把 D 组作为下一次人工审阅的候选。** 在同一台 Apple M4 上，D 与 Cycles 的八机位平均通道误差为 11.22，上一轮最佳实时版本为 16.07。降幅 30.17%，七个机位更接近离线图。闸刀、绕组和电池改善最明显。击锤静止和碰铃时都还有差距，这两个特写的数值略有退步。暂不改生产入口，不迁移其他实验。
+
+[拖动对照图](http://localhost:5176/docs/rendering-evidence/hybrid/#D,E,hero)默认左侧浏览器 D，右侧 Cycles E。可选择五组中的任意两组、同步放大，在八个静止机位和两个动作姿态之间切换。[D 组交互预览](http://localhost:5176/?exp=electric-bell&wear=D&hybrid=D)保留课堂界面，拖动旋转，切换「敲击」后尝试单步和 0.05× 慢放，再切换开关。对照页只显示真实渲染截图，交互页实时绘制三维网格。
+
+![同机位，左侧为 D 组 WebGL 2，右侧为 E 组 Cycles](rendering-evidence/hybrid/realtime-cycles.webp)
+
+### 12.1 五组用同一个模型与摄影环境
+
+本节单独编号。五组均采用第 11 节 C 组保养良好的轻度使用材质和 D 组摄影环境。模型为同一份 `wear-C.glb`，45 个可见网格、72,224 个三角面。浏览器实测几何变换与基准相同，Blender 坐标转换最大元素差为 7.46 × 10⁻⁹ 以内。相机垂直视角 34°，固定机位 1440 × 900，另有 2880 × 1800 的斜侧全景与铃罩。沿用 [D 组灯光配置](../scripts/rendering-spike/term.json)，HDR 强度 0.42、主光 2.75、补光 0.41、曝光倍率 1.45。未引入新外部素材，HDRI、木纹等沿用前文的来源与许可。
+
+| 组别 | 实现 | 核验重点 |
+|---|---|---|
+| [A](rendering-evidence/hybrid/A.json) | 上一轮 D 的 WebGL 2 完整基准 | 8 张静态 PNG 与上一轮逐文件 SHA-256 相同，保留旧缓存缺陷供复现 |
+| [B](rendering-evidence/hybrid/B.json) | A 加静态间接光图，保留旧版局部反射 | 天空漫反射近似按 0.9 混合。B 到 D 统一按实际渲染请求刷新阴影并处理透明度切换 |
+| [C](rendering-evidence/hybrid/C.json) | B 改用七个 Cycles 静态 HDR 环境，取代旧探针 | 反射方向随相机变化，运动件没有写入离线环境。此组刻意不合成运动件的即时倒影 |
+| [D](rendering-evidence/hybrid/D.json) | C 加实时反射、双光源阴影、静态天空遮挡、有限角光源和 Blender 显示变换 | 每个运动姿态按需更新，保留 C 材质贴图，校准金属反射的近场视差与过滤 |
+| [E](rendering-evidence/term/cycles-hero.json) | Blender 5.3.1 Cycles Metal 离线参照 | 静态复用第 11 节的原图，128 采样上限，高清 256。另按真实物理矩阵渲染两个新动作帧 |
+
+![从左到右为 A 至 E，分别比较斜侧全景、车削黄铜、绕组、闸刀和电池](rendering-evidence/hybrid/five.webp)
+
+### 12.2 哪些变化让画面更接近 Cycles
+
+下表对未调色的 PNG 沿用第 11 节八个固定矩形，计算各 RGB 通道在 0–255 sRGB 编码值上的平均绝对误差，各机位等权。值越小表示与 E 的对应像素越接近。无重新配准、曝光拟合或后期修图。这个指标受边缘抗锯齿、反射位置和 Cycles 采样噪声影响，无法换算成真实感百分比。[矩形及原始结果](rendering-evidence/hybrid/difference.json)
+
+| 机位 | A → E | B → E | C → E | D → E |
+|---|---:|---:|---:|---:|
+| [斜侧全景](http://localhost:5176/docs/rendering-evidence/hybrid/#D,E,hero) | 14.27 | 12.14 | 12.13 | 10.17 |
+| [教学全景](http://localhost:5176/docs/rendering-evidence/hybrid/#D,E,overview) | 11.97 | 11.70 | 11.28 | 7.78 |
+| [黄铜铃罩](http://localhost:5176/docs/rendering-evidence/hybrid/#D,E,brass) | 16.08 | 16.09 | 16.25 | 14.73 |
+| [击锤](http://localhost:5176/docs/rendering-evidence/hybrid/#D,E,hammer) | 12.67 | 12.57 | 12.85 | 12.82 |
+| [闸刀](http://localhost:5176/docs/rendering-evidence/hybrid/#D,E,lever) | 23.37 | 23.23 | 14.98 | 12.55 |
+| [线圈与铁芯](http://localhost:5176/docs/rendering-evidence/hybrid/#D,E,magnet) | 19.30 | 19.27 | 18.75 | 11.76 |
+| [接触螺钉](http://localhost:5176/docs/rendering-evidence/hybrid/#D,E,contact) | 15.30 | 14.89 | 14.04 | 11.26 |
+| [电池与底板](http://localhost:5176/docs/rendering-evidence/hybrid/#D,E,battery) | 15.64 | 15.58 | 13.41 | 8.71 |
+| **八机位平均** | **16.07** | **15.68** | **14.21** | **11.22** |
+| [闸刀抬起](http://localhost:5176/docs/rendering-evidence/hybrid/#D,E,open)，另计 | 21.89 | 21.75 | 13.63 | 12.31 |
+| [击锤碰铃](http://localhost:5176/docs/rendering-evidence/hybrid/#D,E,strike)，另计 | 12.69 | 12.60 | 12.75 | 13.14 |
+
+单独加间接光烘焙的收益有限，主要在木板和整机明暗关系。C 对闸刀附近金属和电池端部的效果明显，铃罩高光仍有偏差。D 的绕组有更深的接触区，金属与黑色电木分离更好。高清图 D 相对 E 的全景和铃罩误差分别为 10.25、14.86，与常规分辨率结论一致。
+
+![真实开关和击锤动作，同一姿态的实时与 Cycles 帧](rendering-evidence/hybrid/motion-cycles.webp)
+
+**同一套 D 管线逐项关闭功能。** 先重新截取完整 D 的八张 PNG，逐一核对 SHA-256，再各关一项重新渲染。下列每行都与完整 D 比较，贡献相互影响，不能相加。[逐项记录与照片哈希](rendering-evidence/hybrid/ablation.json)
+
+| D 的设置 | 八机位平均误差 | 最值得查看的实测差别 |
+|---|---:|---|
+| 全部开启 | 11.22 | 同一套设置覆盖全部机位 |
+| 改回 Three.js 的 AgX 近似 | 13.44 | 线圈从 11.76 增至 16.02，击锤反而从 12.82 降至 11.26 |
+| 静态天空光退回全局近似及原 AO | 12.21 | 电池从 8.71 增至 10.88 |
+| 两盏灯退回单方向求值 | 11.99 | 铃罩从 14.73 增至 16.93 |
+| 铃罩仅用单一预过滤宽度 | 11.68 | 铃罩从 14.73 增至 17.61 |
+| 关闭间接光图 | 11.66 | 斜侧全景从 10.17 增至 12.00 |
+| 关闭补光阴影 | 11.63 | 线圈从 11.76 增至 13.42 |
+| 不合成活动探针 | 11.23 | 击锤从 12.82 增至 13.08，绕组从 11.76 降到 11.47 |
+
+本次处理最有价值的三处是校准色彩转换、恢复静态件对天空光的遮挡、改善近处金属的反射方向与过滤。动态反射仅覆盖有限像素，在静止图平均值上的收益很小。保留它的理由是锤球和铃罩相对运动时，反射能随当前姿态改变。所有机位共用一套显示变换，未针对单张照片切换曲线。
+
+### 12.3 如何分离光照与运动
+
+1. **静态照明。** Blender 按 GLB 节点层级隐藏 11 个运动网格及 5 个原理图网格。34 个静态网格共 47,586 个三角面用 xatlas 生成独立光照 UV，不改原有材质 UV。Cycles 以 2048²、最高 256 采样，分别输出无物体底色的间接漫反射和只开 HDR 天空的直接漫反射，两张图复用同一套 UV。主光和补光仍实时计算。通过水平面校准乘 π 转换辐照度，D 关闭静态漫反射重复 AO。1,843,252 个覆盖纹素中心未发现重叠。50 个零面积三角形已在输入中退化，未丢失有面积的源三角面。[间接光](rendering-evidence/hybrid/bake.json) · [天空光](rendering-evidence/hybrid/sky.json) · [能量校准](rendering-evidence/hybrid/bake-calibration.json) · [间接光回读](rendering-evidence/hybrid/bake-readback.json) · [天空光回读](rendering-evidence/hybrid/sky-readback.json)
+2. **静态反射。** 在铃罩、锤球、左右线圈、触点、闸刀、电池处各渲染一张 1024 × 512 半浮点全景，最高 128 采样。隐藏全部活动件、原理图及各探针接收物，直接光源对探针相机不可见。Three.js 用 PMREM 预过滤，按像素反射方向和粗糙度取样。铃罩加近场绕组平面校正和两档过滤。校准全景的方向编码平均误差为 0.001615，无遮挡天空亮度系数读回 0.41845，设定为 0.42。[七张全景](rendering-evidence/hybrid/probes.jpg) · [逐张排除清单](rendering-evidence/hybrid/probes.json) · [方向核验](rendering-evidence/hybrid/probe-check.json)
+3. **动态反射。** D 组另外用七个 192² 半浮点立方体贴图，以同一套 GLB 运动件几何和当前世界矩阵绘制可能进入局部反射的零件。只重画姿态变化的区域，每次先清空六个面，再按透明度覆盖静态反射。锤球探针跟随锤球中心，铃罩上的锤球反射按当前距离调整采样。未累积历史帧。原理图与透视模式淡出局部反射，返回实物时重建。所有运动件及它们投到静态件上的主光和补光阴影均实时更新。
+4. **直射光与颜色。** 主光 4096²、补光 2048²，两盏灯按半角 arctan(0.19) 各取 16 个方向，近似 Cycles 的有限角光源。软阴影根据遮挡距离调整。浏览器使用 Blender 生成的 65³ 对数间距 RGB 测试色表，近似同一个 AgX、None、sRGB 显示变换。[色表记录](rendering-evidence/hybrid/color.json)
+
+### 12.4 残影判定与边界
+
+在实际浏览器中，A 有 9 个抽查点强制重算后颜色改变，10 个点主光深度改变。单独振铃的例子有 63,201 个不同像素。旧版对部分机械运动没有及时刷新阴影，实物、透视来回切换还可能保留透明材质的着色状态。B 至 D 在每次舞台请求绘制时刷新阴影，材质的透明标记改变时重新选择着色程序。暂停并静止后仍可进入按需渲染的空闲状态。
+
+| 检查 | [A](rendering-evidence/hybrid/motion-A.json) | [B](rendering-evidence/hybrid/motion-B.json) | [C](rendering-evidence/hybrid/motion-C.json) | [D](rendering-evidence/hybrid/motion-D.json) |
+|---|---:|---:|---:|---:|
+| 48 次同姿态强制重算，画面出现差异的次数 | 9 | 0 | 0 | 0 |
+| 主光深度图出现差异的次数 | 10 | 0 | 0 | 0 |
+| 20 组不同操作历史回到同一姿态，出现差异的组数 | 8 | 0 | 0 | 0 |
+| 补光深度图差异纹素 | 未启用 | 未启用 | 未启用 | 0 |
+| 七组实时立方体贴图差异纹素 | 无此层 | 无此层 | 无此层 | 0 |
+
+D 检查了 40 个实物时点，每次直接回读 7 × 6 × 192² 个原始层纹素，合计 61,931,520 个。另有 8 个透视或原理图时点关闭了这层反射。同步核查强制刷新前后的画面、主光、补光以及不同历史的缓存哈希。组合动作时 11 个运动网格均有变化，七个反射区域全部刷新。停住时无探针更新。开关单动刷新闸刀和电池，接触螺钉单动刷新触点，只有铃罩振动时更新锤球和两侧绕组。另核查了所有离线数据排除清单，避免漏掉两帧中都固定存在的旧阴影。
+
+![每行展示正常画面与强制重算的差异掩膜。橙色表示至少一个通道发生了变化，计数使用原始分辨率](rendering-evidence/hybrid/motion-refresh.webp)
+
+**已测状态未检出 D 组残影。** 覆盖真实闸刀、衔铁及随动零件、锤杆与锤球、弹片、触点、调节螺钉、振动铃罩，以及单步、暂停、慢放、故障、视角切换、复位和模式往返。逐像素测试关闭教学叠层，低分辨率 mip 只通过最终画面间接检查。抽样通过仍不能排除其他设备、未采样姿态的误差。局部探针只近似部分可见关系，静态间接光不含活动件带来的二次反弹。它们仍可能产生局部反射缺失、视差和亮度偏差。
+
+[运动与回位](rendering-evidence/hybrid/motion-D.webp) · [抬起后的姿态](rendering-evidence/hybrid/pose-open.json) · [碰铃时的姿态](rendering-evidence/hybrid/pose-strike.json) · [Cycles 抬闸结果](rendering-evidence/hybrid/E-open.json) · [Cycles 碰铃结果](rendering-evidence/hybrid/E-strike.json)
+
+### 12.5 实机与交付成本
+
+Apple M4、Chrome 159、ANGLE Metal、Three.js r170、1440 × 900、DPR 1。独立测量页预热约 1 秒，运行和旋转各测 5 秒。CPU 为同步姿态和提交渲染所用墙钟时间，GPU 来自 WebGL 计时查询，两者有重叠。四组连续通电都敲击 42 次。
+
+| 组别与原始记录 | 运行 FPS | P95 帧间隔 ms | 运行 CPU / GPU 均值 ms | 旋转 FPS | 旋转 GPU 均值 ms |
+|---|---:|---:|---:|---:|---:|
+| [A](rendering-evidence/hybrid/A-activity.json) | 60.0 | 16.7 | 1.98 / 4.38 | 60.0 | 3.45 |
+| [B](rendering-evidence/hybrid/B-activity.json) | 60.0 | 16.8 | 1.49 / 4.78 | 60.0 | 4.57 |
+| [C](rendering-evidence/hybrid/C-activity.json) | 60.0 | 16.7 | 0.63 / 4.30 | 60.0 | 4.25 |
+| [D](rendering-evidence/hybrid/D-activity.json) | 60.0 | 16.7 | 1.26 / 13.50 | 60.0 | 13.01 |
+
+D 的 GPU 均值已约为 A 的三倍，运行时 GPU P95 为 14.60 ms，单次最大值 59.29 ms。以上帧率受显示刷新节奏限制，高清只做静态对照，未据此推断 2×、长时温升或其他设备的表现。M4 烘焙间接光用时 33.99 秒，天空遮挡图 30.43 秒，七张探针渲染合计 28.92 秒。E 新动作帧分别用时 13.60 秒、11.54 秒。
+
+实验用 C 组 GLB 为 45,498,420 字节，D 额外光图、探针、光照 UV、显示查找表及清单共 35,132,195 字节，未计公共 HDR 和桌纸等。此数值为本地资产字节数，实际网络压缩、GPU 显存、普通 Windows 教学电脑均未验证。单次本机页面访问至 D 初始化和实验就绪标记约 1.67 秒，包含本地开发服务开销，不能外推公网首屏时间。曾在两组浏览器并发读回时遇到进程提前退出，后续独立执行运动验证、高清抓图和计时均通过。
+
+**验收。** 生产构建、实验模块 TypeScript 检查、物理单测通过。Sculta strict 为 58 个 WT=ok、11 CLEAR、1 个预期 CONTACT，保留已有的 145 条启发式警告。生产及 C 组两份 GLB 的 validator 均为 0 错误、0 警告。生产打包仍有既有 Three.js chunk 大于 500 KB 的提示。[课堂界面测试](rendering-evidence/hybrid/ui-metrics.json)切至 3D 原理达到 1，返回实物复位后回到空闲，控制台 0 错误。[对照页测试](rendering-evidence/hybrid/viewer.json)检查 5 个快捷组合 × 10 个画面、高清图、缩放、桌面和窄屏布局，随后加载交互页并在响铃时拖动相机。
+
+[课堂实物](rendering-evidence/hybrid/ui-overview.webp) · [开关断开](rendering-evidence/hybrid/ui-open.webp) · [显示设置](rendering-evidence/hybrid/ui-controls.webp) · [3D 原理](rendering-evidence/hybrid/ui-schematic.webp) · [复位](rendering-evidence/hybrid/ui-reset.webp)
+
+### 12.6 人工审阅与复现
+
+优先审阅[黄铜高光](http://localhost:5176/docs/rendering-evidence/hybrid/#D,E,brass)、[锤球与螺帽](http://localhost:5176/docs/rendering-evidence/hybrid/#D,E,strike)及[电池接触区](http://localhost:5176/docs/rendering-evidence/hybrid/#D,E,battery)。D 的锤球轮廓附近反射较窄，固定螺帽侧面明暗偏均匀。两侧铜线共用同一个网格，采集任一侧探针时必须一同隐藏，二者间仍缺准确互反射。铃罩侧面近场校正只用一个绕组平面。现有结果不足以证明浏览器已达到完整路径追踪的质量。
+
+若通过人工审阅，建议先针对锤球、螺帽及绕组补足近场遮挡，再评估压缩与分辨率分级。可能涉及电铃的离线资产脚本、材质与摄影棚入口和按需阴影更新。当前采用 r170 着色器片段注入，升级 Three.js 时要重验采样器数量、显示变换和材质编译。已有路线得到显著改善，暂无依据切换核心引擎。**到此暂停正式迁移。**
+
+**本机审阅。** 保持当前工作目录下的构建产物，运行 `npx vite --config scripts/rendering-spike/vite.config.mjs --port 5176`。打开 [D](http://localhost:5176/?exp=electric-bell&wear=D&hybrid=D)，把 `hybrid` 改为 A、B 或 C 即可切组。移除 `hybrid` 恢复第 11 节 D，移除 `wear` 和 `hybrid` 回生产基线。离线对照页可直接打开随仓库保留的 WebP，不依赖 Blender。正式产品未引入实验依赖。
+
+**新工作目录复现。** 按第 10、11 节安装依赖、准备 `decoded.glb`、生成 C 组材质和 D 桌纸。使用第 11 节两个 `wear-cycles.py` 命令重建八张静态和两张高清 Cycles PNG。以下命令从仓库根目录逐项串行执行，浏览器部分先启动上面的 5176 服务。需要已安装的 Chrome、Blender、Python 3.9 和 Node 24。实测使用 Blender 5.3.1。生成的大文件留在忽略目录，原始截图和哈希按本次运行配对核验，跨硬件与驱动的浮点结果可能不同。
+
+```bash
+p=assets/experiments/electric-bell/build/rendering-spike
+"$p/venv/bin/python" -m pip install xatlas==0.0.11
+s=scripts/rendering-spike
+CALIBRATE=1 SIZE=1024 SAMPLES=4 blender -b -t 3 --python-exit-code 1 -P "$s/hybrid-bake.py" -- C
+SIZE=2048 SAMPLES=256 blender -b -t 6 --python-exit-code 1 -P "$s/hybrid-bake.py" -- C
+SKY=1 SIZE=2048 SAMPLES=256 blender -b -t 6 --python-exit-code 1 -P "$s/hybrid-bake.py" -- C
+node "$s/check-hybrid-bake.mjs"
+node "$s/check-hybrid-bake.mjs" --sky
+PROBE_WIDTH=1024 SAMPLES=128 blender -b -t 6 --python-exit-code 1 -P "$s/hybrid-probes.py"
+node "$s/check-hybrid-probes.mjs"
+blender -b -t 3 --python-exit-code 1 -P "$s/hybrid-color.py"
+node "$s/hybrid-capture.mjs"
+SCALE=2 node "$s/hybrid-capture.mjs" D
+blender -b -t 6 --python-exit-code 1 -P "$s/hybrid-reference.py"
+node "$s/ui-capture.mjs" --hybrid
+node "$s/hybrid-report.mjs"
+node "$s/hybrid-ablation.mjs"
+node "$s/hybrid-motion.mjs" A
+node "$s/hybrid-motion.mjs" B
+node "$s/hybrid-motion.mjs" C
+node "$s/hybrid-motion.mjs" D
+MEASURE=1 node "$s/hybrid-capture.mjs"
+node "$s/check-hybrid-viewer.mjs"
+```

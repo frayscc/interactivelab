@@ -1,0 +1,366 @@
+{
+  "asset": "wear-C.glb",
+  "assetSHA256": "829f69e0c0dc05e2b566cc1ec5d925ecc340aae368ae4993de77feeff9a38e52",
+  "hdrSHA256": "e7cfda5f4e98e623db12b8bfd0184e048488e4855d9c83e2751fb44a32e80c45",
+  "rig": {
+    "hdr": "/assets/shared/pbr/studio_small_09_1k.hdr",
+    "env": 0.42,
+    "exposure": 1.45,
+    "table": "#d6d9dc",
+    "tableRoughness": 0.82,
+    "key": {
+      "position": [
+        -0.292,
+        0.56,
+        -0.115
+      ],
+      "color": "#fff9f2",
+      "intensity": 0.0
+    },
+    "fill": {
+      "position": [
+        0.22,
+        0.17,
+        0.25
+      ],
+      "color": "#e7f1ff",
+      "intensity": 0.0
+    },
+    "paper": "/assets/experiments/electric-bell/build/rendering-spike/term-paper.png",
+    "paperSize": 0.66
+  },
+  "device": "GPU",
+  "devices": [
+    "Apple M4 (GPU - 10 cores)"
+  ],
+  "blender": "5.3.1",
+  "mode": "DIFFUSE / DIRECT only",
+  "samples": 256,
+  "bounces": 12,
+  "seed": 21,
+  "clampIndirect": 8.0,
+  "excludedMotion": [
+    "bell_dome",
+    "contact_screw001",
+    "armature_bar",
+    "armature_rivets",
+    "contact_leaf_strip",
+    "contact_pad",
+    "hammer_ball",
+    "hammer_rod",
+    "spring_strip",
+    "switch_blade",
+    "switch_handle"
+  ],
+  "excludedSchematic": [
+    "coil_bridge",
+    "schem_battery_neg",
+    "schem_battery_pos",
+    "schem_battery_series_link",
+    "schem_switch_nodes"
+  ],
+  "exrBytes": 6952723,
+  "exrSHA256": "d11e96ce31a2fdbe672fab5fea51aed1f169435f4f06fe62d86c6e59f00d0f73",
+  "uvBytes": 3109693,
+  "uvSHA256": "0beb8703822c263c4b7849501a3c8692c293f70c7d9b649f39d91401450c5411",
+  "bakeSeconds": 30.42871587490663,
+  "elapsedSeconds": 31.2233360420214,
+  "rawPeak": 0.6369989514350891,
+  "rawMean": 0.06931374967098236,
+  "proxy": {
+    "staticTriangles": 47586,
+    "materials": 25,
+    "noSourceUV": [
+      "coil_lead_bushings",
+      "coil_real_jumper"
+    ]
+  },
+  "atlas": {
+    "xatlas": "0.0.11",
+    "rawSize": [
+      2707,
+      2706
+    ],
+    "size": 2048,
+    "padding": 8,
+    "bakeMargin": 2,
+    "charts": 2578,
+    "coveredFraction": 0.44001599386683665,
+    "collapsed": 50,
+    "meshes": {
+      "base_board": {
+        "triangles": 1294,
+        "islands": 80,
+        "uvArea": 0.2831971049308777,
+        "collapsed": 0,
+        "meanAtCentroids": 0.18542233109474182,
+        "darkCentroids": 347
+      },
+      "base_corner_screws": {
+        "triangles": 1856,
+        "islands": 116,
+        "uvArea": 0.001432183664292097,
+        "collapsed": 2,
+        "meanAtCentroids": 0.16946393251419067,
+        "darkCentroids": 609
+      },
+      "base_feet": {
+        "triangles": 576,
+        "islands": 25,
+        "uvArea": 0.006237814202904701,
+        "collapsed": 0,
+        "meanAtCentroids": 0.0053097885102033615,
+        "darkCentroids": 195
+      },
+      "battery_cell_left_body": {
+        "triangles": 188,
+        "islands": 6,
+        "uvArea": 0.003789470996707678,
+        "collapsed": 0,
+        "meanAtCentroids": 0.07519898563623428,
+        "darkCentroids": 126
+      },
+      "battery_cell_right_body": {
+        "triangles": 188,
+        "islands": 6,
+        "uvArea": 0.003789471695199609,
+        "collapsed": 0,
+        "meanAtCentroids": 0.08324619382619858,
+        "darkCentroids": 127
+      },
+      "battery_cells_metal_ends": {
+        "triangles": 1924,
+        "islands": 111,
+        "uvArea": 0.003346859011799097,
+        "collapsed": 0,
+        "meanAtCentroids": 0.04689279571175575,
+        "darkCentroids": 930
+      },
+      "battery_holder": {
+        "triangles": 292,
+        "islands": 63,
+        "uvArea": 0.01932460069656372,
+        "collapsed": 0,
+        "meanAtCentroids": 0.16134144365787506,
+        "darkCentroids": 49
+      },
+      "battery_neg_springs": {
+        "triangles": 3496,
+        "islands": 159,
+        "uvArea": 0.0013363910838961601,
+        "collapsed": 0,
+        "meanAtCentroids": 0.05517112836241722,
+        "darkCentroids": 590
+      },
+      "battery_series_contacts": {
+        "triangles": 252,
+        "islands": 50,
+        "uvArea": 0.002483219839632511,
+        "collapsed": 0,
+        "meanAtCentroids": 0.05496431887149811,
+        "darkCentroids": 83
+      },
+      "bell_cap_nut": {
+        "triangles": 1842,
+        "islands": 93,
+        "uvArea": 0.0010157200740650296,
+        "collapsed": 0,
+        "meanAtCentroids": 0.23177576065063477,
+        "darkCentroids": 10
+      },
+      "bell_pillar": {
+        "triangles": 648,
+        "islands": 21,
+        "uvArea": 0.004415823146700859,
+        "collapsed": 0,
+        "meanAtCentroids": 0.19037804007530212,
+        "darkCentroids": 72
+      },
+      "binding_posts_brass": {
+        "triangles": 4940,
+        "islands": 189,
+        "uvArea": 0.005316937807947397,
+        "collapsed": 0,
+        "meanAtCentroids": 0.09526433050632477,
+        "darkCentroids": 1504
+      },
+      "binding_posts_caps_black": {
+        "triangles": 3564,
+        "islands": 355,
+        "uvArea": 0.006202680058777332,
+        "collapsed": 14,
+        "meanAtCentroids": 0.1359921395778656,
+        "darkCentroids": 917
+      },
+      "binding_posts_caps_red": {
+        "triangles": 3216,
+        "islands": 501,
+        "uvArea": 0.004045384936034679,
+        "collapsed": 8,
+        "meanAtCentroids": 0.13596943020820618,
+        "darkCentroids": 977
+      },
+      "coil_bobbin_left": {
+        "triangles": 4256,
+        "islands": 12,
+        "uvArea": 0.016823668032884598,
+        "collapsed": 0,
+        "meanAtCentroids": 0.16715696454048157,
+        "darkCentroids": 781
+      },
+      "coil_flanges": {
+        "triangles": 2992,
+        "islands": 62,
+        "uvArea": 0.014439629390835762,
+        "collapsed": 0,
+        "meanAtCentroids": 0.13226214051246643,
+        "darkCentroids": 665
+      },
+      "coil_lead_bushings": {
+        "triangles": 1024,
+        "islands": 37,
+        "uvArea": 0.0006065042689442635,
+        "collapsed": 0,
+        "meanAtCentroids": 0.061193596571683884,
+        "darkCentroids": 370
+      },
+      "coil_real_jumper": {
+        "triangles": 546,
+        "islands": 24,
+        "uvArea": 0.00045621118624694645,
+        "collapsed": 8,
+        "meanAtCentroids": 0.04074317216873169,
+        "darkCentroids": 163
+      },
+      "contact_bridge": {
+        "triangles": 172,
+        "islands": 19,
+        "uvArea": 0.001867497805505991,
+        "collapsed": 0,
+        "meanAtCentroids": 0.15426310896873474,
+        "darkCentroids": 39
+      },
+      "contact_locknut001": {
+        "triangles": 184,
+        "islands": 14,
+        "uvArea": 0.0014766858657822013,
+        "collapsed": 0,
+        "meanAtCentroids": 0.13296650350093842,
+        "darkCentroids": 49
+      },
+      "contact_pillar": {
+        "triangles": 140,
+        "islands": 11,
+        "uvArea": 0.002898756181821227,
+        "collapsed": 0,
+        "meanAtCentroids": 0.22321976721286774,
+        "darkCentroids": 18
+      },
+      "contact_pillar_screws": {
+        "triangles": 416,
+        "islands": 20,
+        "uvArea": 0.00017887901049107313,
+        "collapsed": 0,
+        "meanAtCentroids": 0.07969408482313156,
+        "darkCentroids": 239
+      },
+      "core_strap": {
+        "triangles": 284,
+        "islands": 31,
+        "uvArea": 0.005404321476817131,
+        "collapsed": 0,
+        "meanAtCentroids": 0.15201032161712646,
+        "darkCentroids": 26
+      },
+      "core_strap_fasteners": {
+        "triangles": 1120,
+        "islands": 58,
+        "uvArea": 0.0008186908671632409,
+        "collapsed": 0,
+        "meanAtCentroids": 0.0876525342464447,
+        "darkCentroids": 269
+      },
+      "nameplate": {
+        "triangles": 92,
+        "islands": 6,
+        "uvArea": 0.005364216398447752,
+        "collapsed": 0,
+        "meanAtCentroids": 0.2423323392868042,
+        "darkCentroids": 10
+      },
+      "realistic_wires_neg": {
+        "triangles": 2144,
+        "islands": 54,
+        "uvArea": 0.0043885791674256325,
+        "collapsed": 12,
+        "meanAtCentroids": 0.11651000380516052,
+        "darkCentroids": 512
+      },
+      "realistic_wires_pos": {
+        "triangles": 4268,
+        "islands": 126,
+        "uvArea": 0.006131097674369812,
+        "collapsed": 6,
+        "meanAtCentroids": 0.09967460483312607,
+        "darkCentroids": 1000
+      },
+      "spring_clamp_hardware": {
+        "triangles": 1164,
+        "islands": 63,
+        "uvArea": 0.0008732285932637751,
+        "collapsed": 0,
+        "meanAtCentroids": 0.11447930335998535,
+        "darkCentroids": 435
+      },
+      "spring_mount_base": {
+        "triangles": 140,
+        "islands": 11,
+        "uvArea": 0.0036779064685106277,
+        "collapsed": 0,
+        "meanAtCentroids": 0.12064748257398605,
+        "darkCentroids": 20
+      },
+      "spring_mount_metal": {
+        "triangles": 92,
+        "islands": 14,
+        "uvArea": 0.0027450337074697018,
+        "collapsed": 0,
+        "meanAtCentroids": 0.1880640983581543,
+        "darkCentroids": 36
+      },
+      "switch_base": {
+        "triangles": 68,
+        "islands": 7,
+        "uvArea": 0.004816211294382811,
+        "collapsed": 0,
+        "meanAtCentroids": 0.16687488555908203,
+        "darkCentroids": 10
+      },
+      "switch_contacts": {
+        "triangles": 1348,
+        "islands": 124,
+        "uvArea": 0.0028501423075795174,
+        "collapsed": 0,
+        "meanAtCentroids": 0.10455954074859619,
+        "darkCentroids": 454
+      },
+      "u_core": {
+        "triangles": 1220,
+        "islands": 24,
+        "uvArea": 0.016469988971948624,
+        "collapsed": 0,
+        "meanAtCentroids": 0.11766019463539124,
+        "darkCentroids": 127
+      },
+      "wire_terminal_lugs": {
+        "triangles": 1640,
+        "islands": 86,
+        "uvArea": 0.001795083051547408,
+        "collapsed": 0,
+        "meanAtCentroids": 0.036833226680755615,
+        "darkCentroids": 1021
+      }
+    }
+  },
+  "indirectSHA256": "9030addacd4564504c8653bef4702c39b3055f1b463a61d21c06a3699e261e9b"
+}

@@ -1,3 +1,4 @@
+import { installHybrid, hybridEnabled, cyclesProbes } from "./hybrid";
 import { paper, termRig, termAsset, termSky } from "./term-webgl";
 import { tuneMaterials } from "./fidelity-materials";
 import * as THREE from "three";
@@ -153,14 +154,16 @@ export function createPreviewStudio(
   }
   let probes;
   try {
-    probes = helpers.captureLocalReflections(
-      renderer,
-      capture,
-      model,
-      environment.texture,
-      lights,
-      table,
-    );
+    probes = cyclesProbes
+      ? new Map<string, THREE.WebGLRenderTarget>()
+      : helpers.captureLocalReflections(
+          renderer,
+          capture,
+          model,
+          environment.texture,
+          lights,
+          table,
+        );
   } finally {
     helpers.disposeStudioCapture(capture);
   }
@@ -195,7 +198,7 @@ export function createPreviewStudio(
     if (o instanceof THREE.Mesh) replaced.delete(o.material);
   });
   replaced.forEach((m) => m.dispose());
-  if (!params.has("noLocal") && probes.size === 2) {
+  if (!params.has("noLocal") && (probes.size === 2 || cyclesProbes)) {
     const dome = model.getObjectByName("bell_dome") as THREE.Mesh;
     const board = model.getObjectByName("base_board") as THREE.Mesh;
     // The original dome ORM already includes the static washer occlusion.
@@ -203,12 +206,14 @@ export function createPreviewStudio(
       (mesh.material as THREE.MeshStandardMaterial).aoMapIntensity = 1.48;
     });
     afterClones(board, (mesh) => diskOcclusion(mesh, dome, 0.16));
-    reflectGong(model, lights, probes, table);
-    if (!params.has("noParallax"))
+    if (!cyclesProbes) reflectGong(model, lights, probes, table);
+    if (!cyclesProbes && !params.has("noParallax"))
       afterClones(dome, (mesh) =>
         correctDomeProbe(mesh, model.getObjectByName("coil_bobbin_left")!),
       );
   }
+  if (hybridEnabled)
+    installHybrid(renderer, model, lights, table, environment.texture);
   return {
     environment,
     lights,

@@ -1,0 +1,10 @@
+{
+  "mode": "DIFFUSE / DIRECT only",
+  "device": "CPU",
+  "samples": 4,
+  "size": 1024,
+  "normalIrradiance": 3.141592653589793,
+  "environment": 0,
+  "peak": 1.0,
+  "p99": 0.9999340176582336
+}

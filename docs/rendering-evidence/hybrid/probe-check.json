@@ -1,0 +1,24 @@
+{
+  "revision": "170",
+  "transfer": "2 * (Blender ray direction + 1)",
+  "width": 256,
+  "height": 128,
+  "meanAbsoluteError": 0.0016149960997258151,
+  "maxAbsoluteError": 0.009870765701508244,
+  "sky": {
+    "id": "dome",
+    "elevationMinDeg": 22.5,
+    "expected": 0.42,
+    "measured": 0.41845048694939885,
+    "meanLog1pError": 0.007225233335074497
+  },
+  "verified": [
+    "dome",
+    "hammer",
+    "coilL",
+    "coilR",
+    "contact",
+    "switch",
+    "battery"
+  ]
+}

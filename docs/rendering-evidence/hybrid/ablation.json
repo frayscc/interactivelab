@@ -1,0 +1,385 @@
+{
+  "url": "http://localhost:5176/scripts/rendering-spike/?wear=D&hybrid=D",
+  "browser": "159.0.8154.58",
+  "units": "Mean absolute 8-bit sRGB channel difference, fixed x/y/width/height. No registration or exposure fit.",
+  "views": [
+    "overview",
+    "brass",
+    "hammer",
+    "lever",
+    "magnet",
+    "contact",
+    "battery",
+    "hero"
+  ],
+  "samples": {
+    "full": {
+      "mean": 11.2238,
+      "results": {
+        "overview": {
+          "sha256": "7b66290f67f01d78ec1e17b38a3c0d85cf5f84ccb39e09a1da1c8593681ea188",
+          "toCycles": 7.777,
+          "toFull": 0
+        },
+        "brass": {
+          "sha256": "2c604424ab976281de3e4f07f7a96bf4668780329cec9e27c2c05a130ff079a2",
+          "toCycles": 14.7338,
+          "toFull": 0
+        },
+        "hammer": {
+          "sha256": "2c619295f92a4e3cf622faee55d16e5452c262c1c38340f349e5412cc6cfdb53",
+          "toCycles": 12.821,
+          "toFull": 0
+        },
+        "lever": {
+          "sha256": "b0c7de42deedb699fd8c12d7e3ad81179d484afca87fb9bc5aa7a39ea2465a71",
+          "toCycles": 12.551,
+          "toFull": 0
+        },
+        "magnet": {
+          "sha256": "cb73ca91cf05340f7e75d6af65d40e89a1f591e192399bb1e1a061175bc0c1ab",
+          "toCycles": 11.7592,
+          "toFull": 0
+        },
+        "contact": {
+          "sha256": "e8f679a329ef02d480d5b11b74d1563ebc5fcdb43e4820647a14ae56a0aeb2fb",
+          "toCycles": 11.2645,
+          "toFull": 0
+        },
+        "battery": {
+          "sha256": "6fa97585dc51a9ee61bfd25bf55688c17a26a48e98638fdc558a86bfd46129f7",
+          "toCycles": 8.7149,
+          "toFull": 0
+        },
+        "hero": {
+          "sha256": "538872839274b50e454c829aa6cd457672879d07570d5a07df1109666b170668",
+          "toCycles": 10.1687,
+          "toFull": 0
+        }
+      },
+      "errors": []
+    },
+    "gain=0": {
+      "mean": 11.6592,
+      "results": {
+        "overview": {
+          "sha256": "015e3e50cb66b39ac4a64a51132ac3975ea69dd9f09f02b946f3b5d8dcc2ccd5",
+          "toCycles": 7.9217,
+          "toFull": 0.874
+        },
+        "brass": {
+          "sha256": "8ceff8003af8989eb60a4e0208f3156244c8af012c65e9871a400b79d838399a",
+          "toCycles": 14.7638,
+          "toFull": 0.1376
+        },
+        "hammer": {
+          "sha256": "bc2461624f23957567ab5f3222658a8d3b386da50a23de8601608b4398be768f",
+          "toCycles": 12.8669,
+          "toFull": 0.3057
+        },
+        "lever": {
+          "sha256": "2ce28cef442eeb3f79de1e29050258afaee8bf4b3dc8c85ae0a62fae2fc782b4",
+          "toCycles": 13.1269,
+          "toFull": 1.0107
+        },
+        "magnet": {
+          "sha256": "db72f54294076950c9d9dcc82f1c0838cddcd2fa96a2e9b778bfe71e4d653d04",
+          "toCycles": 11.8896,
+          "toFull": 1.6955
+        },
+        "contact": {
+          "sha256": "53557f3f4c80d5241ef907a9daeab8540b7c229a25f7f2f6d5dbfd2e1976c4cf",
+          "toCycles": 11.5174,
+          "toFull": 1.0811
+        },
+        "battery": {
+          "sha256": "6f42235bb7e59d266a4e1870ade4aa183401f36d406b329c9f6e4f5b837abc72",
+          "toCycles": 9.1909,
+          "toFull": 1.2325
+        },
+        "hero": {
+          "sha256": "c561df878da70643c54bc4fa83927d2b454dbe54ee1c29f584b4bc352b501d77",
+          "toCycles": 11.9965,
+          "toFull": 2.5449
+        }
+      },
+      "errors": []
+    },
+    "noSky": {
+      "mean": 12.2074,
+      "results": {
+        "overview": {
+          "sha256": "167fd8140c54deae74afb9d57d41f58e654ed8ad72fe2eb2d63111e2eed0e7ae",
+          "toCycles": 9.1847,
+          "toFull": 3.189
+        },
+        "brass": {
+          "sha256": "bf118c8aacd37ac4df8f994016d8080400e83eccd63e64d3fa7f3f4239991a4c",
+          "toCycles": 14.7674,
+          "toFull": 0.1537
+        },
+        "hammer": {
+          "sha256": "475a65844ef8ba42043eb62c45335d7fe9f763e6964c4e0ee3ea2ee279463f12",
+          "toCycles": 12.7215,
+          "toFull": 0.8249
+        },
+        "lever": {
+          "sha256": "ea80507482df3180f588a80fdcc097053e96950799e38f37e7576114def469ef",
+          "toCycles": 12.9826,
+          "toFull": 2.1266
+        },
+        "magnet": {
+          "sha256": "a200d54c8c75df1adc2603ec3388b6a8a0179bbb5faf332e773cafa49fec1f30",
+          "toCycles": 13.1011,
+          "toFull": 2.3462
+        },
+        "contact": {
+          "sha256": "f3dc23343d71cb6527de501fc394e4d60b8a16ef230cf8456e719b5be70abda3",
+          "toCycles": 11.8096,
+          "toFull": 2.8715
+        },
+        "battery": {
+          "sha256": "43835bb4c52083ae36d56ed08ee287b3f3e3d08cc63c6b628284f36492d07e56",
+          "toCycles": 10.8785,
+          "toFull": 3.1407
+        },
+        "hero": {
+          "sha256": "dea551a70764533fb664b9bd0f928960e6f501c50076bc9268b0f95517eb8224",
+          "toCycles": 12.2136,
+          "toFull": 4.3282
+        }
+      },
+      "errors": []
+    },
+    "noFillShadow": {
+      "mean": 11.6283,
+      "results": {
+        "overview": {
+          "sha256": "f72a7776f5f9444a2e778f1f0debc8c4a9f1ba9d1958cc32aff1acdc6bbc7413",
+          "toCycles": 8.3436,
+          "toFull": 1.1968
+        },
+        "brass": {
+          "sha256": "1249a18a700134c7a3eb04bf9ecb2db257f3f60c98753491c24b38beb0d9308e",
+          "toCycles": 14.7274,
+          "toFull": 0.6172
+        },
+        "hammer": {
+          "sha256": "06b03c8a2c3ca0e5c69c25f72606c16696bd392d00755f73288a77b216cfdf50",
+          "toCycles": 12.927,
+          "toFull": 0.4278
+        },
+        "lever": {
+          "sha256": "0e22c396cae2730019138edd8b98c612c5a652d3d408c4b8284f943410816b17",
+          "toCycles": 12.4223,
+          "toFull": 0.6428
+        },
+        "magnet": {
+          "sha256": "32ed1434a6f1d16ab4c7125da8e3da7dd78ece7b1e4ac3f64e89a464a313db8f",
+          "toCycles": 13.4243,
+          "toFull": 2.3282
+        },
+        "contact": {
+          "sha256": "41958b82109fb728ce9c038d67b36649786de973bacf7af9c6d992f1c0b78f14",
+          "toCycles": 11.6813,
+          "toFull": 0.9987
+        },
+        "battery": {
+          "sha256": "b27e54ec7991e08f8c138b503d21335a1b7c6732cf5c74db4e244d32902c7447",
+          "toCycles": 8.9759,
+          "toFull": 0.9227
+        },
+        "hero": {
+          "sha256": "ff93d43ebca1f112b6a115b36d3e7edc23ee6ff8610d512c1864a25e802e6680",
+          "toCycles": 10.5249,
+          "toFull": 0.8957
+        }
+      },
+      "errors": []
+    },
+    "point": {
+      "mean": 11.9854,
+      "results": {
+        "overview": {
+          "sha256": "a63df93b524bf8d442226eebaed0eb239045c4fdbcd125a160084ea7f42f3d4e",
+          "toCycles": 8.0023,
+          "toFull": 0.5069
+        },
+        "brass": {
+          "sha256": "2f0f021af919bd3704292d02f0f21f8172db68c3e00cc159445c47dcecdfa580",
+          "toCycles": 16.935,
+          "toFull": 4.2481
+        },
+        "hammer": {
+          "sha256": "dbea06d778ae2e953f15e575b4f37961c8e79a42f42d89194ba25fb30d07b37d",
+          "toCycles": 14.3363,
+          "toFull": 2.3275
+        },
+        "lever": {
+          "sha256": "9311352a54907257f3a2ba0acaa90d6b8a967d32cde52874df284319904daf20",
+          "toCycles": 13.2522,
+          "toFull": 1.1524
+        },
+        "magnet": {
+          "sha256": "f9fc7dbc4970537a601c853885cdaf8f454a6a3fc681cf56231e3b2934a067bf",
+          "toCycles": 12.1344,
+          "toFull": 0.6538
+        },
+        "contact": {
+          "sha256": "111d9917e09ce0d174f06e14f15cff8131b5c103ce7f05fefd49eb1191a6f546",
+          "toCycles": 11.7481,
+          "toFull": 0.7409
+        },
+        "battery": {
+          "sha256": "d9279b90f7c14a713b6693b9a462462fe5338b1bc8b156d120a19bcd42a7dd67",
+          "toCycles": 9.0643,
+          "toFull": 0.6639
+        },
+        "hero": {
+          "sha256": "c2894c3248c9d0329652c06f5b571809599c7211391ac26f60fc834c5ab7c6f3",
+          "toCycles": 10.4107,
+          "toFull": 0.5803
+        }
+      },
+      "errors": []
+    },
+    "noLut": {
+      "mean": 13.4386,
+      "results": {
+        "overview": {
+          "sha256": "886b89580cee2388a0c333d76e6c8c15b44347a9667d42f56466cb0cd70653cb",
+          "toCycles": 11.6224,
+          "toFull": 8.2132
+        },
+        "brass": {
+          "sha256": "2a9bab9d498e7655ea88646d4a7406ddbb9a5b466fd8f1fd5320d13e8dc33ded",
+          "toCycles": 16.5425,
+          "toFull": 10.4736
+        },
+        "hammer": {
+          "sha256": "a1eec259e406aa6b4c148d045b0072d215f7a060c59aace628f668a41312f167",
+          "toCycles": 11.2644,
+          "toFull": 9.3065
+        },
+        "lever": {
+          "sha256": "d3b8d9f993c9007424d38fb879d0ab84c7eb0539bee6ff40caa5ff33c0dfe722",
+          "toCycles": 12.3055,
+          "toFull": 9.9947
+        },
+        "magnet": {
+          "sha256": "05c97e893eb72ec9958dffae40d7d61297a170acb4c964d3414c2e98503bdb16",
+          "toCycles": 16.0238,
+          "toFull": 10.7178
+        },
+        "contact": {
+          "sha256": "10995e620ec5414ff234269ab6b0359baf6bcb2a5d276b482343d5dbaac88e93",
+          "toCycles": 15.0483,
+          "toFull": 10.8283
+        },
+        "battery": {
+          "sha256": "5469c047d98e3393720addb94872531affc04cd8d1b7f74d3e52aa1f67bca77f",
+          "toCycles": 11.7115,
+          "toFull": 7.7645
+        },
+        "hero": {
+          "sha256": "e3b050d9537d601767df685c092af6a7be9b7d8e30fe8deae1cc3cbd7bf193f1",
+          "toCycles": 12.9908,
+          "toFull": 8.6603
+        }
+      },
+      "errors": []
+    },
+    "noDynamic": {
+      "mean": 11.2279,
+      "results": {
+        "overview": {
+          "sha256": "162e1c939682bca609c848d81b632653cea6f4c3c1ddc22a0caaf6cc522419b5",
+          "toCycles": 7.7475,
+          "toFull": 0.2762
+        },
+        "brass": {
+          "sha256": "0c92d3ddb0635b947b60d69d5a99f323c09b1f6a5028d5661a1776324e525367",
+          "toCycles": 14.8028,
+          "toFull": 0.3171
+        },
+        "hammer": {
+          "sha256": "3affa94926855a59ddf0299eadca1dca8e5dba3b2f45d22478323a5a8da865f8",
+          "toCycles": 13.0842,
+          "toFull": 0.7748
+        },
+        "lever": {
+          "sha256": "93f89a2ad0f20bb41e0518d3bb81dae5cf083990b0c34f62d6fab540b596ccc1",
+          "toCycles": 12.5543,
+          "toFull": 0.0065
+        },
+        "magnet": {
+          "sha256": "81e1e9b279cc6f6c4e2e7f7382c32b843a884c5c7c8803a21e093f5c10573fd4",
+          "toCycles": 11.4726,
+          "toFull": 0.8958
+        },
+        "contact": {
+          "sha256": "0992fe2e879a5ce7ed3d4ed1d4e47d3675e8eec1b5a9ff2bbe6db5f6f6006046",
+          "toCycles": 11.2692,
+          "toFull": 0.0942
+        },
+        "battery": {
+          "sha256": "14500839e8532bc006859d7f2f21fb22fa7d17b8c40200a0cbe3c1e2f0b09af3",
+          "toCycles": 8.715,
+          "toFull": 0.0001
+        },
+        "hero": {
+          "sha256": "083bb6889616591bd593ba7d0d40473251f095b7d86cbd6b7bae9cec51a2cc42",
+          "toCycles": 10.1773,
+          "toFull": 0.0649
+        }
+      },
+      "errors": []
+    },
+    "single": {
+      "mean": 11.6794,
+      "results": {
+        "overview": {
+          "sha256": "a99697cb579cd30bee62f5d40a017ffd0e2673d4f65014a5f7c148b546c51e4c",
+          "toCycles": 7.979,
+          "toFull": 0.7411
+        },
+        "brass": {
+          "sha256": "a142f65655684add894e82e743dbd9ecc68af04a42c937582c48759688c347e2",
+          "toCycles": 17.6055,
+          "toFull": 7.4305
+        },
+        "hammer": {
+          "sha256": "ec7f8c5bfc4c2fb677eafa54485b46b52051d3670bb21f37fd0b2d6fc0e3b9af",
+          "toCycles": 13.1343,
+          "toFull": 1.5904
+        },
+        "lever": {
+          "sha256": "b0c7de42deedb699fd8c12d7e3ad81179d484afca87fb9bc5aa7a39ea2465a71",
+          "toCycles": 12.551,
+          "toFull": 0
+        },
+        "magnet": {
+          "sha256": "678ede46c4d0a1ecaff6cd1494d2fa6e7bae6c4188d85ff301c6fd8fc987576d",
+          "toCycles": 11.7592,
+          "toFull": 0
+        },
+        "contact": {
+          "sha256": "e8f679a329ef02d480d5b11b74d1563ebc5fcdb43e4820647a14ae56a0aeb2fb",
+          "toCycles": 11.2645,
+          "toFull": 0
+        },
+        "battery": {
+          "sha256": "6fa97585dc51a9ee61bfd25bf55688c17a26a48e98638fdc558a86bfd46129f7",
+          "toCycles": 8.7149,
+          "toFull": 0
+        },
+        "hero": {
+          "sha256": "c05dce01ee4a7a143db2b954f032ca24f52ed374a9e342cd57498130a21ef0dc",
+          "toCycles": 10.427,
+          "toFull": 1.0286
+        }
+      },
+      "errors": []
+    }
+  }
+}

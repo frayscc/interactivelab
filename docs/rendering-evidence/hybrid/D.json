@@ -1,0 +1,285 @@
+{
+  "url": "http://localhost:5176/scripts/rendering-spike/?wear=D&hybrid=D",
+  "browser": "159.0.8154.58",
+  "logs": [],
+  "images": {
+    "overview": {
+      "camera": {
+        "id": "overview",
+        "label": "全景",
+        "pos": [
+          0.036,
+          0.278,
+          0.258
+        ],
+        "target": [
+          0,
+          0.018,
+          0.004
+        ]
+      },
+      "sha256": "7b66290f67f01d78ec1e17b38a3c0d85cf5f84ccb39e09a1da1c8593681ea188"
+    },
+    "battery": {
+      "camera": {
+        "id": "battery",
+        "label": "电池",
+        "pos": [
+          -0.044,
+          0.118,
+          0.124
+        ],
+        "target": [
+          -0.094,
+          0.025,
+          0.032
+        ]
+      },
+      "sha256": "6fa97585dc51a9ee61bfd25bf55688c17a26a48e98638fdc558a86bfd46129f7"
+    },
+    "contact": {
+      "camera": {
+        "id": "contact",
+        "label": "触点",
+        "pos": [
+          0.052,
+          0.082,
+          0.008
+        ],
+        "target": [
+          0.014,
+          0.027,
+          -0.038
+        ]
+      },
+      "sha256": "e8f679a329ef02d480d5b11b74d1563ebc5fcdb43e4820647a14ae56a0aeb2fb"
+    },
+    "magnet": {
+      "camera": {
+        "id": "magnet",
+        "label": "电磁铁",
+        "pos": [
+          0.022,
+          0.132,
+          0.092
+        ],
+        "target": [
+          -0.004,
+          0.026,
+          0.01
+        ]
+      },
+      "sha256": "cb73ca91cf05340f7e75d6af65d40e89a1f591e192399bb1e1a061175bc0c1ab"
+    },
+    "hammer": {
+      "camera": {
+        "id": "hammer",
+        "label": "敲击",
+        "pos": [
+          0.112,
+          0.105,
+          0.054
+        ],
+        "target": [
+          0.078,
+          0.028,
+          -0.006
+        ]
+      },
+      "sha256": "2c619295f92a4e3cf622faee55d16e5452c262c1c38340f349e5412cc6cfdb53"
+    },
+    "hero": {
+      "camera": {
+        "pos": [
+          0.118,
+          0.214,
+          0.305
+        ],
+        "target": [
+          0,
+          -0.004,
+          0.008
+        ]
+      },
+      "sha256": "538872839274b50e454c829aa6cd457672879d07570d5a07df1109666b170668"
+    },
+    "brass": {
+      "camera": {
+        "pos": [
+          0.091,
+          0.104,
+          0.06
+        ],
+        "target": [
+          0.078,
+          0.034,
+          0.012
+        ]
+      },
+      "sha256": "2c604424ab976281de3e4f07f7a96bf4668780329cec9e27c2c05a130ff079a2"
+    },
+    "lever": {
+      "camera": {
+        "pos": [
+          -0.038,
+          0.067,
+          0.021
+        ],
+        "target": [
+          -0.09,
+          0.024,
+          -0.014
+        ]
+      },
+      "sha256": "b0c7de42deedb699fd8c12d7e3ad81179d484afca87fb9bc5aa7a39ea2465a71"
+    },
+    "strike": {
+      "camera": {
+        "id": "hammer",
+        "label": "敲击",
+        "pos": [
+          0.112,
+          0.105,
+          0.054
+        ],
+        "target": [
+          0.078,
+          0.028,
+          -0.006
+        ]
+      },
+      "sha256": "5c34caaf4e5e91f83725346d96e7bd192f8a3d53ba93fa30b25df24d8fe78027"
+    },
+    "open": {
+      "camera": {
+        "pos": [
+          -0.038,
+          0.067,
+          0.021
+        ],
+        "target": [
+          -0.09,
+          0.024,
+          -0.014
+        ]
+      },
+      "sha256": "da0bf84252b2a1831f33afdbaa58a6489cf8b30ec667a1bb1e70968fff00d788"
+    }
+  },
+  "glb": "829f69e0c0dc05e2b566cc1ec5d925ecc340aae368ae4993de77feeff9a38e52",
+  "audit": {
+    "mode": "D",
+    "staticNames": [
+      "base_board",
+      "base_corner_screws",
+      "base_feet",
+      "battery_cell_left_body",
+      "battery_cell_right_body",
+      "battery_cells_metal_ends",
+      "battery_holder",
+      "battery_neg_springs",
+      "battery_series_contacts",
+      "bell_cap_nut",
+      "bell_pillar",
+      "binding_posts_brass",
+      "binding_posts_caps_black",
+      "binding_posts_caps_red",
+      "coil_bobbin_left",
+      "coil_flanges",
+      "coil_lead_bushings",
+      "coil_real_jumper",
+      "contact_bridge",
+      "contact_locknut001",
+      "contact_pillar",
+      "contact_pillar_screws",
+      "core_strap",
+      "core_strap_fasteners",
+      "nameplate",
+      "realistic_wires_neg",
+      "realistic_wires_pos",
+      "spring_clamp_hardware",
+      "spring_mount_base",
+      "spring_mount_metal",
+      "switch_base",
+      "switch_contacts",
+      "u_core",
+      "wire_terminal_lugs"
+    ],
+    "dynamicNames": [
+      "bell_dome",
+      "contact_screw001",
+      "armature_bar",
+      "armature_rivets",
+      "contact_leaf_strip",
+      "contact_pad",
+      "hammer_ball",
+      "hammer_rod",
+      "spring_strip",
+      "switch_blade",
+      "switch_handle"
+    ],
+    "updates": 7,
+    "probeUpdates": {
+      "dome": 1,
+      "hammer": 1,
+      "coilL": 1,
+      "coilR": 1,
+      "contact": 1,
+      "switch": 1,
+      "battery": 1
+    },
+    "atlas": 2048,
+    "probes": [
+      "dome",
+      "hammer",
+      "coilL",
+      "coilR",
+      "contact",
+      "switch",
+      "battery"
+    ]
+  },
+  "dims": [
+    1440,
+    900
+  ],
+  "exposure": 1.45,
+  "lights": [
+    {
+      "type": "DirectionalLight",
+      "color": [
+        1,
+        0.9473065367320066,
+        0.8879231178794776
+      ],
+      "intensity": 2.75,
+      "position": [
+        -0.292,
+        0.56,
+        -0.115
+      ]
+    },
+    {
+      "type": "DirectionalLight",
+      "color": [
+        0.7991027380100881,
+        0.8796223968851662,
+        1
+      ],
+      "intensity": 0.41,
+      "position": [
+        0.22,
+        0.17,
+        0.25
+      ]
+    }
+  ],
+  "environmentIntensity": 0.42,
+  "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "device": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+  "registration": {
+    "visible": 45,
+    "maxTransformDelta": 0,
+    "triangles": 72224
+  }
+}

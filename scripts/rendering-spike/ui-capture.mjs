@@ -17,12 +17,25 @@ p.on("console", (m) => {
 });
 const preview = process.argv.includes("--preview");
 const term = process.argv.includes("--term");
-const prefix = term ? "term/ui" : preview ? "fidelity-ui" : "ui";
-const result = term ? { term } : { preview };
+const hybrid = process.argv.includes("--hybrid");
+const prefix = hybrid
+  ? "hybrid/ui"
+  : term
+    ? "term/ui"
+    : preview
+      ? "fidelity-ui"
+      : "ui";
+const result = hybrid ? { hybrid: "D" } : term ? { term } : { preview };
 try {
   await p.goto(
     "http://localhost:5176/?exp=electric-bell" +
-      (term ? "&wear=D" : preview ? "&look=fidelity" : ""),
+      (hybrid
+        ? "&wear=D&hybrid=D"
+        : term
+          ? "&wear=D"
+          : preview
+            ? "&look=fidelity"
+            : ""),
   );
   await p.waitForFunction(
     () => window.__INTERACTIVE_LAB?.experimentId === "electric-bell",

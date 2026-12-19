@@ -1,0 +1,14 @@
+{
+  "blender": "5.3.1",
+  "transform": "AgX",
+  "look": "None",
+  "display": "sRGB",
+  "precision": "16",
+  "grid": 65,
+  "gray": [
+    0.531914234161377,
+    0.531914234161377,
+    0.531944751739502
+  ],
+  "sha256": "6b788bb03d30d03aaf3aae19bd1716d2042f8aaaf353d1b112732926a36afc41"
+}

@@ -1,0 +1,188 @@
+{
+  "size": 2048,
+  "exrSHA256": "d11e96ce31a2fdbe672fab5fea51aed1f169435f4f06fe62d86c6e59f00d0f73",
+  "assetSHA256": "829f69e0c0dc05e2b566cc1ec5d925ecc340aae368ae4993de77feeff9a38e52",
+  "hierarchy": {
+    "static": 34,
+    "moving": 11,
+    "schematic": 5
+  },
+  "flipY": false,
+  "cornerCount": 142758,
+  "maxDifference": 0.000004401457482511306,
+  "texelCentersCovered": 1843252,
+  "nonzeroRed": 1098358,
+  "texelCenterOverlaps": 0,
+  "means": {
+    "base_board": {
+      "mean": 0.18542240170828167,
+      "flipped": 0.04459355810694572,
+      "deltaFromBlender": 7.061353984871843e-8
+    },
+    "base_corner_screws": {
+      "mean": 0.16946348545794535,
+      "flipped": 0.11142646211959494,
+      "deltaFromBlender": 4.47056245328481e-7
+    },
+    "base_feet": {
+      "mean": 0.005309756362327823,
+      "flipped": 0.08616019837144351,
+      "deltaFromBlender": 3.214787553870724e-8
+    },
+    "battery_cell_left_body": {
+      "mean": 0.07520060452586368,
+      "flipped": 0.061976751431505724,
+      "deltaFromBlender": 0.0000016188896293928279
+    },
+    "battery_cell_right_body": {
+      "mean": 0.0832444058453783,
+      "flipped": 0.11232888497782091,
+      "deltaFromBlender": 0.0000017879808202753145
+    },
+    "battery_cells_metal_ends": {
+      "mean": 0.04689307957990917,
+      "flipped": 0.06380828523173236,
+      "deltaFromBlender": 2.8386815341396865e-7
+    },
+    "battery_holder": {
+      "mean": 0.1613438479840483,
+      "flipped": 0.07689252352877834,
+      "deltaFromBlender": 0.0000024043261732387133
+    },
+    "battery_neg_springs": {
+      "mean": 0.0551714358395243,
+      "flipped": 0.08440633544387212,
+      "deltaFromBlender": 3.0747710708101117e-7
+    },
+    "battery_series_contacts": {
+      "mean": 0.054964569274079854,
+      "flipped": 0.08192282710125838,
+      "deltaFromBlender": 2.5040258174596763e-7
+    },
+    "bell_cap_nut": {
+      "mean": 0.23177543119636887,
+      "flipped": 0.08447813224067632,
+      "deltaFromBlender": 3.294542658960342e-7
+    },
+    "bell_pillar": {
+      "mean": 0.1903786266782155,
+      "flipped": 0.08310873162599257,
+      "deltaFromBlender": 5.866029133827499e-7
+    },
+    "binding_posts_brass": {
+      "mean": 0.09526416395115944,
+      "flipped": 0.07023959402774184,
+      "deltaFromBlender": 1.6655516532626535e-7
+    },
+    "binding_posts_caps_black": {
+      "mean": 0.13599255222797965,
+      "flipped": 0.09232987532043023,
+      "deltaFromBlender": 4.126501140511163e-7
+    },
+    "binding_posts_caps_red": {
+      "mean": 0.1359697558344106,
+      "flipped": 0.10102637907857726,
+      "deltaFromBlender": 3.2562620441711765e-7
+    },
+    "coil_bobbin_left": {
+      "mean": 0.1671572205678263,
+      "flipped": 0.07502247075221143,
+      "deltaFromBlender": 2.5602734474161615e-7
+    },
+    "coil_flanges": {
+      "mean": 0.1322617099724985,
+      "flipped": 0.05068786306150671,
+      "deltaFromBlender": 4.305399679271904e-7
+    },
+    "coil_lead_bushings": {
+      "mean": 0.061193338265487285,
+      "flipped": 0.08429957435388748,
+      "deltaFromBlender": 2.5830619659883425e-7
+    },
+    "coil_real_jumper": {
+      "mean": 0.040744183300761266,
+      "flipped": 0.1046157567710667,
+      "deltaFromBlender": 0.0000010111320295769222
+    },
+    "contact_bridge": {
+      "mean": 0.15426213785197382,
+      "flipped": 0.05794018553208934,
+      "deltaFromBlender": 9.711167609227633e-7
+    },
+    "contact_locknut001": {
+      "mean": 0.1329621020434559,
+      "flipped": 0.07290039341086928,
+      "deltaFromBlender": 0.000004401457482511306
+    },
+    "contact_pillar": {
+      "mean": 0.2232187180292038,
+      "flipped": 0.045432180875823604,
+      "deltaFromBlender": 0.0000010491836639481278
+    },
+    "contact_pillar_screws": {
+      "mean": 0.07969353137872158,
+      "flipped": 0.10839037496883139,
+      "deltaFromBlender": 5.534444099813962e-7
+    },
+    "core_strap": {
+      "mean": 0.1520099752525768,
+      "flipped": 0.13122769021931951,
+      "deltaFromBlender": 3.4636454965264463e-7
+    },
+    "core_strap_fasteners": {
+      "mean": 0.08765211578990736,
+      "flipped": 0.043134657666087144,
+      "deltaFromBlender": 4.1845653733774135e-7
+    },
+    "nameplate": {
+      "mean": 0.2423355544822804,
+      "flipped": 0.07643917073374208,
+      "deltaFromBlender": 0.0000032151954761916457
+    },
+    "realistic_wires_neg": {
+      "mean": 0.11651038938197339,
+      "flipped": 0.04552145556208508,
+      "deltaFromBlender": 3.855768128668835e-7
+    },
+    "realistic_wires_pos": {
+      "mean": 0.09967427848559268,
+      "flipped": 0.0934182852925604,
+      "deltaFromBlender": 3.263475333858956e-7
+    },
+    "spring_clamp_hardware": {
+      "mean": 0.11448017503524298,
+      "flipped": 0.07588192296533372,
+      "deltaFromBlender": 8.716752576271025e-7
+    },
+    "spring_mount_base": {
+      "mean": 0.12064706711542035,
+      "flipped": 0.07817348000549133,
+      "deltaFromBlender": 4.154585657029086e-7
+    },
+    "spring_mount_metal": {
+      "mean": 0.18806523862092392,
+      "flipped": 0.08687351233717322,
+      "deltaFromBlender": 0.0000011402627696222023
+    },
+    "switch_base": {
+      "mean": 0.1668769986021752,
+      "flipped": 0.1189744986739813,
+      "deltaFromBlender": 0.000002113043093165956
+    },
+    "switch_contacts": {
+      "mean": 0.10455978255715265,
+      "flipped": 0.0911711938568676,
+      "deltaFromBlender": 2.418085564559469e-7
+    },
+    "u_core": {
+      "mean": 0.11766099908638523,
+      "flipped": 0.03356358003420909,
+      "deltaFromBlender": 8.044509939991729e-7
+    },
+    "wire_terminal_lugs": {
+      "mean": 0.03683300364792828,
+      "flipped": 0.07062527829311728,
+      "deltaFromBlender": 2.2303282733865393e-7
+    }
+  }
+}

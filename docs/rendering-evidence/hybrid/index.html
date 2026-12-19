@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>直流电铃 · 五组渲染对照</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f7f7f5;
+        color: #222724;
+        font:
+          14px/1.5 system-ui,
+          "PingFang SC",
+          sans-serif;
+        --green: #154c3f;
+      }
+      main {
+        width: min(95vw, 1320px, max(740px, calc(160svh - 456px)));
+        margin: 16px auto;
+      }
+      header,
+      nav,
+      section,
+      footer,
+      #zoom {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      header,
+      section,
+      footer {
+        justify-content: space-between;
+      }
+      header,
+      nav,
+      section,
+      footer {
+        margin: 12px 0;
+        flex-wrap: wrap;
+      }
+      h1 {
+        font-size: clamp(20px, 2vw, 28px);
+        font-weight: 650;
+        letter-spacing: -0.025em;
+        margin: 0;
+      }
+      a {
+        color: var(--green);
+        text-underline-offset: 3px;
+      }
+      button,
+      select,
+      #live {
+        background: white;
+        border: 1px solid #d6d8d6;
+        border-radius: 7px;
+        color: inherit;
+        font: inherit;
+        padding: 7px 11px;
+        cursor: pointer;
+      }
+      #live {
+        text-decoration: none;
+        color: var(--green);
+        border-color: #9bb7ab;
+        font-weight: 600;
+      }
+      button:enabled:hover,
+      select:hover,
+      #live:hover {
+        border-color: var(--green);
+      }
+      button[aria-pressed="true"] {
+        background: var(--green);
+        border-color: var(--green);
+        color: white;
+      }
+      button:disabled {
+        color: #969b98;
+        cursor: default;
+      }
+      :focus-visible {
+        outline: 3px solid #387f69;
+        outline-offset: 2px;
+      }
+      #views {
+        justify-content: center;
+      }
+      #resolution {
+        margin-left: auto;
+        font-size: 13px;
+        color: #58605d;
+        font-variant-numeric: tabular-nums;
+      }
+      figure {
+        --cut: 50%;
+        position: relative;
+        width: min(100%, 132svh);
+        margin: 0 auto;
+        overflow: hidden;
+        border-radius: 10px;
+        background: #e6e6e2;
+        aspect-ratio: 8/5;
+        isolation: isolate;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        cursor: ew-resize;
+      }
+      figure[data-zoomed] {
+        cursor: grab;
+      }
+      figure[data-zoomed]:active {
+        cursor: grabbing;
+      }
+      .layer,
+      .layer img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      .layer img {
+        transform: var(--transform);
+        transform-origin: 0 0;
+      }
+      #front {
+        clip-path: inset(0 calc(100% - var(--cut)) 0 0);
+      }
+      .tag {
+        position: absolute;
+        top: 2%;
+        padding: 4px 10px;
+        color: #fff;
+        background: #161a17ba;
+        border-radius: 6px;
+        font-weight: 550;
+        font-size: clamp(11px, 1.2vw, 15px);
+        pointer-events: none;
+      }
+      #leftTag {
+        left: 1.5%;
+      }
+      #rightTag {
+        right: 1.5%;
+      }
+      #line {
+        position: absolute;
+        inset: 0 auto 0 var(--cut);
+        width: 48px;
+        transform: translateX(-50%);
+        cursor: ew-resize;
+        outline: none;
+      }
+      #line::before {
+        content: "";
+        position: absolute;
+        inset: 0 23px;
+        background: #fff;
+        box-shadow: 0 0 4px #0003;
+      }
+      #line::after {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        content: "‹  ›";
+        white-space: pre;
+        font: 600 21px/38px system-ui;
+        text-align: center;
+        width: 38px;
+        border-radius: 100%;
+        background: #fff;
+        box-shadow: 0 2px 6px #0002;
+      }
+      #line:focus-visible::after {
+        outline: 3px solid #387f69;
+      }
+      #status:not(:empty) {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: #e6e6e2;
+      }
+      section label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      section a,
+      footer {
+        color: #58605d;
+        font-size: 13px;
+      }
+      #zoom {
+        gap: 0;
+      }
+      #zoom button {
+        min-width: 38px;
+        border-radius: 0;
+        padding-inline: 6px;
+      }
+      #zoom button:first-child {
+        border-radius: 7px 0 0 7px;
+      }
+      #zoom button:last-child {
+        border-radius: 0 7px 7px 0;
+      }
+      #reset {
+        width: 66px;
+        font-variant-numeric: tabular-nums;
+        margin-inline: -1px;
+      }
+      #zoom button:hover {
+        z-index: 1;
+      }
+      footer {
+        border-top: 1px solid #dadeda;
+        padding-top: 12px;
+      }
+      footer div {
+        display: flex;
+        gap: 16px;
+      }
+      @media (max-width: 780px) {
+        body {
+          font-size: 13px;
+        }
+        main {
+          margin: 10px auto;
+        }
+        nav {
+          gap: 5px;
+        }
+        button,
+        select,
+        #live {
+          padding: 7px 8px;
+        }
+        header,
+        nav,
+        section,
+        footer {
+          margin: 9px 0;
+        }
+        #pairs {
+          justify-content: center;
+        }
+        #resolution {
+          margin: 0;
+          font-size: 12px;
+        }
+        section {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+        section label {
+          display: contents;
+        }
+        select {
+          min-width: 0;
+          width: 100%;
+          grid-row: 1;
+        }
+        #zoom {
+          grid-column: 1/-1;
+          grid-row: 2;
+          justify-self: center;
+        }
+        section a {
+          grid-row: 2;
+          grid-column: 1/-1;
+          justify-self: start;
+          margin-inline: 6px;
+        }
+        #originalR {
+          justify-self: end;
+        }
+        footer {
+          justify-content: center;
+          font-size: 12px;
+          text-align: center;
+        }
+        .tag {
+          padding: 3px 6px;
+        }
+        #line::after {
+          width: 32px;
+          line-height: 32px;
+        }
+      }
+      @media (max-width: 480px) {
+        #views {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+        }
+        #views button {
+          padding-inline: 1px;
+        }
+        #pairs button {
+          flex-grow: 1;
+        }
+        h1 {
+          font-size: 18px;
+        }
+      }
+      @media (max-width: 335px) {
+        h1 {
+          font-size: 16px;
+        }
+        #live {
+          font-size: 12px;
+          padding-inline: 4px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>直流电铃 · 五组渲染对照</h1>
+        <a
+          id="live"
+          href="/?exp=electric-bell&amp;wear=D&amp;hybrid=D"
+          target="_blank"
+          rel="noopener"
+          >体验 D 组交互 ↗</a
+        >
+      </header>
+      <nav id="pairs" aria-label="快速对照">
+        <button data-pair="A,B">间接光</button>
+        <button data-pair="B,C">局部反射</button>
+        <button data-pair="C,D">动态反射与阴影</button>
+        <button data-pair="A,D">增强前后</button>
+        <button data-pair="D,E">实时与 Cycles</button>
+        <span id="resolution"></span>
+      </nav>
+      <figure aria-label="同机位渲染对照">
+        <div class="layer" id="back"></div>
+        <div class="layer" id="front"></div>
+        <span class="tag" id="leftTag"></span>
+        <span class="tag" id="rightTag"></span>
+        <div
+          id="line"
+          role="slider"
+          tabindex="0"
+          aria-label="左图占比"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="50"
+        ></div>
+        <div id="status" role="status">正在载入对照图…</div>
+      </figure>
+      <section aria-label="选择版本与缩放">
+        <label
+          ><select id="left" aria-label="左侧版本"></select
+          ><a id="originalL" target="_blank" rel="noopener"
+            >左图原尺寸</a
+          ></label
+        >
+        <div id="zoom" role="group" aria-label="同步缩放">
+          <button id="minus" aria-label="缩小">−</button>
+          <button id="reset" title="恢复全图" aria-label="恢复全图">
+            100%
+          </button>
+          <button id="plus" aria-label="放大">＋</button>
+        </div>
+        <label
+          ><a id="originalR" target="_blank" rel="noopener">右图原尺寸</a
+          ><select id="right" aria-label="右侧版本"></select
+        ></label>
+      </section>
+      <nav id="views" aria-label="选择机位"></nav>
+      <footer>
+        <span
+          >拖动分界线或用左右键微调。双击放大或还原，放大后可拖动画面。</span
+        >
+        <div>
+          <a href="motion-D.webp" target="_blank" rel="noopener">运动与回位</a>
+          <a href="motion-refresh.webp" target="_blank" rel="noopener"
+            >强制刷新差异</a
+          >
+        </div>
+      </footer>
+    </main>
+    <script>
+      const $ = (s) => document.querySelector(s);
+      const modes = {
+        A: "A · WebGL 2 基准",
+        B: "B · 间接光烘焙",
+        C: "C · 局部反射",
+        D: "D · 动态反射与阴影",
+        E: "E · Cycles 离线",
+      };
+      const views = {
+        hero: "斜侧全景",
+        overview: "教学全景",
+        brass: "黄铜铃罩",
+        hammer: "击锤",
+        magnet: "线圈与铁芯",
+        lever: "闸刀开关",
+        contact: "触点",
+        battery: "电池与底板",
+        open: "闸刀抬起",
+        strike: "击锤碰铃",
+      };
+      const frame = $("figure"),
+        line = $("#line"),
+        left = $("#left"),
+        right = $("#right");
+      const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+      let cut = 50,
+        scale = 1,
+        x = 0,
+        y = 0;
+      function split(value) {
+        cut = clamp(value, 0, 100);
+        frame.style.setProperty("--cut", cut + "%");
+        line.setAttribute("aria-valuenow", cut.toFixed(1));
+        line.setAttribute("aria-valuetext", Math.round(cut) + "%");
+        const width = frame.clientWidth;
+        $("#leftTag").style.visibility =
+          (cut / 100 - 0.015) * width < $("#leftTag").offsetWidth + 4
+            ? "hidden"
+            : "";
+        $("#rightTag").style.visibility =
+          (0.985 - cut / 100) * width < $("#rightTag").offsetWidth + 4
+            ? "hidden"
+            : "";
+      }
+      new ResizeObserver(() => split(cut)).observe(frame);
+      line.onkeydown = (e) => {
+        const delta = e.shiftKey ? 10 : 1;
+        const keys = {
+          ArrowLeft: cut - delta,
+          ArrowRight: cut + delta,
+          Home: 0,
+          End: 100,
+        };
+        if (!Object.hasOwn(keys, e.key)) return;
+        e.preventDefault();
+        split(keys[e.key]);
+      };
+      // Both images share a transform. The clip stays in viewport coordinates.
+      function position() {
+        x = clamp(x, 1 - scale, 0);
+        y = clamp(y, 1 - scale, 0);
+        frame.style.setProperty(
+          "--transform",
+          "translate(" + x * 100 + "%," + y * 100 + "%) scale(" + scale + ")",
+        );
+        frame.toggleAttribute("data-zoomed", scale > 1);
+        $("#reset").textContent = Math.round(scale * 100) + "%";
+        $("#minus").disabled = scale === 1;
+        $("#plus").disabled = scale === 6;
+      }
+      function zoom(value, u = 0.5, v = 0.5) {
+        const next = clamp(value, 1, 6);
+        x = u - ((u - x) * next) / scale;
+        y = v - ((v - y) * next) / scale;
+        scale = next;
+        position();
+      }
+      $("#minus").onclick = () => zoom(scale / 1.5);
+      $("#plus").onclick = () => zoom(scale * 1.5);
+      $("#reset").onclick = () => zoom(1);
+      function point(e) {
+        const box = frame.getBoundingClientRect();
+        return [
+          (e.clientX - box.left) / box.width,
+          (e.clientY - box.top) / box.height,
+        ];
+      }
+      frame.ondblclick = (e) => {
+        e.preventDefault();
+        zoom(scale > 1 ? 1 : 2, ...point(e));
+      };
+      frame.onwheel = (e) => {
+        if (!e.ctrlKey) return;
+        e.preventDefault();
+        zoom(scale * Math.exp(-e.deltaY * 0.01), ...point(e));
+      };
+      const pointers = new Map();
+      let drag;
+      function pinch() {
+        const [[u1, v1], [u2, v2]] = pointers.values();
+        const distance = Math.hypot(u2 - u1, ((v2 - v1) * 5) / 8);
+        return {
+          u: (u1 + u2) / 2,
+          v: (v1 + v2) / 2,
+          distance: Math.max(0.001, distance),
+        };
+      }
+      frame.onpointerdown = (e) => {
+        if (e.button !== 0 || pointers.size >= 2) return;
+        frame.setPointerCapture(e.pointerId);
+        const [u, v] = point(e);
+        pointers.set(e.pointerId, [u, v]);
+        if (pointers.size === 2) {
+          drag = { ...pinch(), scale, x, y };
+          return;
+        }
+        const divider = e.target === line || scale === 1;
+        drag = {
+          divider,
+          u,
+          v,
+          x,
+          y,
+          offset: e.target === line ? cut - u * 100 : 0,
+        };
+        if (divider) line.focus({ preventScroll: true });
+      };
+      frame.onpointermove = (e) => {
+        if (!pointers.has(e.pointerId)) return;
+        const [u, v] = point(e);
+        pointers.set(e.pointerId, [u, v]);
+        if (pointers.size === 2) {
+          const current = pinch();
+          scale = clamp((drag.scale * current.distance) / drag.distance, 1, 6);
+          x = current.u - ((drag.u - drag.x) * scale) / drag.scale;
+          y = current.v - ((drag.v - drag.y) * scale) / drag.scale;
+          position();
+        } else if (drag.divider) split(u * 100 + drag.offset);
+        else {
+          x = drag.x + u - drag.u;
+          y = drag.y + v - drag.v;
+          position();
+        }
+      };
+      frame.onlostpointercapture = (e) => {
+        pointers.delete(e.pointerId);
+        if (pointers.size === 1) {
+          const [[u, v]] = pointers.values();
+          drag = { u, v, x, y };
+        }
+      };
+      let view;
+      let revision = 0;
+      async function loadPair(pair, camera, print) {
+        return Promise.all(
+          pair.map(async (id) => {
+            const image = new Image();
+            const file =
+              (id === "E" && !["open", "strike"].includes(camera)
+                ? "../term/cycles"
+                : id) +
+              (print ? "-print-" : "-") +
+              camera;
+            image.src = file + ".webp";
+            image.alt = modes[id] + " · " + views[camera];
+            await image.decode();
+            return image;
+          }),
+        );
+      }
+      async function show() {
+        const current = ++revision,
+          pair = [left.value, right.value];
+        const camera = view;
+        for (const b of document.querySelectorAll("[data-pair]"))
+          b.setAttribute("aria-pressed", b.dataset.pair === pair.join(","));
+        for (const b of document.querySelectorAll("[data-view]"))
+          b.setAttribute("aria-pressed", b.dataset.view === camera);
+        const hash = "#" + pair.join(",") + "," + camera;
+        if (location.hash !== hash) history.replaceState(null, "", hash);
+        $("#status").textContent = "正在载入对照图…";
+        $("#resolution").textContent = "";
+        $("#originalL").removeAttribute("href");
+        $("#originalR").removeAttribute("href");
+        try {
+          const hd =
+            ["hero", "brass"].includes(camera) &&
+            pair.every((id) => id === "D" || id === "E");
+          // The two extra 2× captures are optional. Fall back as a pair.
+          const images = hd
+            ? await loadPair(pair, camera, true).catch(() =>
+                loadPair(pair, camera, false),
+              )
+            : await loadPair(pair, camera, false);
+          if (revision !== current) return;
+          const [a, b] = images;
+          if (
+            a.naturalWidth !== b.naturalWidth ||
+            a.naturalHeight !== b.naturalHeight
+          )
+            throw Error("Incompatible sizes");
+          $("#front").replaceChildren(a);
+          $("#back").replaceChildren(b);
+          $("#leftTag").textContent = modes[pair[0]];
+          $("#rightTag").textContent = modes[pair[1]];
+          $("#originalL").href = a.src;
+          $("#originalR").href = b.src;
+          $("#resolution").textContent =
+            a.naturalWidth + " × " + a.naturalHeight;
+          $("#status").textContent = "";
+          split(cut);
+        } catch {
+          if (revision === current)
+            $("#status").textContent =
+              "这组图片暂时无法对照，请切换机位或版本。";
+        }
+      }
+      for (const select of [left, right]) {
+        for (const [id, label] of Object.entries(modes))
+          select.add(new Option(label, id));
+        select.onchange = show;
+      }
+      for (const button of document.querySelectorAll("[data-pair]")) {
+        button.onclick = () => {
+          [left.value, right.value] = button.dataset.pair.split(",");
+          split(50);
+          show();
+        };
+      }
+      for (const [id, label] of Object.entries(views)) {
+        const b = document.createElement("button");
+        b.textContent = label;
+        b.dataset.view = id;
+        b.onclick = () => {
+          if (view !== id) zoom(1);
+          view = id;
+          show();
+        };
+        $("#views").append(b);
+      }
+      if (location.protocol === "file:")
+        $("#live").href =
+          "http://localhost:5176" + $("#live").getAttribute("href");
+      function openComparison() {
+        const [l, r, v] = location.hash.slice(1).split(",");
+        left.value = Object.hasOwn(modes, l) ? l : "D";
+        right.value = Object.hasOwn(modes, r) ? r : "E";
+        view = Object.hasOwn(views, v) ? v : "hero";
+        zoom(1);
+        split(50);
+        show();
+      }
+      window.addEventListener("hashchange", openComparison);
+      openComparison();
+    </script>
+  </body>
+</html>

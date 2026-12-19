@@ -25,7 +25,12 @@ const preview = {
       if (!source.includes(marker)) this.error("Bell GLB loader changed");
       return (
         'import { termAsset } from "/scripts/rendering-spike/term-webgl.ts";\n' +
-        source.replace(marker, "ctx.loadGltf(termAsset ?? " + url + ")")
+        source
+          .replace(marker, "ctx.loadGltf(termAsset ?? " + url + ")")
+          .replace(
+            "const localReflectionsEnabled = opts.morphValue < 0.5;",
+            "if (termAsset && this.modelRoot) this.modelRoot.userData.bellMorph = opts.morphValue;\n$&",
+          )
       );
     }
     if (id !== bellStudio) return;

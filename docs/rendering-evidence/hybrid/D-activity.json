@@ -1,0 +1,271 @@
+{
+  "url": "http://localhost:5176/scripts/rendering-spike/?wear=D&hybrid=D",
+  "browser": "159.0.8154.58",
+  "logs": [],
+  "images": {},
+  "glb": "829f69e0c0dc05e2b566cc1ec5d925ecc340aae368ae4993de77feeff9a38e52",
+  "audit": {
+    "mode": "D",
+    "staticNames": [
+      "base_board",
+      "base_corner_screws",
+      "base_feet",
+      "battery_cell_left_body",
+      "battery_cell_right_body",
+      "battery_cells_metal_ends",
+      "battery_holder",
+      "battery_neg_springs",
+      "battery_series_contacts",
+      "bell_cap_nut",
+      "bell_pillar",
+      "binding_posts_brass",
+      "binding_posts_caps_black",
+      "binding_posts_caps_red",
+      "coil_bobbin_left",
+      "coil_flanges",
+      "coil_lead_bushings",
+      "coil_real_jumper",
+      "contact_bridge",
+      "contact_locknut001",
+      "contact_pillar",
+      "contact_pillar_screws",
+      "core_strap",
+      "core_strap_fasteners",
+      "nameplate",
+      "realistic_wires_neg",
+      "realistic_wires_pos",
+      "spring_clamp_hardware",
+      "spring_mount_base",
+      "spring_mount_metal",
+      "switch_base",
+      "switch_contacts",
+      "u_core",
+      "wire_terminal_lugs"
+    ],
+    "dynamicNames": [
+      "bell_dome",
+      "contact_screw001",
+      "armature_bar",
+      "armature_rivets",
+      "contact_leaf_strip",
+      "contact_pad",
+      "hammer_ball",
+      "hammer_rod",
+      "spring_strip",
+      "switch_blade",
+      "switch_handle"
+    ],
+    "updates": 7,
+    "probeUpdates": {
+      "dome": 1,
+      "hammer": 1,
+      "coilL": 1,
+      "coilR": 1,
+      "contact": 1,
+      "switch": 1,
+      "battery": 1
+    },
+    "atlas": 2048,
+    "probes": [
+      "dome",
+      "hammer",
+      "coilL",
+      "coilR",
+      "contact",
+      "switch",
+      "battery"
+    ]
+  },
+  "dims": [
+    1440,
+    900
+  ],
+  "exposure": 1.45,
+  "lights": [
+    {
+      "type": "DirectionalLight",
+      "color": [
+        1,
+        0.9473065367320066,
+        0.8879231178794776
+      ],
+      "intensity": 2.75,
+      "position": [
+        -0.292,
+        0.56,
+        -0.115
+      ]
+    },
+    {
+      "type": "DirectionalLight",
+      "color": [
+        0.7991027380100881,
+        0.8796223968851662,
+        1
+      ],
+      "intensity": 0.41,
+      "position": [
+        0.22,
+        0.17,
+        0.25
+      ]
+    }
+  ],
+  "environmentIntensity": 0.42,
+  "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "device": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+  "registration": {
+    "visible": 45,
+    "maxTransformDelta": 0,
+    "triangles": 72224
+  },
+  "seconds": 5,
+  "running": {
+    "motion": "running",
+    "strikeDelta": 42,
+    "fps": 60.00240009600384,
+    "intervals": {
+      "n": 300,
+      "max": 16.800000000000182,
+      "mean": 16.666,
+      "p95": 16.700000000000728
+    },
+    "cpu": {
+      "n": 301,
+      "max": 3.599999964237213,
+      "mean": 1.2598006661944214,
+      "p95": 2.800000011920929
+    },
+    "gpu": {
+      "n": 300,
+      "max": 59.290958,
+      "mean": 13.49552631666668,
+      "p95": 14.6035
+    },
+    "gpuRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+    "diagnostics": {
+      "drawCalls": 46,
+      "triangles": 72226,
+      "geometries": 48,
+      "textures": 114,
+      "dpr": 1,
+      "isIdle": false,
+      "pipEnabled": false
+    },
+    "physics": {
+      "switchClosed": true,
+      "mechanicalContactClosed": true,
+      "circuitClosed": true,
+      "playing": true,
+      "simSpeed": 1,
+      "effectiveSpeed": 1,
+      "theta": 0.004693953738737034,
+      "thetaStrike": 0.044,
+      "thetaContactBreak": 0.006753246753246753,
+      "thetaNormalized": 0.10668076678947805,
+      "omega": -0.8612988404808362,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "topology": {
+        "batteryVoltageV": 3,
+        "totalResistanceOhm": 6,
+        "currentAmp": 0.5,
+        "switchClosed": true,
+        "mechanicalContactClosed": true,
+        "wireContinuity": true,
+        "contactConductive": true,
+        "circuitClosed": true,
+        "targetCurrentNorm": 1,
+        "leftPole": "N",
+        "rightPole": "S",
+        "statusSummary": "3.0 V 通路"
+      },
+      "currentLevel": 0.41671554936944166,
+      "magnetism": 0.07393490202015202,
+      "sparkIntensity": 0,
+      "bellVib": 0.5807500000000032,
+      "bellVibPhase": 1203.8999999999996,
+      "switchAngle": 0,
+      "stage": 4,
+      "mechanicalState": "rebounding",
+      "strikeCount": 51,
+      "isStepping": false,
+      "targetStage": null
+    },
+    "resource": []
+  },
+  "orbit": {
+    "motion": "orbit",
+    "strikeDelta": 0,
+    "fps": 60.00240009600384,
+    "intervals": {
+      "n": 300,
+      "max": 16.80000000000109,
+      "mean": 16.666,
+      "p95": 16.700000000000728
+    },
+    "cpu": {
+      "n": 301,
+      "max": 3.100000023841858,
+      "mean": 1.098671097296021,
+      "p95": 2.5
+    },
+    "gpu": {
+      "n": 300,
+      "max": 28.542166,
+      "mean": 13.011589090000008,
+      "p95": 14.517708
+    },
+    "gpuRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+    "diagnostics": {
+      "drawCalls": 46,
+      "triangles": 72226,
+      "geometries": 48,
+      "textures": 114,
+      "dpr": 1,
+      "isIdle": false,
+      "pipEnabled": false
+    },
+    "physics": {
+      "switchClosed": true,
+      "mechanicalContactClosed": true,
+      "circuitClosed": true,
+      "playing": false,
+      "simSpeed": 1,
+      "effectiveSpeed": 1,
+      "theta": 0,
+      "thetaStrike": 0.044,
+      "thetaContactBreak": 0.006753246753246753,
+      "thetaNormalized": 0,
+      "omega": 0,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "topology": {
+        "batteryVoltageV": 3,
+        "totalResistanceOhm": 6,
+        "currentAmp": 0.5,
+        "switchClosed": true,
+        "mechanicalContactClosed": true,
+        "wireContinuity": true,
+        "contactConductive": true,
+        "circuitClosed": true,
+        "targetCurrentNorm": 1,
+        "leftPole": "N",
+        "rightPole": "S",
+        "statusSummary": "3.0 V 通路"
+      },
+      "currentLevel": 0,
+      "magnetism": 0,
+      "sparkIntensity": 0,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "switchAngle": 0,
+      "stage": 0,
+      "mechanicalState": "rest",
+      "strikeCount": 51,
+      "isStepping": false,
+      "targetStage": null
+    },
+    "resource": []
+  }
+}
