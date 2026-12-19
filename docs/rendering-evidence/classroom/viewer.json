@@ -1,0 +1,383 @@
+{
+  "url": "http://localhost:5180/docs/rendering-evidence/classroom/",
+  "browser": "159.0.8154.58",
+  "pairs": 144,
+  "views": {
+    "motion-A,B": [
+      "hero",
+      "overview",
+      "brass",
+      "magnet",
+      "hammer",
+      "contact",
+      "battery",
+      "lever",
+      "open",
+      "strike",
+      "rebound",
+      "reverse"
+    ],
+    "motion-A,C": [
+      "hero",
+      "overview",
+      "brass",
+      "magnet",
+      "hammer",
+      "contact",
+      "battery",
+      "lever",
+      "open",
+      "strike",
+      "rebound",
+      "reverse"
+    ],
+    "motion-A,D": [
+      "hero",
+      "overview",
+      "brass",
+      "magnet",
+      "hammer",
+      "contact",
+      "battery",
+      "lever",
+      "open",
+      "strike",
+      "rebound",
+      "reverse"
+    ],
+    "motion-A,E": [
+      "hero",
+      "overview",
+      "brass",
+      "magnet",
+      "hammer",
+      "contact",
+      "battery",
+      "lever",
+      "open",
+      "strike",
+      "rebound",
+      "reverse"
+    ],
+    "motion-D,E": [
+      "hero",
+      "overview",
+      "brass",
+      "magnet",
+      "hammer",
+      "contact",
+      "battery",
+      "lever",
+      "open",
+      "strike",
+      "rebound",
+      "reverse"
+    ],
+    "motion-all": [
+      "hero",
+      "overview",
+      "brass",
+      "magnet",
+      "hammer",
+      "contact",
+      "battery",
+      "lever",
+      "open",
+      "strike",
+      "rebound",
+      "reverse"
+    ],
+    "rest-A,B": [
+      "hero",
+      "overview",
+      "brass",
+      "magnet",
+      "hammer",
+      "contact",
+      "battery",
+      "lever",
+      "open",
+      "strike",
+      "rebound",
+      "reverse"
+    ],
+    "rest-A,C": [
+      "hero",
+      "overview",
+      "brass",
+      "magnet",
+      "hammer",
+      "contact",
+      "battery",
+      "lever",
+      "open",
+      "strike",
+      "rebound",
+      "reverse"
+    ],
+    "rest-A,D": [
+      "hero",
+      "overview",
+      "brass",
+      "magnet",
+      "hammer",
+      "contact",
+      "battery",
+      "lever",
+      "open",
+      "strike",
+      "rebound",
+      "reverse"
+    ],
+    "rest-A,E": [
+      "hero",
+      "overview",
+      "brass",
+      "magnet",
+      "hammer",
+      "contact",
+      "battery",
+      "lever",
+      "open",
+      "strike",
+      "rebound",
+      "reverse"
+    ],
+    "rest-D,E": [
+      "hero",
+      "overview",
+      "brass",
+      "magnet",
+      "hammer",
+      "contact",
+      "battery",
+      "lever",
+      "open",
+      "strike",
+      "rebound",
+      "reverse"
+    ],
+    "rest-all": [
+      "hero",
+      "overview",
+      "brass",
+      "magnet",
+      "hammer",
+      "contact",
+      "battery",
+      "lever",
+      "open",
+      "strike",
+      "rebound",
+      "reverse"
+    ]
+  },
+  "live": {
+    "A": {
+      "url": "http://localhost:5180/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=compact&classroom=A",
+      "audit": {
+        "tier": "compact",
+        "direct": false,
+        "readyMs": 932.8999999761581,
+        "hdMs": 2041.8999999761581,
+        "error": "",
+        "downloadStart": 992.3999999761581,
+        "assetsMs": 1187.8999999761581,
+        "commitMs": 2025.0999999642372,
+        "commitCPU": 1.800000011920929,
+        "upgraded": 139,
+        "previewFrames": 29,
+        "swaps": 1
+      },
+      "before": {
+        "strikes": 9,
+        "updates": 159
+      },
+      "after": {
+        "strikes": 22,
+        "updates": 444
+      },
+      "orbit": {
+        "threshold": 16,
+        "pixels": 921600,
+        "changed": 558420
+      }
+    },
+    "B": {
+      "url": "http://localhost:5180/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=compact&classroom=B",
+      "audit": {
+        "tier": "compact",
+        "direct": false,
+        "readyMs": 1733.699999988079,
+        "hdMs": 2736.300000011921,
+        "error": "",
+        "downloadStart": 1807.9000000357628,
+        "assetsMs": 2010,
+        "commitMs": 2670,
+        "commitCPU": 63.90000003576279,
+        "upgraded": 139,
+        "previewFrames": 27,
+        "swaps": 1
+      },
+      "before": {
+        "strikes": 8,
+        "updates": 149
+      },
+      "after": {
+        "strikes": 20,
+        "updates": 564
+      },
+      "orbit": {
+        "threshold": 16,
+        "pixels": 921600,
+        "changed": 545872
+      }
+    },
+    "C": {
+      "url": "http://localhost:5180/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=compact&classroom=C",
+      "audit": {
+        "tier": "compact",
+        "direct": false,
+        "readyMs": 887.3000000119209,
+        "hdMs": 1856.5,
+        "error": "",
+        "downloadStart": 936.5,
+        "assetsMs": 1186.300000011921,
+        "commitMs": 1830.6000000238419,
+        "commitCPU": 23.5,
+        "upgraded": 139,
+        "previewFrames": 29,
+        "swaps": 1
+      },
+      "before": {
+        "strikes": 8,
+        "updates": 159
+      },
+      "after": {
+        "strikes": 20,
+        "updates": 489
+      },
+      "orbit": {
+        "threshold": 16,
+        "pixels": 921600,
+        "changed": 548296
+      }
+    },
+    "D": {
+      "url": "http://localhost:5180/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=compact&classroom=D",
+      "audit": {
+        "tier": "compact",
+        "direct": false,
+        "readyMs": 5078.100000023842,
+        "hdMs": 5842.5,
+        "error": "",
+        "downloadStart": 5175.5,
+        "assetsMs": 5336,
+        "commitMs": 5822,
+        "commitCPU": 17.700000047683716,
+        "upgraded": 139,
+        "previewFrames": 28,
+        "swaps": 1
+      },
+      "before": {
+        "strikes": 7,
+        "updates": 154
+      },
+      "after": {
+        "strikes": 18,
+        "updates": 544
+      },
+      "orbit": {
+        "threshold": 16,
+        "pixels": 921600,
+        "changed": 559101
+      }
+    },
+    "E": {
+      "url": "http://localhost:5180/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=compact&classroom=E",
+      "audit": {
+        "tier": "compact",
+        "direct": false,
+        "readyMs": 2208.099999964237,
+        "hdMs": 2924.7999999523163,
+        "error": "",
+        "downloadStart": 2308.7999999523163,
+        "assetsMs": 2483.599999964237,
+        "commitMs": 2906.899999976158,
+        "commitCPU": 1.899999976158142,
+        "upgraded": 139,
+        "previewFrames": 18,
+        "swaps": 1
+      },
+      "before": {
+        "strikes": 6,
+        "updates": 99
+      },
+      "after": {
+        "strikes": 15,
+        "updates": 269
+      },
+      "orbit": {
+        "threshold": 16,
+        "pixels": 921600,
+        "changed": 544385
+      }
+    }
+  },
+  "errors": [],
+  "uniqueFiles": 72,
+  "zoom": [
+    {
+      "count": 2,
+      "zoom": [
+        2,
+        2,
+        0.2999,
+        0.2488
+      ],
+      "pan": [
+        2,
+        2,
+        0.3999,
+        0.4488
+      ]
+    },
+    {
+      "count": 5,
+      "zoom": [
+        2,
+        2,
+        0.2999,
+        0.2483
+      ],
+      "pan": [
+        2,
+        2,
+        0.3999,
+        0.4483
+      ]
+    }
+  ],
+  "mobile": {
+    "emulated": true,
+    "split": 70,
+    "pinch": [
+      2,
+      2,
+      0.5,
+      0.5
+    ],
+    "layouts": [
+      {
+        "width": 390,
+        "height": 844,
+        "stacked": true
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "stacked": false
+      }
+    ]
+  }
+}

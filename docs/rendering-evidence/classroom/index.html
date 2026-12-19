@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>直流电铃 · 课堂画质对照</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        background: #f6f8fb;
+        color: #172433;
+        --green: #1e5189;
+        font:
+          14px/1.5 system-ui,
+          "PingFang SC",
+          sans-serif;
+      }
+      main {
+        width: min(95vw, max(990px, calc(174svh - 380px)), 1550px);
+        margin: 14px auto;
+      }
+      header,
+      nav,
+      section,
+      footer,
+      footer div,
+      #zoom {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      header,
+      section,
+      footer {
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      header,
+      section,
+      footer,
+      #views {
+        margin: 11px 0;
+      }
+      h1 {
+        font-size: clamp(20px, 2vw, 28px);
+        font-weight: 650;
+        letter-spacing: -0.025em;
+        margin: 0;
+      }
+      a {
+        color: var(--green);
+        text-underline-offset: 3px;
+      }
+      button,
+      .live {
+        background: white;
+        border: 1px solid #d3dce6;
+        border-radius: 7px;
+        color: inherit;
+        font: inherit;
+        padding: 7px 11px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .live {
+        text-decoration: none;
+        color: var(--green);
+        border-color: #9fb7cf;
+        font-weight: 600;
+      }
+      button:enabled:hover,
+      .live:hover {
+        border-color: var(--green);
+      }
+      button[aria-pressed="true"] {
+        background: var(--green);
+        border-color: var(--green);
+        color: white;
+      }
+      button:disabled {
+        color: #969b98;
+        cursor: default;
+      }
+      :focus-visible {
+        outline: 3px solid #367ac4;
+        outline-offset: 2px;
+      }
+      #views {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      #zoom {
+        gap: 0;
+      }
+      #zoom button {
+        min-width: 38px;
+        border-radius: 0;
+        padding-inline: 6px;
+      }
+      #zoom button:first-child {
+        border-radius: 7px 0 0 7px;
+      }
+      #zoom button:last-child {
+        border-radius: 0 7px 7px 0;
+      }
+      #zoom button:hover {
+        z-index: 1;
+      }
+      #reset {
+        width: 63px;
+        font-variant-numeric: tabular-nums;
+        margin-inline: -1px;
+      }
+
+      figure {
+        --cut: 50%;
+        position: relative;
+        isolation: isolate;
+        display: grid;
+        grid-template-columns: 1fr;
+        width: min(100%, max(630px, calc((100svh - 248px) * 1.77778)));
+        margin: 0 auto;
+        overflow: hidden;
+        border-radius: 10px;
+        user-select: none;
+        -webkit-user-select: none;
+        cursor: ew-resize;
+        touch-action: none;
+      }
+      .layer {
+        position: relative;
+        grid-area: 1/1;
+        aspect-ratio: 16/9;
+        background: #e6e6e2;
+        overflow: hidden;
+        border-radius: 10px;
+      }
+      .layer img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        transform-origin: 0 0;
+        transform: var(--transform);
+      }
+      .tag {
+        position: absolute;
+        top: 2%;
+        left: 1.5%;
+        padding: 4px 10px;
+        color: white;
+        background: #101d31bf;
+        border-radius: 6px;
+        font-weight: 550;
+        font-size: clamp(11px, 1.2vw, 15px);
+        pointer-events: none;
+      }
+      main:not(.grid) #left {
+        clip-path: inset(0 calc(100% - var(--cut)) 0 0);
+        z-index: 1;
+      }
+      main:not(.grid) #right .tag {
+        left: auto;
+        right: 1.5%;
+      }
+
+      .middle {
+        display: none;
+      }
+      .grid figure {
+        --width: min(95vw, max(980px, calc(250svh - 624px)), 1970px);
+        width: var(--width);
+        margin-left: calc((100% - var(--width)) / 2);
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 10px;
+        cursor: zoom-in;
+      }
+      .grid .layer {
+        display: block;
+        grid-area: auto;
+        grid-column: span 2;
+      }
+      .grid #fourth {
+        grid-column: 2 / span 2;
+      }
+      .grid #line {
+        display: none;
+      }
+      .grid .tag {
+        font-size: 13px;
+        top: 8px;
+        left: 8px;
+      }
+      figure[data-zoomed] {
+        cursor: grab;
+      }
+      figure[data-zoomed]:active {
+        cursor: grabbing;
+      }
+      #line {
+        position: absolute;
+        inset: 0 auto 0 var(--cut);
+        width: 48px;
+        transform: translateX(-50%);
+        cursor: ew-resize;
+        outline: none;
+        z-index: 2;
+        overflow: visible;
+      }
+      #line::before {
+        content: "";
+        position: absolute;
+        inset: 0 23px;
+        background: white;
+        box-shadow: 0 0 4px #0003;
+      }
+      #line::after {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        content: "‹  ›";
+        white-space: pre;
+        font: 600 21px/38px system-ui;
+        text-align: center;
+        width: 38px;
+        border-radius: 100%;
+        background: white;
+        box-shadow: 0 2px 6px #0002;
+      }
+      #line:focus-visible::after {
+        outline: 3px solid #367ac4;
+      }
+      #status:not(:empty) {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: #e6e6e2;
+        border-radius: 10px;
+        z-index: 3;
+      }
+      #resolution,
+      footer {
+        color: #536375;
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+      }
+      #resolution {
+        margin-left: auto;
+        margin-right: 10px;
+      }
+      footer {
+        border-top: 1px solid #d4dfeb;
+        padding-top: 12px;
+      }
+      footer div {
+        gap: 14px;
+      }
+      #views button {
+        padding-inline: clamp(6px, 1vw, 13px);
+      }
+
+      #phases {
+        padding: 3px;
+        border-radius: 9px;
+        gap: 2px;
+        background: #e5edf6;
+      }
+      #phases button {
+        background: transparent;
+        border-color: transparent;
+        padding: 5px 13px;
+      }
+      #phases button[aria-pressed="true"] {
+        color: var(--green);
+        background: #fff;
+        border-color: #cfdcea;
+        font-weight: 600;
+      }
+      #pairs {
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+      #phases {
+        margin-right: 8px;
+      }
+      #resolution {
+        min-width: max-content;
+      }
+      footer {
+        gap: 10px;
+      }
+      footer div {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      #originals a {
+        white-space: nowrap;
+      }
+      .desc {
+        color: #536375;
+        font-size: 13px;
+        margin: 0;
+      }
+      #hint {
+        color: #2d4663;
+      }
+      .live {
+        padding-inline: 10px;
+      }
+      .live:after {
+        content: " ↗";
+        font-size: 12px;
+      }
+      #links {
+        flex-wrap: wrap;
+      }
+      #links > span {
+        font-weight: 550;
+        color: var(--green);
+      }
+      #views {
+        gap: 6px;
+      }
+      @media (max-width: 1120px), (max-height: 820px) {
+        body {
+          font-size: 13px;
+        }
+        button,
+        .live,
+        #views button {
+          padding: 6px 8px;
+        }
+        h1 {
+          font-size: 20px;
+        }
+        header,
+        section,
+        footer,
+        #views {
+          margin: 8px 0;
+        }
+        #hint,
+        footer,
+        .desc {
+          font-size: 12px;
+        }
+        footer {
+          padding-top: 8px;
+        }
+        #links {
+          gap: 5px;
+        }
+        #phases button {
+          padding-inline: 9px;
+        }
+      }
+      @media (max-width: 940px) {
+        #links > span {
+          display: none;
+        }
+        .live,
+        #pairs button {
+          padding-inline: 6px;
+        }
+        #views {
+          display: grid;
+          grid-template-columns: repeat(6, 1fr);
+        }
+        #views button {
+          padding-inline: 0;
+        }
+        footer {
+          justify-content: center;
+        }
+        footer div {
+          justify-content: center;
+        }
+        .desc {
+          text-align: center;
+        }
+        #phases {
+          margin-right: 0;
+        }
+        #resolution {
+          margin-right: 0;
+        }
+      }
+      @media (max-width: 820px) {
+        header,
+        section {
+          justify-content: center;
+        }
+        h1 {
+          text-align: center;
+          width: 100%;
+        }
+        #resolution {
+          display: none;
+        }
+        .grid .tag {
+          padding: 3px 6px;
+          font-size: 12px;
+          top: 5px;
+          left: 5px;
+        }
+      }
+      @media (max-width: 730px) {
+        body {
+          font-size: 12px;
+        }
+        h1 {
+          font-size: 18px;
+          text-align: left;
+        }
+        #pairs {
+          order: 3;
+          display: grid;
+          width: 100%;
+          grid-template-columns: repeat(6, 1fr);
+          gap: 4px;
+        }
+        #pairs button {
+          padding-inline: 0;
+        }
+        #links {
+          justify-content: space-between;
+          width: 100%;
+        }
+        .live {
+          padding-inline: 5px;
+        }
+        section {
+          justify-content: space-between;
+          gap: 6px;
+        }
+        #resolution {
+          display: block;
+          margin: 0;
+          font-size: 12px;
+        }
+        .grid figure {
+          grid-template-columns: 1fr;
+          gap: 7px;
+          margin: auto;
+          width: min(100%, 510px);
+        }
+        .grid .layer,
+        .grid #fourth {
+          grid-column: auto;
+        }
+        .grid figure:not([data-zoomed]) {
+          touch-action: pan-y;
+        }
+        .grid section {
+          position: sticky;
+          top: 0;
+          z-index: 4;
+          padding-block: 5px;
+          background: #f6f8fb;
+        }
+        .tag {
+          font-size: 11px;
+          padding: 3px 6px;
+        }
+        #line::after {
+          width: 32px;
+          line-height: 32px;
+        }
+        #views {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+      @media (max-width: 540px) {
+        #links {
+          display: grid;
+          grid-template-columns: repeat(6, 1fr);
+        }
+        .live {
+          grid-column: span 2;
+          text-align: center;
+        }
+        .live:nth-last-child(-n + 2) {
+          grid-column: span 3;
+        }
+        #views {
+          gap: 4px;
+        }
+        #resolution {
+          font-size: 11px;
+        }
+        #zoom button {
+          min-width: 30px;
+          padding-inline: 2px;
+        }
+        #reset {
+          width: 50px;
+        }
+        #phases button {
+          padding-inline: 6px;
+        }
+      }
+      @media (max-width: 359px) {
+        #resolution {
+          display: none;
+        }
+        #pairs {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>直流电铃 · 课堂画质对照</h1>
+
+        <nav id="links" aria-label="实时交互"><span>交互预览</span></nav>
+      </header>
+      <section aria-label="对照方式与缩放">
+        <nav id="phases" aria-label="渲染档位">
+          <button data-phase="motion">运动档</button>
+          <button data-phase="rest">静止档</button>
+        </nav>
+        <nav id="pairs" aria-label="对照方式">
+          <button data-pair="A,B">A / B</button>
+          <button data-pair="A,C">A / C</button>
+          <button data-pair="A,D">A / D</button>
+          <button data-pair="A,E">A / E</button>
+          <button data-pair="D,E">D / E</button>
+          <button data-pair="all">五组同屏</button>
+        </nav>
+        <span id="resolution"></span>
+        <div id="zoom" role="group" aria-label="同步缩放">
+          <button id="minus" aria-label="缩小">−</button>
+          <button id="reset" title="恢复全图" aria-label="恢复全图">
+            100%
+          </button>
+          <button id="plus" aria-label="放大">＋</button>
+        </div>
+      </section>
+      <figure aria-label="同机位渲染对照">
+        <div class="layer" id="left"></div>
+        <div class="layer middle" id="second"></div>
+        <div class="layer middle" id="middle"></div>
+        <div class="layer middle" id="fourth"></div>
+        <div class="layer" id="right"></div>
+        <div
+          id="line"
+          role="slider"
+          tabindex="0"
+          aria-label="左图占比"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="50"
+        ></div>
+        <div id="status" role="status">正在载入对照图…</div>
+      </figure>
+      <nav id="views" aria-label="选择机位"></nav>
+      <footer>
+        <span id="hint"></span>
+        <div id="originals" aria-label="原尺寸图片"></div>
+      </footer>
+      <p class="desc">
+        同一姿态分别锁定运动档与静止档。切换档位可查看动态自适应与课堂节能的细节变化。上方
+        ↗ 打开实时交互。
+      </p>
+    </main>
+    <script id="frames" type="application/json">{"A-motion-overview":"A-motion-overview.webp","B-motion-overview":"B-motion-overview.webp","C-motion-overview":"A-motion-overview.webp","D-motion-overview":"D-motion-overview.webp","E-motion-overview":"E-motion-overview.webp","A-rest-overview":"A-motion-overview.webp","B-rest-overview":"B-motion-overview.webp","C-rest-overview":"A-motion-overview.webp","D-rest-overview":"D-rest-overview.webp","E-rest-overview":"E-rest-overview.webp","A-motion-brass":"A-motion-brass.webp","B-motion-brass":"B-motion-brass.webp","C-motion-brass":"A-motion-brass.webp","D-motion-brass":"D-motion-brass.webp","E-motion-brass":"E-motion-brass.webp","A-rest-brass":"A-motion-brass.webp","B-rest-brass":"B-motion-brass.webp","C-rest-brass":"A-motion-brass.webp","D-rest-brass":"D-rest-brass.webp","E-rest-brass":"E-rest-brass.webp","A-motion-hammer":"A-motion-hammer.webp","B-motion-hammer":"B-motion-hammer.webp","C-motion-hammer":"A-motion-hammer.webp","D-motion-hammer":"D-motion-hammer.webp","E-motion-hammer":"E-motion-hammer.webp","A-rest-hammer":"A-motion-hammer.webp","B-rest-hammer":"B-motion-hammer.webp","C-rest-hammer":"A-motion-hammer.webp","D-rest-hammer":"D-rest-hammer.webp","E-rest-hammer":"E-rest-hammer.webp","A-motion-lever":"A-motion-lever.webp","B-motion-lever":"B-motion-lever.webp","C-motion-lever":"A-motion-lever.webp","D-motion-lever":"D-motion-lever.webp","E-motion-lever":"E-motion-lever.webp","A-rest-lever":"A-motion-lever.webp","B-rest-lever":"B-motion-lever.webp","C-rest-lever":"A-motion-lever.webp","D-rest-lever":"D-rest-lever.webp","E-rest-lever":"E-rest-lever.webp","A-motion-magnet":"A-motion-magnet.webp","B-motion-magnet":"B-motion-magnet.webp","C-motion-magnet":"A-motion-magnet.webp","D-motion-magnet":"D-motion-magnet.webp","E-motion-magnet":"E-motion-magnet.webp","A-rest-magnet":"A-motion-magnet.webp","B-rest-magnet":"B-motion-magnet.webp","C-rest-magnet":"A-motion-magnet.webp","D-rest-magnet":"D-rest-magnet.webp","E-rest-magnet":"E-rest-magnet.webp","A-motion-contact":"A-motion-contact.webp","B-motion-contact":"B-motion-contact.webp","C-motion-contact":"A-motion-contact.webp","D-motion-contact":"D-motion-contact.webp","E-motion-contact":"E-motion-contact.webp","A-rest-contact":"A-motion-contact.webp","B-rest-contact":"B-motion-contact.webp","C-rest-contact":"A-motion-contact.webp","D-rest-contact":"D-rest-contact.webp","E-rest-contact":"E-rest-contact.webp","A-motion-battery":"A-motion-battery.webp","B-motion-battery":"B-motion-battery.webp","C-motion-battery":"A-motion-battery.webp","D-motion-battery":"D-motion-battery.webp","E-motion-battery":"E-motion-battery.webp","A-rest-battery":"A-motion-battery.webp","B-rest-battery":"B-motion-battery.webp","C-rest-battery":"A-motion-battery.webp","D-rest-battery":"D-rest-battery.webp","E-rest-battery":"E-rest-battery.webp","A-motion-hero":"A-motion-hero.webp","B-motion-hero":"B-motion-hero.webp","C-motion-hero":"A-motion-hero.webp","D-motion-hero":"D-motion-hero.webp","E-motion-hero":"E-motion-hero.webp","A-rest-hero":"A-motion-hero.webp","B-rest-hero":"B-motion-hero.webp","C-rest-hero":"A-motion-hero.webp","D-rest-hero":"D-rest-hero.webp","E-rest-hero":"E-rest-hero.webp","A-motion-open":"A-motion-open.webp","B-motion-open":"B-motion-open.webp","C-motion-open":"A-motion-open.webp","D-motion-open":"D-motion-open.webp","E-motion-open":"E-motion-open.webp","A-rest-open":"A-motion-open.webp","B-rest-open":"B-motion-open.webp","C-rest-open":"A-motion-open.webp","D-rest-open":"D-rest-open.webp","E-rest-open":"E-rest-open.webp","A-motion-strike":"A-motion-strike.webp","B-motion-strike":"B-motion-strike.webp","C-motion-strike":"A-motion-strike.webp","D-motion-strike":"D-motion-strike.webp","E-motion-strike":"E-motion-strike.webp","A-rest-strike":"A-motion-strike.webp","B-rest-strike":"B-motion-strike.webp","C-rest-strike":"A-motion-strike.webp","D-rest-strike":"D-rest-strike.webp","E-rest-strike":"E-rest-strike.webp","A-motion-rebound":"A-motion-rebound.webp","B-motion-rebound":"B-motion-rebound.webp","C-motion-rebound":"A-motion-rebound.webp","D-motion-rebound":"D-motion-rebound.webp","E-motion-rebound":"E-motion-rebound.webp","A-rest-rebound":"A-motion-rebound.webp","B-rest-rebound":"B-motion-rebound.webp","C-rest-rebound":"A-motion-rebound.webp","D-rest-rebound":"D-rest-rebound.webp","E-rest-rebound":"E-rest-rebound.webp","A-motion-reverse":"A-motion-reverse.webp","B-motion-reverse":"B-motion-reverse.webp","C-motion-reverse":"A-motion-reverse.webp","D-motion-reverse":"D-motion-reverse.webp","E-motion-reverse":"E-motion-reverse.webp","A-rest-reverse":"A-motion-reverse.webp","B-rest-reverse":"B-motion-reverse.webp","C-rest-reverse":"A-motion-reverse.webp","D-rest-reverse":"D-rest-reverse.webp","E-rest-reverse":"E-rest-reverse.webp"}</script>
+    <script>
+      const $ = (s) => document.querySelector(s);
+
+      const modes = {
+        A: "A · D+ 紧凑",
+        B: "B · 轻量交互",
+        C: "C · 静态烘焙增强",
+        D: "D · 动态自适应",
+        E: "E · 课堂节能",
+      };
+      const frames = JSON.parse($("#frames").textContent);
+      for (const [id, label] of Object.entries(modes)) {
+        const link = document.createElement("a");
+        link.href =
+          "http://localhost:5180/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=compact&classroom=" +
+          id;
+        link.textContent = label;
+        link.id = "live-" + id;
+        link.className = "live";
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.setAttribute("aria-label", label + "交互预览");
+        $("#links").append(link);
+      }
+      const views = {
+        hero: "斜侧全景",
+        overview: "教学全景",
+        brass: "黄铜铃罩",
+        magnet: "线圈铁芯",
+        hammer: "击锤",
+        contact: "触点",
+        battery: "电池底板",
+        lever: "闸刀开关",
+        open: "闸刀抬起",
+        strike: "击锤碰铃",
+        rebound: "击锤回弹",
+        reverse: "铃罩背面",
+      };
+      const frame = $("figure"),
+        line = $("#line"),
+        left = $("#left"),
+        right = $("#right"),
+        layers = [...document.querySelectorAll(".layer")];
+      const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+      let cut = 50,
+        scale = 1,
+        x = 0,
+        y = 0,
+        view,
+        mode,
+        phase,
+        revision = 0;
+      function split(value) {
+        cut = clamp(value, 0, 100);
+        frame.style.setProperty("--cut", cut + "%");
+        line.setAttribute("aria-valuenow", cut.toFixed(1));
+        line.setAttribute("aria-valuetext", Math.round(cut) + "%");
+        for (const [layer, fraction] of [
+          [left, cut / 100],
+          [right, 1 - cut / 100],
+        ]) {
+          const tag = layer.querySelector(".tag");
+          if (tag)
+            tag.style.visibility =
+              mode !== "all" &&
+              (fraction - 0.015) * frame.clientWidth < tag.offsetWidth + 4
+                ? "hidden"
+                : "";
+        }
+      }
+      new ResizeObserver(() => split(cut)).observe(frame);
+      line.onkeydown = (e) => {
+        const delta = e.shiftKey ? 10 : 1;
+        const keys = {
+          ArrowLeft: cut - delta,
+          ArrowRight: cut + delta,
+          Home: 0,
+          End: 100,
+        };
+        if (!Object.hasOwn(keys, e.key)) return;
+        e.preventDefault();
+        split(keys[e.key]);
+      };
+      // All images share the same normalised crop. Clipping stays in screen space.
+      function position() {
+        x = clamp(x, 1 - scale, 0);
+        y = clamp(y, 1 - scale, 0);
+        frame.style.setProperty(
+          "--transform",
+          "translate(" + x * 100 + "%," + y * 100 + "%) scale(" + scale + ")",
+        );
+        frame.toggleAttribute("data-zoomed", scale > 1);
+        $("#reset").textContent = Math.round(scale * 100) + "%";
+        $("#minus").disabled = scale === 1;
+        $("#plus").disabled = scale === 6;
+      }
+      function zoom(value, u = 0.5, v = 0.5) {
+        const next = clamp(value, 1, 6);
+        x = u - ((u - x) * next) / scale;
+        y = v - ((v - y) * next) / scale;
+        scale = next;
+        position();
+      }
+      $("#minus").onclick = () => zoom(scale / 1.5);
+      $("#plus").onclick = () => zoom(scale * 1.5);
+      $("#reset").onclick = () => zoom(1);
+      function point(e, layer = e.target.closest(".layer") ?? left) {
+        const box = layer.getBoundingClientRect();
+        return [
+          (e.clientX - box.left) / box.width,
+          (e.clientY - box.top) / box.height,
+        ];
+      }
+      frame.ondblclick = (e) => {
+        e.preventDefault();
+        // Pointer capture retargets clicks to the frame. Keep the selected
+        // image as the coordinate origin even in the middle and right columns.
+        zoom(scale > 1 ? 1 : 2, ...point(e, origin));
+      };
+      frame.onwheel = (e) => {
+        if (!e.ctrlKey) return;
+        e.preventDefault();
+        zoom(scale * Math.exp(-e.deltaY * 0.01), ...point(e));
+      };
+      const pointers = new Map();
+      let drag, origin;
+      function pinch() {
+        const [[u1, v1], [u2, v2]] = pointers.values();
+        return {
+          u: (u1 + u2) / 2,
+          v: (v1 + v2) / 2,
+          distance: Math.max(0.001, Math.hypot(u2 - u1, ((v2 - v1) * 9) / 16)),
+        };
+      }
+      frame.onpointerdown = (e) => {
+        if (e.button !== 0 || pointers.size >= 2) return;
+        if (!pointers.size) origin = e.target.closest(".layer") ?? left;
+        frame.setPointerCapture(e.pointerId);
+        const [u, v] = point(e, origin);
+        pointers.set(e.pointerId, [u, v]);
+        if (pointers.size === 2) {
+          drag = { ...pinch(), scale, x, y };
+          return;
+        }
+        const divider = mode !== "all" && (e.target === line || scale === 1);
+        drag = {
+          divider,
+          u,
+          v,
+          x,
+          y,
+          offset: e.target === line ? cut - u * 100 : 0,
+        };
+        if (divider) line.focus({ preventScroll: true });
+      };
+      frame.onpointermove = (e) => {
+        if (!pointers.has(e.pointerId)) return;
+        const [u, v] = point(e, origin);
+        pointers.set(e.pointerId, [u, v]);
+        if (pointers.size === 2) {
+          const current = pinch();
+          scale = clamp((drag.scale * current.distance) / drag.distance, 1, 6);
+          x = current.u - ((drag.u - drag.x) * scale) / drag.scale;
+          y = current.v - ((drag.v - drag.y) * scale) / drag.scale;
+          position();
+        } else if (drag.divider) split(u * 100 + drag.offset);
+        else {
+          x = drag.x + u - drag.u;
+          y = drag.y + v - drag.v;
+          position();
+        }
+      };
+      frame.onlostpointercapture = (e) => {
+        pointers.delete(e.pointerId);
+        if (pointers.size === 1) {
+          const [[u, v]] = pointers.values();
+          drag = { u, v, x, y };
+        }
+      };
+      async function load(ids, camera) {
+        return Promise.all(
+          ids.map(async (id) => {
+            const image = new Image();
+            image.src = frames[[id, phase, camera].join("-")];
+            image.alt = modes[id] + " · " + views[camera];
+            await image.decode();
+            return image;
+          }),
+        );
+      }
+      async function show() {
+        const current = ++revision,
+          camera = view,
+          all = mode === "all";
+        const ids = all ? Object.keys(modes) : mode.split(",");
+        $("main").classList.toggle("grid", all);
+        for (const b of document.querySelectorAll("[data-pair]"))
+          b.setAttribute("aria-pressed", b.dataset.pair === mode);
+        for (const b of document.querySelectorAll("[data-view]"))
+          b.setAttribute("aria-pressed", b.dataset.view === view);
+        for (const b of document.querySelectorAll("[data-phase]"))
+          b.setAttribute("aria-pressed", b.dataset.phase === phase);
+        const hash = "#" + mode + "," + camera + "," + phase;
+        if (location.hash !== hash) history.replaceState(null, "", hash);
+        $("#status").textContent = "正在载入对照图…";
+        $("#resolution").textContent = "";
+        $("#originals").replaceChildren();
+        $("#hint").textContent = all
+          ? "双击任一张图同步放大，拖动查看同一处细节。"
+          : "拖动分界线或用左右键微调。双击放大，拖动查看细节。";
+        try {
+          const images = await load(ids, camera);
+          if (revision !== current) return;
+          const { naturalWidth: w, naturalHeight: h } = images[0];
+          if (
+            images.some(
+              (i) => i.naturalWidth !== 1920 || i.naturalHeight !== 1080,
+            )
+          )
+            throw Error("Image dimensions differ");
+          $("#resolution").textContent = w + " × " + h;
+          $("#originals").append("单图");
+          const active = all ? layers : [left, right];
+          if (!all) for (const el of layers.slice(1, -1)) el.replaceChildren();
+          images.forEach((image, i) => {
+            const tag = document.createElement("span");
+            tag.className = "tag";
+            tag.textContent = modes[ids[i]];
+            active[i].replaceChildren(image, tag);
+            const link = document.createElement("a");
+            link.href = image.src;
+            link.target = "_blank";
+            link.rel = "noopener";
+            link.textContent = modes[ids[i]];
+            link.setAttribute("aria-label", image.alt + "原尺寸");
+            $("#originals").append(link);
+          });
+          $("#status").textContent = "";
+          split(cut);
+        } catch {
+          if (revision === current)
+            $("#status").textContent =
+              "这组图片暂时无法对照，请切换机位或版本。";
+        }
+      }
+      for (const b of document.querySelectorAll("[data-phase]"))
+        b.onclick = () => {
+          phase = b.dataset.phase;
+          show();
+        };
+      const pairs = Array.from(document.querySelectorAll("[data-pair]"));
+      for (const b of pairs)
+        b.onclick = () => {
+          mode = b.dataset.pair;
+          split(50);
+          show();
+        };
+      for (const [id, label] of Object.entries(views)) {
+        const b = document.createElement("button");
+        b.textContent = label;
+        b.dataset.view = id;
+        b.onclick = () => {
+          if (view !== id) zoom(1);
+          view = id;
+          show();
+        };
+        $("#views").append(b);
+      }
+      function openComparison() {
+        const hash = location.hash.slice(1).split(",");
+        phase = ["rest", "motion"].includes(hash.at(-1))
+          ? hash.pop()
+          : "motion";
+        const camera = hash.pop(),
+          pair = hash.join(",");
+        mode = pairs.some((b) => b.dataset.pair === pair) ? pair : "A,E";
+        view = Object.hasOwn(views, camera) ? camera : "hero";
+        zoom(1);
+        split(50);
+        show();
+      }
+      window.addEventListener("hashchange", openComparison);
+      openComparison();
+    </script>
+  </body>
+</html>

@@ -1,4 +1,6 @@
 import * as T from "three";
+import { baked, cubeSize } from "./classroom";
+import { staticShadows } from "./classroom-shadows";
 import { trace } from "./optics";
 type Mesh = T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>;
 type Patch = (u: Record<string, T.IUniform>) => {
@@ -27,6 +29,15 @@ export function liveReflections(
   audit: Audit,
   fade: { value: number },
 ): LiveSet {
+  const refreshShadows = baked
+    ? staticShadows(
+        lights.children.filter(
+          (o) => o instanceof T.DirectionalLight && o.castShadow,
+        ) as T.DirectionalLight[],
+        model,
+        audit.dynamicNames.map((n) => byName.get(n)!),
+      )
+    : null;
   const arm = [
     "armature_bar",
     "armature_rivets",
@@ -52,7 +63,7 @@ export function liveReflections(
   const current = new T.Vector3();
   const zones = probes.map(({ id, position, receivers }) => {
     audit.probeUpdates[id] = 0;
-    const target = new T.WebGLCubeRenderTarget(192, {
+    const target = new T.WebGLCubeRenderTarget(cubeSize, {
       type: T.HalfFloatType,
       generateMipmaps: true,
       minFilter: T.LinearMipmapLinearFilter,
@@ -145,10 +156,14 @@ export function liveReflections(
       fade.value =
         1 - T.MathUtils.smoothstep(model.userData.bellMorph ?? 0, 0.001, 0.35);
       if (!fade.value) {
+        // Mode transitions can change visibility without moving a single
+        // transform. Drop both the dirty rectangle and the static cache.
+        refreshShadows?.(r, scene, args[2], true);
         force = true;
         return;
       }
       current.copy(center).applyMatrix4(ball.matrixWorld);
+      const refreshAll = force;
       const old = r.getRenderTarget(),
         alpha = r.getClearAlpha(),
         auto = r.autoClear;
@@ -180,6 +195,7 @@ export function liveReflections(
         r.autoClear = auto;
         r.setClearColor(saved, alpha);
         r.shadowMap.needsUpdate = true;
+        refreshShadows?.(r, scene, args[2], refreshAll);
       }
     };
     model.addEventListener("removed", () => {

@@ -1,5 +1,6 @@
 // Bell-only study. A deliberately uses the previous wear=D implementation unmodified.
 import * as T from "three";
+import { simple, adaptive, keySize, fillSize, directSteps } from "./classroom";
 import { pendingResources, trackDelivery } from "./delivery";
 import {
   refined,
@@ -196,13 +197,13 @@ export function installHybrid(
   }
   if (live) {
     const key = lights.children[0] as T.DirectionalLight;
-    key.shadow.mapSize.set(4096, 4096);
+    key.shadow.mapSize.set(keySize, keySize);
     key.shadow.normalBias = 0.00011;
     key.shadow.bias = -0.00009;
     const fill = lights.children[1] as T.DirectionalLight;
-    fill.castShadow = !q.has("noFillShadow");
+    fill.castShadow = !simple && !q.has("noFillShadow");
     fill.shadow = key.shadow.clone();
-    fill.shadow.mapSize.set(2048, 2048);
+    fill.shadow.mapSize.set(fillSize, fillSize);
     if (lut) matchColor(table, lut);
     overlays = liveReflections(
       model,
@@ -464,8 +465,25 @@ function patch(
         material.anisotropyB=normalize(cross(normal,material.anisotropyT));`,
       );
     }
-    if (live && !q.has("point"))
-      code = diskLights(code, refined && !q.has("oldSun") ? 96 : 16);
+    if (live && !simple && !q.has("point")) {
+      // Keep the same spiral samples, but compile each direct-light loop
+      // with a constant bound. uniformLoops reproduces the earlier trial.
+      const fixed = adaptive && !q.has("uniformLoops");
+      const specular = traced(name) || id === "coilL" || id === "coilR";
+      const steps =
+        q.has("studioOnly") && !specular ? 1 : keySize === 2048 ? 5 : 9;
+      code = diskLights(
+        code,
+        refined && !q.has("oldSun") ? 96 : 16,
+        fixed ? steps : undefined,
+      );
+      if (adaptive) {
+        declarations += "uniform int bellSunSteps;\n";
+        s.uniforms.bellSunSteps = directSteps;
+        if (!fixed)
+          code = code.replace("const int count=16;", "int count=bellSunSteps;");
+      }
+    }
     s.fragmentShader = declarations + code;
   };
   if (lut) matchColor(m, lut);

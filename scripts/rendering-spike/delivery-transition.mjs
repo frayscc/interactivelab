@@ -4,12 +4,21 @@ import fs from "node:fs/promises";
 import assert from "node:assert/strict";
 import sharp from "sharp";
 import { createHash } from "node:crypto";
-const out = "docs/rendering-evidence/delivery/";
+const classroom = process.argv.includes("--classroom");
+const out = classroom
+  ? "docs/rendering-evidence/classroom/"
+  : "docs/rendering-evidence/delivery/";
 const sha = (buf) => createHash("sha256").update(buf).digest("hex");
 const link = process.argv.includes("--link");
-const url = link ? "http://localhost:5179" : "http://localhost:5178";
+const url = classroom
+  ? "http://localhost:5180"
+  : link
+    ? "http://localhost:5179"
+    : "http://localhost:5178";
 const bench = "/scripts/rendering-spike/?";
-const query = "wear=D&hybrid=D&optics=1&oldSun&delivery=";
+const query =
+  "wear=D&hybrid=D&optics=1&oldSun&delivery=" +
+  (classroom ? "compact&classroom=" : "");
 const browser = await chromium.launch({
   channel: "chrome",
   headless: true,
@@ -23,7 +32,11 @@ const log = {
   errors: [],
 };
 async function page() {
-  const p = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const p = await browser.newPage({
+    viewport: classroom
+      ? { width: 1920, height: 1080 }
+      : { width: 1440, height: 900 },
+  });
   p.on("pageerror", (e) => log.errors.push(String(e)));
   p.on("console", (m) => {
     if (m.type() === "error") log.errors.push(m.text().slice(0, 300));
@@ -52,11 +65,14 @@ async function verify(tier, kind) {
   await p.waitForFunction(
     () => window.spike && window.deliveryAudit.readyMs > 0,
   );
-  const ref = await read(tier + "-direct");
+  const ref = classroom
+    ? { images: (await read(tier)).motion }
+    : await read(tier + "-direct");
   await p.evaluate(
     async ({ kind, cams }) => {
       const s = window.spike;
       Object.assign(s.views, cams);
+      window.classroomAudit?.setPhase("motion");
       s.resetClosed();
       if (kind === "open") {
         await s.opened();
@@ -105,7 +121,7 @@ async function verify(tier, kind) {
     },
   );
   const lo = await rgb(p);
-  if (kind !== "moving")
+  if (!classroom && kind !== "moving")
     assert.equal(lo, (await read("preview")).images[kind].rgb);
   send();
   await p.waitForFunction(
@@ -141,7 +157,33 @@ async function verify(tier, kind) {
   });
   const regenerated = await rgb(p);
   assert.equal(first, regenerated);
-  log.measurements.push({ tier, kind, ...state, lo, first, regenerated });
+  const phases = [];
+  if (classroom) {
+    for (const phase of ["rest", "motion"]) {
+      const unchanged = await p.evaluate((phase) => {
+        const s = window.spike;
+        window.classroomAudit.setPhase(phase);
+        s.host.requestRender(1);
+        s.host.renderIfNeeded(false, false);
+        return window.bellRef.getPose() === window.bellRef.pose;
+      }, phase);
+      assert.ok(unchanged);
+      const hash = await rgb(p);
+      if (phase === "motion") assert.equal(hash, first);
+      if (kind !== "moving")
+        assert.equal(hash, (await read(tier))[phase][kind].rgb);
+      phases.push({ phase, hash, unchanged });
+    }
+  }
+  log.measurements.push({
+    tier,
+    kind,
+    ...state,
+    lo,
+    first,
+    regenerated,
+    ...(classroom ? { phases } : {}),
+  });
   console.log("transition", tier, kind, state.strikes, state.refreshed.length);
   await p.close();
 }
@@ -222,10 +264,10 @@ async function interactive(tier) {
   await p.close();
 }
 try {
-  for (const tier of ["compact", "quality"]) {
+  for (const tier of classroom ? [..."ABCDE"] : ["compact", "quality"]) {
     if (!link)
       for (const kind of ["strike", "open", "moving"]) await verify(tier, kind);
-    await interactive(tier);
+    if (!classroom) await interactive(tier);
   }
   assert.deepEqual(log.errors, []);
   await fs.writeFile(
@@ -233,5 +275,10 @@ try {
     JSON.stringify(log, null, 2) + "\n",
   );
 } finally {
-  await browser.close();
+  await Promise.race([
+    browser.close(),
+    new Promise((r) => setTimeout(r, 5000).unref()),
+  ]);
 }
+
+if (classroom) process.exit(0);

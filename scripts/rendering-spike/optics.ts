@@ -1,12 +1,13 @@
 // D+ only. Near-field proxies are used for secondary rays. Primary geometry,
 // PBR maps, normals and mechanical transforms come directly from wear-C.glb.
 import * as T from "three";
+import { simple, adaptive, reflectionSteps } from "./classroom";
 import { termRig } from "./term-webgl";
 const q = new URLSearchParams(location.search);
 export const refined =
   !!termRig && q.get("hybrid") === "D" && q.get("optics") === "1";
 export const splitCoils = refined && !q.has("oldProbes");
-export const trace = refined && !q.has("oldRays");
+export const trace = refined && !simple && !q.has("oldRays");
 const types = ["bell_dome", "bell_cap_nut", "hammer_ball", "hammer_rod"];
 export const traced = (name: string) => trace && types.includes(name);
 const samples = 96;
@@ -255,6 +256,17 @@ export function opticalShader(
  }
  localColor=mix(localColor,integral/max(.0001,weightSum),${ball ? ".55" : cap ? ".8" : "1."});
  `;
+  if (adaptive) {
+    uniforms.bellRaySteps = reflectionSteps;
+    code =
+      "int rayCount=min(bellRaySteps," +
+      count +
+      ");\n" +
+      code
+        .replace("j<" + count + ";", "j<rayCount;")
+        .replaceAll(count + ".", "float(rayCount)");
+    return { helpers: "uniform int bellRaySteps;\n" + helpers(), code };
+  }
   return { helpers: helpers(), code };
 }
 

@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import path from "node:path";
+import { classroomIdle } from "./classroom-idle.mjs";
 
 // This server alone can opt the bell into the study profile. Keep the application's
 // imports, production build, other experiments and baseline function body intact.
@@ -8,6 +9,24 @@ const preview = {
   name: "electric-bell-fidelity-preview",
   enforce: "pre",
   transform(source, id) {
+    if (id === path.resolve("src/main.ts")) {
+      return (
+        'import { markFrame, finishFrame, adaptive as paceBell } from "/scripts/rendering-spike/classroom.ts";\n' +
+        source
+          .replace(
+            "const didRender = host.renderIfNeeded",
+            "markFrame(now); const didRender = host.renderIfNeeded",
+          )
+          .replace(
+            "const tel = activeExp.getTelemetry();",
+            "finishFrame(host,didRender);const tel = activeExp.getTelemetry();",
+          )
+          .replace(
+            "host.updateDynamicDpr(renderDelta);",
+            "if (!paceBell) host.updateDynamicDpr(renderDelta);",
+          )
+      );
+    }
     if (id === path.resolve("src/core/StageHost.ts")) {
       // A 60 Hz morph can stall between LabShell's .002 target tolerance
       // and the stage's .0005 per-frame cutoff. Preserve fractional steps
@@ -15,8 +34,13 @@ const preview = {
       const cutoff = "Math.abs(m - this.morphValue) < 0.0005";
       if (!source.includes(cutoff)) this.error("Stage morph filter changed");
       return (
+        'import {pace} from "/scripts/rendering-spike/classroom.ts";\n' +
         'import {delivery,pendingModel,deliveryModel} from "/scripts/rendering-spike/delivery.ts";\n' +
         source
+          .replace(
+            "if (!needsFrame) {",
+            "if (!pace(this,experimentActive || cameraAnimating || controlsMoved || this.cameraMoving,needsFrame)) { if(needsFrame){this.isIdle=false;return false;}",
+          )
           .replace(
             "loadStudioHdriEnvironment(this.renderer,",
             "if (!delivery) loadStudioHdriEnvironment(this.renderer,",
@@ -41,7 +65,7 @@ const preview = {
       if (!source.includes(marker)) this.error("Bell GLB loader changed");
       return (
         'import { termAsset } from "/scripts/rendering-spike/term-webgl.ts";\n' +
-        source
+        classroomIdle(source)
           .replace(marker, "ctx.loadGltf(termAsset ?? " + url + ")")
           .replace(
             "const localReflectionsEnabled = opts.morphValue < 0.5;",

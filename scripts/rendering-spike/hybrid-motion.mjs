@@ -7,7 +7,9 @@ import fs from "node:fs/promises";
 import assert from "node:assert/strict";
 import sharp from "sharp";
 
-const delivery = process.env.DELIVERY;
+const classroom = process.env.CLASSROOM;
+if (classroom) assert.match(classroom, /^[A-E]$/);
+const delivery = classroom ? "compact" : process.env.DELIVERY;
 if (delivery) assert.ok(["preview", "quality", "compact"].includes(delivery));
 const plus = !!delivery || process.env.OPTICS === "1";
 const mode = process.argv[2] ?? "D";
@@ -17,24 +19,27 @@ assert.ok(["A", "B", "C", "D"].includes(mode));
 const series = "docs/rendering-evidence/" + (plus ? "optics" : "hybrid");
 const out =
   process.env.MOTION_DIR ||
-  (delivery
-    ? "docs/rendering-evidence/delivery/motion-" + delivery
-    : series + (oldSun ? "/oldSun" : ""));
-const width = 1440,
-  height = 900;
+  (classroom
+    ? "docs/rendering-evidence/classroom/motion-" + classroom
+    : delivery
+      ? "docs/rendering-evidence/delivery/motion-" + delivery
+      : series + (oldSun ? "/oldSun" : ""));
+const width = classroom ? 1920 : 1440,
+  height = classroom ? 1080 : 900;
 const rig = JSON.parse(
   await fs.readFile("scripts/rendering-spike/term.json", "utf8"),
 );
 const url =
   "http://localhost:" +
-  (delivery ? 5178 : 5176) +
+  (classroom ? 5180 : delivery ? 5178 : 5176) +
   "/scripts/rendering-spike/?wear=D&hybrid=" +
   mode +
   (plus ? "&optics=1" : "") +
   (oldSun ? "&oldSun" : "") +
   (delivery
     ? "&delivery=" + (delivery === "preview" ? "compact" : delivery)
-    : "");
+    : "") +
+  (classroom ? "&classroom=" + classroom : "");
 await fs.mkdir(out, { recursive: true });
 const browser = await chromium.launch({
   channel: "chrome",
@@ -83,6 +88,8 @@ try {
     assert.equal(log.delivery.error, "");
     assert.equal(log.delivery.swaps, delivery === "preview" ? 0 : 1);
   }
+  if (classroom)
+    await page.evaluate(() => window.classroomAudit.setPhase("motion"));
   log.start = await page.evaluate(
     ({ rig, mode }) => {
       const {
@@ -132,7 +139,10 @@ try {
         if (o.isDirectionalLight && o.castShadow && o.shadow.map)
           shadowLights.push(o);
       });
-      const expected = mode === "D" ? ["key", "fill"] : ["key"];
+      const expected =
+        mode === "D" && window.classroomAudit?.group !== "B"
+          ? ["key", "fill"]
+          : ["key"];
       if (shadowLights.length !== expected.length)
         throw Error("Unexpected shadow light count");
       // Match by source position, not order. Each light has its own target
@@ -636,12 +646,20 @@ try {
     false,
     "schematic-lift",
   );
+  if (classroom) log.profile = await page.evaluate(() => window.classroomAudit);
   log.observed = await page.evaluate(() => window.motionObserved());
   log.end = await page.evaluate(() =>
     JSON.parse(JSON.stringify(window.hybridAudit ?? {})),
   );
 } finally {
-  await browser.close();
+  if (classroom) {
+    // Chrome helpers may retain the Playwright pipe after Chrome exits.
+    // Give the driver time to shut down without losing the completed reads.
+    await Promise.race([
+      browser.close(),
+      new Promise((resolve) => setTimeout(resolve, 5000).unref()),
+    ]);
+  } else await browser.close();
 }
 const summarize = (field) =>
   Object.values(log.samples).reduce((sum, s) => sum + s[field].pixels, 0);
@@ -777,13 +795,15 @@ if (mode === "D") {
   await sheet(
     "motion-D",
     [
-      delivery
-        ? delivery + "  ·  初始画面"
-        : oldSun
-          ? "D+ 16 点  ·  初始画面"
-          : plus
-            ? "D+  ·  初始画面"
-            : "D 组  ·  初始画面",
+      classroom
+        ? classroom + "  ·  初始画面"
+        : delivery
+          ? delivery + "  ·  初始画面"
+          : oldSun
+            ? "D+ 16 点  ·  初始画面"
+            : plus
+              ? "D+  ·  初始画面"
+              : "D 组  ·  初始画面",
       "运动或切换显示后",
       "回到相同姿态",
       "初始与回位的绝对差值 ×16",
@@ -871,7 +891,9 @@ if (mode !== "A") {
   assert.equal(log.summary.forcedColorPixels, 0);
   assert.equal(log.summary.forcedShadowTexels, 0);
   assert.deepEqual(log.summary.historyFailures, []);
-  for (const field of mode === "D" ? ["shadow", "fillShadow"] : ["shadow"]) {
+  for (const field of mode === "D" && classroom !== "B"
+    ? ["shadow", "fillShadow"]
+    : ["shadow"]) {
     for (const id of [
       "switch-lift",
       "screw_too_loose",
@@ -942,7 +964,7 @@ if (mode === "D") {
     "hammer",
   ]);
   assert.deepEqual(updated("combined"), [...zones].sort());
-  assert.equal(log.summary.forcedFillTexels, 0);
+  if (classroom !== "B") assert.equal(log.summary.forcedFillTexels, 0);
   assert.equal(log.summary.forcedCubeTexels, 0);
   for (const zone of zones) {
     assert.notEqual(
@@ -952,3 +974,5 @@ if (mode === "D") {
     );
   }
 }
+
+if (classroom) process.exit(0);

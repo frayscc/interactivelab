@@ -4,7 +4,9 @@
 
 基线 `f107ff5`（V8），实验分支 `experiment/rendering-fidelity-spike`，验证日期 2026-12-18 至 12-19。范围为直流电铃。现有产品源代码、UI/UX、物理状态机、其他实验与生产 GLB 均沿用基线。
 
-**最新结果见第 14 节。** [紧凑交互](http://localhost:5178/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=compact) · [模拟公网冷启动](http://localhost:5179/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=compact) · [保真交互](http://localhost:5178/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=quality) · [压缩前后三列对比](http://localhost:5178/docs/rendering-evidence/delivery/#all,hero) · [离线审阅](rendering-evidence/delivery/index.html)。建议优先看紧凑渐进版的首屏与高清切换。
+**最新结果见第 15 节。** [E 组课堂节能交互](http://localhost:5180/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=compact&classroom=E) · [五组同机位](http://localhost:5180/docs/rendering-evidence/classroom/#all,hero,motion) · [黄铜放大对照](http://localhost:5180/docs/rendering-evidence/classroom/#A,E,brass,motion) · [1080p 自测](http://localhost:5180/docs/rendering-evidence/classroom/test.html)。M4 上断闸回稳后停止绘制，普通 Windows 教室核显尚未实测。
+
+**资源压缩与渐进交付见第 14 节。** [紧凑交互](http://localhost:5178/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=compact) · [模拟公网冷启动](http://localhost:5179/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=compact) · [保真交互](http://localhost:5178/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=quality) · [压缩前后三列对比](http://localhost:5178/docs/rendering-evidence/delivery/#all,hero) · [离线审阅](rendering-evidence/delivery/index.html)。建议优先看紧凑渐进版的首屏与高清切换。
 
 **上一轮金属反射实验见第 13 节。** [D、D+、Cycles 三列对照](http://localhost:5176/docs/rendering-evidence/optics/#all,hero) · [最高画质交互](http://localhost:5176/?exp=electric-bell&wear=D&hybrid=D&optics=1) · [16 点交互](http://localhost:5176/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun) · [离线审阅](rendering-evidence/optics/index.html)。建议以 D+ 的近场反射作为下一步候选。最高画质不适合当前公网首屏，原因和实测数据见 13.5、13.6。
 
@@ -872,3 +874,141 @@ node "$s/check-delivery-evidence.mjs"
 最后一条命令也可单独离线运行，交叉核对已保存的画面哈希、运动历史、升级与网络记录。本轮三份实验 GLB 均通过 glTF 校验，0 错误、0 警告。电铃物理回归、实验 TypeScript 检查和生产构建通过，原有 Three.js 分包超过 500 kB 的构建提示仍在。
 
 **建议先审阅紧凑版的黄铜、触点和铁芯，再决定默认档位。** 正式上线前需要版本化资源清单与一致性检查、可控重试、真实公网和低显存终端的复测。实验 GLB 仍超过常规生产体积预算，显存峰值尚待验收，未推送或发布。正式架构迁移继续暂停。
+
+## 15. D+ 紧凑渐进版在 1080p 下的 GPU 负载和断闸停绘
+
+**建议优先在教室试用 E，保留 D 做近景对照。** M4 上 E 在响铃和连续切换视角时都稳定在 30 FPS，24 秒单项复测的 GPU 平均功率分别为 2.37 W 和 3.90 W。E 仍有可见的金属细节损失，GPU 也仍在工作。普通 Windows 教室核显的帧率、占用和功率均未验证，现阶段只建议试用。没有更换引擎或修改正式课堂页面。
+
+[五组运动采样对照](http://localhost:5180/docs/rendering-evidence/classroom/#all,hero,motion) · [静止画质](http://localhost:5180/docs/rendering-evidence/classroom/#all,hero,rest) · [A/E 击锤回弹](http://localhost:5180/docs/rendering-evidence/classroom/#A,E,rebound,motion) · [离线看图](rendering-evidence/classroom/index.html)
+
+E 组课堂实机截图可查看[持续响铃](rendering-evidence/classroom/ui-E-playing.webp)、[闸刀断开](rendering-evidence/classroom/ui-E-open.webp)、[交互面板](rendering-evidence/classroom/ui-E-controls.webp)与 [3D 原理](rendering-evidence/classroom/ui-E-schematic.webp)。原理模式切回实物并再次合闸后敲击恢复，控制台零错误。
+
+### 15.1 共同条件与五组方案
+
+从 `6d2a1ad` 的紧凑渐进版开始。保留第 14 节同一套电铃模型、45 个实物网格、72,224 个可见三角形、做旧贴图、摄影环境、Cycles 静态间接光、19 个静态反射环境和 11 个实时运动网格。模型和光照资源沿用原包。按钮、物理步长、播放速度和字幕保持原样。下表的字母仅指本节运行配置，点击组名进入原课堂操作界面。
+
+| 实时预览 | 方案 | 两盏灯的阴影边长，px | 运动时直接光 / 铃罩近场采样 | 7 个动态反射探针单面边长，px |
+|---|---|---|---|---|
+| [A](http://localhost:5180/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=compact&classroom=A) | 紧凑基准，修复断闸空转 | 4096 / 2048 | 16 / 96 | 192 |
+| [B](http://localhost:5180/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=compact&classroom=B) | 简化直接光，关闭额外近场采样和辅光阴影 | 4096 / 关闭 | 1 / 0 | 192 |
+| [C](http://localhost:5180/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=compact&classroom=C) | 保留 A 的采样，缓存静态阴影，局部重绘 | 4096 / 2048 | 16 / 96 | 192 |
+| [D](http://localhost:5180/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=compact&classroom=D) | C 加自适应采样和帧率 | 3072 / 1536 | 9 / 32 | 192 |
+| [E](http://localhost:5180/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=compact&classroom=E) | C 加 30 FPS 调度、精简采样和较小探针 | 2048 / 1024 | 5 / 16 | 128 |
+
+- **断闸停绘。** 旧版在开关已断开时仍将播放标志和求解器步进当作画面变化。五组均改为跟踪闸刀角度、衔铁位移、铃罩振动、电流、磁性、火花、叠加层消退和几何变化。回弹、余振和最后一帧完整显示后才进入静止。相机和控件可以独立唤醒重绘。保留物理时钟和页面回调。
+- **阴影。** C/D/E 在本机 GPU 上预绘制静态深度，预绘制时排除运动件。保留未受影响的区域，清除新旧运动包围盒在光空间的并集，外扩 4 个纹素，在区域内重画所有投影物。相同姿态跳过更新，透视和原理过渡回退全图。静态烘焙中仍排除运动件，实时反射采用当前姿态，不混合上一帧颜色。
+- **分辨率。** D/E 仅在真正绘制前限帧。静止约 150 ms 后恢复 DPR 1、16 / 96 采样并补画，阴影和探针仍为各自尺寸。高清升级后的前 600 ms 不参与降档，以约 1.2 秒为窗口。D 低于 48 FPS 后转 30 FPS，刷新页面后可重新评估上限。两组低于 27.5 FPS 逐级保护，二级采用 3 / 8 采样，三级、四级允许 DPR 0.85、0.72，稳定后可逐级恢复。降分辨率的结果不算通过原生 1080p 测试。
+
+### 15.2 同机位画质与残影
+
+![A 至 E 运动档，依次为全景、黄铜、线圈、击锤与闸刀](rendering-evidence/classroom/compare-motion.webp)
+
+[静止档对照大图](rendering-evidence/classroom/compare-rest.webp) · [A/E 无损局部对照](rendering-evidence/classroom/detail.webp) · [全部画质记录](rendering-evidence/classroom/difference.json) · [相机、物理状态与校验值示例](rendering-evidence/classroom/E.json)
+
+五组各截取运动与静止两套画面，每套 12 张，共 120 张。相机、34° 视场、投影矩阵、世界矩阵和机械姿态逐项对齐。用实际求解器定格，手动选择采样档以隔离运动幅度的影响。八个固定观察区沿用第 14 节的位置，按 1080 高度换算。另测断闸、敲击、回弹和预留背面视角。指标取自原始 1920 × 1080 Chrome 截图，拼图供审阅。SSIM 越接近 1 表示与 A 结构越接近，不能表示真实感百分比。
+
+| 组别 | 八区运动 MAE，0–255 | 运动 SSIM | 静止 MAE | 静止 SSIM | 运动时黄铜 SSIM |
+|---|---:|---:|---:|---:|---:|
+| A | 0 | 1 | 0 | 1 | 1 |
+| B | 3.456 | 0.9814 | 3.456 | 0.9814 | 0.9425 |
+| C | 0 | 1 | 0 | 1 | 1 |
+| D | 1.309 | 0.9863 | 0.556 | 0.9898 | 0.9834 |
+| E | 2.038 | 0.9826 | 0.989 | 0.9877 | 0.9715 |
+
+A 与 C 的 24 张图逐像素一致。B 的高光形状变化最明显，适合评估简化着色的收益。D 在运动中更接近 A。E 的线圈、接线柱和全景保留得好，铃罩特写容易看到高光附近的车纹、反射亮度和阴影细节变化。E 敲击区 SSIM 为 0.9732，静止后黄铜回到 0.9884。即使只看 E 的运动档，黄铜区域仍有 46.8% 的像素至少一个通道相差超过 5 级，需结合放大图判断。
+
+**残影检查。** 早期局部阴影方案在透视和原理切换后留下旧裁剪范围。已改为过渡期间清除裁剪、整图更新，返回实物时重新建立静态缓存。五组分别验证了 48 个姿态及 20 对不同历史回到同一姿态的结果。逐次强制重算颜色、主阴影、启用的辅阴影，并在反射开启的 40 个姿态读取 7 个探针的全部六个面。与常规更新比较，差异像素及纹素均为 0，历史配对失败 0。15 次渐进高清替换涵盖断闸、敲击和持续运动。替换前后模型实例、实验和姿态一致，探针全部刷新，第一张高清图与强制重算一致，静止再回运动后也一致。上述检查覆盖了采样状态，不代表穷举所有设备和时刻。
+
+[运动 A](rendering-evidence/classroom/motion-A/motion-D.json) · [B](rendering-evidence/classroom/motion-B/motion-D.json) · [C](rendering-evidence/classroom/motion-C/motion-D.json) · [D](rendering-evidence/classroom/motion-D/motion-D.json) · [E](rendering-evidence/classroom/motion-E/motion-D.json) · [高清切换记录](rendering-evidence/classroom/transition.json) · [144 组审图组合与五个交互入口](rendering-evidence/classroom/viewer.json)
+
+### 15.3 实机数据与取舍
+
+Apple Mac mini M4，16 GB，Chrome 159.0.8154.58 无头模式，WebGL 2，ANGLE Metal。实际课堂交互页面绘图缓冲 1920 × 1080，DPR 1，高清就绪后预热 2.6 秒。每次只运行一个测试页。先响铃 6 秒，再边响铃边每 610 ms 切换击锤、铁芯、电池、触点、全景等视角，待运镜开始后采 6 秒。最后断闸，等待 1.9 秒再采 3 秒。短测在下文的长时调度修正前完成，D/E 另做了修正后的加长复测。
+
+| 组别 | 响铃 FPS / P95 ms | 响铃 GPU 占用 / W | 运镜 FPS / P95 ms | 运镜 GPU 占用 / W | 断闸后 GPU 占用 / W |
+|---|---:|---:|---:|---:|---:|
+| 旧紧凑版 | — | — | — | — | 96.8% / 18.194 |
+| A | 56.66 / 33.2 | 100.0% / 17.739 | 51.00 / 33.4 | 96.5% / 15.593 | 10.7% / 0.136 |
+| B | 60.00 / 16.7 | 78.7% / 1.835 | 60.00 / 16.7 | 79.5% / 1.510 | 0.8% / 0.038 |
+| C | 60.00 / 16.7 | 98.7% / 17.945 | 53.48 / 33.3 | 94.2% / 14.563 | 0.3% / 0.029 |
+| D | 60.00 / 16.8 | 89.0% / 13.289 | 30.00 / 33.4 | 76.2% / 6.818 | 1.8% / 0.050 |
+| E | 30.00 / 33.4 | 69.6% / 1.750 | 30.00 / 33.4 | 67.5% / 2.967 | 8.1% / 0.117 |
+
+| 组别 | 首轮响铃 CPU / GPU ms | 首轮运镜 CPU / GPU ms | 反序复测响铃 FPS | 复测 GPU 占用 / W |
+|---|---:|---:|---:|---:|
+| A | 1.86 / 50.25 | 1.59 / 45.63 | 55.99 | 100.0% / 17.469 |
+| B | 1.43 / 11.08 | 1.49 / 11.02 | 60.00 | 78.0% / 1.710 |
+| C | 1.82 / 16.82 | 1.61 / 42.25 | 60.00 | 99.1% / 17.659 |
+| D | 1.56 / 34.84 | 3.03 / 19.59 | 60.00 | 89.6% / 7.966 |
+| E | 3.08 / 15.10 | 2.45 / 15.22 | 30.00 | 69.5% / 1.335 |
+
+[实测与逐帧日志](rendering-evidence/classroom/m4.json) · [反序响铃](rendering-evidence/classroom/m4-reverse.json) · [WebGL 调用计数](rendering-evidence/classroom/idle.json) · [采样脚本](../scripts/rendering-spike/gpu-power.py)
+
+- **断闸。** 独立拦截 WebGL 调用，旧版在约 2.21 秒内仍有 125 个回调发出绘制，合计 17,000 次 draw 和 500 次 clear。A–E 各观察 133 个回调，绘制、清屏和探针更新全部为 0。相机移动、再合闸、单步和故障切换能唤醒，暂停复位可重新静止。功率窗口中各新组也均为 0 帧。旧版无新增帧计数钩子，其 FPS 留空。
+- **测量口径。** 用实际提交绘制的 rAF 时间戳计算帧率和 P95 间隔，排除跳过的页面回调。显示器最终出帧和输入延迟未独立测量。CPU 为渲染提交耗时，GPU 为异步 WebGL 计时查询均值。部分查询值超过帧间隔，可能包含排队等开销，不能直接取倒数估算帧率。
+- **占用和功率。** 每秒约 4 次读取 AGXAccelerator 的 Device Utilization，按时间加权。IOReport Energy Model 的 GPU 能量差除以实测时间得到平均瓦数，同时以 GPUPH 计时核对采样时长。两项均覆盖系统中整个 GPU，包括桌面合成和其他进程。没有测单页独占功率、整机插座功耗或显存。时钟频率和背景活动会影响读数，尤其不宜按很小的空闲读数排序。
+- **决策。** C 做到了像素一致，仍接近满载。B 在运镜中功率最低，但丢掉的金属反射明显。D 更适合看高光细节，帧率和功率随场景浮动。E 用 30 FPS 换取较低负载并保留近场反射。A 对 E 同时改变了帧率和着色成本，不能把全部收益归给其中一个因素。
+
+### 15.4 发现并修正的两处性能问题
+
+**相同帧率下，着色成本可能相差很大。** 早期 E 已达 30 FPS，但运镜功率为 13.21 W，D 运镜只有 29.33 FPS、P95 50 ms。对 E 单独关闭近场、简化直接光、关闭辅光阴影，3.5 秒的运镜功率分别为 10.49、2.10、6.05 W。沿用相同螺旋采样点，把直接光着色器各档循环上限改为编译时常量，E 的 4 秒运镜功率降到 2.80 W。继续削减部分材质的光照得到 2.44 W，本轮保留完整材质覆盖。各项对照为短窗口，具体瓦数会浮动。
+
+[早期主测](rendering-evidence/classroom/m4-uniform.json) · [早期反序复测](rendering-evidence/classroom/m4-uniform-reverse.json) · [分项开关](rendering-evidence/classroom/ablate.json) · [固定循环上限](rendering-evidence/classroom/loops.json)
+
+**平均 30 FPS 也可能出现顿挫。** [离线首测](rendering-evidence/classroom/portable-before.json)连续运镜后段出现 50 / 16.7 ms 交替，P95 升到 50 ms。调度器以固定时间累加截止点，显示时钟微小偏差累积到容差边缘时会漏一拍再追帧。现在离截止点 1 ms 以内按当前回调重新对齐，非整倍刷新率保留分数余量。以九种合成时钟各回放 180 秒检查调度，另在 M4 断网 Chrome [实机复测](rendering-evidence/classroom/portable.json)。响铃、运镜各 10 秒，均为 30.0 FPS、P95 33.4 ms、最长间隔 33.5 ms，各敲击 84 次，断闸回稳后 2.2 秒内零重绘。合成时钟只用于检查算法，75 Hz 等非整倍刷新率仍可能有 40 ms 间隔。
+
+**以修正后的[加长实测](rendering-evidence/classroom/m4-extended.json)作为 D/E 选择依据。** 每段 24 秒，各段都敲击 202 次。实际绘制分辨率全程 1920 × 1080，均没有超过 40 ms 的间隔。E 两段各提交 720 帧，D 运镜中由不限帧切至 30 FPS。短测功率不宜外推到整堂课。
+
+| 组别与负载 | FPS | P95 / 最长间隔，ms | GPU 占用 | GPU 平均功率 |
+|---|---:|---:|---:|---:|
+| D 响铃 | 60.00 | 16.8 / 16.8 | 86.2% | 12.944 W |
+| D 运镜 | 30.25 | 33.4 / 33.5 | 78.1% | 7.102 W |
+| E 响铃 | 30.00 | 33.4 / 33.5 | 67.6% | 2.374 W |
+| E 运镜 | 30.00 | 33.4 / 33.5 | 71.7% | 3.903 W |
+
+本次断闸后 D/E 也都停止绘制，3 秒窗口内整机 GPU 分别为 8.9% / 0.115 W 和 0.1% / 0.023 W。结合首轮观察，E 回稳后整机 GPU 报告 0.1%–8.1%，功率为 0.023–0.117 W。
+
+### 15.5 教室实测与复现方式
+
+[本机 1080p 自动测试](http://localhost:5180/docs/rendering-evidence/classroom/test.html) · [测试页面源码](rendering-evidence/classroom/test.html) · [单文件打包脚本](../scripts/rendering-spike/classroom-portable.mjs)
+
+普通 Windows 核显暂时没有可用实机。已经生成可随 U 盘复制的 `assets/experiments/electric-bell/build/rendering-spike/classroom/bench-1080p.html`，约 24.68 MB，包含 31 项内置资源和课堂页面，独立于线上下载包。用桌面 Chrome 或 Edge 打开，选“开始测试”并保持前台，完成后可保存 JSON。测试版固定电铃，预览随窗口缩放，实测绘图缓冲独立核对。断网测试已验证不发 HTTP 请求，数据留在本机。Windows 上只记录浏览器可提供的指标，系统 GPU 占用和功率需在目标机器另行采集。
+
+本次采用的筛选标准为两段运动各自平均至少 29.5 FPS、P95 帧间隔 ≤ 35 ms、全程 DPR 1 和 1920 × 1080、两段都实际敲击、断闸回稳后 2.2 秒内不再绘制。它为 30 FPS 目标留出少量计时裕量。建议教室验收时接实际投影仪，记录屏幕刷新率与系统缩放，再检验持续运行与浏览器多任务。现有自测不覆盖整堂课的温度、降频和输入延迟。
+
+**复现。** 使用第 14 节已有输入和相同依赖。先启动独立服务器，另开终端执行后续步骤。计时阶段关闭其他动画或演示页，逐项串行。硬件计数器使用 Apple Silicon 上的 Python 3 脚本，其他设备可用 `FPS_ONLY=1`，结果另起文件名。下列脚本重跑会覆盖同名记录，可在单独工作树中运行。
+
+```bash
+node scripts/rendering-spike/delivery-server.mjs --classroom
+```
+
+```bash
+s=scripts/rendering-spike
+node "$s/check-classroom-pacer.mjs"
+node "$s/classroom-capture.mjs"
+node "$s/classroom-report.mjs"
+node "$s/check-classroom-viewer.mjs"
+node "$s/check-classroom-shell.mjs"
+node "$s/check-classroom-idle.mjs"
+for g in A B C D E; do
+  CLASSROOM="$g" node "$s/hybrid-motion.mjs" D
+done
+node "$s/delivery-transition.mjs" --classroom
+BENCH_NAME=m4 node "$s/classroom-benchmark.mjs"
+RING_ONLY=1 BENCH_NAME=m4-reverse node "$s/classroom-benchmark.mjs" C D B E A
+SECS=24 BENCH_NAME=m4-extended node "$s/classroom-benchmark.mjs" E D
+node "$s/classroom-portable.mjs"
+node "$s/check-classroom-portable.mjs"
+node "$s/check-classroom-evidence.mjs" m4 m4-reverse m4-extended
+```
+
+早期着色器记录中的 D、E 尚未采用固定循环上限。复测时附上 `uniformLoops`，时钟使用新版。历史失败的离线记录保留供审计。当前包在本地生成，不随 Git 提交。计时回放脚本使用支持直接导入 TypeScript 的 Node 24。
+
+```bash
+s=scripts/rendering-spike
+BENCH_NAME=uniform-retry node "$s/classroom-benchmark.mjs" old A E+uniformLoops B D+uniformLoops C
+SECS=3.5 SKIP_OPEN=1 BENCH_NAME=ablate-retry node "$s/classroom-benchmark.mjs" E+uniformLoops+oldRays E+uniformLoops+point E+uniformLoops+noFillShadow
+SECS=4 SKIP_OPEN=1 BENCH_NAME=loops-retry node "$s/classroom-benchmark.mjs" E+fixedLoops E+studioOnly D+fixedLoops
+```
+
+**回退与集成边界。** 去掉 `classroom` 参数或使用第 14 节的 5178 预览即可回到原紧凑版。生产构建未启用实验补丁。预览与紧凑 GLB 的 SHA-256 和上轮零错误、零警告的校验记录一致。本轮未重新建模或烘焙。电铃物理回归、实验 TypeScript 检查和生产构建通过，现有 Three.js 分包超过 500 kB 的提示仍在。正式移植前需在真实核显上验证，再把预览构建钩子改为受支持的渲染接口，尤其要覆盖 Three.js 阴影更新流程变更和显卡上下文恢复。暂不迁移、推送或发布。

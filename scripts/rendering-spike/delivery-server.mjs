@@ -7,8 +7,11 @@ import { extname, resolve, relative } from "node:path";
 import { brotliCompressSync, constants } from "node:zlib";
 import { createHash } from "node:crypto";
 const assets = "assets/experiments/electric-bell/build/rendering-spike/";
-const site = assets + "delivery/site";
-const present = "docs/rendering-evidence/delivery/";
+const classroom = process.argv.includes("--classroom");
+const port = classroom ? 5180 : 5178;
+const site = assets + (classroom ? "classroom/site" : "delivery/site");
+const present =
+  "docs/rendering-evidence/" + (classroom ? "classroom" : "delivery") + "/";
 const compressed = assets + "delivery/http";
 if (!process.argv.includes("--serve")) {
   await build({
@@ -131,6 +134,6 @@ const server = createServer(async (req, res) => {
     res.end();
   }
 });
-server.listen(5178, "127.0.0.1", () =>
-  console.log("Ready http://localhost:5178/"),
+server.listen(port, "127.0.0.1", () =>
+  console.log("Ready http://localhost:" + port + "/"),
 );

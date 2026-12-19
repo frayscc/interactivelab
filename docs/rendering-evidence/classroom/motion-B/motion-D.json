@@ -1,0 +1,5396 @@
+{
+  "mode": "D",
+  "url": "http://localhost:5180/scripts/rendering-spike/?wear=D&hybrid=D&optics=1&oldSun&delivery=compact&classroom=B",
+  "browser": "159.0.8154.58",
+  "width": 1920,
+  "height": 1080,
+  "errors": [],
+  "samples": {
+    "hero-rest": {
+      "view": "hero",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0,
+      "stage": 0,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 0,
+      "moved": [],
+      "intermediate": 0,
+      "prior": {
+        "updates": 14,
+        "probes": {
+          "dome": 2,
+          "hammer": 2,
+          "coilL": 2,
+          "coilR": 2,
+          "contact": 2,
+          "switch": 2,
+          "battery": 2
+        }
+      },
+      "regular": {
+        "updates": 14,
+        "probes": {
+          "dome": 2,
+          "hammer": 2,
+          "coilL": 2,
+          "coilR": 2,
+          "contact": 2,
+          "switch": 2,
+          "battery": 2
+        }
+      },
+      "forced": {
+        "updates": 21,
+        "probes": {
+          "dome": 3,
+          "hammer": 3,
+          "coilL": 3,
+          "coilR": 3,
+          "contact": 3,
+          "switch": 3,
+          "battery": 3
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "0b720716ff04c97f489664c7612ef190b12128640dd6b0223a5bd0624cef03f3",
+      "first": "557e2801b14d325fe4701218377fefbb2627bc7b5a0a8b2d7a202ed135414e34",
+      "shadow": "be5a9bbe790280c52a2e31ab2d5d9c0b3df5c1cf8e2059ea35f0304c5aeef44a",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 1911,
+          "sha256": "8480524ecfcc8a7a4191fb3d529f47872b4d9156979bb792d2ea24de7ba5573e"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 29278,
+          "sha256": "c6e72418ede728398c245af2656acea62a2fc3798b6fdf7a9170c1bf80ebf919"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 10666,
+          "sha256": "ef09e081d05ab6af5bbcb3546317a13b72f7716aef6c191a4b2fcdd40423cf6b"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 13294,
+          "sha256": "2ee040c82781e06a8d2befdb8f047cb3562d5f69c84691702b7898063920938c"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 38486,
+          "sha256": "2a2b34718f52179e941c5caed93d720549142f3791ba6bf7624b196240c813f5"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 9050,
+          "sha256": "e6349ce20782e53ec1e954060cc8dc280cb11e025b5ddce4803a382a6a14bf26"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 85,
+          "sha256": "7225293c6cacf543ae60e094e1bf8fac5ccc74d8073596323af9185f660b6666"
+        }
+      }
+    },
+    "contact-rest": {
+      "view": "contact",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0,
+      "stage": 0,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 0,
+      "moved": [],
+      "intermediate": 0,
+      "prior": {
+        "updates": 21,
+        "probes": {
+          "dome": 3,
+          "hammer": 3,
+          "coilL": 3,
+          "coilR": 3,
+          "contact": 3,
+          "switch": 3,
+          "battery": 3
+        }
+      },
+      "regular": {
+        "updates": 21,
+        "probes": {
+          "dome": 3,
+          "hammer": 3,
+          "coilL": 3,
+          "coilR": 3,
+          "contact": 3,
+          "switch": 3,
+          "battery": 3
+        }
+      },
+      "forced": {
+        "updates": 28,
+        "probes": {
+          "dome": 4,
+          "hammer": 4,
+          "coilL": 4,
+          "coilR": 4,
+          "contact": 4,
+          "switch": 4,
+          "battery": 4
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "e097a09cafc9a669234babd451afce360f5490fcf1083676cb193bc417549590",
+      "first": "f06a635d0cbde951a0a9e5282c741eeb69db6f965887820f4d328623a6a02450",
+      "shadow": "be5a9bbe790280c52a2e31ab2d5d9c0b3df5c1cf8e2059ea35f0304c5aeef44a",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 1911,
+          "sha256": "8480524ecfcc8a7a4191fb3d529f47872b4d9156979bb792d2ea24de7ba5573e"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 29278,
+          "sha256": "c6e72418ede728398c245af2656acea62a2fc3798b6fdf7a9170c1bf80ebf919"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 10666,
+          "sha256": "ef09e081d05ab6af5bbcb3546317a13b72f7716aef6c191a4b2fcdd40423cf6b"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 13294,
+          "sha256": "2ee040c82781e06a8d2befdb8f047cb3562d5f69c84691702b7898063920938c"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 38486,
+          "sha256": "2a2b34718f52179e941c5caed93d720549142f3791ba6bf7624b196240c813f5"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 9050,
+          "sha256": "e6349ce20782e53ec1e954060cc8dc280cb11e025b5ddce4803a382a6a14bf26"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 85,
+          "sha256": "7225293c6cacf543ae60e094e1bf8fac5ccc74d8073596323af9185f660b6666"
+        }
+      }
+    },
+    "hammer-rest": {
+      "view": "hammer",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0,
+      "stage": 0,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 0,
+      "moved": [],
+      "intermediate": 0,
+      "prior": {
+        "updates": 28,
+        "probes": {
+          "dome": 4,
+          "hammer": 4,
+          "coilL": 4,
+          "coilR": 4,
+          "contact": 4,
+          "switch": 4,
+          "battery": 4
+        }
+      },
+      "regular": {
+        "updates": 28,
+        "probes": {
+          "dome": 4,
+          "hammer": 4,
+          "coilL": 4,
+          "coilR": 4,
+          "contact": 4,
+          "switch": 4,
+          "battery": 4
+        }
+      },
+      "forced": {
+        "updates": 35,
+        "probes": {
+          "dome": 5,
+          "hammer": 5,
+          "coilL": 5,
+          "coilR": 5,
+          "contact": 5,
+          "switch": 5,
+          "battery": 5
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "7e80bb8ac2eefa80e6c327f5b27d56e8980d12c24e0c8ed0dd771ea1aa161628",
+      "first": "ab0df4587b12ca5b509c59dd07f0028d4e88bba7707f84ab79b2db056171d809",
+      "shadow": "be5a9bbe790280c52a2e31ab2d5d9c0b3df5c1cf8e2059ea35f0304c5aeef44a",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 1911,
+          "sha256": "8480524ecfcc8a7a4191fb3d529f47872b4d9156979bb792d2ea24de7ba5573e"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 29278,
+          "sha256": "c6e72418ede728398c245af2656acea62a2fc3798b6fdf7a9170c1bf80ebf919"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 10666,
+          "sha256": "ef09e081d05ab6af5bbcb3546317a13b72f7716aef6c191a4b2fcdd40423cf6b"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 13294,
+          "sha256": "2ee040c82781e06a8d2befdb8f047cb3562d5f69c84691702b7898063920938c"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 38486,
+          "sha256": "2a2b34718f52179e941c5caed93d720549142f3791ba6bf7624b196240c813f5"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 9050,
+          "sha256": "e6349ce20782e53ec1e954060cc8dc280cb11e025b5ddce4803a382a6a14bf26"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 85,
+          "sha256": "7225293c6cacf543ae60e094e1bf8fac5ccc74d8073596323af9185f660b6666"
+        }
+      }
+    },
+    "lever-rest": {
+      "view": "lever",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0,
+      "stage": 0,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 0,
+      "moved": [],
+      "intermediate": 0,
+      "prior": {
+        "updates": 35,
+        "probes": {
+          "dome": 5,
+          "hammer": 5,
+          "coilL": 5,
+          "coilR": 5,
+          "contact": 5,
+          "switch": 5,
+          "battery": 5
+        }
+      },
+      "regular": {
+        "updates": 35,
+        "probes": {
+          "dome": 5,
+          "hammer": 5,
+          "coilL": 5,
+          "coilR": 5,
+          "contact": 5,
+          "switch": 5,
+          "battery": 5
+        }
+      },
+      "forced": {
+        "updates": 42,
+        "probes": {
+          "dome": 6,
+          "hammer": 6,
+          "coilL": 6,
+          "coilR": 6,
+          "contact": 6,
+          "switch": 6,
+          "battery": 6
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "23016339d2b20ebb8f18dcfa9dc4b4c105db429d02b5827d38fafc4e9de53edb",
+      "first": "45dbf113a6c5645368b541b8f9e9335b5d0741e0ba3105169839a5f3f671e6f5",
+      "shadow": "be5a9bbe790280c52a2e31ab2d5d9c0b3df5c1cf8e2059ea35f0304c5aeef44a",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 1911,
+          "sha256": "8480524ecfcc8a7a4191fb3d529f47872b4d9156979bb792d2ea24de7ba5573e"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 29278,
+          "sha256": "c6e72418ede728398c245af2656acea62a2fc3798b6fdf7a9170c1bf80ebf919"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 10666,
+          "sha256": "ef09e081d05ab6af5bbcb3546317a13b72f7716aef6c191a4b2fcdd40423cf6b"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 13294,
+          "sha256": "2ee040c82781e06a8d2befdb8f047cb3562d5f69c84691702b7898063920938c"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 38486,
+          "sha256": "2a2b34718f52179e941c5caed93d720549142f3791ba6bf7624b196240c813f5"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 9050,
+          "sha256": "e6349ce20782e53ec1e954060cc8dc280cb11e025b5ddce4803a382a6a14bf26"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 85,
+          "sha256": "7225293c6cacf543ae60e094e1bf8fac5ccc74d8073596323af9185f660b6666"
+        }
+      }
+    },
+    "switch-lift": {
+      "view": "lever",
+      "morph": 0,
+      "switchAngle": 0.5318750000000001,
+      "theta": 0,
+      "stage": -1,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 0,
+      "moved": [
+        "switch_blade",
+        "switch_handle"
+      ],
+      "intermediate": 3,
+      "prior": {
+        "updates": 42,
+        "probes": {
+          "dome": 6,
+          "hammer": 6,
+          "coilL": 6,
+          "coilR": 6,
+          "contact": 6,
+          "switch": 6,
+          "battery": 6
+        }
+      },
+      "regular": {
+        "updates": 48,
+        "probes": {
+          "dome": 6,
+          "hammer": 6,
+          "coilL": 6,
+          "coilR": 6,
+          "contact": 6,
+          "switch": 9,
+          "battery": 9
+        }
+      },
+      "forced": {
+        "updates": 55,
+        "probes": {
+          "dome": 7,
+          "hammer": 7,
+          "coilL": 7,
+          "coilR": 7,
+          "contact": 7,
+          "switch": 10,
+          "battery": 10
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "b976ecc7240cb7101833bdf9d023df3a8c23c55cc52c3d1f2f40c0aa5c75041d",
+      "first": "a4854c4168e790be10f18bf5817700d0b40f27492578edecdd83adc5d00c5d53",
+      "shadow": "ebd1a1eeae0e3a773618701747112c3aba0264ffc699d9afd4dede054723aecc",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 1911,
+          "sha256": "8480524ecfcc8a7a4191fb3d529f47872b4d9156979bb792d2ea24de7ba5573e"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 29278,
+          "sha256": "c6e72418ede728398c245af2656acea62a2fc3798b6fdf7a9170c1bf80ebf919"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 10666,
+          "sha256": "ef09e081d05ab6af5bbcb3546317a13b72f7716aef6c191a4b2fcdd40423cf6b"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 13294,
+          "sha256": "2ee040c82781e06a8d2befdb8f047cb3562d5f69c84691702b7898063920938c"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 38486,
+          "sha256": "2a2b34718f52179e941c5caed93d720549142f3791ba6bf7624b196240c813f5"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 221184,
+          "sha256": "84fd03120ee7b1d9943d7c21ccd9bf3a4e79dd7e528bed54b164084ea75264a5"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 152,
+          "sha256": "cf5a6259c00951d69d94f82e5be69a90ac8f3de9f66bce62e2e9aa8b79937676"
+        }
+      }
+    },
+    "switch-open": {
+      "view": "lever",
+      "morph": 0,
+      "switchAngle": 0.92,
+      "theta": 0,
+      "stage": -1,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 0,
+      "moved": [
+        "switch_blade",
+        "switch_handle"
+      ],
+      "intermediate": 36,
+      "prior": {
+        "updates": 55,
+        "probes": {
+          "dome": 7,
+          "hammer": 7,
+          "coilL": 7,
+          "coilR": 7,
+          "contact": 7,
+          "switch": 10,
+          "battery": 10
+        }
+      },
+      "regular": {
+        "updates": 99,
+        "probes": {
+          "dome": 7,
+          "hammer": 7,
+          "coilL": 7,
+          "coilR": 7,
+          "contact": 7,
+          "switch": 32,
+          "battery": 32
+        }
+      },
+      "forced": {
+        "updates": 106,
+        "probes": {
+          "dome": 8,
+          "hammer": 8,
+          "coilL": 8,
+          "coilR": 8,
+          "contact": 8,
+          "switch": 33,
+          "battery": 33
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "feca2a7285f409366279aecbcbc8f998e5be50a68c1ded945be60899a410392b",
+      "first": "5d66fbeae7d8b170d83688664baec5f48ca843dbc83145472c0beed18c9631a1",
+      "shadow": "f32db4de4b6c805124c12a4e610cb293bcd994de41866f341d5b09065dc47091",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 1911,
+          "sha256": "8480524ecfcc8a7a4191fb3d529f47872b4d9156979bb792d2ea24de7ba5573e"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 29278,
+          "sha256": "c6e72418ede728398c245af2656acea62a2fc3798b6fdf7a9170c1bf80ebf919"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 10666,
+          "sha256": "ef09e081d05ab6af5bbcb3546317a13b72f7716aef6c191a4b2fcdd40423cf6b"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 13294,
+          "sha256": "2ee040c82781e06a8d2befdb8f047cb3562d5f69c84691702b7898063920938c"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 38486,
+          "sha256": "2a2b34718f52179e941c5caed93d720549142f3791ba6bf7624b196240c813f5"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 28684,
+          "sha256": "38f769e13d58c6975ffbad1e1aeba4d888734c967cf1227c90d1b0394a18e555"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 244,
+          "sha256": "0bc43ffd6c7d9e759adf1a0a8f923f5c4784cdf00f6f4cabc117a1ff1a1a5f4a"
+        }
+      }
+    },
+    "switch-close": {
+      "view": "lever",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0,
+      "stage": -1,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 0,
+      "moved": [
+        "switch_blade",
+        "switch_handle"
+      ],
+      "intermediate": 72,
+      "prior": {
+        "updates": 106,
+        "probes": {
+          "dome": 8,
+          "hammer": 8,
+          "coilL": 8,
+          "coilR": 8,
+          "contact": 8,
+          "switch": 33,
+          "battery": 33
+        }
+      },
+      "regular": {
+        "updates": 156,
+        "probes": {
+          "dome": 8,
+          "hammer": 8,
+          "coilL": 8,
+          "coilR": 8,
+          "contact": 8,
+          "switch": 58,
+          "battery": 58
+        }
+      },
+      "forced": {
+        "updates": 163,
+        "probes": {
+          "dome": 9,
+          "hammer": 9,
+          "coilL": 9,
+          "coilR": 9,
+          "contact": 9,
+          "switch": 59,
+          "battery": 59
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "23016339d2b20ebb8f18dcfa9dc4b4c105db429d02b5827d38fafc4e9de53edb",
+      "first": "45dbf113a6c5645368b541b8f9e9335b5d0741e0ba3105169839a5f3f671e6f5",
+      "shadow": "be5a9bbe790280c52a2e31ab2d5d9c0b3df5c1cf8e2059ea35f0304c5aeef44a",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 1911,
+          "sha256": "8480524ecfcc8a7a4191fb3d529f47872b4d9156979bb792d2ea24de7ba5573e"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 29278,
+          "sha256": "c6e72418ede728398c245af2656acea62a2fc3798b6fdf7a9170c1bf80ebf919"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 10666,
+          "sha256": "ef09e081d05ab6af5bbcb3546317a13b72f7716aef6c191a4b2fcdd40423cf6b"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 13294,
+          "sha256": "2ee040c82781e06a8d2befdb8f047cb3562d5f69c84691702b7898063920938c"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 38486,
+          "sha256": "2a2b34718f52179e941c5caed93d720549142f3791ba6bf7624b196240c813f5"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 9050,
+          "sha256": "e6349ce20782e53ec1e954060cc8dc280cb11e025b5ddce4803a382a6a14bf26"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 85,
+          "sha256": "7225293c6cacf543ae60e094e1bf8fac5ccc74d8073596323af9185f660b6666"
+        }
+      }
+    },
+    "cell_reversed": {
+      "view": "contact",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0,
+      "stage": 1,
+      "screwOffsetMm": 0,
+      "faultMode": "cell_reversed",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 63.89999999999957,
+      "strikeCount": 0,
+      "moved": [],
+      "intermediate": 88,
+      "prior": {
+        "updates": 163,
+        "probes": {
+          "dome": 9,
+          "hammer": 9,
+          "coilL": 9,
+          "coilR": 9,
+          "contact": 9,
+          "switch": 59,
+          "battery": 59
+        }
+      },
+      "regular": {
+        "updates": 163,
+        "probes": {
+          "dome": 9,
+          "hammer": 9,
+          "coilL": 9,
+          "coilR": 9,
+          "contact": 9,
+          "switch": 59,
+          "battery": 59
+        }
+      },
+      "forced": {
+        "updates": 170,
+        "probes": {
+          "dome": 10,
+          "hammer": 10,
+          "coilL": 10,
+          "coilR": 10,
+          "contact": 10,
+          "switch": 60,
+          "battery": 60
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "e097a09cafc9a669234babd451afce360f5490fcf1083676cb193bc417549590",
+      "first": "f06a635d0cbde951a0a9e5282c741eeb69db6f965887820f4d328623a6a02450",
+      "shadow": "be5a9bbe790280c52a2e31ab2d5d9c0b3df5c1cf8e2059ea35f0304c5aeef44a",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 1911,
+          "sha256": "8480524ecfcc8a7a4191fb3d529f47872b4d9156979bb792d2ea24de7ba5573e"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 29278,
+          "sha256": "c6e72418ede728398c245af2656acea62a2fc3798b6fdf7a9170c1bf80ebf919"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 10666,
+          "sha256": "ef09e081d05ab6af5bbcb3546317a13b72f7716aef6c191a4b2fcdd40423cf6b"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 13294,
+          "sha256": "2ee040c82781e06a8d2befdb8f047cb3562d5f69c84691702b7898063920938c"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 38486,
+          "sha256": "2a2b34718f52179e941c5caed93d720549142f3791ba6bf7624b196240c813f5"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 9050,
+          "sha256": "e6349ce20782e53ec1e954060cc8dc280cb11e025b5ddce4803a382a6a14bf26"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 85,
+          "sha256": "7225293c6cacf543ae60e094e1bf8fac5ccc74d8073596323af9185f660b6666"
+        }
+      }
+    },
+    "weak_battery": {
+      "view": "contact",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.01508834685176632,
+      "stage": 4,
+      "screwOffsetMm": 0,
+      "faultMode": "weak_battery",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 63.89999999999957,
+      "strikeCount": 0,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "contact_leaf_strip",
+        "contact_pad",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 104,
+      "prior": {
+        "updates": 170,
+        "probes": {
+          "dome": 10,
+          "hammer": 10,
+          "coilL": 10,
+          "coilR": 10,
+          "contact": 10,
+          "switch": 60,
+          "battery": 60
+        }
+      },
+      "regular": {
+        "updates": 250,
+        "probes": {
+          "dome": 26,
+          "hammer": 26,
+          "coilL": 26,
+          "coilR": 26,
+          "contact": 26,
+          "switch": 60,
+          "battery": 60
+        }
+      },
+      "forced": {
+        "updates": 257,
+        "probes": {
+          "dome": 27,
+          "hammer": 27,
+          "coilL": 27,
+          "coilR": 27,
+          "contact": 27,
+          "switch": 61,
+          "battery": 61
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "2829d0e6b5128c8bd2dc58bdaaf668ce09779ab5f0ab7491be86f946afee5cdc",
+      "first": "4821670d2d25322f9b7a6899bae0f9fad4ffacb91400a220583ec719828fc0b2",
+      "shadow": "4b1a17d57e3d171ad249ed4f680a55337e9f9a470f1ce5f69760a42e80ac2983",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 1960,
+          "sha256": "f031f7c8bae3a669ab3b80b71d004a7aac200ce66867b1bcbbbede70e94a0e2c"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 37087,
+          "sha256": "0c5bda3ae9c59064219424348d043a1a0ccce4a49db176fbc1f7e65169833f36"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 11033,
+          "sha256": "1b3a208c64050d7ef501cfe5773561ae58e0c901921474715b51aef8a1b7368a"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 13695,
+          "sha256": "e9d75e5a296805e5198df059d42b83a207730a41d6d833ca303d6bef9b56beba"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 37962,
+          "sha256": "44e3f46b18557fe8d1d6d599e8b93554e55be2dbcb36ba49731cbc75bf9f0b1c"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 9050,
+          "sha256": "e6349ce20782e53ec1e954060cc8dc280cb11e025b5ddce4803a382a6a14bf26"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 85,
+          "sha256": "7225293c6cacf543ae60e094e1bf8fac5ccc74d8073596323af9185f660b6666"
+        }
+      }
+    },
+    "wire_broken": {
+      "view": "contact",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0,
+      "stage": 1,
+      "screwOffsetMm": 0,
+      "faultMode": "wire_broken",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 63.89999999999957,
+      "strikeCount": 0,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "contact_leaf_strip",
+        "contact_pad",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 120,
+      "prior": {
+        "updates": 257,
+        "probes": {
+          "dome": 27,
+          "hammer": 27,
+          "coilL": 27,
+          "coilR": 27,
+          "contact": 27,
+          "switch": 61,
+          "battery": 61
+        }
+      },
+      "regular": {
+        "updates": 262,
+        "probes": {
+          "dome": 28,
+          "hammer": 28,
+          "coilL": 28,
+          "coilR": 28,
+          "contact": 28,
+          "switch": 61,
+          "battery": 61
+        }
+      },
+      "forced": {
+        "updates": 269,
+        "probes": {
+          "dome": 29,
+          "hammer": 29,
+          "coilL": 29,
+          "coilR": 29,
+          "contact": 29,
+          "switch": 62,
+          "battery": 62
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "e097a09cafc9a669234babd451afce360f5490fcf1083676cb193bc417549590",
+      "first": "f06a635d0cbde951a0a9e5282c741eeb69db6f965887820f4d328623a6a02450",
+      "shadow": "be5a9bbe790280c52a2e31ab2d5d9c0b3df5c1cf8e2059ea35f0304c5aeef44a",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 1911,
+          "sha256": "8480524ecfcc8a7a4191fb3d529f47872b4d9156979bb792d2ea24de7ba5573e"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 29278,
+          "sha256": "c6e72418ede728398c245af2656acea62a2fc3798b6fdf7a9170c1bf80ebf919"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 10666,
+          "sha256": "ef09e081d05ab6af5bbcb3546317a13b72f7716aef6c191a4b2fcdd40423cf6b"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 13294,
+          "sha256": "2ee040c82781e06a8d2befdb8f047cb3562d5f69c84691702b7898063920938c"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 38486,
+          "sha256": "2a2b34718f52179e941c5caed93d720549142f3791ba6bf7624b196240c813f5"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 9050,
+          "sha256": "e6349ce20782e53ec1e954060cc8dc280cb11e025b5ddce4803a382a6a14bf26"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 85,
+          "sha256": "7225293c6cacf543ae60e094e1bf8fac5ccc74d8073596323af9185f660b6666"
+        }
+      }
+    },
+    "contact_oxidized": {
+      "view": "contact",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0,
+      "stage": 1,
+      "screwOffsetMm": 0,
+      "faultMode": "contact_oxidized",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 63.89999999999957,
+      "strikeCount": 0,
+      "moved": [],
+      "intermediate": 136,
+      "prior": {
+        "updates": 269,
+        "probes": {
+          "dome": 29,
+          "hammer": 29,
+          "coilL": 29,
+          "coilR": 29,
+          "contact": 29,
+          "switch": 62,
+          "battery": 62
+        }
+      },
+      "regular": {
+        "updates": 269,
+        "probes": {
+          "dome": 29,
+          "hammer": 29,
+          "coilL": 29,
+          "coilR": 29,
+          "contact": 29,
+          "switch": 62,
+          "battery": 62
+        }
+      },
+      "forced": {
+        "updates": 276,
+        "probes": {
+          "dome": 30,
+          "hammer": 30,
+          "coilL": 30,
+          "coilR": 30,
+          "contact": 30,
+          "switch": 63,
+          "battery": 63
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "e097a09cafc9a669234babd451afce360f5490fcf1083676cb193bc417549590",
+      "first": "f06a635d0cbde951a0a9e5282c741eeb69db6f965887820f4d328623a6a02450",
+      "shadow": "be5a9bbe790280c52a2e31ab2d5d9c0b3df5c1cf8e2059ea35f0304c5aeef44a",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 1911,
+          "sha256": "8480524ecfcc8a7a4191fb3d529f47872b4d9156979bb792d2ea24de7ba5573e"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 29278,
+          "sha256": "c6e72418ede728398c245af2656acea62a2fc3798b6fdf7a9170c1bf80ebf919"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 10666,
+          "sha256": "ef09e081d05ab6af5bbcb3546317a13b72f7716aef6c191a4b2fcdd40423cf6b"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 13294,
+          "sha256": "2ee040c82781e06a8d2befdb8f047cb3562d5f69c84691702b7898063920938c"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 38486,
+          "sha256": "2a2b34718f52179e941c5caed93d720549142f3791ba6bf7624b196240c813f5"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 9050,
+          "sha256": "e6349ce20782e53ec1e954060cc8dc280cb11e025b5ddce4803a382a6a14bf26"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 85,
+          "sha256": "7225293c6cacf543ae60e094e1bf8fac5ccc74d8073596323af9185f660b6666"
+        }
+      }
+    },
+    "screw_too_loose": {
+      "view": "contact",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0,
+      "stage": 2,
+      "screwOffsetMm": 1.4,
+      "faultMode": "screw_too_loose",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 63.89999999999957,
+      "strikeCount": 0,
+      "moved": [
+        "contact_screw001"
+      ],
+      "intermediate": 152,
+      "prior": {
+        "updates": 276,
+        "probes": {
+          "dome": 30,
+          "hammer": 30,
+          "coilL": 30,
+          "coilR": 30,
+          "contact": 30,
+          "switch": 63,
+          "battery": 63
+        }
+      },
+      "regular": {
+        "updates": 277,
+        "probes": {
+          "dome": 30,
+          "hammer": 30,
+          "coilL": 30,
+          "coilR": 30,
+          "contact": 31,
+          "switch": 63,
+          "battery": 63
+        }
+      },
+      "forced": {
+        "updates": 284,
+        "probes": {
+          "dome": 31,
+          "hammer": 31,
+          "coilL": 31,
+          "coilR": 31,
+          "contact": 32,
+          "switch": 64,
+          "battery": 64
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "6548de81d46f47884511260d5fab64bc730666a2f100bbcf93bbd576c787aac3",
+      "first": "ca3bf02ca767854839dc073546356e19cfb521cf87bdd77767308ce230ca37fc",
+      "shadow": "422b89d7a5870be9928280bdf05709641a589679609c3f0d656e93e2b7f9aee0",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 1911,
+          "sha256": "8480524ecfcc8a7a4191fb3d529f47872b4d9156979bb792d2ea24de7ba5573e"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 29278,
+          "sha256": "c6e72418ede728398c245af2656acea62a2fc3798b6fdf7a9170c1bf80ebf919"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 10666,
+          "sha256": "ef09e081d05ab6af5bbcb3546317a13b72f7716aef6c191a4b2fcdd40423cf6b"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 13294,
+          "sha256": "2ee040c82781e06a8d2befdb8f047cb3562d5f69c84691702b7898063920938c"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 38077,
+          "sha256": "726a501f2ac761c764bdf1f5eefe172693104c958a30e14747fb32ff3ef565d9"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 9050,
+          "sha256": "e6349ce20782e53ec1e954060cc8dc280cb11e025b5ddce4803a382a6a14bf26"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 85,
+          "sha256": "7225293c6cacf543ae60e094e1bf8fac5ccc74d8073596323af9185f660b6666"
+        }
+      }
+    },
+    "screw_too_tight": {
+      "view": "contact",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.044,
+      "stage": 1,
+      "screwOffsetMm": -3.2,
+      "faultMode": "screw_too_tight",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 63.89999999999957,
+      "strikeCount": 1,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 168,
+      "prior": {
+        "updates": 284,
+        "probes": {
+          "dome": 31,
+          "hammer": 31,
+          "coilL": 31,
+          "coilR": 31,
+          "contact": 32,
+          "switch": 64,
+          "battery": 64
+        }
+      },
+      "regular": {
+        "updates": 332,
+        "probes": {
+          "dome": 34,
+          "hammer": 45,
+          "coilL": 45,
+          "coilR": 45,
+          "contact": 35,
+          "switch": 64,
+          "battery": 64
+        }
+      },
+      "forced": {
+        "updates": 339,
+        "probes": {
+          "dome": 35,
+          "hammer": 46,
+          "coilL": 46,
+          "coilR": 46,
+          "contact": 36,
+          "switch": 65,
+          "battery": 65
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "f5af963a2580e413dd4d246854897db4ad1c255b4417facb13df60c4f9037f97",
+      "first": "b5e6b8403b00d2f619bc366b28903ae0a5e0fb3ce61c1575924349287400db2d",
+      "shadow": "7743115c55cfa418da0e6c646a5aec108e13e5e8622982d5ce9a976ffdbf3e85",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 2057,
+          "sha256": "92ea976c245e68f6e8f8aea739baddce36b08d8d6c59991f29fee2cae8af6851"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 56197,
+          "sha256": "994bdeba6b6ed95d871f56f210c8192a4274e5df5a2fb1f07b8c6ba76145d3b9"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 11599,
+          "sha256": "6a60078fd85548a0cc2d8226a99fe7e70ca050b845a6e9874220ce40f858d04e"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 14472,
+          "sha256": "b4febf2d8a451b9ef085866e2a0811f46b516a6797459628df334f91d3d2f97f"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 38577,
+          "sha256": "d7ec65f8a437d2740c0e9c36f6dc5c777f32bbc54e2783c284503f9e3dff193c"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 9050,
+          "sha256": "e6349ce20782e53ec1e954060cc8dc280cb11e025b5ddce4803a382a6a14bf26"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 85,
+          "sha256": "7225293c6cacf543ae60e094e1bf8fac5ccc74d8073596323af9185f660b6666"
+        }
+      }
+    },
+    "screw_too_loose-jump": {
+      "view": "contact",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0,
+      "stage": 2,
+      "screwOffsetMm": 1.4,
+      "faultMode": "screw_too_loose",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 63.89999999999957,
+      "strikeCount": 1,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 168,
+      "prior": {
+        "updates": 339,
+        "probes": {
+          "dome": 35,
+          "hammer": 46,
+          "coilL": 46,
+          "coilR": 46,
+          "contact": 36,
+          "switch": 65,
+          "battery": 65
+        }
+      },
+      "regular": {
+        "updates": 344,
+        "probes": {
+          "dome": 36,
+          "hammer": 47,
+          "coilL": 47,
+          "coilR": 47,
+          "contact": 37,
+          "switch": 65,
+          "battery": 65
+        }
+      },
+      "forced": {
+        "updates": 351,
+        "probes": {
+          "dome": 37,
+          "hammer": 48,
+          "coilL": 48,
+          "coilR": 48,
+          "contact": 38,
+          "switch": 66,
+          "battery": 66
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "6548de81d46f47884511260d5fab64bc730666a2f100bbcf93bbd576c787aac3",
+      "first": "ca3bf02ca767854839dc073546356e19cfb521cf87bdd77767308ce230ca37fc",
+      "shadow": "422b89d7a5870be9928280bdf05709641a589679609c3f0d656e93e2b7f9aee0",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 1911,
+          "sha256": "8480524ecfcc8a7a4191fb3d529f47872b4d9156979bb792d2ea24de7ba5573e"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 29278,
+          "sha256": "c6e72418ede728398c245af2656acea62a2fc3798b6fdf7a9170c1bf80ebf919"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 10666,
+          "sha256": "ef09e081d05ab6af5bbcb3546317a13b72f7716aef6c191a4b2fcdd40423cf6b"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 13294,
+          "sha256": "2ee040c82781e06a8d2befdb8f047cb3562d5f69c84691702b7898063920938c"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 38077,
+          "sha256": "726a501f2ac761c764bdf1f5eefe172693104c958a30e14747fb32ff3ef565d9"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 9050,
+          "sha256": "e6349ce20782e53ec1e954060cc8dc280cb11e025b5ddce4803a382a6a14bf26"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 85,
+          "sha256": "7225293c6cacf543ae60e094e1bf8fac5ccc74d8073596323af9185f660b6666"
+        }
+      }
+    },
+    "screw_too_tight-jump": {
+      "view": "contact",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.044,
+      "stage": 1,
+      "screwOffsetMm": -3.2,
+      "faultMode": "screw_too_tight",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 63.89999999999957,
+      "strikeCount": 2,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 168,
+      "prior": {
+        "updates": 351,
+        "probes": {
+          "dome": 37,
+          "hammer": 48,
+          "coilL": 48,
+          "coilR": 48,
+          "contact": 38,
+          "switch": 66,
+          "battery": 66
+        }
+      },
+      "regular": {
+        "updates": 356,
+        "probes": {
+          "dome": 38,
+          "hammer": 49,
+          "coilL": 49,
+          "coilR": 49,
+          "contact": 39,
+          "switch": 66,
+          "battery": 66
+        }
+      },
+      "forced": {
+        "updates": 363,
+        "probes": {
+          "dome": 39,
+          "hammer": 50,
+          "coilL": 50,
+          "coilR": 50,
+          "contact": 40,
+          "switch": 67,
+          "battery": 67
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "f5af963a2580e413dd4d246854897db4ad1c255b4417facb13df60c4f9037f97",
+      "first": "b5e6b8403b00d2f619bc366b28903ae0a5e0fb3ce61c1575924349287400db2d",
+      "shadow": "7743115c55cfa418da0e6c646a5aec108e13e5e8622982d5ce9a976ffdbf3e85",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 2057,
+          "sha256": "92ea976c245e68f6e8f8aea739baddce36b08d8d6c59991f29fee2cae8af6851"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 56197,
+          "sha256": "994bdeba6b6ed95d871f56f210c8192a4274e5df5a2fb1f07b8c6ba76145d3b9"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 11599,
+          "sha256": "6a60078fd85548a0cc2d8226a99fe7e70ca050b845a6e9874220ce40f858d04e"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 14472,
+          "sha256": "b4febf2d8a451b9ef085866e2a0811f46b516a6797459628df334f91d3d2f97f"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 38577,
+          "sha256": "d7ec65f8a437d2740c0e9c36f6dc5c777f32bbc54e2783c284503f9e3dff193c"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 9050,
+          "sha256": "e6349ce20782e53ec1e954060cc8dc280cb11e025b5ddce4803a382a6a14bf26"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 85,
+          "sha256": "7225293c6cacf543ae60e094e1bf8fac5ccc74d8073596323af9185f660b6666"
+        }
+      }
+    },
+    "screw-reset": {
+      "view": "contact",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0,
+      "stage": 0,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 2,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 168,
+      "prior": {
+        "updates": 363,
+        "probes": {
+          "dome": 39,
+          "hammer": 50,
+          "coilL": 50,
+          "coilR": 50,
+          "contact": 40,
+          "switch": 67,
+          "battery": 67
+        }
+      },
+      "regular": {
+        "updates": 368,
+        "probes": {
+          "dome": 40,
+          "hammer": 51,
+          "coilL": 51,
+          "coilR": 51,
+          "contact": 41,
+          "switch": 67,
+          "battery": 67
+        }
+      },
+      "forced": {
+        "updates": 375,
+        "probes": {
+          "dome": 41,
+          "hammer": 52,
+          "coilL": 52,
+          "coilR": 52,
+          "contact": 42,
+          "switch": 68,
+          "battery": 68
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "e097a09cafc9a669234babd451afce360f5490fcf1083676cb193bc417549590",
+      "first": "f06a635d0cbde951a0a9e5282c741eeb69db6f965887820f4d328623a6a02450",
+      "shadow": "be5a9bbe790280c52a2e31ab2d5d9c0b3df5c1cf8e2059ea35f0304c5aeef44a",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 1911,
+          "sha256": "8480524ecfcc8a7a4191fb3d529f47872b4d9156979bb792d2ea24de7ba5573e"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 29278,
+          "sha256": "c6e72418ede728398c245af2656acea62a2fc3798b6fdf7a9170c1bf80ebf919"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 10666,
+          "sha256": "ef09e081d05ab6af5bbcb3546317a13b72f7716aef6c191a4b2fcdd40423cf6b"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 13294,
+          "sha256": "2ee040c82781e06a8d2befdb8f047cb3562d5f69c84691702b7898063920938c"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 38486,
+          "sha256": "2a2b34718f52179e941c5caed93d720549142f3791ba6bf7624b196240c813f5"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 9050,
+          "sha256": "e6349ce20782e53ec1e954060cc8dc280cb11e025b5ddce4803a382a6a14bf26"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 85,
+          "sha256": "7225293c6cacf543ae60e094e1bf8fac5ccc74d8073596323af9185f660b6666"
+        }
+      }
+    },
+    "step-1": {
+      "view": "contact",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.0046181794523487045,
+      "stage": 1,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 4.35,
+      "strikeCount": 2,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "contact_leaf_strip",
+        "contact_pad",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 174,
+      "prior": {
+        "updates": 375,
+        "probes": {
+          "dome": 41,
+          "hammer": 52,
+          "coilL": 52,
+          "coilR": 52,
+          "contact": 42,
+          "switch": 68,
+          "battery": 68
+        }
+      },
+      "regular": {
+        "updates": 405,
+        "probes": {
+          "dome": 47,
+          "hammer": 58,
+          "coilL": 58,
+          "coilR": 58,
+          "contact": 48,
+          "switch": 68,
+          "battery": 68
+        }
+      },
+      "forced": {
+        "updates": 412,
+        "probes": {
+          "dome": 48,
+          "hammer": 59,
+          "coilL": 59,
+          "coilR": 59,
+          "contact": 49,
+          "switch": 69,
+          "battery": 69
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "e70dbd0d7ccc1066ce8803c90a826a79c2b31dcdc4a642381b49d1ec5db18512",
+      "first": "e7286be5b2dc7eff7867abb9e8f437d12c453e1b24a610a7997701321e292694",
+      "shadow": "1f888a24fec75fd14597aa985751b4d61d7bb7dc527cf037796b29abfeb6ad25",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 1905,
+          "sha256": "019274479354b34344263439ef0db3280ad521b9612e4f21d56c486fd6e08d96"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 31536,
+          "sha256": "161c09be7ff8c173c23fb7ae0871f18bc0a1648f45360cab07252ef447279137"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 10703,
+          "sha256": "bbdc16653aacb4d65774966860f7edd9178fbc5a864ea341c4216fdb1bc92490"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 13472,
+          "sha256": "bc3e6982b5a817e03a3e8effaaff943390780faff7cc7446e036eccf929b1316"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 38355,
+          "sha256": "dada8d9272665cf144661551447079aefc29a555720031e16de3ea464ea8cd8e"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 9050,
+          "sha256": "e6349ce20782e53ec1e954060cc8dc280cb11e025b5ddce4803a382a6a14bf26"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 85,
+          "sha256": "7225293c6cacf543ae60e094e1bf8fac5ccc74d8073596323af9185f660b6666"
+        }
+      }
+    },
+    "step-2": {
+      "view": "hammer",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.044,
+      "stage": 2,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0.99675,
+      "bellVibPhase": 9.900000000000013,
+      "strikeCount": 3,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 182,
+      "prior": {
+        "updates": 412,
+        "probes": {
+          "dome": 48,
+          "hammer": 59,
+          "coilL": 59,
+          "coilR": 59,
+          "contact": 49,
+          "switch": 69,
+          "battery": 69
+        }
+      },
+      "regular": {
+        "updates": 457,
+        "probes": {
+          "dome": 57,
+          "hammer": 68,
+          "coilL": 68,
+          "coilR": 68,
+          "contact": 58,
+          "switch": 69,
+          "battery": 69
+        }
+      },
+      "forced": {
+        "updates": 464,
+        "probes": {
+          "dome": 58,
+          "hammer": 69,
+          "coilL": 69,
+          "coilR": 69,
+          "contact": 59,
+          "switch": 70,
+          "battery": 70
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "e0eeee4aa1acad5fd67e427261017bc20457d1fd66b68c22312aebe046499bf6",
+      "first": "d5e94b5aa513a5b6530be16806fdc1665510afa5dd99aab3302ccea31e04544e",
+      "shadow": "63b54b0d6e21857bf8e482071551c492f1bdd69f79283c7d06d1b42d04328324",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 2057,
+          "sha256": "92ea976c245e68f6e8f8aea739baddce36b08d8d6c59991f29fee2cae8af6851"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 56359,
+          "sha256": "df62239a2b2c933d9b7d4cd5581cc7c203432b1aaa2dcc9369e9a7bc5e448480"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 11599,
+          "sha256": "6b376e3eee87c1f7513449d666a1559f1543d05be260cf551dc77ba49910ab8f"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 14458,
+          "sha256": "461745dd3aeed52f822454424e5832c69217675dab573f1656c3e31a65250d1f"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 37032,
+          "sha256": "b75138f63cc0118c79bf2e00034043652975796f033cb22fcfb106ae6df1c7c8"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 9050,
+          "sha256": "e6349ce20782e53ec1e954060cc8dc280cb11e025b5ddce4803a382a6a14bf26"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 85,
+          "sha256": "7225293c6cacf543ae60e094e1bf8fac5ccc74d8073596323af9185f660b6666"
+        }
+      }
+    },
+    "step-3": {
+      "view": "hammer",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.043999249097766674,
+      "stage": 3,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0.9837500000000001,
+      "bellVibPhase": 10.500000000000014,
+      "strikeCount": 3,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 182,
+      "prior": {
+        "updates": 464,
+        "probes": {
+          "dome": 58,
+          "hammer": 69,
+          "coilL": 69,
+          "coilR": 69,
+          "contact": 59,
+          "switch": 70,
+          "battery": 70
+        }
+      },
+      "regular": {
+        "updates": 469,
+        "probes": {
+          "dome": 59,
+          "hammer": 70,
+          "coilL": 70,
+          "coilR": 70,
+          "contact": 60,
+          "switch": 70,
+          "battery": 70
+        }
+      },
+      "forced": {
+        "updates": 476,
+        "probes": {
+          "dome": 60,
+          "hammer": 71,
+          "coilL": 71,
+          "coilR": 71,
+          "contact": 61,
+          "switch": 71,
+          "battery": 71
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "376c794b2b74304708c15842b2538501276fdbddba5da6a1ca2884860085e083",
+      "first": "ba69b3aae03e9bd759b863829adccd591c3b9abec4350dad404543f7f6ea94f4",
+      "shadow": "00920060ca0bbec3739a68bc2cbb1def2e849e90fff0a51b413ca1de33c89a76",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 2057,
+          "sha256": "623ac8843315f6dd05cfadb8738b7441c9e3351cd20e214c9ec28d8954fbc423"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 56496,
+          "sha256": "0ba39461dbdce8dd67835daf47c540ec60ccd68f5be5b9a0ffe9adeaa3abf28b"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 11602,
+          "sha256": "296869e5e86848140a0f597292d129bf6c463bec6839c4b6491a488c96d892b6"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 14450,
+          "sha256": "6b5f51f806cdf41996fa234533184e60ca2dbfbfdda720d6ea4b16cfaaef38b8"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 37032,
+          "sha256": "5bae3d68208e1bff8e1f81068b973fb460dcf6260cc457d461f9a7dfeb8bc1e9"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 9050,
+          "sha256": "e6349ce20782e53ec1e954060cc8dc280cb11e025b5ddce4803a382a6a14bf26"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 85,
+          "sha256": "7225293c6cacf543ae60e094e1bf8fac5ccc74d8073596323af9185f660b6666"
+        }
+      }
+    },
+    "step-4": {
+      "view": "hammer",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.00006420189051508914,
+      "stage": 4,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0.5482500000000035,
+      "bellVibPhase": 30.599999999999888,
+      "strikeCount": 3,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 213,
+      "prior": {
+        "updates": 476,
+        "probes": {
+          "dome": 60,
+          "hammer": 71,
+          "coilL": 71,
+          "coilR": 71,
+          "contact": 61,
+          "switch": 71,
+          "battery": 71
+        }
+      },
+      "regular": {
+        "updates": 636,
+        "probes": {
+          "dome": 92,
+          "hammer": 103,
+          "coilL": 103,
+          "coilR": 103,
+          "contact": 93,
+          "switch": 71,
+          "battery": 71
+        }
+      },
+      "forced": {
+        "updates": 643,
+        "probes": {
+          "dome": 93,
+          "hammer": 104,
+          "coilL": 104,
+          "coilR": 104,
+          "contact": 94,
+          "switch": 72,
+          "battery": 72
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "037acb19edce08c3e5bbaac281a9c2c65172916b3ae45b5ca3b056c7a2aa309c",
+      "first": "95b337d1db487e0a0bdff13ce6a9a46f614425c521c4e87f3a6e08df91e6eb1c",
+      "shadow": "ad83015d95b565440169895f9c31a66ee87b719e41e494d7381f52d1b90f0b3e",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 1912,
+          "sha256": "fb835b8c9b24bb7cb78bf796a26f6da8e4de73e05d5d11cccacf4ad3929edeac"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 29355,
+          "sha256": "1069c7689772534afbbc272f3b3485391b4512e777173570bb097890d3f8923b"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 10666,
+          "sha256": "a03442912b574e37022016576125bbc3ca55ce6d238fa6575964eddbb0d84b0a"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 13280,
+          "sha256": "0b6024ea6a940e43210268204c59c27862f54e01f99bef56db62b17476d2ad79"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 38487,
+          "sha256": "29a28ef8cae7f4c1b61af8adba284473711433424a71d9ee8c2a0d03a51a342d"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 9050,
+          "sha256": "e6349ce20782e53ec1e954060cc8dc280cb11e025b5ddce4803a382a6a14bf26"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 85,
+          "sha256": "7225293c6cacf543ae60e094e1bf8fac5ccc74d8073596323af9185f660b6666"
+        }
+      }
+    },
+    "step-0": {
+      "view": "hammer",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.0006134386613325849,
+      "stage": 0,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0.5287500000000036,
+      "bellVibPhase": 31.49999999999988,
+      "strikeCount": 3,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 214,
+      "prior": {
+        "updates": 643,
+        "probes": {
+          "dome": 93,
+          "hammer": 104,
+          "coilL": 104,
+          "coilR": 104,
+          "contact": 94,
+          "switch": 72,
+          "battery": 72
+        }
+      },
+      "regular": {
+        "updates": 653,
+        "probes": {
+          "dome": 95,
+          "hammer": 106,
+          "coilL": 106,
+          "coilR": 106,
+          "contact": 96,
+          "switch": 72,
+          "battery": 72
+        }
+      },
+      "forced": {
+        "updates": 660,
+        "probes": {
+          "dome": 96,
+          "hammer": 107,
+          "coilL": 107,
+          "coilR": 107,
+          "contact": 97,
+          "switch": 73,
+          "battery": 73
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "df37652ff5fff9a7ed6f901a0348179008a02a61065b4971bf83959aa478a8a6",
+      "first": "69d039e5f675de8ba8218ed978364e12973e4fa46575b1b185efe767f3245ebe",
+      "shadow": "64d55d2254b0e39428ad443682e10b7af44963e836ad453c841f9103a7ad0d57",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 1913,
+          "sha256": "4ad09b42cdb7d239c3ef55eaa4a03ff020d23d623f2b7aac08d873dfd8df575b"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 29554,
+          "sha256": "801d2c2e527380d1fd22e53bbae2f3399b3cd10c788cb8f07f88da791b28d4b0"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 10670,
+          "sha256": "274452f2b05e3acd382c79841d0ce88939982bac5a84acb0d72af792ac6e08ac"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 13303,
+          "sha256": "fbac786db9953c9b11ca03001d5ea09e221c7c1512e09312c422be7c87827a1b"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 38447,
+          "sha256": "b183c22455cae2fc846a7601144dafb73f64f03f09562254aad75a88c1e55bc2"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 9050,
+          "sha256": "e6349ce20782e53ec1e954060cc8dc280cb11e025b5ddce4803a382a6a14bf26"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 85,
+          "sha256": "7225293c6cacf543ae60e094e1bf8fac5ccc74d8073596323af9185f660b6666"
+        }
+      }
+    },
+    "sparse-1": {
+      "view": "contact",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.0046181794523487045,
+      "stage": 1,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 4.35,
+      "strikeCount": 3,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 214,
+      "prior": {
+        "updates": 660,
+        "probes": {
+          "dome": 96,
+          "hammer": 107,
+          "coilL": 107,
+          "coilR": 107,
+          "contact": 97,
+          "switch": 73,
+          "battery": 73
+        }
+      },
+      "regular": {
+        "updates": 665,
+        "probes": {
+          "dome": 97,
+          "hammer": 108,
+          "coilL": 108,
+          "coilR": 108,
+          "contact": 98,
+          "switch": 73,
+          "battery": 73
+        }
+      },
+      "forced": {
+        "updates": 672,
+        "probes": {
+          "dome": 98,
+          "hammer": 109,
+          "coilL": 109,
+          "coilR": 109,
+          "contact": 99,
+          "switch": 74,
+          "battery": 74
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "e70dbd0d7ccc1066ce8803c90a826a79c2b31dcdc4a642381b49d1ec5db18512",
+      "first": "e7286be5b2dc7eff7867abb9e8f437d12c453e1b24a610a7997701321e292694",
+      "shadow": "1f888a24fec75fd14597aa985751b4d61d7bb7dc527cf037796b29abfeb6ad25",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 1905,
+          "sha256": "019274479354b34344263439ef0db3280ad521b9612e4f21d56c486fd6e08d96"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 31536,
+          "sha256": "161c09be7ff8c173c23fb7ae0871f18bc0a1648f45360cab07252ef447279137"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 10703,
+          "sha256": "bbdc16653aacb4d65774966860f7edd9178fbc5a864ea341c4216fdb1bc92490"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 13472,
+          "sha256": "bc3e6982b5a817e03a3e8effaaff943390780faff7cc7446e036eccf929b1316"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 38355,
+          "sha256": "dada8d9272665cf144661551447079aefc29a555720031e16de3ea464ea8cd8e"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 9050,
+          "sha256": "e6349ce20782e53ec1e954060cc8dc280cb11e025b5ddce4803a382a6a14bf26"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 85,
+          "sha256": "7225293c6cacf543ae60e094e1bf8fac5ccc74d8073596323af9185f660b6666"
+        }
+      }
+    },
+    "sparse-2": {
+      "view": "hammer",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.044,
+      "stage": 2,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0.99675,
+      "bellVibPhase": 9.900000000000013,
+      "strikeCount": 4,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 214,
+      "prior": {
+        "updates": 672,
+        "probes": {
+          "dome": 98,
+          "hammer": 109,
+          "coilL": 109,
+          "coilR": 109,
+          "contact": 99,
+          "switch": 74,
+          "battery": 74
+        }
+      },
+      "regular": {
+        "updates": 677,
+        "probes": {
+          "dome": 99,
+          "hammer": 110,
+          "coilL": 110,
+          "coilR": 110,
+          "contact": 100,
+          "switch": 74,
+          "battery": 74
+        }
+      },
+      "forced": {
+        "updates": 684,
+        "probes": {
+          "dome": 100,
+          "hammer": 111,
+          "coilL": 111,
+          "coilR": 111,
+          "contact": 101,
+          "switch": 75,
+          "battery": 75
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "e0eeee4aa1acad5fd67e427261017bc20457d1fd66b68c22312aebe046499bf6",
+      "first": "d5e94b5aa513a5b6530be16806fdc1665510afa5dd99aab3302ccea31e04544e",
+      "shadow": "63b54b0d6e21857bf8e482071551c492f1bdd69f79283c7d06d1b42d04328324",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 2057,
+          "sha256": "92ea976c245e68f6e8f8aea739baddce36b08d8d6c59991f29fee2cae8af6851"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 56359,
+          "sha256": "df62239a2b2c933d9b7d4cd5581cc7c203432b1aaa2dcc9369e9a7bc5e448480"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 11599,
+          "sha256": "6b376e3eee87c1f7513449d666a1559f1543d05be260cf551dc77ba49910ab8f"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 14458,
+          "sha256": "461745dd3aeed52f822454424e5832c69217675dab573f1656c3e31a65250d1f"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 37032,
+          "sha256": "b75138f63cc0118c79bf2e00034043652975796f033cb22fcfb106ae6df1c7c8"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 9050,
+          "sha256": "e6349ce20782e53ec1e954060cc8dc280cb11e025b5ddce4803a382a6a14bf26"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 85,
+          "sha256": "7225293c6cacf543ae60e094e1bf8fac5ccc74d8073596323af9185f660b6666"
+        }
+      }
+    },
+    "sparse-3": {
+      "view": "hammer",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.043999249097766674,
+      "stage": 3,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0.9837500000000001,
+      "bellVibPhase": 10.500000000000014,
+      "strikeCount": 4,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 214,
+      "prior": {
+        "updates": 684,
+        "probes": {
+          "dome": 100,
+          "hammer": 111,
+          "coilL": 111,
+          "coilR": 111,
+          "contact": 101,
+          "switch": 75,
+          "battery": 75
+        }
+      },
+      "regular": {
+        "updates": 689,
+        "probes": {
+          "dome": 101,
+          "hammer": 112,
+          "coilL": 112,
+          "coilR": 112,
+          "contact": 102,
+          "switch": 75,
+          "battery": 75
+        }
+      },
+      "forced": {
+        "updates": 696,
+        "probes": {
+          "dome": 102,
+          "hammer": 113,
+          "coilL": 113,
+          "coilR": 113,
+          "contact": 103,
+          "switch": 76,
+          "battery": 76
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "376c794b2b74304708c15842b2538501276fdbddba5da6a1ca2884860085e083",
+      "first": "ba69b3aae03e9bd759b863829adccd591c3b9abec4350dad404543f7f6ea94f4",
+      "shadow": "00920060ca0bbec3739a68bc2cbb1def2e849e90fff0a51b413ca1de33c89a76",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 2057,
+          "sha256": "623ac8843315f6dd05cfadb8738b7441c9e3351cd20e214c9ec28d8954fbc423"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 56496,
+          "sha256": "0ba39461dbdce8dd67835daf47c540ec60ccd68f5be5b9a0ffe9adeaa3abf28b"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 11602,
+          "sha256": "296869e5e86848140a0f597292d129bf6c463bec6839c4b6491a488c96d892b6"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 14450,
+          "sha256": "6b5f51f806cdf41996fa234533184e60ca2dbfbfdda720d6ea4b16cfaaef38b8"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 37032,
+          "sha256": "5bae3d68208e1bff8e1f81068b973fb460dcf6260cc457d461f9a7dfeb8bc1e9"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 9050,
+          "sha256": "e6349ce20782e53ec1e954060cc8dc280cb11e025b5ddce4803a382a6a14bf26"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 85,
+          "sha256": "7225293c6cacf543ae60e094e1bf8fac5ccc74d8073596323af9185f660b6666"
+        }
+      }
+    },
+    "sparse-4": {
+      "view": "hammer",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.00006420189051508914,
+      "stage": 4,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0.5482500000000035,
+      "bellVibPhase": 30.599999999999888,
+      "strikeCount": 4,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 214,
+      "prior": {
+        "updates": 696,
+        "probes": {
+          "dome": 102,
+          "hammer": 113,
+          "coilL": 113,
+          "coilR": 113,
+          "contact": 103,
+          "switch": 76,
+          "battery": 76
+        }
+      },
+      "regular": {
+        "updates": 701,
+        "probes": {
+          "dome": 103,
+          "hammer": 114,
+          "coilL": 114,
+          "coilR": 114,
+          "contact": 104,
+          "switch": 76,
+          "battery": 76
+        }
+      },
+      "forced": {
+        "updates": 708,
+        "probes": {
+          "dome": 104,
+          "hammer": 115,
+          "coilL": 115,
+          "coilR": 115,
+          "contact": 105,
+          "switch": 77,
+          "battery": 77
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "037acb19edce08c3e5bbaac281a9c2c65172916b3ae45b5ca3b056c7a2aa309c",
+      "first": "95b337d1db487e0a0bdff13ce6a9a46f614425c521c4e87f3a6e08df91e6eb1c",
+      "shadow": "ad83015d95b565440169895f9c31a66ee87b719e41e494d7381f52d1b90f0b3e",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 1912,
+          "sha256": "fb835b8c9b24bb7cb78bf796a26f6da8e4de73e05d5d11cccacf4ad3929edeac"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 29355,
+          "sha256": "1069c7689772534afbbc272f3b3485391b4512e777173570bb097890d3f8923b"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 10666,
+          "sha256": "a03442912b574e37022016576125bbc3ca55ce6d238fa6575964eddbb0d84b0a"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 13280,
+          "sha256": "0b6024ea6a940e43210268204c59c27862f54e01f99bef56db62b17476d2ad79"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 38487,
+          "sha256": "29a28ef8cae7f4c1b61af8adba284473711433424a71d9ee8c2a0d03a51a342d"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 9050,
+          "sha256": "e6349ce20782e53ec1e954060cc8dc280cb11e025b5ddce4803a382a6a14bf26"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 85,
+          "sha256": "7225293c6cacf543ae60e094e1bf8fac5ccc74d8073596323af9185f660b6666"
+        }
+      }
+    },
+    "sparse-0": {
+      "view": "hammer",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.0006134386613325849,
+      "stage": 0,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0.5287500000000036,
+      "bellVibPhase": 31.49999999999988,
+      "strikeCount": 4,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 214,
+      "prior": {
+        "updates": 708,
+        "probes": {
+          "dome": 104,
+          "hammer": 115,
+          "coilL": 115,
+          "coilR": 115,
+          "contact": 105,
+          "switch": 77,
+          "battery": 77
+        }
+      },
+      "regular": {
+        "updates": 713,
+        "probes": {
+          "dome": 105,
+          "hammer": 116,
+          "coilL": 116,
+          "coilR": 116,
+          "contact": 106,
+          "switch": 77,
+          "battery": 77
+        }
+      },
+      "forced": {
+        "updates": 720,
+        "probes": {
+          "dome": 106,
+          "hammer": 117,
+          "coilL": 117,
+          "coilR": 117,
+          "contact": 107,
+          "switch": 78,
+          "battery": 78
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "df37652ff5fff9a7ed6f901a0348179008a02a61065b4971bf83959aa478a8a6",
+      "first": "69d039e5f675de8ba8218ed978364e12973e4fa46575b1b185efe767f3245ebe",
+      "shadow": "64d55d2254b0e39428ad443682e10b7af44963e836ad453c841f9103a7ad0d57",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 1913,
+          "sha256": "4ad09b42cdb7d239c3ef55eaa4a03ff020d23d623f2b7aac08d873dfd8df575b"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 29554,
+          "sha256": "801d2c2e527380d1fd22e53bbae2f3399b3cd10c788cb8f07f88da791b28d4b0"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 10670,
+          "sha256": "274452f2b05e3acd382c79841d0ce88939982bac5a84acb0d72af792ac6e08ac"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 13303,
+          "sha256": "fbac786db9953c9b11ca03001d5ea09e221c7c1512e09312c422be7c87827a1b"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 38447,
+          "sha256": "b183c22455cae2fc846a7601144dafb73f64f03f09562254aad75a88c1e55bc2"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 9050,
+          "sha256": "e6349ce20782e53ec1e954060cc8dc280cb11e025b5ddce4803a382a6a14bf26"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 85,
+          "sha256": "7225293c6cacf543ae60e094e1bf8fac5ccc74d8073596323af9185f660b6666"
+        }
+      }
+    },
+    "step-reset": {
+      "view": "hammer",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0,
+      "stage": 0,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 4,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 214,
+      "prior": {
+        "updates": 720,
+        "probes": {
+          "dome": 106,
+          "hammer": 117,
+          "coilL": 117,
+          "coilR": 117,
+          "contact": 107,
+          "switch": 78,
+          "battery": 78
+        }
+      },
+      "regular": {
+        "updates": 725,
+        "probes": {
+          "dome": 107,
+          "hammer": 118,
+          "coilL": 118,
+          "coilR": 118,
+          "contact": 108,
+          "switch": 78,
+          "battery": 78
+        }
+      },
+      "forced": {
+        "updates": 732,
+        "probes": {
+          "dome": 108,
+          "hammer": 119,
+          "coilL": 119,
+          "coilR": 119,
+          "contact": 109,
+          "switch": 79,
+          "battery": 79
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "7e80bb8ac2eefa80e6c327f5b27d56e8980d12c24e0c8ed0dd771ea1aa161628",
+      "first": "ab0df4587b12ca5b509c59dd07f0028d4e88bba7707f84ab79b2db056171d809",
+      "shadow": "be5a9bbe790280c52a2e31ab2d5d9c0b3df5c1cf8e2059ea35f0304c5aeef44a",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 1911,
+          "sha256": "8480524ecfcc8a7a4191fb3d529f47872b4d9156979bb792d2ea24de7ba5573e"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 29278,
+          "sha256": "c6e72418ede728398c245af2656acea62a2fc3798b6fdf7a9170c1bf80ebf919"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 10666,
+          "sha256": "ef09e081d05ab6af5bbcb3546317a13b72f7716aef6c191a4b2fcdd40423cf6b"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 13294,
+          "sha256": "2ee040c82781e06a8d2befdb8f047cb3562d5f69c84691702b7898063920938c"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 38486,
+          "sha256": "2a2b34718f52179e941c5caed93d720549142f3791ba6bf7624b196240c813f5"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 9050,
+          "sha256": "e6349ce20782e53ec1e954060cc8dc280cb11e025b5ddce4803a382a6a14bf26"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 85,
+          "sha256": "7225293c6cacf543ae60e094e1bf8fac5ccc74d8073596323af9185f660b6666"
+        }
+      }
+    },
+    "start": {
+      "view": "brass",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0,
+      "stage": 0,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": true,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 4,
+      "moved": [],
+      "intermediate": 214,
+      "prior": {
+        "updates": 732,
+        "probes": {
+          "dome": 108,
+          "hammer": 119,
+          "coilL": 119,
+          "coilR": 119,
+          "contact": 109,
+          "switch": 79,
+          "battery": 79
+        }
+      },
+      "regular": {
+        "updates": 732,
+        "probes": {
+          "dome": 108,
+          "hammer": 119,
+          "coilL": 119,
+          "coilR": 119,
+          "contact": 109,
+          "switch": 79,
+          "battery": 79
+        }
+      },
+      "forced": {
+        "updates": 739,
+        "probes": {
+          "dome": 109,
+          "hammer": 120,
+          "coilL": 120,
+          "coilR": 120,
+          "contact": 110,
+          "switch": 80,
+          "battery": 80
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "296b374066d2b45ca534dc142f43ce30a91dc596771f88bdaa0275db3af1a7fb",
+      "first": "f1447837d284fd90f3c20f8c7022b2c0e4bbcaf5c39d77cec887b9c2a8f57ae4",
+      "shadow": "be5a9bbe790280c52a2e31ab2d5d9c0b3df5c1cf8e2059ea35f0304c5aeef44a",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 1911,
+          "sha256": "8480524ecfcc8a7a4191fb3d529f47872b4d9156979bb792d2ea24de7ba5573e"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 29278,
+          "sha256": "c6e72418ede728398c245af2656acea62a2fc3798b6fdf7a9170c1bf80ebf919"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 10666,
+          "sha256": "ef09e081d05ab6af5bbcb3546317a13b72f7716aef6c191a4b2fcdd40423cf6b"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 13294,
+          "sha256": "2ee040c82781e06a8d2befdb8f047cb3562d5f69c84691702b7898063920938c"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 38486,
+          "sha256": "2a2b34718f52179e941c5caed93d720549142f3791ba6bf7624b196240c813f5"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 9050,
+          "sha256": "e6349ce20782e53ec1e954060cc8dc280cb11e025b5ddce4803a382a6a14bf26"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 85,
+          "sha256": "7225293c6cacf543ae60e094e1bf8fac5ccc74d8073596323af9185f660b6666"
+        }
+      }
+    },
+    "continuous": {
+      "view": "brass",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.0439965453696012,
+      "stage": 2,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0.9837500000000001,
+      "bellVibPhase": 239.85000000000622,
+      "strikeCount": 13,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 274,
+      "prior": {
+        "updates": 739,
+        "probes": {
+          "dome": 109,
+          "hammer": 120,
+          "coilL": 120,
+          "coilR": 120,
+          "contact": 110,
+          "switch": 80,
+          "battery": 80
+        }
+      },
+      "regular": {
+        "updates": 1039,
+        "probes": {
+          "dome": 169,
+          "hammer": 180,
+          "coilL": 180,
+          "coilR": 180,
+          "contact": 170,
+          "switch": 80,
+          "battery": 80
+        }
+      },
+      "forced": {
+        "updates": 1046,
+        "probes": {
+          "dome": 170,
+          "hammer": 181,
+          "coilL": 181,
+          "coilR": 181,
+          "contact": 171,
+          "switch": 81,
+          "battery": 81
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "fd684bd14de369c02f175f85a1bc82fae30a97bdcccd7746d121c31f3070e265",
+      "first": "73613075626a59fc0033c668cc5eab541ce9deeb7c4840c0268524b2367e936e",
+      "shadow": "f4d7e5ec046ca5ef254018a9c4ed0fa2d3bcddf01b6e55c792f6dc3785728399",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 2057,
+          "sha256": "5a6e3069613627c98278988914ec88ed63dd1d2dcef9cd07c72acfaf03652258"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 55893,
+          "sha256": "d6d9fbc21a3f30f3d93c286fb426dbf50c00cd36e3d070de09b0c34633aa4870"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 11598,
+          "sha256": "545b18b613a5de49064242964e300bed978eca76ea6a9bfdaf3f35d8cf273a12"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 14489,
+          "sha256": "94cc12dde4221f08d419bd6478a8c2f84d97b08bd3454fc6c08936b793f64237"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 37033,
+          "sha256": "bdd3c05e23d6afcfe3915407d042907fa0d22a73be181f20a665faab1855d08d"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 9050,
+          "sha256": "e6349ce20782e53ec1e954060cc8dc280cb11e025b5ddce4803a382a6a14bf26"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 85,
+          "sha256": "7225293c6cacf543ae60e094e1bf8fac5ccc74d8073596323af9185f660b6666"
+        }
+      }
+    },
+    "hold": {
+      "view": "brass",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.0439965453696012,
+      "stage": 2,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0.9837500000000001,
+      "bellVibPhase": 239.85000000000622,
+      "strikeCount": 13,
+      "moved": [],
+      "intermediate": 294,
+      "prior": {
+        "updates": 1046,
+        "probes": {
+          "dome": 170,
+          "hammer": 181,
+          "coilL": 181,
+          "coilR": 181,
+          "contact": 171,
+          "switch": 81,
+          "battery": 81
+        }
+      },
+      "regular": {
+        "updates": 1046,
+        "probes": {
+          "dome": 170,
+          "hammer": 181,
+          "coilL": 181,
+          "coilR": 181,
+          "contact": 171,
+          "switch": 81,
+          "battery": 81
+        }
+      },
+      "forced": {
+        "updates": 1053,
+        "probes": {
+          "dome": 171,
+          "hammer": 182,
+          "coilL": 182,
+          "coilR": 182,
+          "contact": 172,
+          "switch": 82,
+          "battery": 82
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "fd684bd14de369c02f175f85a1bc82fae30a97bdcccd7746d121c31f3070e265",
+      "first": "73613075626a59fc0033c668cc5eab541ce9deeb7c4840c0268524b2367e936e",
+      "shadow": "f4d7e5ec046ca5ef254018a9c4ed0fa2d3bcddf01b6e55c792f6dc3785728399",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 2057,
+          "sha256": "5a6e3069613627c98278988914ec88ed63dd1d2dcef9cd07c72acfaf03652258"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 55893,
+          "sha256": "d6d9fbc21a3f30f3d93c286fb426dbf50c00cd36e3d070de09b0c34633aa4870"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 11598,
+          "sha256": "545b18b613a5de49064242964e300bed978eca76ea6a9bfdaf3f35d8cf273a12"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 14489,
+          "sha256": "94cc12dde4221f08d419bd6478a8c2f84d97b08bd3454fc6c08936b793f64237"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 37033,
+          "sha256": "bdd3c05e23d6afcfe3915407d042907fa0d22a73be181f20a665faab1855d08d"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 9050,
+          "sha256": "e6349ce20782e53ec1e954060cc8dc280cb11e025b5ddce4803a382a6a14bf26"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 85,
+          "sha256": "7225293c6cacf543ae60e094e1bf8fac5ccc74d8073596323af9185f660b6666"
+        }
+      }
+    },
+    "slow": {
+      "view": "hammer",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.03992417582819429,
+      "stage": 2,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 0.05,
+      "bellVib": 0.8570000000000011,
+      "bellVibPhase": 245.70000000000644,
+      "strikeCount": 13,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 323,
+      "prior": {
+        "updates": 1053,
+        "probes": {
+          "dome": 171,
+          "hammer": 182,
+          "coilL": 182,
+          "coilR": 182,
+          "contact": 172,
+          "switch": 82,
+          "battery": 82
+        }
+      },
+      "regular": {
+        "updates": 1198,
+        "probes": {
+          "dome": 200,
+          "hammer": 211,
+          "coilL": 211,
+          "coilR": 211,
+          "contact": 201,
+          "switch": 82,
+          "battery": 82
+        }
+      },
+      "forced": {
+        "updates": 1205,
+        "probes": {
+          "dome": 201,
+          "hammer": 212,
+          "coilL": 212,
+          "coilR": 212,
+          "contact": 202,
+          "switch": 83,
+          "battery": 83
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "8f57e187ca852f3e4630291b6920fcb7af8aea686c87cfe3ba4f19ebe317cd2d",
+      "first": "463b6af8f47424b17716679c8a8bdf0144ebf9b4770cbeccc1e74c0a45dc12df",
+      "shadow": "23532069b2b0d8560039ce67017247b2bb551f39a4d6db756df5ff66c6f3111d",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 2045,
+          "sha256": "8710302a3fff1b4adb3e9e251a57261ead2a1b21978ad4907b1dbd9006fc26d5"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 52811,
+          "sha256": "f4c4993fdf3c55c3c56373e57ae8851aad1a5ec62bf89379b9d16c940357bc96"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 11490,
+          "sha256": "27f117d2e0f8cbd9e4faa6edc15cc433e2e42b052bdf8e9c54af96544f1ee710"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 14352,
+          "sha256": "363d1328830e34e018c774ee03a97cef8a1e14e03d187ef2b4fcf317f89773bb"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 37144,
+          "sha256": "a6700f2d5b0e6f99c579a4234f12047f5c814f9919722200dc2d987c737ff268"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 9050,
+          "sha256": "e6349ce20782e53ec1e954060cc8dc280cb11e025b5ddce4803a382a6a14bf26"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 85,
+          "sha256": "7225293c6cacf543ae60e094e1bf8fac5ccc74d8073596323af9185f660b6666"
+        }
+      }
+    },
+    "latched": {
+      "view": "hammer",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.044,
+      "stage": 2,
+      "screwOffsetMm": -3.2,
+      "faultMode": "screw_too_tight",
+      "playing": true,
+      "simSpeed": 1,
+      "bellVib": 0.8277500000000013,
+      "bellVibPhase": 15.900000000000027,
+      "strikeCount": 14,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 327,
+      "prior": {
+        "updates": 1205,
+        "probes": {
+          "dome": 201,
+          "hammer": 212,
+          "coilL": 212,
+          "coilR": 212,
+          "contact": 202,
+          "switch": 83,
+          "battery": 83
+        }
+      },
+      "regular": {
+        "updates": 1223,
+        "probes": {
+          "dome": 204,
+          "hammer": 216,
+          "coilL": 216,
+          "coilR": 216,
+          "contact": 205,
+          "switch": 83,
+          "battery": 83
+        }
+      },
+      "forced": {
+        "updates": 1230,
+        "probes": {
+          "dome": 205,
+          "hammer": 217,
+          "coilL": 217,
+          "coilR": 217,
+          "contact": 206,
+          "switch": 84,
+          "battery": 84
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "eb9e40c95541efa6fa1df8e4dfd1a71309e951de4e69a3c3024d72b2302d9985",
+      "first": "0b44851ed6bf266fd86df5e3bea7803eaa35b7ea86898536d9b1cb94622d4508",
+      "shadow": "1d92511744300ca3723add5c9d485fc330778ba9e3ff495bd8eabb8bb508566d",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 2057,
+          "sha256": "92ea976c245e68f6e8f8aea739baddce36b08d8d6c59991f29fee2cae8af6851"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 56265,
+          "sha256": "f3ec9cd0a17e24b684688fe50f00ad5378546ad9e7d88ce4b3f7f692965b9c8b"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 11599,
+          "sha256": "3a20df1c33d0603630e91d76d9e853aaff75229c6a0b199ed72bec9897634fc0"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 14469,
+          "sha256": "506b3adeb7de2f922bfc1ad69b599bd2a7266e5a8bedfed55368ed87547494ce"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 38577,
+          "sha256": "d7ec65f8a437d2740c0e9c36f6dc5c777f32bbc54e2783c284503f9e3dff193c"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 9050,
+          "sha256": "e6349ce20782e53ec1e954060cc8dc280cb11e025b5ddce4803a382a6a14bf26"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 85,
+          "sha256": "7225293c6cacf543ae60e094e1bf8fac5ccc74d8073596323af9185f660b6666"
+        }
+      }
+    },
+    "vibrating-only": {
+      "view": "hammer",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.044,
+      "stage": 2,
+      "screwOffsetMm": -3.2,
+      "faultMode": "screw_too_tight",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0.740000000000002,
+      "bellVibPhase": 19.94999999999999,
+      "strikeCount": 14,
+      "moved": [
+        "bell_dome"
+      ],
+      "intermediate": 328,
+      "prior": {
+        "updates": 1230,
+        "probes": {
+          "dome": 205,
+          "hammer": 217,
+          "coilL": 217,
+          "coilR": 217,
+          "contact": 206,
+          "switch": 84,
+          "battery": 84
+        }
+      },
+      "regular": {
+        "updates": 1233,
+        "probes": {
+          "dome": 205,
+          "hammer": 218,
+          "coilL": 218,
+          "coilR": 218,
+          "contact": 206,
+          "switch": 84,
+          "battery": 84
+        }
+      },
+      "forced": {
+        "updates": 1240,
+        "probes": {
+          "dome": 206,
+          "hammer": 219,
+          "coilL": 219,
+          "coilR": 219,
+          "contact": 207,
+          "switch": 85,
+          "battery": 85
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "25a374cfe69406d4fdf279ab03f2273c72a936785bfa4c055c4b354c75bf0660",
+      "first": "87c8c3c24f03465c199e7c285ee0f3c21122850187f4a648981ead45674f0037",
+      "shadow": "f7e87358711952fbdbbe559d6a6fab5dfa2758590a06c5e58a5dab06ea3d8ff7",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 2057,
+          "sha256": "92ea976c245e68f6e8f8aea739baddce36b08d8d6c59991f29fee2cae8af6851"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 55958,
+          "sha256": "d0d4b2544eb41af1fd1d06c98c79ceb9f455c592d42d2c5cd0d530ca4c05e222"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 11600,
+          "sha256": "347ed4a7d71cf178902933d3afcc1069336d12b5a5111913fd426cdd29f09265"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 14488,
+          "sha256": "ce26705997f4b3b79de234ef125666e031d693a808e50b48f0a218047305edd6"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 38577,
+          "sha256": "d7ec65f8a437d2740c0e9c36f6dc5c777f32bbc54e2783c284503f9e3dff193c"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 9050,
+          "sha256": "e6349ce20782e53ec1e954060cc8dc280cb11e025b5ddce4803a382a6a14bf26"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 85,
+          "sha256": "7225293c6cacf543ae60e094e1bf8fac5ccc74d8073596323af9185f660b6666"
+        }
+      }
+    },
+    "cutaway": {
+      "view": "hero",
+      "morph": 0.52,
+      "switchAngle": 0,
+      "theta": 0.044,
+      "stage": 1,
+      "screwOffsetMm": -3.2,
+      "faultMode": "screw_too_tight",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0.3955000000000046,
+      "bellVibPhase": 35.84999999999984,
+      "strikeCount": 14,
+      "moved": [
+        "base_board",
+        "base_corner_screws",
+        "base_feet",
+        "battery_cell_left_body",
+        "battery_cell_right_body",
+        "battery_cells_metal_ends",
+        "battery_holder",
+        "battery_neg_springs",
+        "battery_series_contacts",
+        "bell_dome",
+        "bell_pillar",
+        "binding_posts_brass",
+        "binding_posts_caps_black",
+        "binding_posts_caps_red",
+        "coil_bobbin_left",
+        "coil_flanges",
+        "coil_lead_bushings",
+        "coil_real_jumper",
+        "contact_pillar",
+        "contact_pillar_screws",
+        "core_strap",
+        "core_strap_fasteners",
+        "nameplate",
+        "realistic_wires_neg",
+        "realistic_wires_pos",
+        "spring_clamp_hardware",
+        "spring_mount_base",
+        "switch_base",
+        "switch_contacts",
+        "wire_terminal_lugs"
+      ],
+      "intermediate": 332,
+      "prior": {
+        "updates": 1240,
+        "probes": {
+          "dome": 206,
+          "hammer": 219,
+          "coilL": 219,
+          "coilR": 219,
+          "contact": 207,
+          "switch": 85,
+          "battery": 85
+        }
+      },
+      "regular": {
+        "updates": 1240,
+        "probes": {
+          "dome": 206,
+          "hammer": 219,
+          "coilL": 219,
+          "coilR": 219,
+          "contact": 207,
+          "switch": 85,
+          "battery": 85
+        }
+      },
+      "forced": {
+        "updates": 1240,
+        "probes": {
+          "dome": 206,
+          "hammer": 219,
+          "coilL": 219,
+          "coilR": 219,
+          "contact": 207,
+          "switch": 85,
+          "battery": 85
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "a4db8315083ed8e0c3941cc7974b1e2b2d1f2ed420e201d6701834de6db512d7",
+      "first": "370bef6f2e8ac2c16951ac528e89e596e731b0502fd81fe1f6da76881d83fc69",
+      "shadow": "09e0f285414a4a2e7d8ebc3b3fd3a71e57b1b8d5b454d95c8bddd41d06beb1fd"
+    },
+    "cutaway-return": {
+      "view": "hero",
+      "morph": 0.52,
+      "switchAngle": 0,
+      "theta": 0.044,
+      "stage": 1,
+      "screwOffsetMm": -3.2,
+      "faultMode": "screw_too_tight",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0.3955000000000046,
+      "bellVibPhase": 35.84999999999984,
+      "strikeCount": 14,
+      "moved": [],
+      "intermediate": 333,
+      "prior": {
+        "updates": 1240,
+        "probes": {
+          "dome": 206,
+          "hammer": 219,
+          "coilL": 219,
+          "coilR": 219,
+          "contact": 207,
+          "switch": 85,
+          "battery": 85
+        }
+      },
+      "regular": {
+        "updates": 1240,
+        "probes": {
+          "dome": 206,
+          "hammer": 219,
+          "coilL": 219,
+          "coilR": 219,
+          "contact": 207,
+          "switch": 85,
+          "battery": 85
+        }
+      },
+      "forced": {
+        "updates": 1240,
+        "probes": {
+          "dome": 206,
+          "hammer": 219,
+          "coilL": 219,
+          "coilR": 219,
+          "contact": 207,
+          "switch": 85,
+          "battery": 85
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "a4db8315083ed8e0c3941cc7974b1e2b2d1f2ed420e201d6701834de6db512d7",
+      "first": "370bef6f2e8ac2c16951ac528e89e596e731b0502fd81fe1f6da76881d83fc69",
+      "shadow": "09e0f285414a4a2e7d8ebc3b3fd3a71e57b1b8d5b454d95c8bddd41d06beb1fd"
+    },
+    "schematic": {
+      "view": "hero",
+      "morph": 1,
+      "switchAngle": 0,
+      "theta": 0.044,
+      "stage": 1,
+      "screwOffsetMm": -3.2,
+      "faultMode": "screw_too_tight",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0.04775000000000554,
+      "bellVibPhase": 51.899999999999686,
+      "strikeCount": 14,
+      "moved": [
+        "base_board",
+        "base_corner_screws",
+        "base_feet",
+        "battery_cell_left_body",
+        "battery_cell_right_body",
+        "battery_cells_metal_ends",
+        "battery_holder",
+        "battery_neg_springs",
+        "battery_series_contacts",
+        "bell_dome",
+        "bell_pillar",
+        "binding_posts_brass",
+        "binding_posts_caps_black",
+        "binding_posts_caps_red",
+        "coil_bobbin_left",
+        "coil_flanges",
+        "coil_lead_bushings",
+        "coil_real_jumper",
+        "contact_pillar",
+        "contact_pillar_screws",
+        "core_strap",
+        "core_strap_fasteners",
+        "nameplate",
+        "realistic_wires_neg",
+        "realistic_wires_pos",
+        "spring_clamp_hardware",
+        "spring_mount_base",
+        "switch_base",
+        "switch_contacts",
+        "wire_terminal_lugs"
+      ],
+      "intermediate": 337,
+      "prior": {
+        "updates": 1240,
+        "probes": {
+          "dome": 206,
+          "hammer": 219,
+          "coilL": 219,
+          "coilR": 219,
+          "contact": 207,
+          "switch": 85,
+          "battery": 85
+        }
+      },
+      "regular": {
+        "updates": 1240,
+        "probes": {
+          "dome": 206,
+          "hammer": 219,
+          "coilL": 219,
+          "coilR": 219,
+          "contact": 207,
+          "switch": 85,
+          "battery": 85
+        }
+      },
+      "forced": {
+        "updates": 1240,
+        "probes": {
+          "dome": 206,
+          "hammer": 219,
+          "coilL": 219,
+          "coilR": 219,
+          "contact": 207,
+          "switch": 85,
+          "battery": 85
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "98b7808d2d8a242360b2a83124062d9f49037e4f518e2c95c0ece45c4760fc5b",
+      "first": "200d3f684028b603dc79856a11f088a09c9f12f980e3282c880d7c39bec36aaa",
+      "shadow": "d672a93ec7b4f4f17891edada301f81babcd59edf420dcad132df360f28949f2"
+    },
+    "schematic-return": {
+      "view": "hero",
+      "morph": 1,
+      "switchAngle": 0,
+      "theta": 0.044,
+      "stage": 1,
+      "screwOffsetMm": -3.2,
+      "faultMode": "screw_too_tight",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0.04775000000000554,
+      "bellVibPhase": 51.899999999999686,
+      "strikeCount": 14,
+      "moved": [],
+      "intermediate": 338,
+      "prior": {
+        "updates": 1240,
+        "probes": {
+          "dome": 206,
+          "hammer": 219,
+          "coilL": 219,
+          "coilR": 219,
+          "contact": 207,
+          "switch": 85,
+          "battery": 85
+        }
+      },
+      "regular": {
+        "updates": 1247,
+        "probes": {
+          "dome": 207,
+          "hammer": 220,
+          "coilL": 220,
+          "coilR": 220,
+          "contact": 208,
+          "switch": 86,
+          "battery": 86
+        }
+      },
+      "forced": {
+        "updates": 1247,
+        "probes": {
+          "dome": 207,
+          "hammer": 220,
+          "coilL": 220,
+          "coilR": 220,
+          "contact": 208,
+          "switch": 86,
+          "battery": 86
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "98b7808d2d8a242360b2a83124062d9f49037e4f518e2c95c0ece45c4760fc5b",
+      "first": "200d3f684028b603dc79856a11f088a09c9f12f980e3282c880d7c39bec36aaa",
+      "shadow": "d672a93ec7b4f4f17891edada301f81babcd59edf420dcad132df360f28949f2"
+    },
+    "back-real": {
+      "view": "hero",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0.044,
+      "stage": 1,
+      "screwOffsetMm": -3.2,
+      "faultMode": "screw_too_tight",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 67.94999999999972,
+      "strikeCount": 14,
+      "moved": [
+        "base_board",
+        "base_corner_screws",
+        "base_feet",
+        "battery_cell_left_body",
+        "battery_cell_right_body",
+        "battery_cells_metal_ends",
+        "battery_holder",
+        "battery_neg_springs",
+        "battery_series_contacts",
+        "bell_dome",
+        "bell_pillar",
+        "binding_posts_brass",
+        "binding_posts_caps_black",
+        "binding_posts_caps_red",
+        "coil_bobbin_left",
+        "coil_flanges",
+        "coil_lead_bushings",
+        "coil_real_jumper",
+        "contact_pillar",
+        "contact_pillar_screws",
+        "core_strap",
+        "core_strap_fasteners",
+        "nameplate",
+        "realistic_wires_neg",
+        "realistic_wires_pos",
+        "spring_clamp_hardware",
+        "spring_mount_base",
+        "switch_base",
+        "switch_contacts",
+        "wire_terminal_lugs"
+      ],
+      "intermediate": 342,
+      "prior": {
+        "updates": 1247,
+        "probes": {
+          "dome": 207,
+          "hammer": 220,
+          "coilL": 220,
+          "coilR": 220,
+          "contact": 208,
+          "switch": 86,
+          "battery": 86
+        }
+      },
+      "regular": {
+        "updates": 1254,
+        "probes": {
+          "dome": 208,
+          "hammer": 221,
+          "coilL": 221,
+          "coilR": 221,
+          "contact": 209,
+          "switch": 87,
+          "battery": 87
+        }
+      },
+      "forced": {
+        "updates": 1261,
+        "probes": {
+          "dome": 209,
+          "hammer": 222,
+          "coilL": 222,
+          "coilR": 222,
+          "contact": 210,
+          "switch": 88,
+          "battery": 88
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "42e5bc9d60a5506fe26c68d5b525cc48f7482cf4d18c2fc21aacefa4ba7cc527",
+      "first": "8d94b1da82332b125641c16007c35ae9feb4c228b50467e3e0488a6f0dd73474",
+      "shadow": "7743115c55cfa418da0e6c646a5aec108e13e5e8622982d5ce9a976ffdbf3e85",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 2057,
+          "sha256": "92ea976c245e68f6e8f8aea739baddce36b08d8d6c59991f29fee2cae8af6851"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 56197,
+          "sha256": "994bdeba6b6ed95d871f56f210c8192a4274e5df5a2fb1f07b8c6ba76145d3b9"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 11599,
+          "sha256": "6a60078fd85548a0cc2d8226a99fe7e70ca050b845a6e9874220ce40f858d04e"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 14472,
+          "sha256": "b4febf2d8a451b9ef085866e2a0811f46b516a6797459628df334f91d3d2f97f"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 38577,
+          "sha256": "d7ec65f8a437d2740c0e9c36f6dc5c777f32bbc54e2783c284503f9e3dff193c"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 9050,
+          "sha256": "e6349ce20782e53ec1e954060cc8dc280cb11e025b5ddce4803a382a6a14bf26"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 85,
+          "sha256": "7225293c6cacf543ae60e094e1bf8fac5ccc74d8073596323af9185f660b6666"
+        }
+      }
+    },
+    "reset": {
+      "view": "hero",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0,
+      "stage": 0,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 14,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip"
+      ],
+      "intermediate": 342,
+      "prior": {
+        "updates": 1261,
+        "probes": {
+          "dome": 209,
+          "hammer": 222,
+          "coilL": 222,
+          "coilR": 222,
+          "contact": 210,
+          "switch": 88,
+          "battery": 88
+        }
+      },
+      "regular": {
+        "updates": 1266,
+        "probes": {
+          "dome": 210,
+          "hammer": 223,
+          "coilL": 223,
+          "coilR": 223,
+          "contact": 211,
+          "switch": 88,
+          "battery": 88
+        }
+      },
+      "forced": {
+        "updates": 1273,
+        "probes": {
+          "dome": 211,
+          "hammer": 224,
+          "coilL": 224,
+          "coilR": 224,
+          "contact": 212,
+          "switch": 89,
+          "battery": 89
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "0b720716ff04c97f489664c7612ef190b12128640dd6b0223a5bd0624cef03f3",
+      "first": "557e2801b14d325fe4701218377fefbb2627bc7b5a0a8b2d7a202ed135414e34",
+      "shadow": "be5a9bbe790280c52a2e31ab2d5d9c0b3df5c1cf8e2059ea35f0304c5aeef44a",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 1911,
+          "sha256": "8480524ecfcc8a7a4191fb3d529f47872b4d9156979bb792d2ea24de7ba5573e"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 29278,
+          "sha256": "c6e72418ede728398c245af2656acea62a2fc3798b6fdf7a9170c1bf80ebf919"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 10666,
+          "sha256": "ef09e081d05ab6af5bbcb3546317a13b72f7716aef6c191a4b2fcdd40423cf6b"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 13294,
+          "sha256": "2ee040c82781e06a8d2befdb8f047cb3562d5f69c84691702b7898063920938c"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 38486,
+          "sha256": "2a2b34718f52179e941c5caed93d720549142f3791ba6bf7624b196240c813f5"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 9050,
+          "sha256": "e6349ce20782e53ec1e954060cc8dc280cb11e025b5ddce4803a382a6a14bf26"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 85,
+          "sha256": "7225293c6cacf543ae60e094e1bf8fac5ccc74d8073596323af9185f660b6666"
+        }
+      }
+    },
+    "orbit-return": {
+      "view": "hero",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0,
+      "stage": 0,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 14,
+      "moved": [],
+      "intermediate": 344,
+      "prior": {
+        "updates": 1273,
+        "probes": {
+          "dome": 211,
+          "hammer": 224,
+          "coilL": 224,
+          "coilR": 224,
+          "contact": 212,
+          "switch": 89,
+          "battery": 89
+        }
+      },
+      "regular": {
+        "updates": 1273,
+        "probes": {
+          "dome": 211,
+          "hammer": 224,
+          "coilL": 224,
+          "coilR": 224,
+          "contact": 212,
+          "switch": 89,
+          "battery": 89
+        }
+      },
+      "forced": {
+        "updates": 1280,
+        "probes": {
+          "dome": 212,
+          "hammer": 225,
+          "coilL": 225,
+          "coilR": 225,
+          "contact": 213,
+          "switch": 90,
+          "battery": 90
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "0b720716ff04c97f489664c7612ef190b12128640dd6b0223a5bd0624cef03f3",
+      "first": "557e2801b14d325fe4701218377fefbb2627bc7b5a0a8b2d7a202ed135414e34",
+      "shadow": "be5a9bbe790280c52a2e31ab2d5d9c0b3df5c1cf8e2059ea35f0304c5aeef44a",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 1911,
+          "sha256": "8480524ecfcc8a7a4191fb3d529f47872b4d9156979bb792d2ea24de7ba5573e"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 29278,
+          "sha256": "c6e72418ede728398c245af2656acea62a2fc3798b6fdf7a9170c1bf80ebf919"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 10666,
+          "sha256": "ef09e081d05ab6af5bbcb3546317a13b72f7716aef6c191a4b2fcdd40423cf6b"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 13294,
+          "sha256": "2ee040c82781e06a8d2befdb8f047cb3562d5f69c84691702b7898063920938c"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 38486,
+          "sha256": "2a2b34718f52179e941c5caed93d720549142f3791ba6bf7624b196240c813f5"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 9050,
+          "sha256": "e6349ce20782e53ec1e954060cc8dc280cb11e025b5ddce4803a382a6a14bf26"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 85,
+          "sha256": "7225293c6cacf543ae60e094e1bf8fac5ccc74d8073596323af9185f660b6666"
+        }
+      }
+    },
+    "open-jump": {
+      "view": "lever",
+      "morph": 0,
+      "switchAngle": 0.92,
+      "theta": 0,
+      "stage": -1,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 14,
+      "moved": [
+        "switch_blade",
+        "switch_handle"
+      ],
+      "intermediate": 344,
+      "prior": {
+        "updates": 1280,
+        "probes": {
+          "dome": 212,
+          "hammer": 225,
+          "coilL": 225,
+          "coilR": 225,
+          "contact": 213,
+          "switch": 90,
+          "battery": 90
+        }
+      },
+      "regular": {
+        "updates": 1282,
+        "probes": {
+          "dome": 212,
+          "hammer": 225,
+          "coilL": 225,
+          "coilR": 225,
+          "contact": 213,
+          "switch": 91,
+          "battery": 91
+        }
+      },
+      "forced": {
+        "updates": 1289,
+        "probes": {
+          "dome": 213,
+          "hammer": 226,
+          "coilL": 226,
+          "coilR": 226,
+          "contact": 214,
+          "switch": 92,
+          "battery": 92
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "feca2a7285f409366279aecbcbc8f998e5be50a68c1ded945be60899a410392b",
+      "first": "5d66fbeae7d8b170d83688664baec5f48ca843dbc83145472c0beed18c9631a1",
+      "shadow": "f32db4de4b6c805124c12a4e610cb293bcd994de41866f341d5b09065dc47091",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 1911,
+          "sha256": "8480524ecfcc8a7a4191fb3d529f47872b4d9156979bb792d2ea24de7ba5573e"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 29278,
+          "sha256": "c6e72418ede728398c245af2656acea62a2fc3798b6fdf7a9170c1bf80ebf919"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 10666,
+          "sha256": "ef09e081d05ab6af5bbcb3546317a13b72f7716aef6c191a4b2fcdd40423cf6b"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 13294,
+          "sha256": "2ee040c82781e06a8d2befdb8f047cb3562d5f69c84691702b7898063920938c"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 38486,
+          "sha256": "2a2b34718f52179e941c5caed93d720549142f3791ba6bf7624b196240c813f5"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 28684,
+          "sha256": "38f769e13d58c6975ffbad1e1aeba4d888734c967cf1227c90d1b0394a18e555"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 244,
+          "sha256": "0bc43ffd6c7d9e759adf1a0a8f923f5c4784cdf00f6f4cabc117a1ff1a1a5f4a"
+        }
+      }
+    },
+    "close-jump": {
+      "view": "lever",
+      "morph": 0,
+      "switchAngle": 0,
+      "theta": 0,
+      "stage": -1,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 14,
+      "moved": [
+        "switch_blade",
+        "switch_handle"
+      ],
+      "intermediate": 344,
+      "prior": {
+        "updates": 1289,
+        "probes": {
+          "dome": 213,
+          "hammer": 226,
+          "coilL": 226,
+          "coilR": 226,
+          "contact": 214,
+          "switch": 92,
+          "battery": 92
+        }
+      },
+      "regular": {
+        "updates": 1291,
+        "probes": {
+          "dome": 213,
+          "hammer": 226,
+          "coilL": 226,
+          "coilR": 226,
+          "contact": 214,
+          "switch": 93,
+          "battery": 93
+        }
+      },
+      "forced": {
+        "updates": 1298,
+        "probes": {
+          "dome": 214,
+          "hammer": 227,
+          "coilL": 227,
+          "coilR": 227,
+          "contact": 215,
+          "switch": 94,
+          "battery": 94
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "23016339d2b20ebb8f18dcfa9dc4b4c105db429d02b5827d38fafc4e9de53edb",
+      "first": "45dbf113a6c5645368b541b8f9e9335b5d0741e0ba3105169839a5f3f671e6f5",
+      "shadow": "be5a9bbe790280c52a2e31ab2d5d9c0b3df5c1cf8e2059ea35f0304c5aeef44a",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 1911,
+          "sha256": "8480524ecfcc8a7a4191fb3d529f47872b4d9156979bb792d2ea24de7ba5573e"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 29278,
+          "sha256": "c6e72418ede728398c245af2656acea62a2fc3798b6fdf7a9170c1bf80ebf919"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 10666,
+          "sha256": "ef09e081d05ab6af5bbcb3546317a13b72f7716aef6c191a4b2fcdd40423cf6b"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 13294,
+          "sha256": "2ee040c82781e06a8d2befdb8f047cb3562d5f69c84691702b7898063920938c"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 38486,
+          "sha256": "2a2b34718f52179e941c5caed93d720549142f3791ba6bf7624b196240c813f5"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 9050,
+          "sha256": "e6349ce20782e53ec1e954060cc8dc280cb11e025b5ddce4803a382a6a14bf26"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 85,
+          "sha256": "7225293c6cacf543ae60e094e1bf8fac5ccc74d8073596323af9185f660b6666"
+        }
+      }
+    },
+    "combined": {
+      "view": "hero",
+      "morph": 0,
+      "switchAngle": 0.23,
+      "theta": 0.040790465806252264,
+      "stage": -1,
+      "screwOffsetMm": -3.2,
+      "faultMode": "screw_too_tight",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0.866750000000001,
+      "bellVibPhase": 15.900000000000027,
+      "strikeCount": 15,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "bell_dome",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_screw001",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip",
+        "switch_blade",
+        "switch_handle"
+      ],
+      "intermediate": 348,
+      "prior": {
+        "updates": 1298,
+        "probes": {
+          "dome": 214,
+          "hammer": 227,
+          "coilL": 227,
+          "coilR": 227,
+          "contact": 215,
+          "switch": 94,
+          "battery": 94
+        }
+      },
+      "regular": {
+        "updates": 1320,
+        "probes": {
+          "dome": 218,
+          "hammer": 231,
+          "coilL": 231,
+          "coilR": 231,
+          "contact": 219,
+          "switch": 95,
+          "battery": 95
+        }
+      },
+      "forced": {
+        "updates": 1327,
+        "probes": {
+          "dome": 219,
+          "hammer": 232,
+          "coilL": 232,
+          "coilR": 232,
+          "contact": 220,
+          "switch": 96,
+          "battery": 96
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "bcf12d15aaa674f5e0d6140f665c848bbc219d9eae63a09077f9dd57b30c6264",
+      "first": "584311bd970b31d46e1d7fdad4afd06c24547cd0d31620080a52604335edb8d1",
+      "shadow": "3eb24476cf803f5e3d803552cfcb11ea9ac41e97a9676da009c01438161e7387",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 2047,
+          "sha256": "77760b9389c145bb7cbeeae84ba0a217056add02f36882874920c9ed9a34fa71"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 53690,
+          "sha256": "b6e02b63fd7f85cf687f1a260960003b2d1d40ebfa1b798de1f989f79ef017ba"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 11516,
+          "sha256": "aa1aeafc143eeea7c14dc7184109ec9a920289ac1b7ca9a22e35cb7c378de72f"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 14354,
+          "sha256": "1909a27762a3c4afd1e35dd32fa657c0308825f566b2ef11ddb3af7f8e738d67"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 38678,
+          "sha256": "f688c37503dd478761489cfed199c0083465b8f98d96e463352b3fff72c0b514"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 15486,
+          "sha256": "74a91fde2f2796fa22589eeb1b95bfd908cf3fadfe3f69a1c28892677d467dab"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 99,
+          "sha256": "2294a750a95a3faa42ca39a65b56d57883a04b544fbbff3f8c9b3dc49d0334d7"
+        }
+      }
+    },
+    "combined-return": {
+      "view": "hero",
+      "morph": 0,
+      "switchAngle": 0.23,
+      "theta": 0.040790465806252264,
+      "stage": -1,
+      "screwOffsetMm": -3.2,
+      "faultMode": "screw_too_tight",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0.866750000000001,
+      "bellVibPhase": 15.900000000000027,
+      "strikeCount": 16,
+      "moved": [],
+      "intermediate": 352,
+      "prior": {
+        "updates": 1327,
+        "probes": {
+          "dome": 219,
+          "hammer": 232,
+          "coilL": 232,
+          "coilR": 232,
+          "contact": 220,
+          "switch": 96,
+          "battery": 96
+        }
+      },
+      "regular": {
+        "updates": 1334,
+        "probes": {
+          "dome": 220,
+          "hammer": 233,
+          "coilL": 233,
+          "coilR": 233,
+          "contact": 221,
+          "switch": 97,
+          "battery": 97
+        }
+      },
+      "forced": {
+        "updates": 1341,
+        "probes": {
+          "dome": 221,
+          "hammer": 234,
+          "coilL": 234,
+          "coilR": 234,
+          "contact": 222,
+          "switch": 98,
+          "battery": 98
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "bcf12d15aaa674f5e0d6140f665c848bbc219d9eae63a09077f9dd57b30c6264",
+      "first": "584311bd970b31d46e1d7fdad4afd06c24547cd0d31620080a52604335edb8d1",
+      "shadow": "3eb24476cf803f5e3d803552cfcb11ea9ac41e97a9676da009c01438161e7387",
+      "cubes": {
+        "dome": {
+          "pixels": 0,
+          "occupied": 2047,
+          "sha256": "77760b9389c145bb7cbeeae84ba0a217056add02f36882874920c9ed9a34fa71"
+        },
+        "hammer": {
+          "pixels": 0,
+          "occupied": 53690,
+          "sha256": "b6e02b63fd7f85cf687f1a260960003b2d1d40ebfa1b798de1f989f79ef017ba"
+        },
+        "coilL": {
+          "pixels": 0,
+          "occupied": 11516,
+          "sha256": "aa1aeafc143eeea7c14dc7184109ec9a920289ac1b7ca9a22e35cb7c378de72f"
+        },
+        "coilR": {
+          "pixels": 0,
+          "occupied": 14354,
+          "sha256": "1909a27762a3c4afd1e35dd32fa657c0308825f566b2ef11ddb3af7f8e738d67"
+        },
+        "contact": {
+          "pixels": 0,
+          "occupied": 38678,
+          "sha256": "f688c37503dd478761489cfed199c0083465b8f98d96e463352b3fff72c0b514"
+        },
+        "switch": {
+          "pixels": 0,
+          "occupied": 15486,
+          "sha256": "74a91fde2f2796fa22589eeb1b95bfd908cf3fadfe3f69a1c28892677d467dab"
+        },
+        "battery": {
+          "pixels": 0,
+          "occupied": 99,
+          "sha256": "2294a750a95a3faa42ca39a65b56d57883a04b544fbbff3f8c9b3dc49d0334d7"
+        }
+      }
+    },
+    "cutaway-lift": {
+      "view": "lever",
+      "morph": 0.52,
+      "switchAngle": 0.5318750000000001,
+      "theta": 0,
+      "stage": -1,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 16,
+      "moved": [
+        "armature_bar",
+        "armature_rivets",
+        "base_board",
+        "base_corner_screws",
+        "base_feet",
+        "battery_cell_left_body",
+        "battery_cell_right_body",
+        "battery_cells_metal_ends",
+        "battery_holder",
+        "battery_neg_springs",
+        "battery_series_contacts",
+        "bell_dome",
+        "bell_pillar",
+        "binding_posts_brass",
+        "binding_posts_caps_black",
+        "binding_posts_caps_red",
+        "coil_bobbin_left",
+        "coil_flanges",
+        "coil_lead_bushings",
+        "coil_real_jumper",
+        "contact_leaf_strip",
+        "contact_pad",
+        "contact_pillar",
+        "contact_pillar_screws",
+        "contact_screw001",
+        "core_strap",
+        "core_strap_fasteners",
+        "hammer_ball",
+        "hammer_rod",
+        "nameplate",
+        "realistic_wires_neg",
+        "realistic_wires_pos",
+        "spring_clamp_hardware",
+        "spring_mount_base",
+        "spring_strip",
+        "switch_base",
+        "switch_blade",
+        "switch_contacts",
+        "switch_handle",
+        "wire_terminal_lugs"
+      ],
+      "intermediate": 355,
+      "prior": {
+        "updates": 1341,
+        "probes": {
+          "dome": 221,
+          "hammer": 234,
+          "coilL": 234,
+          "coilR": 234,
+          "contact": 222,
+          "switch": 98,
+          "battery": 98
+        }
+      },
+      "regular": {
+        "updates": 1341,
+        "probes": {
+          "dome": 221,
+          "hammer": 234,
+          "coilL": 234,
+          "coilR": 234,
+          "contact": 222,
+          "switch": 98,
+          "battery": 98
+        }
+      },
+      "forced": {
+        "updates": 1341,
+        "probes": {
+          "dome": 221,
+          "hammer": 234,
+          "coilL": 234,
+          "coilR": 234,
+          "contact": 222,
+          "switch": 98,
+          "battery": 98
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "f7707525a19d2505f3896619d014bdb30facd19022c1210bf6857e42ddc995d9",
+      "first": "03c530f908b47979993d16d4fcfb6bb4d8122002844a6b855bd0fadbfbeac5e3",
+      "shadow": "01bf91d1a8d940582086966fcad2ff93068d83443090f269d23ad43ada1222f8"
+    },
+    "cutaway-late": {
+      "view": "lever",
+      "morph": 0.52,
+      "switchAngle": 0.5318750000000001,
+      "theta": 0,
+      "stage": -1,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 16,
+      "moved": [],
+      "intermediate": 358,
+      "prior": {
+        "updates": 1341,
+        "probes": {
+          "dome": 221,
+          "hammer": 234,
+          "coilL": 234,
+          "coilR": 234,
+          "contact": 222,
+          "switch": 98,
+          "battery": 98
+        }
+      },
+      "regular": {
+        "updates": 1352,
+        "probes": {
+          "dome": 222,
+          "hammer": 235,
+          "coilL": 235,
+          "coilR": 235,
+          "contact": 223,
+          "switch": 101,
+          "battery": 101
+        }
+      },
+      "forced": {
+        "updates": 1352,
+        "probes": {
+          "dome": 222,
+          "hammer": 235,
+          "coilL": 235,
+          "coilR": 235,
+          "contact": 223,
+          "switch": 101,
+          "battery": 101
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "f7707525a19d2505f3896619d014bdb30facd19022c1210bf6857e42ddc995d9",
+      "first": "03c530f908b47979993d16d4fcfb6bb4d8122002844a6b855bd0fadbfbeac5e3",
+      "shadow": "01bf91d1a8d940582086966fcad2ff93068d83443090f269d23ad43ada1222f8"
+    },
+    "schematic-lift": {
+      "view": "lever",
+      "morph": 1,
+      "switchAngle": 0.7562597656250001,
+      "theta": 0,
+      "stage": -1,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 16,
+      "moved": [
+        "base_board",
+        "base_corner_screws",
+        "base_feet",
+        "battery_cell_left_body",
+        "battery_cell_right_body",
+        "battery_cells_metal_ends",
+        "battery_holder",
+        "battery_neg_springs",
+        "battery_series_contacts",
+        "bell_pillar",
+        "binding_posts_brass",
+        "binding_posts_caps_black",
+        "binding_posts_caps_red",
+        "coil_bobbin_left",
+        "coil_flanges",
+        "coil_lead_bushings",
+        "coil_real_jumper",
+        "contact_pillar",
+        "contact_pillar_screws",
+        "core_strap",
+        "core_strap_fasteners",
+        "nameplate",
+        "realistic_wires_neg",
+        "realistic_wires_pos",
+        "spring_clamp_hardware",
+        "spring_mount_base",
+        "switch_base",
+        "switch_blade",
+        "switch_contacts",
+        "switch_handle",
+        "wire_terminal_lugs"
+      ],
+      "intermediate": 361,
+      "prior": {
+        "updates": 1352,
+        "probes": {
+          "dome": 222,
+          "hammer": 235,
+          "coilL": 235,
+          "coilR": 235,
+          "contact": 223,
+          "switch": 101,
+          "battery": 101
+        }
+      },
+      "regular": {
+        "updates": 1352,
+        "probes": {
+          "dome": 222,
+          "hammer": 235,
+          "coilL": 235,
+          "coilR": 235,
+          "contact": 223,
+          "switch": 101,
+          "battery": 101
+        }
+      },
+      "forced": {
+        "updates": 1352,
+        "probes": {
+          "dome": 222,
+          "hammer": 235,
+          "coilL": 235,
+          "coilR": 235,
+          "contact": 223,
+          "switch": 101,
+          "battery": 101
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "14fb29d7738df26e2ef6badf847269e18107f95118712aaf341160d72c3bb881",
+      "first": "c91b8bef671ee7ee101a9103ef60deae8fd9246e248a14a3a960f39b47c93350",
+      "shadow": "6239ccbfe326c322529efa7f1335212951a4dfcd8020f90fbda9736005e86623"
+    },
+    "schematic-late": {
+      "view": "lever",
+      "morph": 1,
+      "switchAngle": 0.7562597656250001,
+      "theta": 0,
+      "stage": -1,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "playing": false,
+      "simSpeed": 1,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "strikeCount": 16,
+      "moved": [],
+      "intermediate": 367,
+      "prior": {
+        "updates": 1352,
+        "probes": {
+          "dome": 222,
+          "hammer": 235,
+          "coilL": 235,
+          "coilR": 235,
+          "contact": 223,
+          "switch": 101,
+          "battery": 101
+        }
+      },
+      "regular": {
+        "updates": 1369,
+        "probes": {
+          "dome": 223,
+          "hammer": 236,
+          "coilL": 236,
+          "coilR": 236,
+          "contact": 224,
+          "switch": 107,
+          "battery": 107
+        }
+      },
+      "forced": {
+        "updates": 1369,
+        "probes": {
+          "dome": 223,
+          "hammer": 236,
+          "coilL": 236,
+          "coilR": 236,
+          "contact": 224,
+          "switch": 107,
+          "battery": 107
+        }
+      },
+      "color": {
+        "pixels": 0,
+        "max": 0
+      },
+      "depth": {
+        "pixels": 0,
+        "max": 0
+      },
+      "pose": "14fb29d7738df26e2ef6badf847269e18107f95118712aaf341160d72c3bb881",
+      "first": "c91b8bef671ee7ee101a9103ef60deae8fd9246e248a14a3a960f39b47c93350",
+      "shadow": "6239ccbfe326c322529efa7f1335212951a4dfcd8020f90fbda9736005e86623"
+    }
+  },
+  "history": [
+    {
+      "a": "lever-rest",
+      "b": "switch-close",
+      "pose": true,
+      "rgba": true,
+      "shadow": true,
+      "cubes": true
+    },
+    {
+      "a": "screw_too_loose",
+      "b": "screw_too_loose-jump",
+      "pose": true,
+      "rgba": true,
+      "shadow": true,
+      "cubes": true
+    },
+    {
+      "a": "screw_too_tight",
+      "b": "screw_too_tight-jump",
+      "pose": true,
+      "rgba": true,
+      "shadow": true,
+      "cubes": true
+    },
+    {
+      "a": "contact-rest",
+      "b": "screw-reset",
+      "pose": true,
+      "rgba": true,
+      "shadow": true,
+      "cubes": true
+    },
+    {
+      "a": "step-1",
+      "b": "sparse-1",
+      "pose": true,
+      "rgba": true,
+      "shadow": true,
+      "cubes": true
+    },
+    {
+      "a": "step-2",
+      "b": "sparse-2",
+      "pose": true,
+      "rgba": true,
+      "shadow": true,
+      "cubes": true
+    },
+    {
+      "a": "step-3",
+      "b": "sparse-3",
+      "pose": true,
+      "rgba": true,
+      "shadow": true,
+      "cubes": true
+    },
+    {
+      "a": "step-4",
+      "b": "sparse-4",
+      "pose": true,
+      "rgba": true,
+      "shadow": true,
+      "cubes": true
+    },
+    {
+      "a": "step-0",
+      "b": "sparse-0",
+      "pose": true,
+      "rgba": true,
+      "shadow": true,
+      "cubes": true
+    },
+    {
+      "a": "hammer-rest",
+      "b": "step-reset",
+      "pose": true,
+      "rgba": true,
+      "shadow": true,
+      "cubes": true
+    },
+    {
+      "a": "continuous",
+      "b": "hold",
+      "pose": true,
+      "rgba": true,
+      "shadow": true,
+      "cubes": true
+    },
+    {
+      "a": "cutaway",
+      "b": "cutaway-return",
+      "pose": true,
+      "rgba": true,
+      "shadow": true
+    },
+    {
+      "a": "schematic",
+      "b": "schematic-return",
+      "pose": true,
+      "rgba": true,
+      "shadow": true
+    },
+    {
+      "a": "hero-rest",
+      "b": "reset",
+      "pose": true,
+      "rgba": true,
+      "shadow": true,
+      "cubes": true
+    },
+    {
+      "a": "hero-rest",
+      "b": "orbit-return",
+      "pose": true,
+      "rgba": true,
+      "shadow": true,
+      "cubes": true
+    },
+    {
+      "a": "switch-open",
+      "b": "open-jump",
+      "pose": true,
+      "rgba": true,
+      "shadow": true,
+      "cubes": true
+    },
+    {
+      "a": "lever-rest",
+      "b": "close-jump",
+      "pose": true,
+      "rgba": true,
+      "shadow": true,
+      "cubes": true
+    },
+    {
+      "a": "combined",
+      "b": "combined-return",
+      "pose": true,
+      "rgba": true,
+      "shadow": true,
+      "cubes": true
+    },
+    {
+      "a": "cutaway-lift",
+      "b": "cutaway-late",
+      "pose": true,
+      "rgba": true,
+      "shadow": true
+    },
+    {
+      "a": "schematic-lift",
+      "b": "schematic-late",
+      "pose": true,
+      "rgba": true,
+      "shadow": true
+    }
+  ],
+  "delivery": {
+    "tier": "compact",
+    "direct": false,
+    "readyMs": 750.9000000357628,
+    "hdMs": 1177.300000011921,
+    "error": "",
+    "downloadStart": 751.7000000476837,
+    "assetsMs": 869.6000000238419,
+    "commitMs": 1172.6000000238419,
+    "commitCPU": 4.699999988079071,
+    "upgraded": 139,
+    "previewFrames": 1,
+    "swaps": 1
+  },
+  "start": {
+    "device": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+    "w": 1920,
+    "h": 1080,
+    "depth": [
+      4096,
+      4096
+    ],
+    "cubeFaces": {
+      "dome": [
+        192,
+        192,
+        6
+      ],
+      "hammer": [
+        192,
+        192,
+        6
+      ],
+      "coilL": [
+        192,
+        192,
+        6
+      ],
+      "coilR": [
+        192,
+        192,
+        6
+      ],
+      "contact": [
+        192,
+        192,
+        6
+      ],
+      "switch": [
+        192,
+        192,
+        6
+      ],
+      "battery": [
+        192,
+        192,
+        6
+      ]
+    },
+    "visible": 45,
+    "lightMapped": [
+      "base_board",
+      "base_corner_screws",
+      "base_feet",
+      "battery_cell_left_body",
+      "battery_cell_right_body",
+      "battery_cells_metal_ends",
+      "battery_holder",
+      "battery_neg_springs",
+      "battery_series_contacts",
+      "bell_cap_nut",
+      "bell_pillar",
+      "binding_posts_brass",
+      "binding_posts_caps_black",
+      "binding_posts_caps_red",
+      "coil_bobbin_left",
+      "coil_flanges",
+      "coil_lead_bushings",
+      "coil_real_jumper",
+      "contact_bridge",
+      "contact_locknut001",
+      "contact_pillar",
+      "contact_pillar_screws",
+      "core_strap",
+      "core_strap_fasteners",
+      "nameplate",
+      "realistic_wires_neg",
+      "realistic_wires_pos",
+      "spring_clamp_hardware",
+      "spring_mount_base",
+      "spring_mount_metal",
+      "switch_base",
+      "switch_contacts",
+      "u_core",
+      "wire_terminal_lugs"
+    ],
+    "dynamic": {
+      "bell_dome": "bell_gong",
+      "contact_screw001": "contact_screw",
+      "armature_bar": "moving_armature",
+      "armature_rivets": "moving_armature",
+      "contact_leaf_strip": "moving_armature",
+      "contact_pad": "moving_armature",
+      "hammer_ball": "moving_armature",
+      "hammer_rod": "moving_armature",
+      "spring_strip": "moving_armature",
+      "switch_blade": "switch_lever",
+      "switch_handle": "switch_lever"
+    },
+    "audit": {
+      "mode": "D",
+      "staticNames": [
+        "base_board",
+        "base_corner_screws",
+        "base_feet",
+        "battery_cell_left_body",
+        "battery_cell_right_body",
+        "battery_cells_metal_ends",
+        "battery_holder",
+        "battery_neg_springs",
+        "battery_series_contacts",
+        "bell_cap_nut",
+        "bell_pillar",
+        "binding_posts_brass",
+        "binding_posts_caps_black",
+        "binding_posts_caps_red",
+        "coil_bobbin_left",
+        "coil_flanges",
+        "coil_lead_bushings",
+        "coil_real_jumper",
+        "contact_bridge",
+        "contact_locknut001",
+        "contact_pillar",
+        "contact_pillar_screws",
+        "core_strap",
+        "core_strap_fasteners",
+        "nameplate",
+        "realistic_wires_neg",
+        "realistic_wires_pos",
+        "spring_clamp_hardware",
+        "spring_mount_base",
+        "spring_mount_metal",
+        "switch_base",
+        "switch_contacts",
+        "u_core",
+        "wire_terminal_lugs"
+      ],
+      "dynamicNames": [
+        "bell_dome",
+        "contact_screw001",
+        "armature_bar",
+        "armature_rivets",
+        "contact_leaf_strip",
+        "contact_pad",
+        "hammer_ball",
+        "hammer_rod",
+        "spring_strip",
+        "switch_blade",
+        "switch_handle"
+      ],
+      "updates": 14,
+      "probeUpdates": {
+        "dome": 2,
+        "hammer": 2,
+        "coilL": 2,
+        "coilR": 2,
+        "contact": 2,
+        "switch": 2,
+        "battery": 2
+      },
+      "atlas": 512,
+      "probes": [
+        "dome",
+        "hammer",
+        "coilL",
+        "coilR",
+        "contact",
+        "switch",
+        "battery"
+      ],
+      "optics": [
+        "coilL",
+        "coilR",
+        "flangeL",
+        "flangeR",
+        "core",
+        "strap",
+        "spring",
+        "rod",
+        "armature",
+        "cap",
+        "flangeLF",
+        "flangeRF",
+        "flangeLB",
+        "flangeRB"
+      ]
+    }
+  },
+  "profile": {
+    "group": "B",
+    "phase": "motion",
+    "frames": 0,
+    "skips": 0,
+    "rebakes": 0,
+    "partialShadows": 0,
+    "stillShadows": 0,
+    "fullShadows": 0,
+    "area": 0,
+    "state": {
+      "phase": "motion",
+      "level": 0,
+      "cap": 0,
+      "light": 1,
+      "reflection": 0
+    }
+  },
+  "observed": [
+    "armature_bar",
+    "armature_rivets",
+    "bell_dome",
+    "contact_leaf_strip",
+    "contact_pad",
+    "contact_screw001",
+    "hammer_ball",
+    "hammer_rod",
+    "spring_strip",
+    "switch_blade",
+    "switch_handle"
+  ],
+  "end": {
+    "mode": "D",
+    "staticNames": [
+      "base_board",
+      "base_corner_screws",
+      "base_feet",
+      "battery_cell_left_body",
+      "battery_cell_right_body",
+      "battery_cells_metal_ends",
+      "battery_holder",
+      "battery_neg_springs",
+      "battery_series_contacts",
+      "bell_cap_nut",
+      "bell_pillar",
+      "binding_posts_brass",
+      "binding_posts_caps_black",
+      "binding_posts_caps_red",
+      "coil_bobbin_left",
+      "coil_flanges",
+      "coil_lead_bushings",
+      "coil_real_jumper",
+      "contact_bridge",
+      "contact_locknut001",
+      "contact_pillar",
+      "contact_pillar_screws",
+      "core_strap",
+      "core_strap_fasteners",
+      "nameplate",
+      "realistic_wires_neg",
+      "realistic_wires_pos",
+      "spring_clamp_hardware",
+      "spring_mount_base",
+      "spring_mount_metal",
+      "switch_base",
+      "switch_contacts",
+      "u_core",
+      "wire_terminal_lugs"
+    ],
+    "dynamicNames": [
+      "bell_dome",
+      "contact_screw001",
+      "armature_bar",
+      "armature_rivets",
+      "contact_leaf_strip",
+      "contact_pad",
+      "hammer_ball",
+      "hammer_rod",
+      "spring_strip",
+      "switch_blade",
+      "switch_handle"
+    ],
+    "updates": 1369,
+    "probeUpdates": {
+      "dome": 223,
+      "hammer": 236,
+      "coilL": 236,
+      "coilR": 236,
+      "contact": 224,
+      "switch": 107,
+      "battery": 107
+    },
+    "atlas": 512,
+    "probes": [
+      "dome",
+      "hammer",
+      "coilL",
+      "coilR",
+      "contact",
+      "switch",
+      "battery"
+    ],
+    "optics": [
+      "coilL",
+      "coilR",
+      "flangeL",
+      "flangeR",
+      "core",
+      "strap",
+      "spring",
+      "rod",
+      "armature",
+      "cap",
+      "flangeLF",
+      "flangeRF",
+      "flangeLB",
+      "flangeRB"
+    ]
+  },
+  "summary": {
+    "checks": 48,
+    "forcedColorPixels": 0,
+    "colorChanges": [],
+    "forcedShadowTexels": 0,
+    "shadowChanges": [],
+    "forcedCubeTexels": 0,
+    "historyChecks": 20,
+    "historyFailures": [],
+    "changed": [
+      "armature_bar",
+      "armature_rivets",
+      "bell_dome",
+      "contact_leaf_strip",
+      "contact_pad",
+      "contact_screw001",
+      "hammer_ball",
+      "hammer_rod",
+      "spring_strip",
+      "switch_blade",
+      "switch_handle"
+    ]
+  }
+}

@@ -34,7 +34,11 @@ export function matchColor(m: T.Material, lut: T.Data3DTexture) {
 }
 // Sample the two finite suns with a deterministic equal-area spiral on the
 // spherical cap. This changes the lighting integral, never the material maps.
-export function diskLights(shader: string, samples: 16 | 96 = 16) {
+export function diskLights(
+  shader: string,
+  samples: 16 | 96 = 16,
+  motion?: number,
+) {
   const physical = T.ShaderChunk.lights_physical_pars_fragment;
   const start = physical.indexOf(
     "float dotNL =",
@@ -42,9 +46,7 @@ export function diskLights(shader: string, samples: 16 | 96 = 16) {
   );
   const end = physical.indexOf("\n}", start);
   if (start < 0 || end <= start) throw Error("Check r170 direct lighting");
-  const sun =
-    physical.slice(0, start) +
-    `
+  const integral = (samples: number) => `
     vec3 front=directLight.direction;
     vec3 side=normalize(cross(front,abs(front.z)<.96?vec3(0.,0.,1.):vec3(0.,1.,0.)));
     vec3 top=cross(front,side);
@@ -62,7 +64,18 @@ export function diskLights(shader: string, samples: 16 | 96 = 16) {
       #endif
       reflectedLight.directSpecular+=power*BRDF_GGX(wi,geometryViewDir,geometryNormal,material);
       reflectedLight.directDiffuse+=power*BRDF_Lambert(material.diffuseColor);
-    }` +
+    }`;
+  const sun =
+    physical.slice(0, start) +
+    (motion == null
+      ? integral(samples)
+      : "if(bellSunSteps==16){" +
+        integral(16) +
+        "}else if(bellSunSteps==3){" +
+        (motion === 1 ? physical.slice(start, end) : integral(3)) +
+        "}else{" +
+        (motion === 1 ? physical.slice(start, end) : integral(motion)) +
+        "}") +
     physical.slice(end);
   return shader.replace("#include <lights_physical_pars_fragment>", sun);
 }

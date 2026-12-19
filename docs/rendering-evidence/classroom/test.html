@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>直流电铃 · 教室电脑实测</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f3;color:#17252b;font:15px/1.55 system-ui,sans-serif}
+main{width:min(100% - 28px,1190px);margin:20px auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+h1{font-size:22px;margin:0}p{margin:8px 0;color:#44535b}
+button{border:0;background:#006954;color:white;border-radius:9px;padding:10px 16px;font:inherit;cursor:pointer}
+button:disabled{background:#dce3e1;color:#63716d;cursor:default}
+#state{font-weight:600;color:#006954}#view{position:relative;overflow:hidden;aspect-ratio:16/9;border-radius:14px;background:#e4e8e7}
+iframe{transform-origin:top left;position:absolute;top:0;left:0;border:0;width:1920px;height:1080px}
+#out{font-variant-numeric:tabular-nums;white-space:pre-wrap;overflow-wrap:anywhere;padding:8px 0}
+small{color:#455866}progress{width:100%;accent-color:#006954;height:8px}
+</style>
+<main>
+<header>
+<h1>直流电铃 · 1080p 课堂节能实测</h1>
+<div><button id="start">开始测试</button> <button id="save" disabled>保存结果</button></div>
+</header>
+<p>自动测试响铃、切换视角与断闸静止。请保持本页在前台，约 30 秒内无需操作。预览按窗口缩放，测试会核对实际绘制分辨率。</p>
+<div id="state" role="status">准备就绪</div><progress max="100" value="0"></progress>
+<div id="out"></div>
+<div id="view"><iframe title="电铃交互页" id="lab"></iframe></div>
+<small>统计应用提交的画面。两段运动各自平均至少 29.5 FPS、P95 帧间隔 ≤ 35 ms、全程内部分辨率 1920 × 1080，断闸稳定后零重绘，才记为本轮通过。仅在本机运行和保存，浏览器不读取系统功率。</small>
+</main>
+<!-- EMBED -->
+<script>
+const $=s=>document.querySelector(s),frame=$("#lab"),wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const embedded=$("#pack");
+const resize=()=>frame.style.transform="scale("+$("#view").clientWidth/1920+")";
+new ResizeObserver(resize).observe($("#view"));resize();
+let lost=false,result=null;
+document.addEventListener("visibilitychange",()=>{if(document.hidden)lost=true});
+const show=(s,n)=>{$("#state").textContent=s;$("progress").value=n};
+const current=()=>frame.contentWindow;
+function ensure(){if(lost)throw Error("页面曾进入后台，请重新测试")}
+async function until(ready,timeout=60000){
+ const limit=performance.now()+timeout;
+ while(!ready()){ensure();if(performance.now()>limit)throw Error("未完成初始化或渲染。请检查 WebGL 2 与浏览器硬件加速。");await wait(100)}
+}
+function display(s){$("#out").textContent+=s+"\n"}
+async function sample(name,duration){
+ const w=current(), lab=w.__INTERACTIVE_LAB,a=w.classroomAudit;
+ const before=lab.getPhysics().strikeCount,begin=a.records.length;
+ await wait(duration);ensure();
+ const rows=a.records.slice(begin);
+ const ms=rows.slice(1).map((r,i)=>r.t-rows[i].t);
+ const fps=ms.length?1000*ms.length/ms.reduce((s,v)=>s+v,0):0;
+ const sorted=[...ms].sort((a,b)=>a-b),p95=sorted[Math.ceil(ms.length*.95)-1]||0;
+ const strikes=lab.getPhysics().strikeCount-before;
+ const canvas=w.document.querySelector("#webgl-canvas");
+ const native=rows.every(r=>r.dpr===1)&&canvas.width===1920&&canvas.height===1080;
+ const ok=native&&fps>=29.5&&p95<=35&&strikes>0&&rows.every(r=>r.phase==="motion");
+ result[name]={fps,p95,frames:rows.length,strikes,native,ok,intervalsMs:ms.map(t=>+t.toFixed(2)),ratios:[...new Set(rows.map(r=>r.dpr))]};
+ display((name==="ring"?"响铃":"运镜")+"　"+fps.toFixed(1)+" FPS　P95 "+p95.toFixed(1)+" ms　"+(native?"原生 1080p":"发生降分辨率")+"　敲击 "+strikes+" 次");
+}
+async function run(){
+ $("#start").disabled=$("#save").disabled=true;$("#out").textContent="";lost=false;
+ frame.style.pointerEvents="none";
+ let timer;
+ try{
+  show("正在载入电铃",3);
+  frame.src="about:blank";frame.removeAttribute("srcdoc");await wait(180);
+  if(embedded) {
+    window.offlineData??=JSON.parse(embedded.textContent);
+    await new Promise(resolve=>{frame.addEventListener("load",resolve,{once:true});frame.srcdoc=window.offlineData.html});
+  }else frame.src="/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=compact&classroom=E&timings";
+  await until(()=>current().__INTERACTIVE_LAB&&current().deliveryAudit?.hdMs);
+  const w=current(),lab=w.__INTERACTIVE_LAB,a=w.classroomAudit;
+  const gl=w.document.querySelector("#webgl-canvas").getContext("webgl2");
+  const dbg=gl.getExtension("WEBGL_debug_renderer_info");
+  result={date:new Date().toISOString(),browser:navigator.userAgent,group:a.group,mode:embedded?"offline":"http",
+   gpu:dbg&&gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL),resolution:[gl.drawingBufferWidth,gl.drawingBufferHeight]};
+  display(result.gpu||"浏览器未公开显卡名称");
+  show("预热中",10);await wait(2600);
+  show("连续响铃 · 10 秒",20);await sample("ring",10000);
+  let n=0;const next=()=>lab.flyTo(["hammer","magnet","battery","contact","overview"][n++%5]);
+  next();timer=setInterval(next,610);await wait(1150);
+  show("响铃并切换视角 · 10 秒",55);await sample("travel",10000);
+  clearInterval(timer);lab.flyTo("overview");await wait(900);
+  show("验证断闸后停止重绘",90);
+  w.document.querySelector("#btn-switch").click();await wait(1900);const frames=a.frames;
+  await wait(2200);ensure();
+  result.open={newFrames:a.frames-frames,idle:lab.getDiagnostics().isIdle,closed:lab.getPhysics().switchClosed};
+  result.pass=result.ring.ok&&result.travel.ok&&result.open.newFrames===0&&result.open.idle&&!result.open.closed;
+  display("断闸稳定后 2.2 秒新增 "+result.open.newFrames+" 帧");
+  show(result.pass?"本轮通过":"本轮未通过，请查看分项结果",100);$("#save").disabled=false;
+ }catch(e){show(e.message,0)}
+ finally{clearInterval(timer);$("#start").disabled=false;frame.style.pointerEvents=""}
+}
+$("#start").onclick=run;
+$("#save").onclick=()=>{
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:"application/json"}));
+ a.download="electric-bell-1080p.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+};
+</script>
+</html>
