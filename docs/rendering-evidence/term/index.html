@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>直流电铃 · 同机位渲染对照</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: #222724;
+      background: #f7f7f5;
+      font:
+        15px/1.5 system-ui,
+        "PingFang SC",
+        sans-serif;
+    }
+    main {
+      width: min(1320px, 96vw);
+      margin: 24px auto 38px;
+    }
+    h1 {
+      font-size: clamp(20px, 2.3vw, 31px);
+      font-weight: 650;
+      letter-spacing: -0.025em;
+      margin: 0;
+    }
+    header,
+    nav,
+    section,
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    header {
+      margin: 0 0 18px;
+    }
+    header span,
+    footer,
+    aside {
+      font-size: 13px;
+      color: #58605d;
+    }
+    nav,
+    section {
+      justify-content: start;
+      margin: 12px 0;
+      gap: 7px;
+    }
+    button,
+    select {
+      background: white;
+      border: 1px solid #d6d8d6;
+      border-radius: 7px;
+      font: inherit;
+      color: inherit;
+      padding: 7px 12px;
+      cursor: pointer;
+    }
+    button:hover,
+    select:hover {
+      border-color: #25644e;
+    }
+    button[aria-pressed="true"] {
+      background: #154c3f;
+      border-color: #154c3f;
+      color: white;
+    }
+    aside {
+      margin-left: auto;
+    }
+    figure {
+      position: relative;
+      isolation: isolate;
+      margin: 0 auto;
+      background: #ddddd8;
+      overflow: hidden;
+      aspect-ratio: 8/5;
+      width: min(100%, 114vh);
+      border-radius: 10px;
+      --x: 50%;
+    }
+    figure img {
+      width: 100%;
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      display: block;
+    }
+    #front {
+      clip-path: inset(0 calc(100% - var(--x)) 0 0);
+    }
+    #line {
+      position: absolute;
+      inset: 0 auto 0 var(--x);
+      width: 2px;
+      background: #fff;
+      box-shadow: 0 0 4px #0003;
+      transform: translateX(-1px);
+    }
+    #line:after {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      content: "‹  ›";
+      white-space: pre;
+      font: 600 21px/38px system-ui;
+      text-align: center;
+      width: 38px;
+      border-radius: 100%;
+      background: #fff;
+      box-shadow: 0 2px 6px #0002;
+    }
+    figure span {
+      position: absolute;
+      top: 2%;
+      left: 1.5%;
+      border-radius: 6px;
+      padding: 4px 10px;
+      color: #fff;
+      background: #161a17ba;
+      font-weight: 550;
+      font-size: clamp(11px, 1.24vw, 15px);
+    }
+    #rightLabel {
+      left: auto;
+      right: 1.5%;
+    }
+    input {
+      margin: 0;
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: ew-resize;
+      width: 100%;
+      height: 100%;
+      touch-action: pan-y;
+    }
+    figure:focus-within {
+      outline: 3px solid #387f69;
+    }
+    footer {
+      margin: 12px auto;
+      max-width: 114vh;
+    }
+    a {
+      color: #185a48;
+      text-underline-offset: 3px;
+    }
+    footer div {
+      display: flex;
+      gap: 20px;
+    }
+    section {
+      border-top: 1px solid #dadeda;
+      padding-top: 14px;
+      justify-content: center;
+    }
+    section button {
+      font-size: 14px;
+      padding: 6px 10px;
+    }
+    small {
+      font-size: 12px;
+      color: #747a76;
+      text-align: center;
+      display: block;
+      margin: 14px 0;
+    }
+    @media (max-width: 780px) {
+      body {
+        font-size: 13px;
+      }
+      main {
+        width: 95vw;
+        margin: 14px auto;
+      }
+      header {
+        margin-bottom: 8px;
+      }
+      nav,
+      section {
+        gap: 5px;
+      }
+      aside {
+        width: 100%;
+        margin: 4px 0 0;
+      }
+      button,
+      select,
+      section button {
+        padding: 6px 8px;
+        font-size: 13px;
+      }
+      header span {
+        display: none;
+      }
+      footer select {
+        flex: 1;
+        max-width: 49%;
+        min-width: 0;
+      }
+      footer div {
+        order: 3;
+        width: 100%;
+        justify-content: space-around;
+      }
+      footer {
+        font-size: 12px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <h1>直流电铃 · 同机位对照</h1>
+      <span>InteractiveLab　 /　Apple M4　 /　8 个机位</span>
+    </header>
+    <nav id="pairs" aria-label="快速对照">
+      <button data-pair="A,C">基准与轻度使用</button>
+      <button data-pair="A,B">制造纹理</button>
+      <button data-pair="B,C">使用痕迹</button>
+      <button data-pair="C,D">摄影布光</button>
+      <button data-pair="D,gpu">WebGL 2 与 WebGPU</button>
+      <button data-pair="gpu,gtao">GTAO</button>
+      <button data-pair="gtao,cycles">实时与离线</button>
+      <aside id="resolution"></aside>
+    </nav>
+    <figure>
+      <img id="back" alt="" /><img id="front" alt="" />
+      <span id="leftLabel"></span><span id="rightLabel"></span>
+      <div id="line"></div>
+      <input
+        type="range"
+        aria-label="拖动比较左右画面"
+        min="0"
+        max="100"
+        step=".1"
+        value="50"
+      />
+    </figure>
+    <footer>
+      <select id="left" aria-label="左侧版本"></select>
+      <div>
+        <a id="originalL" target="_blank">左侧原尺寸</a
+        ><a id="originalR" target="_blank">右侧原尺寸</a>
+      </div>
+      <select id="right" aria-label="右侧版本"></select>
+    </footer>
+    <section id="views" aria-label="选择机位"></section>
+    <small
+      >拖动分界线，或用键盘左右键微调。A 至 D 均为 WebGL 2。三端对比共用 C
+      材质和 D 布光。Cycles 为离线渲染。</small
+    >
+  </main>
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const modes = {
+      A: "A · 增强版基准",
+      B: "B · 制造纹理",
+      C: "C · 轻度使用",
+      D: "D · WebGL 2 棚拍",
+      gpu: "WebGPU",
+      gtao: "WebGPU + GTAO",
+      cycles: "Cycles",
+    };
+    const views = {
+      hero: "斜侧全景",
+      overview: "教学全景",
+      brass: "黄铜铃罩",
+      hammer: "锤球",
+      magnet: "铜线与铁芯",
+      lever: "闸刀",
+      contact: "触点",
+      battery: "电池与底板",
+    };
+    const range = $("input"),
+      left = $("#left"),
+      right = $("#right");
+    let view = "brass";
+    function slide() {
+      $("figure").style.setProperty("--x", range.value + "%");
+      $("#leftLabel").hidden = +range.value < 4;
+      $("#rightLabel").hidden = +range.value > 96;
+    }
+    function show() {
+      const pair = [left.value, right.value];
+      const hd =
+        pair.every((id) => ["D", "gpu", "gtao", "cycles"].includes(id)) &&
+        ["hero", "brass"].includes(view);
+      $("#resolution").textContent = hd ? "2880 × 1800" : "1440 × 900";
+      pair.forEach((id, i) => {
+        const file = id + (hd ? "-print" : "") + "-" + view + ".webp";
+        const label = modes[id];
+        const img = $(i ? "#back" : "#front");
+        img.src = file;
+        img.alt = label + " · " + views[view];
+        $(i ? "#rightLabel" : "#leftLabel").textContent = label;
+        $(i ? "#originalR" : "#originalL").href = file;
+      });
+      document
+        .querySelectorAll("[data-pair]")
+        .forEach((b) =>
+          b.setAttribute("aria-pressed", b.dataset.pair === pair.join(",")),
+        );
+      document
+        .querySelectorAll("[data-view]")
+        .forEach((b) =>
+          b.setAttribute("aria-pressed", b.dataset.view === view),
+        );
+      location.replace("#" + pair.join(",") + "," + view);
+    }
+    for (const select of [left, right]) {
+      for (const [k, v] of Object.entries(modes)) select.add(new Option(v, k));
+      select.onchange = show;
+    }
+    document.querySelectorAll("[data-pair]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          [left.value, right.value] = b.dataset.pair.split(",");
+          range.value = 50;
+          slide();
+          show();
+        }),
+    );
+    for (const [k, v] of Object.entries(views)) {
+      const b = document.createElement("button");
+      b.dataset.view = k;
+      b.textContent = v;
+      b.onclick = () => {
+        view = k;
+        show();
+      };
+      $("#views").append(b);
+    }
+    const [l, r, v] = location.hash.slice(1).split(",");
+    left.value = Object.hasOwn(modes, l) ? l : "A";
+    right.value = Object.hasOwn(modes, r) ? r : "C";
+    if (Object.hasOwn(views, v)) view = v;
+    range.oninput = slide;
+    show();
+    slide();
+  </script>
+</html>

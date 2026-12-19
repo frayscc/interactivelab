@@ -4,9 +4,11 @@
 
 基线 `f107ff5`（V8），实验分支 `experiment/rendering-fidelity-spike`，验证日期 2026-12-18 至 12-19。范围为直流电铃。现有产品源代码、UI/UX、物理状态机、其他实验与生产 GLB 均沿用基线。
 
+**最新审阅看第 11 节。** 以一至两个学期的轻度使用为目标，建议采用 C 材质与 D 摄影环境。通过 [八机位拖动对照](rendering-evidence/term/index.html) 或 [本地服务预览](http://localhost:5176/docs/rendering-evidence/term/) 检查实际结果。第 1 至 10 节保留首轮实验的编号及结论。
+
 ## 1. 决策摘要
 
-**确认采用 Three.js WebGL 2 与 Cycles 静态遮蔽烘焙的组合。** 以电铃独立预览 F 作为下一步生产评审样本。课堂交互继续使用现有光栅渲染、实时阴影和原物理状态机。离线 Cycles 用于高质量静帧、材质校准和小型静态遮蔽贴图。保留 WebGPU/TSL 的升级选项，并把浏览器路径追踪作为未来暂停后静态特写的独立候选。现有证据不足以启动引擎迁移。
+**确认采用 Three.js WebGL 2 与 Cycles 静态遮蔽烘焙的组合。** 首轮电铃独立预览 F 是第 11 节的对照基准。课堂交互继续使用现有光栅渲染、实时阴影和原物理状态机。离线 Cycles 用于高质量静帧、材质校准和小型静态遮蔽贴图。保留 WebGPU/TSL 的升级选项，并把浏览器路径追踪作为未来暂停后静态特写的独立候选。现有证据不足以启动引擎迁移。
 
 - 黄铜铃罩宽而不自然的条形高光，首要可控因素是运行时各向异性方向与强度及摄影棚反射。在固定几何、同机位、同纹理下，仅关闭 `anisotropy=0.19` 就能显著收敛该高光。关闭 normal map 或局部探针的影响小得多。曲面数值检查通过，但原方向图与实际切线基底不匹配。根据 CAD 旋转轴投影圆周方向后，外壁顶点轴向误差中位数从 45.15° 降至 0.023°。在修正后的方向场上进一步降低强度，减少了残留的环形高光。
 - Cycles B 在相同 GLB 上显示真实的线圈铜色反射、螺母与碗沿的遮挡、板面接触阴影与局部反射视差。WebGL 的局部探针能近似邻近环境，却无法逐像素计算随视点及运动而改变的互反射。
@@ -389,3 +391,93 @@ npm run build
 ```
 
 r170 失败原型源代码为 `gpu-r170.ts`，如需复现旧版对应的纹理错误，可停止 r187 的 5177 服务，再用 `vite-gpu-r170.config.mjs` 启动 5177 并打开 `/scripts/rendering-spike/gpu-r170.html`。各试验页面互相隔离且没有生产入口链接。实验专用 Vite 配置仅在本地测试进程中注入预览。关闭该服务或移除 `look=fidelity` 即恢复原场景。由本轮的视觉和性能证据进行人工审阅后，再决定是否开启下一阶段生产改动。
+
+## 11. 使用一至两个学期的电铃 · 四组材质和三端实测
+
+2026-12-19 在 Apple M4 上复测。此次将画面品质放在资源预算之前。**材质选 C，摄影环境选 D。** 教学交互审阅使用 [WebGL 2 实验版](http://localhost:5176/?exp=electric-bell&wear=D)，画质上限看 [Cycles 高清静帧](rendering-evidence/term/cycles-print-hero.webp)。WebGPU 可用 [原生基础版](http://localhost:5177/scripts/rendering-spike/gpu.html?wear=D&view=hero) 和 [GTAO 版](http://localhost:5177/scripts/rendering-spike/gpu.html?wear=D&view=hero&post=gtao) 对照。正式迁移继续暂停。
+
+**先看 [拖动对照页](rendering-evidence/term/index.html)**。可直接用浏览器打开文件，或打开 [本地服务](http://localhost:5176/docs/rendering-evidence/term/)。左右版本均可选择。建议先在「黄铜铃罩」切换 B/C 看磨损，再切换 C/D 看反射，最后在「铜线与铁芯」比较实时渲染和离线渲染。比较页独立于课堂界面。
+
+### 11.1 做旧的尺度
+
+本节单独使用 A–D 编号。第一轮第 3 节的 A/B/C 对应不同渲染管线。本节四组全部由 Chrome 的同一 WebGL 2 管线渲染，电铃闭合、静止，沿用上一轮 F 的课堂物理与材质升级参数。A 至 C 固定环境光、灯光、曝光、桌面和相机。D 复用 C 的同一个二进制文件，只改变摄影条件。
+
+| 组别 | 变量与实际结果 | 原尺寸 |
+|---|---|---|
+| A 增强版基准 | 上轮 F 的原有纹理和摄影棚。外壁已经有旋纹，正面强光区域较均一 | [全景](rendering-evidence/term/A-hero.webp) · [铃罩](rendering-evidence/term/A-brass.webp) |
+| B 制造纹理 | 同心进刀纹和局部抛光、漆包线逐匝变化、铸铁细孔、木纤维和胶合板切面。斜光下铃罩和板边更有层次 | [全景](rendering-evidence/term/B-hero.webp) · [铃罩](rendering-evidence/term/B-brass.webp) |
+| C 轻度使用 | 保留 B 的同一组制造纹理，增加擦亮、断续发丝划痕、局部失光和少量沉积。近景可见痕迹，全景仍整洁 | [全景](rendering-evidence/term/C-hero.webp) · [铃罩](rendering-evidence/term/C-brass.webp) |
+| D 摄影环境 | 在 C 上换实拍 HDRI、左后主光、右前补光和渐变灰纸，AgX 曝光参数 1.42 → 1.45。轮廓与多块反射更分明，部分铜面相比 C 偏亮 | [全景](rendering-evidence/term/D-hero.webp) · [铃罩](rendering-evidence/term/D-brass.webp) |
+
+![每列从左至右为 A、B、C、D。各行依次为斜侧全景、铃罩、线圈和开关](rendering-evidence/term/material-study.jpg)
+
+**选择 C 的依据。** B 能看见车制方向，但磨损分布仍显均匀。C 保留较大的连续反光区，垫圈周围失光，弧面出现方向不一的短擦痕。首稿氧化面积过大，近景像清漆剥落，定稿降低大块斑驳和金属度损失。没有把整面黄铜染绿，也没有用积灰覆盖文字。采用轻度版本的依据是使用方式和渲染观感，使用年限是美术目标，尚无同龄实物的定量标定。[同光 A/C 铃罩](rendering-evidence/term/brass.jpg) · [闸刀](rendering-evidence/term/C-lever.webp) · [线圈](rendering-evidence/term/C-magnet.webp) · [电池](rendering-evidence/term/C-battery.webp)
+
+- 旋压外壳依据 CAD 的 29.2 mm 最大半径和 28.4 mm 高度反算 UV，按 5.7 mm 垫圈、距底面约 27 mm 的击锤中心位置分配氧化和局部磨亮。肩部只有部分油膜纹路，以粗糙度变化为主。背面击点很小，正面视角不容易辨认。[反向锤球近景](rendering-evidence/term/lens-stud.webp)
+- 线圈按现有贴图的 44 匝螺旋相位分配色差，沉积集中在上侧沟槽和端部。两卷线圈共享图集，无法逐卷分配独立磕碰。铁芯增加细小砂眼和局部偏暖的失光。没有改变几何绕组和物理匝数。
+- 底板按 256 × 164 mm 尺寸及 CAD 孔位生成边缘磨亮、微小压痕和静态紧固件周围的沉积。层板侧面按交叉纹理打散规则条带。铭牌、电池极性与文字区域有保护遮罩。五金按闸刀、紧固件、手握件区分强度。重复铺贴的 UV 仍会造成个别拉伸，螺丝刀槽和闸刀接触面无法逐处精确定位。
+- 生成器只改基础色、粗糙度、金属度与切线法线，保留 ORM 红通道的原始遮蔽。新增的使用痕迹跟随零件运动。底板上没有写入开关、衔铁、击锤或振动铃罩的姿态。原静态桌面 AO 与实时运动反射继续有效。[合闸与分闸](rendering-evidence/term/motion.jpg) · [单步敲击](rendering-evidence/term/D-strike.webp) · [界面与复位](rendering-evidence/term/ui.jpg)
+
+### 11.2 共用成品材质的三端对照
+
+[完整参数](../scripts/rendering-spike/term.json) · [模型哈希与校验](rendering-evidence/term/assets.json) · [WebGL 记录](rendering-evidence/term/D.json) · [WebGPU 记录](rendering-evidence/term/gpu.json) · [GTAO 记录](rendering-evidence/term/gtao.json) · [Cycles 记录](rendering-evidence/term/cycles-hero.json)
+
+三端收到的 C 资产 SHA-256 均为 `829f69e0c0dc05e2b566cc1ec5d925ecc340aae368ae4993de77feeff9a38e52`。45 个可见网格，72,224 个可见三角面，隐藏 5 个原理图网格。WebGL 2 和 WebGPU 的静止矩阵与上轮快照最大差为 0，Cycles 轴转换后最大分量差为 7.45×10⁻⁹。标准组为 1440×900、竖直视场 34°、8 个机位，另按相同视角原生绘制 2880×1800 的斜侧全景与铃罩。三端均未在标准组添加景深。
+
+| 渲染路径 | 2880×1800 原尺寸 | 观察 |
+|---|---|---|
+| WebGL 2 r170 | [全景](rendering-evidence/term/D-print-hero.webp) · [铃罩](rendering-evidence/term/D-print-brass.webp) | 旋纹和相邻擦痕保留良好，线圈反射层次与螺帽底部遮挡仍较弱 |
+| WebGPU r187 原生 | [全景](rendering-evidence/term/gpu-print-hero.webp) · [铃罩](rendering-evidence/term/gpu-print-brass.webp) | 复现了局部探针、旋压方向与软阴影，整体较接近 WebGL 2，背景和木板亮度略异 |
+| WebGPU r187 加 GTAO | [全景](rendering-evidence/term/gtao-print-hero.webp) · [铃罩](rendering-evidence/term/gtao-print-brass.webp) | 接线柱、闸刀底座和电池盒更贴近木板，近看须防止遮蔽叠加过重 |
+| Cycles 5.3.1 Metal | [全景](rendering-evidence/term/cycles-print-hero.webp) · [铃罩](rendering-evidence/term/cycles-print-brass.webp) | 铜色回光、弹簧与螺帽互反射、绕组下侧的遮挡最自然。两张高清图分别耗时 65.84 s、76.15 s |
+
+![同一份 C 材质。左起为 WebGL 2、WebGPU、WebGPU 加 GTAO、Cycles。下三行为黄铜、铜线、触点](rendering-evidence/term/engines.jpg)
+
+D 使用项目已有 [Poly Haven Studio Small 09](https://polyhaven.com/a/studio_small_09) 的 1K CC0 文件，强度 0.42。主辅光强度 2.75 和 0.41，渐变纸为单独生成的平面纹理，固定在桌面世界坐标，不随相机移动。早期实拍环境强度 0.68 时，漆包线在斜侧全景中偏粉，因此降低环境光并调整入射方向。所有新增加工痕迹与渐变纸均由本仓库脚本计算，无新增外部素材。[已有许可](asset-licenses.md)
+
+两套浏览器方案各用两处局部反射和接收面软阴影。WebGL 对锤球补绘局部反射，另有线圈视差近似。WebGPU 的锤球探针在姿态变化时重算完整立方图，未采用线圈平面修正。GTAO 使用 16 个样本、半径 12 mm、混合权重 0.65。Cycles 用约 21.52° 的太阳光源夹角近似软阴影，实际追踪遮挡和反射，无重复 AO。标准组采样上限 128，高清组 256，自适应阈值 0.008，固定种子 21。Three.js 与 Blender 的 AgX、金属反射、光源单位、阴影和切线实现存在差异。三端比较涵盖这些管线差异。
+
+**定量交叉检查。** [8 个固定区域的原始差值](rendering-evidence/term/difference.json) 来自无损 PNG 的 8 位 sRGB 逐通道平均绝对差，未做曝光拟合。A → C 在斜侧全景中为 2.55，铃罩为 4.67，锤球机位为 6.20。C → D 分别为 19.92、46.35、28.41。全景变化明显受环境影响，单靠加重划痕很难改善整体照明。环境组同时改变了多个因素，不能给任何一盏灯单独归功。WebGPU 加 GTAO 后，八处相对 Cycles 的差值都比未开 GTAO 小。对比 WebGL 2，只有铃罩区域更接近 Cycles。此数值包含亮度、色温与反射位置的变化，无法换算为拟真度百分比。
+
+### 11.3 摄影样张与限制
+
+下列四幅额外样张使用同一套 C 材质和 D 环境，调整拍摄位置与物理镜头焦点。Cycles 直接计算九片光圈叶片的景深，1800×1125，采样上限 192，未对渲染结果进行局部修补。它们仅用于观察摄影表现，不进入三端差值和实时性能表。
+
+[桌面全景 f/11](rendering-evidence/term/lens-desk.webp) · [铃罩肩部 f/18](rendering-evidence/term/lens-striker.webp) · [击锤侧 f/13](rendering-evidence/term/lens-stud.webp) · [漆包线 f/16](rendering-evidence/term/lens-windings.webp)
+
+![Cycles 拍摄视角，击锤与旋压铃罩](rendering-evidence/term/lens-stud.webp)
+
+### 11.4 实时检查与复现
+
+Apple M4、16 GB、Chrome 159，1440×900、DPR 1。各页先运行 1 秒预热，再依次测量敲击和相机旋转各 5 秒。独立测量期间没有同时渲染 Cycles。此表用于判断动态画面的可用性，材质选择以静帧和近景为依据。
+
+| 使用 C 材质与 D 灯光 | 敲击 FPS | 敲击时帧间隔 P95（ms） | CPU 提交均值（ms） | 5 秒击数 | 旋转 FPS | 旋转帧间隔 P95（ms） |
+|---|---:|---:|---:|---:|---:|---:|
+| WebGL 2 | 60.0 | 16.7 | 0.74 | 42 | 60.0 | 16.7 |
+| WebGPU | 58.8 | 16.8 | 2.12 | 42 | 60.0 | 16.8 |
+| WebGPU + GTAO | 30.0 | 33.4 | 2.89 | 42 | 58.4 | 16.8 |
+
+WebGL 2 敲击的 GPU 查询均值 4.04 ms。WebGPU 每帧额外等待队列完成，时间戳查询在动态探针多通道下给出超过实际帧间隔的累加值，未作为单帧时间比较。WebGPU 在纯旋转时可复用探针，运动时重算。版本、探针策略和提交方式均有差异，不能将帧率差归因于单一 API。未单独测量新增组合的冷启动、跨设备长期运行与显存峰值。
+
+资产来自原始 3,320,108 B 生产 GLB。解量化后发现四个零向量切线，分别在底板、角螺丝及电池端盖，未涉及铃罩。在所有试验副本中统一补正这四处正交切线，保留手性。A 与旧 F 全景对照最大差为每通道 1 级，平均约 0.000032。三份副本的顶点属性、三角形索引和变换哈希一致，glTF Validator 均为 0 错误、0 警告。A、B、C 无损副本分别约 22.44、43.81、45.50 MB。D 重用 C，另有约 2.81 MB 灰纸。第二次从解码资产重新生成三个 GLB 和灰纸，四个文件的 SHA-256 均与首轮一致。此次优先验证画质，体积超出交付预算。需另行做压缩与纹理合并，复核细划痕、阅读性和动态反射后才能进入生产。
+
+Sculta strict、物理状态与全部故障单测、生产构建通过。保留既有 Sculta 启发式提示和 Three.js 大分包提示。WebGL 实验文件另经严格类型检查，独立 r187 的 TSL 页面用 Chrome 原生后端验证，项目 r170 类型声明不覆盖这一页。D 的实际课堂模式切换、开关、复位无控制台错误，复位后恢复空闲。[交互日志](rendering-evidence/term/ui-metrics.json) · [WebGL 2 运行](rendering-evidence/term/D-activity.json) · [WebGPU 运行](rendering-evidence/term/gpu-activity.json) · [GTAO 运行](rendering-evidence/term/gtao-activity.json)
+
+复现从仓库根目录开始。用第 10 节命令安装两套 Node 依赖，运行 `prepare.mjs`，开启 5176 与 5177 两个服务。使用 Python 3.9 和 Blender 5.3.1。本次两份 Cycles 进程与浏览器高清抓图并行时曾触发 Metal 内存不足，额外镜头批次串行重跑成功。下列步骤按顺序执行。
+
+```bash
+p=assets/experiments/electric-bell/build/rendering-spike
+python3 -m venv "$p/venv"
+"$p/venv/bin/python" -m pip install numpy==2.0.2 scipy==1.13.1 pillow==11.3.0
+node scripts/rendering-spike/term-assets.mjs
+node scripts/rendering-spike/term-capture.mjs
+SCALE=2 node scripts/rendering-spike/term-capture.mjs D gpu gtao
+node scripts/rendering-spike/ui-capture.mjs --term
+blender -b -t 6 --python-exit-code 1 -P scripts/rendering-spike/wear-cycles.py -- C hero brass overview magnet lever hammer contact battery
+SCALE=200 SAMPLES=256 PREFIX=cycles-print blender -b -t 6 --python-exit-code 1 -P scripts/rendering-spike/wear-cycles.py -- C hero brass
+SCALE=125 SAMPLES=192 PREFIX=lens blender -b -t 6 --python-exit-code 1 -P scripts/rendering-spike/wear-cycles.py -- C striker windings desk stud
+node scripts/rendering-spike/term-report.mjs
+MEASURE=1 node scripts/rendering-spike/term-capture.mjs D gpu gtao
+```
+
+原始 PNG、GLB 和中间纹理在本机保留，仓库保存生成脚本、WebP 复核图、合成对照和 JSON。去掉 `wear` 参数恢复生产基线，`?exp=electric-bell&look=fidelity` 恢复上轮 F。实验没有生产入口。下一步优先审阅 C 的磨损尺度、D 的布光和 Cycles 中的真实互反射，尤其关注临近金属对线圈和电池盒的影响。尚缺同一实物的受控照片与普通 Windows 设备数据。

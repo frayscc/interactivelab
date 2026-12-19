@@ -1,0 +1,148 @@
+{
+  "regions": {
+    "overview": [
+      158,
+      248,
+      1100,
+      370
+    ],
+    "brass": [
+      358,
+      291,
+      706,
+      524
+    ],
+    "hammer": [
+      476,
+      260,
+      396,
+      377
+    ],
+    "lever": [
+      355,
+      293,
+      575,
+      350
+    ],
+    "magnet": [
+      364,
+      192,
+      677,
+      540
+    ],
+    "contact": [
+      408,
+      207,
+      577,
+      383
+    ],
+    "battery": [
+      219,
+      344,
+      545,
+      385
+    ],
+    "hero": [
+      271,
+      348,
+      930,
+      269
+    ]
+  },
+  "units": "Mean absolute 8-bit sRGB channel difference, fixed x/y/width/height. No registration or exposure fit.",
+  "comparisons": {
+    "hero": {
+      "A-B": 1.7618,
+      "B-C": 1.8899,
+      "A-C": 2.5514,
+      "C-D": 19.9239,
+      "D-gpu": 7.3245,
+      "gpu-gtao": 2.1894,
+      "D-cycles": 14.2714,
+      "gpu-cycles": 14.8263,
+      "gtao-cycles": 14.5987
+    },
+    "overview": {
+      "A-B": 1.2978,
+      "B-C": 1.4672,
+      "A-C": 1.9854,
+      "C-D": 19.1125,
+      "D-gpu": 6.2906,
+      "gpu-gtao": 1.5248,
+      "D-cycles": 11.9656,
+      "gpu-cycles": 14.9509,
+      "gtao-cycles": 14.0583
+    },
+    "brass": {
+      "A-B": 4.9753,
+      "B-C": 2.7636,
+      "A-C": 4.6693,
+      "C-D": 46.349,
+      "D-gpu": 9.9698,
+      "gpu-gtao": 0.5504,
+      "D-cycles": 16.0823,
+      "gpu-cycles": 15.3862,
+      "gtao-cycles": 15.211
+    },
+    "hammer": {
+      "A-B": 4.2026,
+      "B-C": 4.7703,
+      "A-C": 6.1963,
+      "C-D": 28.4128,
+      "D-gpu": 6.7461,
+      "gpu-gtao": 1.0944,
+      "D-cycles": 12.6683,
+      "gpu-cycles": 12.8524,
+      "gtao-cycles": 12.7417
+    },
+    "magnet": {
+      "A-B": 2.9456,
+      "B-C": 1.7654,
+      "A-C": 3.5869,
+      "C-D": 27.2541,
+      "D-gpu": 8.3238,
+      "gpu-gtao": 1.4531,
+      "D-cycles": 19.2996,
+      "gpu-cycles": 23.56,
+      "gtao-cycles": 22.5017
+    },
+    "lever": {
+      "A-B": 1.981,
+      "B-C": 4.1778,
+      "A-C": 4.4314,
+      "C-D": 19.2708,
+      "D-gpu": 8.6326,
+      "gpu-gtao": 3.581,
+      "D-cycles": 23.372,
+      "gpu-cycles": 25.1332,
+      "gtao-cycles": 23.4988
+    },
+    "contact": {
+      "A-B": 1.7012,
+      "B-C": 2.2543,
+      "A-C": 2.7969,
+      "C-D": 19.9305,
+      "D-gpu": 8.2111,
+      "gpu-gtao": 2.6159,
+      "D-cycles": 15.2963,
+      "gpu-cycles": 17.2908,
+      "gtao-cycles": 16.5174
+    },
+    "battery": {
+      "A-B": 1.1381,
+      "B-C": 1.9223,
+      "A-C": 2.1801,
+      "C-D": 15.587,
+      "D-gpu": 6.1628,
+      "gpu-gtao": 3.4483,
+      "D-cycles": 15.6366,
+      "gpu-cycles": 18.9877,
+      "gtao-cycles": 16.1838
+    }
+  },
+  "previousF": {
+    "sha256": "ce6f7aaf6064aac1d2a894803aed35cbdbff5f3bfe9bdedd854c4639a33cef28",
+    "max": 1,
+    "mae": 0.00003240740740740741
+  }
+}

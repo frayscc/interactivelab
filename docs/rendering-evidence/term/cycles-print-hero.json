@@ -1,0 +1,73 @@
+{
+  "matchedMeshes": 45,
+  "maxMatrixError": 7.450580596923828e-09,
+  "visibleTriangles": 72224,
+  "materials": 34,
+  "hiddenMeshes": [
+    "coil_bridge",
+    "schem_battery_neg",
+    "schem_battery_pos",
+    "schem_battery_series_link",
+    "schem_switch_nodes"
+  ],
+  "blender": "5.3.1",
+  "device": "GPU",
+  "deviceNames": [
+    "Apple M4 (GPU - 10 cores)"
+  ],
+  "samples": 256,
+  "adaptiveThreshold": 0.00800000037997961,
+  "denoising": true,
+  "seed": 21,
+  "material": "C",
+  "assetSHA256": "829f69e0c0dc05e2b566cc1ec5d925ecc340aae368ae4993de77feeff9a38e52",
+  "hdrSHA256": "e7cfda5f4e98e623db12b8bfd0184e048488e4855d9c83e2751fb44a32e80c45",
+  "rig": {
+    "hdr": "/assets/shared/pbr/studio_small_09_1k.hdr",
+    "env": 0.42,
+    "exposure": 1.45,
+    "table": "#d6d9dc",
+    "tableRoughness": 0.82,
+    "key": {
+      "position": [
+        -0.292,
+        0.56,
+        -0.115
+      ],
+      "color": "#fff9f2",
+      "intensity": 2.75
+    },
+    "fill": {
+      "position": [
+        0.22,
+        0.17,
+        0.25
+      ],
+      "color": "#e7f1ff",
+      "intensity": 0.41
+    },
+    "paper": "/assets/experiments/electric-bell/build/rendering-spike/term-paper.png",
+    "paperSize": 0.66
+  },
+  "sunAngleDegrees": 21.515934291260784,
+  "exposureEV": 0.5360528826713562,
+  "fov": 34,
+  "lensMm": 39.2502326965332,
+  "width": 2880,
+  "height": 1800,
+  "view": "hero",
+  "camera": {
+    "pos": [
+      0.118,
+      0.214,
+      0.305
+    ],
+    "target": [
+      0,
+      -0.004,
+      0.008
+    ]
+  },
+  "seconds": 65.83765316696372,
+  "pngSHA256": "9411bcba90875c660ef058091a0138e2e0986d7a6e50b68fb5926cecb7c366fa"
+}

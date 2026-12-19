@@ -16,12 +16,13 @@ p.on("console", (m) => {
     logs.push(m.text());
 });
 const preview = process.argv.includes("--preview");
-const prefix = preview ? "fidelity-ui" : "ui";
-const result = { preview };
+const term = process.argv.includes("--term");
+const prefix = term ? "term/ui" : preview ? "fidelity-ui" : "ui";
+const result = term ? { term } : { preview };
 try {
   await p.goto(
     "http://localhost:5176/?exp=electric-bell" +
-      (preview ? "&look=fidelity" : ""),
+      (term ? "&wear=D" : preview ? "&look=fidelity" : ""),
   );
   await p.waitForFunction(
     () => window.__INTERACTIVE_LAB?.experimentId === "electric-bell",

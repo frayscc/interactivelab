@@ -1,0 +1,81 @@
+{
+  "url": "http://localhost:5176/scripts/rendering-spike/?wear=D",
+  "browser": "159.0.8154.58",
+  "logs": [],
+  "images": {
+    "hero": {
+      "camera": {
+        "pos": [
+          0.118,
+          0.214,
+          0.305
+        ],
+        "target": [
+          0,
+          -0.004,
+          0.008
+        ]
+      },
+      "sha256": "b6334c83d4fede1c2403b8646c10d55f1cb2fdcd5089deeea348643e49542df9"
+    },
+    "brass": {
+      "camera": {
+        "pos": [
+          0.091,
+          0.104,
+          0.06
+        ],
+        "target": [
+          0.078,
+          0.034,
+          0.012
+        ]
+      },
+      "sha256": "c60f7b43d5d4831583ea735b066899f52da79f596d4b45552e7d6a2b114d0adb"
+    }
+  },
+  "glb": "829f69e0c0dc05e2b566cc1ec5d925ecc340aae368ae4993de77feeff9a38e52",
+  "dims": [
+    2880,
+    1800
+  ],
+  "exposure": 1.45,
+  "lights": [
+    {
+      "type": "DirectionalLight",
+      "color": [
+        1,
+        0.9473065367320066,
+        0.8879231178794776
+      ],
+      "intensity": 2.75,
+      "position": [
+        -0.292,
+        0.56,
+        -0.115
+      ]
+    },
+    {
+      "type": "DirectionalLight",
+      "color": [
+        0.7991027380100881,
+        0.8796223968851662,
+        1
+      ],
+      "intensity": 0.41,
+      "position": [
+        0.22,
+        0.17,
+        0.25
+      ]
+    }
+  ],
+  "environmentIntensity": 0.42,
+  "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "device": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+  "registration": {
+    "visible": 45,
+    "maxTransformDelta": 0,
+    "triangles": 72224
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "sourceSha256": "0d9887b6be9c0d581f635e63cd28eac6e3db2b92a9f44caba878ef07120448b5",
+  "geometry": "6b38279e37da149261290a90ae2c3d5b96d1bc727c6e914f289bb32832f5a31e",
+  "repairs": [
+    {
+      "mesh": "base_board",
+      "index": 360
+    },
+    {
+      "mesh": "base_corner_screws",
+      "index": 974
+    },
+    {
+      "mesh": "battery_cells_metal_ends",
+      "index": 239
+    },
+    {
+      "mesh": "battery_cells_metal_ends",
+      "index": 465
+    }
+  ],
+  "variants": {
+    "A": {
+      "bytes": 22442152,
+      "sha256": "b4c4752128fe0c959e184ec0eb2c258f423c28107a1a8bf949668e9b8dd25587",
+      "geometry": "6b38279e37da149261290a90ae2c3d5b96d1bc727c6e914f289bb32832f5a31e",
+      "errors": 0,
+      "warnings": 0,
+      "materials": 31,
+      "processed": [],
+      "textures": 37
+    },
+    "B": {
+      "bytes": 43806536,
+      "sha256": "421df92ae008782cc06626a78f50bcf47ed486d5b1c118d12f6836234cc099bb",
+      "geometry": "6b38279e37da149261290a90ae2c3d5b96d1bc727c6e914f289bb32832f5a31e",
+      "errors": 0,
+      "warnings": 0,
+      "materials": 39,
+      "processed": [
+        "polished_brass",
+        "machined_brass",
+        "knurled_brass",
+        "soft_iron",
+        "nickel_steel",
+        "walnut_wood",
+        "base_corner_screws",
+        "engraved_brass",
+        "battery_left_mat",
+        "battery_right_mat",
+        "stamped_nickel",
+        "battery_holder",
+        "bakelite_black",
+        "enameled_copper",
+        "black_oxide_steel",
+        "switch_contacts",
+        "binding_posts_brass",
+        "binding_posts_caps_black",
+        "binding_posts_caps_red",
+        "wire_insulation_black",
+        "wire_insulation_red",
+        "bell_cap_nut",
+        "milled_brass",
+        "cast_iron_core",
+        "switch_blade",
+        "switch_handle"
+      ],
+      "textures": 88
+    },
+    "C": {
+      "bytes": 45498420,
+      "sha256": "829f69e0c0dc05e2b566cc1ec5d925ecc340aae368ae4993de77feeff9a38e52",
+      "geometry": "6b38279e37da149261290a90ae2c3d5b96d1bc727c6e914f289bb32832f5a31e",
+      "errors": 0,
+      "warnings": 0,
+      "materials": 39,
+      "processed": [
+        "polished_brass",
+        "machined_brass",
+        "knurled_brass",
+        "soft_iron",
+        "nickel_steel",
+        "walnut_wood",
+        "base_corner_screws",
+        "engraved_brass",
+        "battery_left_mat",
+        "battery_right_mat",
+        "stamped_nickel",
+        "battery_holder",
+        "bakelite_black",
+        "enameled_copper",
+        "black_oxide_steel",
+        "switch_contacts",
+        "binding_posts_brass",
+        "binding_posts_caps_black",
+        "binding_posts_caps_red",
+        "wire_insulation_black",
+        "wire_insulation_red",
+        "bell_cap_nut",
+        "milled_brass",
+        "cast_iron_core",
+        "switch_blade",
+        "switch_handle"
+      ],
+      "textures": 88
+    }
+  }
+}

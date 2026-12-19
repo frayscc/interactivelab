@@ -1,3 +1,5 @@
+import { paper, termRig, termAsset, termSky } from "./term-webgl";
+import { tuneMaterials } from "./fidelity-materials";
 import * as THREE from "three";
 import type { BellStudioProfile } from "../../src/experiments/electric-bell/studio";
 import { reflectGong, diskOcclusion, correctDomeProbe } from "./local-light";
@@ -14,7 +16,8 @@ function afterClones(mesh: THREE.Mesh, install: (mesh: THREE.Mesh) => void) {
 }
 
 const params = new URLSearchParams(location.search);
-export const previewEnabled = params.get("look") === "fidelity";
+export const previewEnabled =
+  termAsset !== null || params.get("look") === "fidelity";
 export function diagnosticStudio(model: THREE.Group) {
   const axis = params.get("axis");
   if (axis === "flip" || axis === "project") {
@@ -48,36 +51,6 @@ type Helpers = {
   ): ReadonlyMap<string, THREE.WebGLRenderTarget>;
   disposeStudioCapture(scene: THREE.Scene): void;
 };
-
-function tuneMaterials(model: THREE.Group) {
-  const done = new Set<THREE.Material>();
-  model.traverse((o) => {
-    if (!(o instanceof THREE.Mesh)) return;
-    const m = o.material as THREE.MeshPhysicalMaterial;
-    if (done.has(m)) return;
-    done.add(m);
-    if (m.map && /battery_|engraved_brass|walnut_wood/.test(m.name)) {
-      m.map.anisotropy = 8;
-      m.map.needsUpdate = true;
-    }
-    switch (m.name.split(".")[0]) {
-      case "polished_brass":
-        m.anisotropy = 0.045;
-        m.roughness = 0.94;
-        break;
-      case "enameled_copper":
-        m.clearcoatRoughnessMap = m.roughnessMap;
-        m.clearcoatRoughness = 0.8;
-        m.clearcoat = 0.48;
-        break;
-      case "walnut_wood":
-        m.aoMapIntensity = 1.23;
-        m.clearcoat = 0.14;
-        m.clearcoatRoughness = 0.42;
-        break;
-    }
-  });
-}
 
 // Create finite light sources in the reflection capture only. No extra model meshes.
 function softboxes(diffuser: Helpers["createDiffuserTexture"]) {
@@ -113,13 +86,20 @@ export function createPreviewStudio(
   helpers: Helpers,
 ): BellStudioProfile {
   tuneMaterials(model);
-  const capture = softboxes(helpers.createDiffuserTexture);
+  const capture = termSky
+    ? new THREE.Scene()
+    : softboxes(helpers.createDiffuserTexture);
+  if (termSky) capture.background = termSky;
   const environment = helpers.captureEnvironment(
     renderer,
     capture,
     new THREE.Vector3(),
     256,
   );
+  if (termRig) {
+    capture.backgroundIntensity = termRig.env;
+    capture.userData.termEnv = termRig.env;
+  }
   const lights = new THREE.Group();
   // The earlier, lower key is retained to reproduce the cast-shadow comparison.
   const first = params.has("first");
@@ -143,10 +123,22 @@ export function createPreviewStudio(
   const fill = new THREE.DirectionalLight(0xe9f2ff, first ? 0.12 : 0.39);
   if (first) fill.position.set(0.22, 0.24, 0.12);
   else fill.position.set(0.25, 0.18, 0.22);
-  lights.add(key, fill, new THREE.HemisphereLight(0xfffcf6, 0xb9a488, 0.066));
+  if (termRig) {
+    for (const [light, cfg] of [
+      [key, termRig.key],
+      [fill, termRig.fill],
+    ] as const) {
+      light.position.fromArray(cfg.position);
+      light.color.set(cfg.color);
+      light.intensity = cfg.intensity;
+    }
+    lights.add(key, fill);
+  } else
+    lights.add(key, fill, new THREE.HemisphereLight(0xfffcf6, 0xb9a488, 0.066));
   const table = new THREE.MeshStandardMaterial({
-    color: 0xcacac9,
-    roughness: 0.87,
+    map: paper,
+    color: termRig?.table ?? 0xcacac9,
+    roughness: termRig?.tableRoughness ?? 0.87,
   });
   table.userData.bellPreview = true;
   if (ground) {
@@ -225,7 +217,7 @@ export function createPreviewStudio(
     background: new THREE.Color(0xd0cfcc),
     toneMapping: THREE.AgXToneMapping,
     shadowMapType: THREE.PCFShadowMap,
-    exposure: first ? 1.26 : 1.42,
-    environmentIntensity: 1.05,
+    exposure: termRig?.exposure ?? (first ? 1.26 : 1.42),
+    environmentIntensity: termRig?.env ?? 1.05,
   };
 }

@@ -1,0 +1,255 @@
+{
+  "url": "http://localhost:5177/scripts/rendering-spike/gpu.html?wear=D&scale=1&post=gtao",
+  "browser": "159.0.8154.58",
+  "logs": [],
+  "images": {},
+  "glb": "829f69e0c0dc05e2b566cc1ec5d925ecc340aae368ae4993de77feeff9a38e52",
+  "revision": "187",
+  "native": true,
+  "backend": "WebGPUBackend",
+  "registration": {
+    "visible": 45,
+    "maxTransformDelta": 0,
+    "triangles": 72224
+  },
+  "dims": [
+    1440,
+    900
+  ],
+  "rig": {
+    "hdr": "/assets/shared/pbr/studio_small_09_1k.hdr",
+    "env": 0.42,
+    "exposure": 1.45,
+    "table": "#d6d9dc",
+    "tableRoughness": 0.82,
+    "key": {
+      "position": [
+        -0.292,
+        0.56,
+        -0.115
+      ],
+      "color": "#fff9f2",
+      "intensity": 2.75
+    },
+    "fill": {
+      "position": [
+        0.22,
+        0.17,
+        0.25
+      ],
+      "color": "#e7f1ff",
+      "intensity": 0.41
+    },
+    "views": {
+      "hero": {
+        "pos": [
+          0.118,
+          0.214,
+          0.305
+        ],
+        "target": [
+          0,
+          -0.004,
+          0.008
+        ]
+      },
+      "brass": {
+        "pos": [
+          0.091,
+          0.104,
+          0.06
+        ],
+        "target": [
+          0.078,
+          0.034,
+          0.012
+        ]
+      },
+      "lever": {
+        "pos": [
+          -0.038,
+          0.067,
+          0.021
+        ],
+        "target": [
+          -0.09,
+          0.024,
+          -0.014
+        ]
+      }
+    },
+    "paper": "/assets/experiments/electric-bell/build/rendering-spike/term-paper.png",
+    "paperSize": 0.66
+  },
+  "seconds": 5,
+  "running": {
+    "revision": "187",
+    "timestampSupport": true,
+    "fps": 30.001200048001927,
+    "intervals": {
+      "n": 150,
+      "max": 33.5,
+      "mean": 33.331999999999994,
+      "p95": 33.400000000000546
+    },
+    "cpu": {
+      "n": 151,
+      "max": 4.5,
+      "mean": 2.8907284772159247,
+      "p95": 3.899999976158142
+    },
+    "gpu": {
+      "n": 30,
+      "max": 66.533399,
+      "mean": 51.5374409,
+      "p95": 61.624846000000005
+    },
+    "physics": {
+      "switchClosed": true,
+      "mechanicalContactClosed": true,
+      "circuitClosed": true,
+      "playing": true,
+      "simSpeed": 1,
+      "effectiveSpeed": 1,
+      "theta": 0.004693953738737034,
+      "thetaStrike": 0.044,
+      "thetaContactBreak": 0.006753246753246753,
+      "thetaNormalized": 0.10668076678947805,
+      "omega": -0.8612988404808362,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "topology": {
+        "batteryVoltageV": 3,
+        "totalResistanceOhm": 6,
+        "currentAmp": 0.5,
+        "switchClosed": true,
+        "mechanicalContactClosed": true,
+        "wireContinuity": true,
+        "contactConductive": true,
+        "circuitClosed": true,
+        "targetCurrentNorm": 1,
+        "leftPole": "N",
+        "rightPole": "S",
+        "statusSummary": "3.0 V 通路"
+      },
+      "currentLevel": 0.41671554936944166,
+      "magnetism": 0.07393490202015202,
+      "sparkIntensity": 0,
+      "bellVib": 0.5807500000000032,
+      "bellVibPhase": 1203.8999999999996,
+      "switchAngle": 0,
+      "stage": 4,
+      "mechanicalState": "rebounding",
+      "strikeCount": 55,
+      "isStepping": false,
+      "targetStage": null
+    },
+    "strikeDelta": 42,
+    "memory": {
+      "attributes": 56,
+      "attributesSize": 3462648,
+      "geometries": 50,
+      "indexAttributes": 49,
+      "indexAttributesSize": 444348,
+      "indirectStorageAttributes": 0,
+      "indirectStorageAttributesSize": 0,
+      "programs": 58,
+      "programsSize": 486362,
+      "readbackBuffers": 0,
+      "readbackBuffersSize": 0,
+      "renderTargets": 12,
+      "storageAttributes": 0,
+      "storageAttributesSize": 0,
+      "textures": 151,
+      "texturesSize": 387103905,
+      "uniformBuffers": 181,
+      "uniformBuffersSize": 55248,
+      "total": 391552511
+    }
+  },
+  "orbit": {
+    "revision": "187",
+    "timestampSupport": true,
+    "fps": 58.40233609344375,
+    "intervals": {
+      "n": 292,
+      "max": 33.399999999999636,
+      "mean": 17.122602739726023,
+      "p95": 16.799999999999272
+    },
+    "cpu": {
+      "n": 293,
+      "max": 3.5,
+      "mean": 1.8399317413059926,
+      "p95": 3.199999988079071
+    },
+    "gpu": {
+      "n": 30,
+      "max": 16.148128,
+      "mean": 3.3342823333333333,
+      "p95": 16.128627
+    },
+    "physics": {
+      "switchClosed": true,
+      "mechanicalContactClosed": true,
+      "circuitClosed": true,
+      "playing": false,
+      "simSpeed": 1,
+      "effectiveSpeed": 1,
+      "theta": 0,
+      "thetaStrike": 0.044,
+      "thetaContactBreak": 0.006753246753246753,
+      "thetaNormalized": 0,
+      "omega": 0,
+      "screwOffsetMm": 0,
+      "faultMode": "none",
+      "topology": {
+        "batteryVoltageV": 3,
+        "totalResistanceOhm": 6,
+        "currentAmp": 0.5,
+        "switchClosed": true,
+        "mechanicalContactClosed": true,
+        "wireContinuity": true,
+        "contactConductive": true,
+        "circuitClosed": true,
+        "targetCurrentNorm": 1,
+        "leftPole": "N",
+        "rightPole": "S",
+        "statusSummary": "3.0 V 通路"
+      },
+      "currentLevel": 0,
+      "magnetism": 0,
+      "sparkIntensity": 0,
+      "bellVib": 0,
+      "bellVibPhase": 0,
+      "switchAngle": 0,
+      "stage": 0,
+      "mechanicalState": "rest",
+      "strikeCount": 59,
+      "isStepping": false,
+      "targetStage": null
+    },
+    "strikeDelta": 0,
+    "memory": {
+      "attributes": 56,
+      "attributesSize": 3462648,
+      "geometries": 50,
+      "indexAttributes": 49,
+      "indexAttributesSize": 444348,
+      "indirectStorageAttributes": 0,
+      "indirectStorageAttributesSize": 0,
+      "programs": 58,
+      "programsSize": 486362,
+      "readbackBuffers": 0,
+      "readbackBuffersSize": 0,
+      "renderTargets": 12,
+      "storageAttributes": 0,
+      "storageAttributesSize": 0,
+      "textures": 151,
+      "texturesSize": 387103905,
+      "uniformBuffers": 181,
+      "uniformBuffersSize": 55248,
+      "total": 391552511
+    }
+  }
+}

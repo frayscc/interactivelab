@@ -1,0 +1,200 @@
+{
+  "url": "http://localhost:5176/scripts/rendering-spike/?wear=C",
+  "browser": "159.0.8154.58",
+  "logs": [],
+  "images": {
+    "overview": {
+      "camera": {
+        "id": "overview",
+        "label": "全景",
+        "pos": [
+          0.036,
+          0.278,
+          0.258
+        ],
+        "target": [
+          0,
+          0.018,
+          0.004
+        ]
+      },
+      "sha256": "8ceb2de88211ecd250c2ab5ffd9343f555ce3c84a094c65e1264ddbf6246b329"
+    },
+    "battery": {
+      "camera": {
+        "id": "battery",
+        "label": "电池",
+        "pos": [
+          -0.044,
+          0.118,
+          0.124
+        ],
+        "target": [
+          -0.094,
+          0.025,
+          0.032
+        ]
+      },
+      "sha256": "9a5ef4d18a0a36cae435c73cf200ea83778f852a706fa1ea98f5654e737cce7f"
+    },
+    "contact": {
+      "camera": {
+        "id": "contact",
+        "label": "触点",
+        "pos": [
+          0.052,
+          0.082,
+          0.008
+        ],
+        "target": [
+          0.014,
+          0.027,
+          -0.038
+        ]
+      },
+      "sha256": "9a601f577d30d6183d3e6e9bf533a9f62fbbcf53457b3765c42a88037024e5a1"
+    },
+    "magnet": {
+      "camera": {
+        "id": "magnet",
+        "label": "电磁铁",
+        "pos": [
+          0.022,
+          0.132,
+          0.092
+        ],
+        "target": [
+          -0.004,
+          0.026,
+          0.01
+        ]
+      },
+      "sha256": "3fc489b2a988fa42bff07d0ff05a25599d9b514935c032f20e82f73cef4862f3"
+    },
+    "hammer": {
+      "camera": {
+        "id": "hammer",
+        "label": "敲击",
+        "pos": [
+          0.112,
+          0.105,
+          0.054
+        ],
+        "target": [
+          0.078,
+          0.028,
+          -0.006
+        ]
+      },
+      "sha256": "f55755c016a8aba854d1f5038038eb980bf46badc5a3af3da9800264cc8aff86"
+    },
+    "hero": {
+      "camera": {
+        "pos": [
+          0.118,
+          0.214,
+          0.305
+        ],
+        "target": [
+          0,
+          -0.004,
+          0.008
+        ]
+      },
+      "sha256": "6d492b074fdf8802bed2eacfb20feb223ccecc52d9e0cc9a93c8d6debee8c5c6"
+    },
+    "brass": {
+      "camera": {
+        "pos": [
+          0.091,
+          0.104,
+          0.06
+        ],
+        "target": [
+          0.078,
+          0.034,
+          0.012
+        ]
+      },
+      "sha256": "03998851e24553ad34f48d24714bd1314e1999e61c2ddbafbfcbd9be7bcd242a"
+    },
+    "lever": {
+      "camera": {
+        "pos": [
+          -0.038,
+          0.067,
+          0.021
+        ],
+        "target": [
+          -0.09,
+          0.024,
+          -0.014
+        ]
+      },
+      "sha256": "d7ca31c46db2ffdf7b77a0df4c360c9b0bda66037112dd9ccb946ec97b059a1a"
+    }
+  },
+  "glb": "829f69e0c0dc05e2b566cc1ec5d925ecc340aae368ae4993de77feeff9a38e52",
+  "dims": [
+    1440,
+    900
+  ],
+  "exposure": 1.42,
+  "lights": [
+    {
+      "type": "DirectionalLight",
+      "color": [
+        1,
+        0.9473065367320066,
+        0.8631572134510892
+      ],
+      "intensity": 2.3,
+      "position": [
+        -0.27,
+        0.6,
+        -0.12
+      ]
+    },
+    {
+      "type": "DirectionalLight",
+      "color": [
+        0.8148465722120952,
+        0.8879231178794776,
+        1
+      ],
+      "intensity": 0.39,
+      "position": [
+        0.25,
+        0.18,
+        0.22
+      ]
+    },
+    {
+      "type": "HemisphereLight",
+      "color": [
+        1,
+        0.9734452903978066,
+        0.9215818562755338
+      ],
+      "intensity": 0.066,
+      "position": [
+        0,
+        1,
+        0
+      ],
+      "groundColor": [
+        0.48514994004665124,
+        0.3712376804636741,
+        0.24620132669705552
+      ]
+    }
+  ],
+  "environmentIntensity": 1.05,
+  "backend": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "device": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+  "registration": {
+    "visible": 45,
+    "maxTransformDelta": 0,
+    "triangles": 72224
+  }
+}

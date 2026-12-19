@@ -1,0 +1,33 @@
+{
+  "hdr": "/assets/shared/pbr/studio_small_09_1k.hdr",
+  "env": 0.42,
+  "exposure": 1.45,
+  "table": "#d6d9dc",
+  "tableRoughness": 0.82,
+  "key": {
+    "position": [-0.292, 0.56, -0.115],
+    "color": "#fff9f2",
+    "intensity": 2.75
+  },
+  "fill": {
+    "position": [0.22, 0.17, 0.25],
+    "color": "#e7f1ff",
+    "intensity": 0.41
+  },
+  "views": {
+    "hero": {
+      "pos": [0.118, 0.214, 0.305],
+      "target": [0, -0.004, 0.008]
+    },
+    "brass": {
+      "pos": [0.091, 0.104, 0.06],
+      "target": [0.078, 0.034, 0.012]
+    },
+    "lever": {
+      "pos": [-0.038, 0.067, 0.021],
+      "target": [-0.09, 0.024, -0.014]
+    }
+  },
+  "paper": "/assets/experiments/electric-bell/build/rendering-spike/term-paper.png",
+  "paperSize": 0.66
+}

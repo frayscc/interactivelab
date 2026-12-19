@@ -16,9 +16,12 @@ import { ao } from "three/addons/tsl/display/GTAONode.js";
 import { ssr } from "three/addons/tsl/display/SSRNode.js";
 import { upgradeBellMaterials } from "../../src/experiments/electric-bell/studio";
 import { BellPhysics } from "../../src/experiments/electric-bell/physics";
+const params = new URLSearchParams(location.search);
+const wear = params.get("wear") === "D" ? await import("./wear-gpu") : null;
 const snap = await fetch("/docs/rendering-evidence/scene.json").then((r) =>
   r.json(),
 );
+if (wear) Object.assign(snap.views, wear.rig.views);
 const canvas = document.querySelector("canvas")!;
 const start = performance.now();
 const renderer = new THREE.WebGPURenderer({
@@ -27,22 +30,28 @@ const renderer = new THREE.WebGPURenderer({
   trackTimestamp: true,
 });
 await renderer.init();
-renderer.setSize(1440, 900);
+if (wear && !renderer.backend.isWebGPUBackend) {
+  throw new Error("The wear experiment requires native WebGPU");
+}
+const scale = wear && params.get("scale") === "2" ? 2 : 1;
+renderer.setSize(1440 * scale, 900 * scale);
 renderer.setPixelRatio(1);
 renderer.toneMapping = THREE.AgXToneMapping;
-renderer.toneMappingExposure = 1.1;
+renderer.toneMappingExposure = wear?.rig.exposure ?? 1.1;
 renderer.shadowMap.enabled = true;
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xc8c6c2);
-scene.environmentIntensity = 1.05;
+scene.environmentIntensity = wear?.rig.env ?? 1.05;
 const environment = await new HDRLoader().loadAsync(
-  "/assets/experiments/electric-bell/build/rendering-spike/studio-v8.hdr",
+  wear?.rig.hdr ??
+    "/assets/experiments/electric-bell/build/rendering-spike/studio-v8.hdr",
 );
 environment.mapping = THREE.EquirectangularReflectionMapping;
 scene.environment = environment;
 await MeshoptDecoder.ready;
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-const gltf = await loader.loadAsync("/models/electric-bell.glb");
+const modelUrl = wear?.modelUrl ?? "/models/electric-bell.glb";
+const gltf = await loader.loadAsync(modelUrl);
 const model = gltf.scene;
 upgradeBellMaterials(model);
 model.traverse((o: any) => {
@@ -65,7 +74,9 @@ table.rotation.x = -Math.PI / 2;
 table.position.y = -0.0036;
 table.receiveShadow = true;
 scene.add(table);
-for (const light of snap.lights) {
+const updateProbes = await wear?.install(renderer, scene, model, table);
+const registration = wear?.checkRegistration(model, snap.nodes);
+for (const light of wear ? [] : snap.lights) {
   let l: any;
   if (light.type === "DirectionalLight") {
     l = new THREE.DirectionalLight(
@@ -149,11 +160,15 @@ function configure(next: string) {
   post.outputNode = composite;
 }
 function draw() {
+  updateProbes?.();
   if (post) post.render();
   else renderer.render(scene, camera);
 }
-function pose(name: string) {
-  const p = snap.views[name === "orbit" ? "overview" : name];
+function pose(name: string | { pos: number[]; target: number[] }) {
+  const p =
+    typeof name === "string"
+      ? snap.views[name === "orbit" ? "overview" : name]
+      : name;
   const target = new THREE.Vector3().fromArray(p.target);
   camera.position.fromArray(p.pos);
   if (name === "orbit")
@@ -164,7 +179,8 @@ function pose(name: string) {
   camera.lookAt(target);
   draw();
 }
-pose("overview");
+if (wear && params.get("post") === "gtao") configure("gtao");
+pose(wear ? (params.get("view") ?? "overview") : "overview");
 await renderer.backend.device?.queue.onSubmittedWorkDone();
 const mountMs = performance.now() - start;
 function summarize(a: number[]) {
@@ -246,6 +262,11 @@ Object.assign(window, {
     mountMs,
     revision: THREE.REVISION,
     backend: renderer.backend.constructor.name,
+    native: renderer.backend.isWebGPUBackend === true,
+    modelUrl,
+    dims: [canvas.width, canvas.height],
+    rig: wear?.rig,
+    registration,
     adapter: renderer.backend.adapter?.info,
     open: () => {
       physics.setSwitch(false);

@@ -19,11 +19,25 @@ const preview = {
         "Math.abs(m - this.morphValue) < (this.studioProfile?.tableMaterial.userData.bellPreview ? 1e-7 : 0.0005)",
       );
     }
+    if (id === path.resolve("src/experiments/electric-bell/index.ts")) {
+      const url = "this.meta.modelUrl";
+      const marker = "ctx.loadGltf(" + url + ")";
+      if (!source.includes(marker)) this.error("Bell GLB loader changed");
+      return (
+        'import { termAsset } from "/scripts/rendering-spike/term-webgl.ts";\n' +
+        source.replace(marker, "ctx.loadGltf(termAsset ?? " + url + ")")
+      );
+    }
     if (id !== bellStudio) return;
     const hook = "export function createBellStudio(";
     if (!source.includes(hook)) this.error("Bell studio entry point changed");
     return (
-      source.replace(hook, "function baselineStudio(") +
+      source
+        .replace(hook, "function baselineStudio(")
+        .replace(
+          "capture.environmentIntensity = 1.05;",
+          "capture.environmentIntensity = capture.userData.termEnv ?? 1.05;",
+        ) +
       `
       import { createPreviewStudio, previewEnabled, diagnosticStudio } from "/scripts/rendering-spike/fidelity.ts";
       export function createBellStudio(renderer, model) {
