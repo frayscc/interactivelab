@@ -8,7 +8,11 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node scripts/verify-electric-bell.mjs && node scripts/verify-classroom-experiments.mjs && node scripts/test-rotary.mjs && node scripts/test-induction.mjs && node scripts/test-acoustics.mjs && node scripts/test-music.mjs && node scripts/verify-classroom-pacing.mjs && node scripts/test-magnetics.mjs && node scripts/test-joule.mjs && node scripts/test-ohm.mjs && node scripts/test-grip-notebook.mjs && node scripts/test-instruments.mjs && node scripts/test-charge.mjs && node scripts/test-thermal.mjs && node scripts/test-matter.mjs && node scripts/test-thermal-assets.mjs && node scripts/test-matter-assets.mjs && node scripts/test-engine-tour.mjs",
+    "deploy:workers": "npm run build && wrangler deploy",
+    "preview:workers": "npm run build && wrangler dev --local --ip 127.0.0.1",
+    "check:workers": "npm run build && wrangler deploy --dry-run && npm run test:workers",
+    "test:workers": "node scripts/test-workers.mjs",
+    "test": "node scripts/verify-electric-bell.mjs && node scripts/verify-classroom-experiments.mjs && node scripts/test-rotary.mjs && node scripts/test-induction.mjs && node scripts/test-acoustics.mjs && node scripts/test-music.mjs && node scripts/verify-classroom-pacing.mjs && node scripts/test-magnetics.mjs && node scripts/test-joule.mjs && node scripts/test-ohm.mjs && node scripts/test-grip-notebook.mjs && node scripts/test-instruments.mjs && node scripts/test-charge.mjs && node scripts/test-thermal.mjs && node scripts/test-matter.mjs && node scripts/test-thermal-assets.mjs && node scripts/test-matter-assets.mjs && node scripts/test-engine-tour.mjs && node scripts/test-circuit-bench.mjs && node scripts/test-bench-routing.mjs && node scripts/test-meter-movement.mjs && node scripts/test-additions.mjs",
     "test:engine-tour:web": "node scripts/rendering-spike/check-engine-tour.mjs",
     "test:electromagnetism:web": "node scripts/rendering-spike/check-electromagnetism.mjs",
     "test:electromagnetism:controls": "node scripts/rendering-spike/check-direct-controls.mjs && node scripts/rendering-spike/check-sound-sources.mjs",
@@ -20,7 +24,10 @@
     "assets:check": "node scripts/validate-classroom-assets.mjs && node assets/pipeline/apply-hardware.mjs --verify && node scripts/verify-ampere-assembly.mjs && node scripts/verify-coil-leads.mjs && node assets/experiments/four-stroke-engine/tour/build.mjs --check",
     "test:electricity:web": "node scripts/rendering-spike/check-electromagnetism.mjs --electricity",
     "test:extensions:web": "node scripts/rendering-spike/check-electromagnetism.mjs --extensions",
-    "test:extensions:audio": "node scripts/rendering-spike/check-potentiometer.mjs"
+    "test:extensions:audio": "node scripts/rendering-spike/check-potentiometer.mjs",
+    "test:additions:web": "node scripts/rendering-spike/check-grade9-additions.mjs",
+    "test:wiring:web": "node scripts/rendering-spike/check-free-wiring.mjs",
+    "test:circuits:web": "node scripts/rendering-spike/check-circuit-bench.mjs"
   },
   "dependencies": {
     "meshoptimizer": "^0.22.0",
@@ -33,9 +40,11 @@
     "@gltf-transform/functions": "^4.1.0",
     "@types/three": "^0.170.0",
     "gltf-validator": "^2.0.0-dev.3.10",
+    "playwright": "1.63.0",
     "sculta-3d": "^0.4.7",
     "sharp": "^0.33.5",
     "typescript": "^5.7.2",
-    "vite": "^6.0.5"
+    "vite": "^6.0.5",
+    "wrangler": "4.173.1"
   }
 }

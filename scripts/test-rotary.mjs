@@ -13,6 +13,8 @@ await MeshoptDecoder.ready;
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS)
   .registerDependencies({'meshopt.decoder':MeshoptDecoder});
 
+// A swapped load shares the dynamic-light exclusion tag but not the shaft.
+const shaft = n => ['moving_coil','moving_collector','moving_crank'].includes(n);
 async function mount(id, factory) {
   const module = await vite.ssrLoadModule('/src/experiments/' + id + '/index.ts');
   const exp = module[factory]();
@@ -29,7 +31,7 @@ async function mount(id, factory) {
     return o;
   }
   for (const node of doc.getRoot().listScenes()[0].listChildren()) model.add(restore(node));
-  for (const group of model.children.filter(o=>o.name.startsWith('moving_'))) {
+  for (const group of model.children.filter(o=>shaft(o.name))) {
     near(group.position.x, -0.042);
     near(group.position.y, 0.054);
     near(group.position.z, -0.010);
@@ -104,7 +106,7 @@ const view = {showCurrent:true,showMagnet:true,morphValue:0};
 function checkView(exp,p,model) {
   exp.syncVisuals(0,view);
   for (const child of model.children) {
-    if (child.name.startsWith('moving_')) near(child.rotation.z,p.theta);
+    if (shaft(child.name)) near(child.rotation.z,p.theta);
     if (child.name === 'shared_brushes') near(child.rotation.z,0);
   }
   const svg = diagramNode();

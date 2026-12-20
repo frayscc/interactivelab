@@ -1,3 +1,4 @@
+import { Galvanometer, movement } from './galvanometer';
 /** Motional emf in a steady, vertical 32 mm wide gap. Changing B or
  * swapping magnets selects a new trial rather than inducing a transformer
  * emf. The centre-zero meter's moving coil has inertia and viscous damping.
@@ -7,12 +8,10 @@ export const INDUCTION = {
   bTesla: 0.24,
   resistanceOhm: 40,
   fullScaleUA: 15,
-  maxAngleDeg: 50,
+  ...movement,
   halfStrokeX: 18,
   halfStrokeZ: 8.5,
   openAngle: 0.96,
-  needleOmega: 16, // natural angular frequency, rad/s (illustrative meter)
-  dampingRatio: 0.74,
 } as const;
 
 const P = INDUCTION;
@@ -38,9 +37,8 @@ export class InductionPhysics {
   flipT = 0;
   flipped = false;
   elapsed = 0;
-  pointerDeg = 0;
-  private needleSpeed = 0;
-  private settling = false;
+  private meter = new Galvanometer();
+  get pointerDeg() { return this.meter.pointerDeg; }
   private speedX = 0;
   private speedZ = 0;
   private phase = 0;
@@ -117,24 +115,24 @@ export class InductionPhysics {
   }
   toggleSwitch() {
     this.switchClosed = !this.switchClosed;
-    this.settling = true;
+    this.meter.settling = true;
   }
   flip() {
     if (this.tracking) this.startDrag();
     this.flipped = !this.flipped;
-    this.settling = true;
+    this.meter.settling = true;
   }
   setFault(id: string) {
     this.fault = id === 'broken' || id === 'stuck' ? id : 'normal';
-    if (this.fault === 'stuck') this.pointerDeg = this.needleSpeed = 0;
-    this.settling = true;
+    if (this.fault === 'stuck') this.meter.reset();
+    this.meter.settling = true;
   }
   setSlider(id: string, value: number) {
     if (!Number.isFinite(value)) return;
     if (id === 'drive') this.drive = clip(value, 0.5, 1.5);
     if (id === 'field') {
       this.field = clip(value, 0, 1.5);
-      this.settling = true;
+      this.meter.settling = true;
     }
   }
   setSpeed(value: number) {
@@ -146,7 +144,7 @@ export class InductionPhysics {
     this.playing = run;
     // A pause freezes both the rod and the needle. Taking hold of the rod
     // instead stops the actual motion and lets the meter return naturally.
-    this.settling = false;
+    this.meter.settling = false;
   }
   private alignPhase() {
     const pos = this.motion === 'along' ? this.z : this.x;
@@ -167,7 +165,7 @@ export class InductionPhysics {
   }
   startDrag() {
     this.playing = this.tracking = false;
-    this.settling = true;
+    this.meter.settling = true;
     this.speedX = this.speedZ = this.accumulator = 0;
     this.toPhase = null;
     this.alignPhase();
@@ -224,26 +222,12 @@ export class InductionPhysics {
   }
 
   private tickNeedle() {
-    // Jθ'' + cθ' + kθ = K I. Semi-implicit Euler with physical end stops.
-    const target = this.fault === 'stuck' ? 0 : (this.currentUA / P.fullScaleUA) * P.maxAngleDeg;
-    const w = P.needleOmega;
-    this.needleSpeed += (w * w * (target - this.pointerDeg) - 2 * P.dampingRatio * w * this.needleSpeed) * DT;
-    this.pointerDeg += this.needleSpeed * DT;
-    if (Math.abs(this.pointerDeg) >= P.maxAngleDeg) {
-      this.pointerDeg = Math.sign(this.pointerDeg) * P.maxAngleDeg;
-      this.needleSpeed = 0;
-    }
-    const rest = clip(target, -P.maxAngleDeg, P.maxAngleDeg);
-    this.settling = Math.abs(this.pointerDeg - rest) > 0.005 || Math.abs(this.needleSpeed) > 0.08;
-    if (!this.settling) {
-      this.pointerDeg = rest;
-      this.needleSpeed = 0;
-    }
+    this.meter.tick(this.fault === 'stuck' ? 0 : (this.currentUA / P.fullScaleUA) * P.maxAngleDeg);
   }
 
   update(realSeconds: number) {
     const angle = this.switchClosed ? 0 : P.openAngle;
-    if (!this.playing && !this.tracking && !this.settling && !this.exchanging && this.switchAngle === angle)
+    if (!this.playing && !this.tracking && !this.meter.settling && !this.exchanging && this.switchAngle === angle)
       return false;
     this.controlsClock += clip(realSeconds, 0, 0.1);
     let changed = false;
@@ -264,11 +248,11 @@ export class InductionPhysics {
           changed = true;
           if (!this.playing) {
             this.accumulator = 0;
-            this.settling = false;
+            this.meter.settling = false;
             break;
           }
         }
-      } else if (this.tracking || this.settling || control) {
+      } else if (this.tracking || this.meter.settling || control) {
         if (this.tracking) this.tickDrag();
         this.tickNeedle();
         changed = true;

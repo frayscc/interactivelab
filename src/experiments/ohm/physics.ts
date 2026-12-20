@@ -8,7 +8,7 @@ const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
 
 /** Normalised moving-coil movement. Independent pointer inertia, identical
  *  30-division scale. The end stops are just past the first and last ticks. */
-class Movement {
+export class Movement {
   deflection = 0;
   velocity = 0;
   constructor(private readonly omega: number) {}

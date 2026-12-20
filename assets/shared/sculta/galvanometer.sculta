@@ -1,0 +1,110 @@
+# Galvanometer on a bevelled Bakelite wedge. Dial-local +Y is uphill.
+gx = 62.0
+gy = 20.0
+gz = 52.0
+tilt = 32.0
+_co = cos(tilt*pi/180)
+_si = sin(tilt*pi/180)
+meter_base = box(104,90,6,at=(62,15,16))
+  | bevel(vertical,5,segs=4)
+  | bevel(top_rim,1.2,segs=2)
+  | scale({{s}},{{s}},{{s}}) | move({{dx}},{{dy}},{{dz}})
+  | mat("bakelite_black",color=(0.06,0.06,0.07), metallic=0, roughness=0.38)
+  | group("{{body}}")
+meter_case = extrude2d([(-5,19),(53,19),(53,64),(20+32*_co+2*_si,52+32*_si-2*_co),
+  (20-32*_co+2*_si,52-32*_si-2*_co)],-44,44)
+  | rot(90,0,90)
+  | move(62,0,0)
+  | bevel(all,1.2,segs=3)
+  | scale({{s}},{{s}},{{s}}) | move({{dx}},{{dy}},{{dz}})
+  | mat("bakelite_black",color=(0.06,0.06,0.07), metallic=0, roughness=0.38)
+  | group("{{body}}")
+meter_screws = union([slotted_screw(2.1,1.5,x,y,19.4,x+y) for (x,y) in [(16,-24),(108,-24),(16,54),(108,54)]])
+  | scale({{s}},{{s}},{{s}}) | move({{dx}},{{dy}},{{dz}})
+  | mat("machined_brass",color=(0.76,0.56,0.2), metallic=0.9, roughness=0.3)
+  | group("{{body}}")
+
+meter_bezel = box(90,66,7,at=(0,0,1.5))
+  | bevel(vertical,4.5,segs=4)
+  | bevel(top_rim,1.4,segs=3)
+  | cut(box(79,55,12) | bevel(vertical,3.0,segs=4))
+  | rot(tilt,0,0) | move(gx,gy,gz)
+  | scale({{s}},{{s}},{{s}}) | move({{dx}},{{dy}},{{dz}})
+  | mat("bakelite_black",color=(0.06,0.06,0.07),metallic=0,roughness=0.38)
+  | group("{{face}}")
+meter_trim = box(81.0,57.0,0.42,at=(0,0,5.21))
+  | bevel(vertical,4.0,segs=4)
+  | cut(box(79.5,55.5,2,at=(0,0,5.2)) | bevel(vertical,3.25,segs=4))
+  | rot(tilt,0,0) | move(gx,gy,gz)
+  | scale({{s}},{{s}},{{s}}) | move({{dx}},{{dy}},{{dz}})
+  | mat("machined_brass",color=(0.76,0.56,0.20),metallic=0.9,roughness=0.3)
+  | group("{{face}}")
+
+meter_card = box(79,55,2,at=(0,0,-1))
+  | bevel(vertical,3.0,segs=4)
+  | rot(tilt,0,0) | move(gx,gy,gz)
+  | scale({{s}},{{s}},{{s}}) | move({{dx}},{{dy}},{{dz}})
+  | mat("enamel_white",color=(0.91,0.89,0.83),metallic=0.0,roughness=0.42)
+  | group("{{face}}")
+
+# Centre zero. Scale of 20 divisions either side and five longer ticks.
+def tick(w,l,i) = (
+  box(w,l,0.15,at=(0,36-l/2,0.075))
+  | rot(0,0,2.5*i)
+  | move(0,-17,0)
+)
+# Oval zero, G, black minimum and plus. All strokes are closed geometry.
+_meter_zero = pipe(2.2,1.55,0.15,segs=32) | scale(0.76,1,1) | move(0,22.5,0.075)
+_meter_g = pipe(4.65,3.42,0.15,segs=40) | cut(box(5,3.4,1,at=(2.65,1.15,0)))
+  | add(box(4,1.22,0.15,at=(2,-0.65,0)))
+  | move(-26,-12,0.075)
+meter_ticks = union([tick(0.38,2.6,i) for i in range(-20,21)])
+  | add([tick(0.66,5.0,i*5) for i in range(-4,5)])
+  | add([_meter_zero,_meter_g])
+  | add([box(5.2,0.9,0.15,at=(x,7.5,0.075)) for x in [-31,31]])
+  | add(box(0.9,5.2,0.15,at=(31,7.5,0.075)))
+  | rot(tilt,0,0) | move(gx,gy,gz)
+  | scale({{s}},{{s}},{{s}}) | move({{dx}},{{dy}},{{dz}})
+  | mat("bakelite_black",color=(0.06,0.06,0.07),metallic=0,roughness=0.38)
+  | group("{{face}}")
+
+meter_axle = union([
+  cyl(4.8,0.9,segs=40,at=(0,-17,0.45)) | bevel(top_rim,0.3,segs=2),
+  cyl(1.35,3.3,segs=24,at=(0,-17,1.65)),
+  cyl(3.2,1.35,segs=36,at=(0,-17,3.55)) | bevel(top_rim,0.4,segs=2),
+  slotted_screw(1.7,1.2,0,-17,4.55,-18)
+])
+  | rot(tilt,0,0) | move(gx,gy,gz)
+  | scale({{s}},{{s}},{{s}}) | move({{dx}},{{dy}},{{dz}})
+  | mat("machined_brass",color=(0.76,0.56,0.20),metallic=0.9,roughness=0.3)
+  | group("{{face}}")
+
+meter_needle = extrude2d([(-1.4,-7),(1.4,-7),(1.4,-4),(0.78,2),(0.44,34),(0,37),(-0.44,34),(-0.78,2),(-1.4,-4)],1.45,2.05)
+  | add(cyl(2.7,0.6,segs=32,at=(0,0,1.75)))
+  | cut(cyl(1.39,2.0,segs=24,at=(0,0,1.75)))
+  | move(0,-17,0)
+  | rot(tilt,0,0) | move(gx,gy,gz)
+  | scale({{s}},{{s}},{{s}}) | move({{dx}},{{dy}},{{dz}})
+  | mat("crimson_bakelite",color=(0.54,0.07,0.07),metallic=0,roughness=0.32)
+  | group("moving_pointer",pivot=({{dx}}+{{s}}*gx,{{dy}}+{{s}}*(gy-17*_co),{{dz}}+{{s}}*(gz-17*_si)))
+
+meter_terminals = union([make_post_brass(x,-20,19) for x in [39,86]])
+  | add([crimp(39,-20,25.5,180),crimp(86,-20,25.5,-90)])
+  | scale({{s}},{{s}},{{s}}) | move({{dx}},{{dy}},{{dz}})
+  | mat("machined_brass",color=(0.76,0.56,0.20),metallic=0.9,roughness=0.3)
+  | group("{{face}}")
+meter_pos = make_post_cap(39,-20,19)
+  | scale({{s}},{{s}},{{s}}) | move({{dx}},{{dy}},{{dz}})
+  | mat("crimson_bakelite",color=(0.54,0.07,0.07),metallic=0,roughness=0.32)
+  | group("{{face}}")
+meter_neg = make_post_cap(86,-20,19)
+  | scale({{s}},{{s}},{{s}}) | move({{dx}},{{dy}},{{dz}})
+  | mat("bakelite_black",color=(0.06,0.06,0.07),metallic=0,roughness=0.38)
+  | group("{{face}}")
+meter_polarity = union([
+  box(4.2,0.9,0.18,at=(49,-20,19.09)),box(0.9,4.2,0.18,at=(49,-20,19.09)),
+  box(4.2,0.9,0.18,at=(76,-20,19.09))
+])
+  | scale({{s}},{{s}},{{s}}) | move({{dx}},{{dy}},{{dz}})
+  | mat("enamel_white",color=(0.91,0.89,0.83),metallic=0,roughness=0.42)
+  | group("{{body}}")

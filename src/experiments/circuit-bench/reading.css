@@ -1,0 +1,110 @@
+.reading-practice.surface-card {
+  left: 20px;
+  right: auto;
+  z-index: 18;
+  width: clamp(290px, 25vw, 360px);
+  max-width: calc(100vw - 28px);
+  max-height: calc(100dvh - 246px);
+  overflow: auto;
+  font-variant-numeric: tabular-nums;
+}
+.reading-practice header,
+.reading-entry,
+.reading-result {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+}
+.reading-practice header {
+  border-bottom: 1px solid var(--border-hairline);
+}
+.reading-practice header span {
+  color: var(--ink-secondary);
+  margin-left: auto;
+  font-size: 13px;
+}
+.reading-practice svg {
+  display: block;
+  width: 100%;
+  flex-shrink: 0;
+  background: #fbf9f3;
+}
+.reading-practice :is(button, input, select) {
+  border-radius: var(--radius-sm);
+  font: inherit;
+  color: inherit;
+  background: var(--surface-primary);
+  border: 1px solid var(--border-strong);
+  height: 34px;
+}
+.reading-practice input {
+  flex: 1;
+  min-width: 0;
+  user-select: text;
+  padding: 0 9px;
+}
+.reading-practice select {
+  min-width: 58px;
+  padding-inline: 4px;
+  cursor: pointer;
+}
+.reading-practice button {
+  border: 0;
+  cursor: pointer;
+  color: var(--accent-blue-ink);
+  font-weight: 550;
+  flex-shrink: 0;
+}
+.reading-practice button[data-reading-close] {
+  font-size: 19px;
+  color: var(--ink-tertiary);
+  width: 26px;
+  height: 24px;
+}
+.reading-practice button[data-reading-check] {
+  background: var(--accent-blue);
+  color: white;
+  padding: 0 13px;
+}
+.reading-practice button[data-reading-tip] {
+  background: var(--accent-blue-tint);
+  padding: 0 9px;
+  height: 30px;
+}
+.reading-practice button:disabled,
+.reading-practice select:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+.reading-practice input:disabled {
+  background: var(--surface-hover);
+}
+.reading-result {
+  padding-top: 0;
+  font-size: 13px;
+  justify-content: space-between;
+  min-height: 50px;
+  color: var(--ink-secondary);
+}
+.reading-result [data-state='correct'] {
+  color: var(--semantic-on);
+}
+.reading-result [data-state='retry'] {
+  color: var(--semantic-current);
+}
+@media (max-width: 900px) {
+  .reading-practice.surface-card {
+    left: 10px;
+    width: 270px;
+  }
+}
+@media (max-height: 650px) {
+  .reading-practice.surface-card {
+    top: 68px;
+    max-height: calc(100dvh - 188px);
+  }
+  .reading-practice svg {
+    height: 122px;
+  }
+}

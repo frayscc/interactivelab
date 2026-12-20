@@ -1,0 +1,304 @@
+# One modular bench shared across the first ten circuit lessons. Measurements in mm.
+# Interchangeable modules are modelled at their registration positions. The scene
+# selects ONE load at a time. Repeated units use linked instances in bake.py.
+units("mm")
+smooth(40)
+z_board = 13.0
+z_mid = 27.0
+x_rh_c = 18.0
+y_rh_c = -48.0
+z_rh_coil = 26.5
+z_rh_rod = 38.0
+x_bat_c = 78.0
+y_bat_c = 38.0
+x_cell1 = 71.2
+x_cell2 = 84.8
+x_sw_c = 84.0
+y_sw_c = -22.0
+x_sw_h = 72.0
+x_sw_j = 92.0
+
+# @use fastener
+# @use classroom-board x=-83.0 y=-72.0
+# @use fluted-cap
+# @use posts
+# @use rheostat
+
+_bat_y = y_bat_c
+_bat_z = z_board
+_bat_pos = x_cell2
+_bat_neg = x_cell1
+_bat_px = x_bat_c
+_bat_py = y_bat_c
+_bat_pz = z_board + 11.8
+_spring_end = 18.406
+_spring_span = 5.292
+# @use battery positive=right negative=left group=realistic_battery cell_group=realistic_cells
+# @use battery-fixed
+# @use battery-posts
+# @use compact-posts prefix=battery_posts group=realistic_battery
+# @use handle
+# @use switch-posts cap=crimson_bakelite
+
+tilt = 27.0
+_co = cos(tilt*pi/180)
+_si = sin(tilt*pi/180)
+# @use ohm-meter x=-90 id=voltage
+# @use ohm-meter x=-6 id=current
+# @use ohm-load x=-83 y=-43 left=-109 right=-57 lstud=-104.5 rstud=-61.5 lcap=-101 rcap=-65 lend=-98.4 rend=-67.6 strip=-54
+# Third-cell accessory fits the left of the permanent two-cell cartridge.
+# The rear negative tab returns to the same black post. A front bridge
+# replaces the two-cell-only negative lead when this cartridge is inserted.
+_tx = 54.0
+third_tray = box(16.6,42.4,3.2,at=(_tx,38,14.6))
+  | bevel(vertical,0.7,segs=2)
+  | add([box(1.7,42,10.6,at=(_tx+dx,38,19.9)) | bevel(top_rim,0.3,segs=1) for dx in [-7.4,7.4]])
+  | add([box(16.5,1.7,11.8,at=(_tx,yy,20.5)) | bevel(top_rim,0.3,segs=1) for yy in [17.7,58.3]])
+  | cut([box(4.2,4,6.8,at=(_tx,yy,24)) for yy in [17.7,58.3]])
+  | mat("bakelite_black",color=(0.05,0.05,0.06),metallic=0,roughness=0.38)
+  | group("realistic_third_cell")
+third_body = cyl(5.75,28.4,segs=48,axis=y,at=(_tx,35.9,24.8))
+  | mat("battery_label_1",color=(0.12,0.20,0.34),metallic=0.22,roughness=0.30)
+  | group("realistic_third_cell")
+third_caps = union([cell_pos_end(_tx,21.7,-1),cell_neg_end(_tx,50.1,1)])
+  | mat("nickel_steel",color=(0.76,0.78,0.81),metallic=0.93,roughness=0.22)
+  | group("realistic_third_cell")
+third_spring = _spring_series_l | move(_tx-_bat_pos,0,0)
+  | mat("nickel_steel",color=(0.78,0.80,0.84),metallic=0.94,roughness=0.2)
+  | group("realistic_third_cell")
+third_tabs = union([
+    _bat_red_plate | move(_tx-_bat_pos,0,0),
+    _bat_red_plate | move(_tx-_bat_pos,38.4,0),
+    _bat_red_lug | move(_tx-_bat_pos,0,0),
+    _bat_red_lug | move(_tx-_bat_pos,41.4,0),
+    cyl(2.1,0.8,segs=20,axis=y,at=(_tx,19.5,24.8)),
+    box(17.2,0.9,1.9,at=(62.6,15.35,22.4)) | bevel(vertical,0.25,segs=1)
+  ])
+  | mat("machined_brass",color=(0.76,0.58,0.22),metallic=0.92,roughness=0.28)
+  | group("realistic_third_cell")
+third_sleeve = cyl(1.31,1.40,segs=18,axis=y,at=(_tx,60.62,22.4))
+  | mat("nickel_steel",color=(0.76,0.78,0.81),metallic=0.93,roughness=0.22)
+  | group("realistic_third_cell")
+third_negative = tube([(_tx,60.49,22.4)]+bezier([(_tx,61.25,22.4),(_tx,67,22.4),(41,65,20),(41,55,19)],segs=10)
+  + bezier([(41,24,17.6),(41,8,16),(44,1,14.6),(57.4,8.6,16)],segs=10)
+  + bezier([(58,8.94,16.1),(64,12.3,17.4),(71.2,16.4,17.6),(71.2,10.3,17.6)],segs=9),r=1.05)
+  | mat("wire_insulation_black",color=(0.07,0.07,0.08),metallic=0,roughness=0.54)
+  | group("realistic_third_cell")
+
+# Reuse the porcelain lamp and brass threaded shell from the AC generator.
+# The centre button and outer brass contact must remain electrically isolated.
+# @use rotary-lamp
+_lx = -83.0
+_ly = -43.0
+_socket = make_lamp_socket(_lx,_ly)
+_lug = box(8,9,12,at=(_lx-13.2,_ly,23))
+_bore = cyl(2.5,12,segs=24,at=(_lx,_ly,23))
+lamp_shell = _socket | cut(_lug) | cut(_bore)
+  | mat("machined_brass",color=(0.76,0.56,0.20),metallic=0.90,roughness=0.30)
+  | group("realistic_lamp1")
+lamp_button = union([
+    _socket | cut(box(34,32,20,at=(_lx+6.5,_ly,22))),
+    cyl(1.85,2,segs=20,at=(_lx-13.5,_ly,18)),
+    box(13.5,2.4,1,at=(_lx-6.75,_ly,17.5)),
+    cyl(1.4,9.5,segs=24,at=(_lx,_ly,21.75))
+  ])
+  | mat("machined_brass",color=(0.76,0.56,0.20),metallic=0.90,roughness=0.30)
+  | group("realistic_lamp1")
+lamp_porcelain = union([
+    make_lamp_base(_lx,_ly),
+    box(1.3,3.5,1.2,at=(_lx-9.85,_ly,19.6)) | bevel(top_rim,0.07,segs=1),
+    cyl(2.5,8.3,segs=24,at=(_lx,_ly,22.35))
+  ]) | cut(lamp_shell) | cut(lamp_button)
+  | mat("porcelain_ceramic",color=(0.82,0.8,0.74),metallic=0,roughness=0.32)
+  | group("realistic_lamp1")
+lamp_gasket = pipe(6.86,5.68,0.66,segs=28) | move(_lx,_ly,27.25)
+  | mat("bakelite_black",color=(0.05,0.05,0.06),metallic=0,roughness=0.32)
+  | group("realistic_lamp1")
+lamp_envelope = revolve(_bulb_prof,segs=32) | move(_lx,_ly,26.5)
+  | mat("lamp_glass",color=(0.65,0.8,0.94),metallic=0.0,roughness=0.09)
+  | group("lamp1_glass")
+lamp_stem = revolve([(0,26.5),(3.1,26.5),(3.1,27.4),(1.4,29),(1.3,33.8),(1.6,34.4),(1.5,35.1),(0,35.3)],segs=18)
+  | move(_lx,_ly,0)
+  | mat("lamp_stem_glass",color=(0.65,0.8,0.94),metallic=0.0,roughness=0.16)
+  | group("lamp1_glass")
+lamp_leads = union([
+   tube([(-83.6,-43,26.48),(-83.6,-43,32),(-86.5,-43,37.3),(-86.5,-43,41.88)],r=0.18),
+   tube([(-78.8,-43,26.9),(-82.4,-43,30.4),(-82.4,-43,32),(-79.5,-43,37.3),(-79.5,-43,41.88)],r=0.18)
+  ])
+  | mat("nickel_steel",color=(0.65,0.7,0.76),metallic=0.88,roughness=0.22)
+  | group("realistic_lamp1")
+lamp_tungsten = tube([(-86.5+7*i/48,-43+0.38*sin(2*pi*i/6),41.88-0.6*sin(pi*i/48)+0.38*(cos(2*pi*i/6)-1)) for i in range(49)],r=0.134)
+  | mat("tungsten",color=(0.32,0.29,0.24),metallic=0.75,roughness=0.38)
+  | group("lamp1_filament")
+
+# Removable specimen holder. Common shoe and fluted terminals come from
+# ohm-load. The right spring contact slides along a separate brass pick-up.
+sample_studs = union([make_post_brass(xx,-43,19) for xx in [-109,-57]])
+  | mat("machined_brass",color=(0.76,0.56,0.2),metallic=0.9,roughness=0.32)
+  | group("realistic_sample")
+sample_left = union([
+    box(3.2,5,10.4,at=(-102.6,-43,24.2)) | bevel(top_rim,0.45,segs=2),
+    box(6.6,3.5,1,at=(-105.7,-43,22.6)),
+    slotted_screw(1.5,1.15,-102.6,-43,30.45,-39)
+  ])
+  | mat("machined_brass",color=(0.76,0.56,0.2),metallic=0.9,roughness=0.32)
+  | group("realistic_sample")
+sample_track = union([
+    box(28,4.2,0.8,at=(-71.5,-43,19.4)) | bevel(vertical,0.32,segs=2),
+    box(4.3,3.2,3.8,at=(-59,-43,21.1))
+  ])
+  | mat("nickel_steel",color=(0.65,0.7,0.76),metallic=0.88,roughness=0.22)
+  | group("realistic_sample")
+sample_slider = union([
+    box(3.2,5,9.6,at=(-64,-43,24.6)) | bevel(top_rim,0.45,segs=2),
+    box(4.2,6,1.5,at=(-64,-43,20.55)) | bevel(top_rim,0.45,segs=2),
+    slotted_screw(1.5,1.15,-64,-43,30.45,17)
+  ])
+  | mat("machined_brass",color=(0.76,0.56,0.2),metallic=0.9,roughness=0.32)
+  | group("moving_sample",pivot=(-64,-43,27))
+sample_ruler = box(43,7,0.35,at=(-83,-53,19.175))
+  | bevel(vertical,0.55,segs=2)
+  | mat("scale_paper",color=(0.94,0.93,0.87),metallic=0,roughness=0.65)
+  | group("realistic_sample")
+sample_specimen = cyl(0.55,38,segs=20,axis=x,at=(-83,-43,27))
+  | mat("sample_metal",color=(0.58,0.63,0.67),metallic=0.86,roughness=0.26)
+  | group("sample_wire",pivot=(-102,-43,27))
+
+# A split-contact test point for probing the junction of two cells.
+battery_test_tab = union([
+   box(3.5,0.7,2,at=(78,57.2,29)),
+   cyl(1.42,3.45,segs=18,at=(78,57.2,30.88)),
+   cyl(2.72,0.70,segs=22,at=(78,57.2,29.65)),
+   slotted_screw(2.68,1.6,78,57.2,32.60,25)
+ ])
+  | mat("machined_brass",color=(0.76,0.58,0.22),metallic=0.92,roughness=0.28)
+  | group("realistic_battery")
+
+# Crimp template. The circuit solver places linked copies onto the
+# selected terminals at the outward cable azimuth. Barrel exit +7mm.
+cable_sleeve = crimp(0,0,0,0)
+  | mat("nickel_steel",color=(0.76,0.78,0.81),metallic=0.93,roughness=0.22)
+  | group("moving_crimp",pivot=(0,0,0))
+
+# Motor and piezo sounder plug onto identical two-terminal carriers.
+# Terminal spacing 48 mm. Leads are underneath the upper surface of
+# the shoe and isolated from the metal motor can.
+device_shoe = box(64,34,6,at=(-83,-43,16))
+  | bevel(vertical,3.4,segs=3)
+  | bevel(top_rim,0.85,segs=2)
+  | add([make_post_insulator(xx,-43,19) for xx in [-107,-59]])
+  | mat("bakelite_black",color=(0.06,0.06,0.07),metallic=0,roughness=0.38)
+  | group("realistic_device_shoe")
+device_studs = union([make_post_brass(xx,-43,19) for xx in [-107,-59]])
+  | add([box(12,3.4,0.8,at=(xx,-43,22.8)) for xx in [-101,-65]])
+  | add([box(2.2,3.4,3.8,at=(xx,-43,21.3)) for xx in [-96,-70]])
+  | mat("machined_brass",color=(0.76,0.56,0.2),metallic=0.9,roughness=0.28)
+  | group("realistic_device_shoe")
+device_positive = make_post_cap(-59,-43,19)
+  | mat("crimson_bakelite",color=(0.64,0.08,0.08),metallic=0,roughness=0.26)
+  | group("realistic_device_shoe")
+device_negative = make_post_cap(-107,-43,19)
+  | mat("bakelite_black",color=(0.06,0.06,0.07),metallic=0,roughness=0.38)
+  | group("realistic_device_shoe")
+device_lugs = union([
+   box(2.6,3.8,0.6,at=(xx,-43,19.3)) | bevel(vertical,0.3,segs=1)
+   for xx in [-95,-71]
+ ])
+  | add([slotted_screw(1.25,1.2,xx,-43,20.45,42) for xx in [-95,-71]])
+  | mat("nickel_steel",color=(0.76,0.78,0.81),metallic=0.93,roughness=0.22)
+  | group("realistic_device_shoe")
+motor_end_bell = revolve([(0,19),(10.95,19),(11.3,19.55),(11.3,22.3),(10.8,22.8),(0,22.8)],segs=28)
+  | move(-83,-43,0)
+  | mat("bakelite_black",color=(0.06,0.06,0.07),metallic=0,roughness=0.38)
+  | group("realistic_motor")
+_motor_cut = box(5.3,1.9,2.4,at=(0,7.55,41.3)) | bevel(vertical,0.8,segs=2)
+motor_tin = revolve([(10.7,22.8),(11.35,22.8),(11.65,23.3),(11.65,24.1),
+  (11.35,24.4),(11.35,40.5),(10.97,41.1),(10.25,41.55),(3.9,41.55),(3.42,42.35),
+  (2.95,42.45),(2.95,40.75),(10.55,40.75),(10.7,22.8)],segs=36)
+  | cut([_motor_cut | rot(0,0,ang) for ang in [0,90,180,270]])
+  | move(-83,-43,0)
+  | mat("nickel_steel",color=(0.76,0.78,0.81),metallic=0.93,roughness=0.22)
+  | group("realistic_motor")
+motor_armature = cyl(9.6,17.3,segs=22,at=(-83,-43,31.45))
+  | mat("blued_spring_steel",color=(0.22,0.24,0.24),metallic=0.78,roughness=0.35)
+  | group("realistic_motor")
+motor_bearing = pipe(2.95,1.1,2.7,segs=24) | move(-83,-43,42.1)
+  | mat("machined_brass",color=(0.76,0.56,0.2),metallic=0.9,roughness=0.32)
+  | group("realistic_motor")
+motor_axle = cyl(1,11.5,segs=18,at=(-83,-43,45.65)) | bevel(top_rim,0.18,segs=1)
+  | mat("polished_chrome",color=(0.74,0.77,0.8),metallic=0.92,roughness=0.22)
+  | group("moving_motor",pivot=(-83,-43,48))
+_fan_profile = [(-1.4,2),(-3.8,5.7),(-5.25,10.2),(-5.2,13.2),
+  (-4.6,15.8),(-3.35,17.4),(-1.4,17.9),(0.85,17.7),(2.3,17.1),
+  (2.7,16.25),(2.0,12.7),(1.55,9.5),(1.55,6.4),(2.1,2.1)]
+_blade = extrude2d(_fan_profile,-0.48,0.48) | bevel(all,0.21,segs=1) | rot(0,-17,0)
+motor_fan = union([_blade | rot(0,0,ang) for ang in [0,120,240]])
+  | add(cyl(4.2,4.8,segs=28) | bevel(outer_rim,0.6,segs=2))
+  | cut(cyl(1,7,segs=18))
+  | move(-83,-43,48)
+  | mat("crimson_bakelite",color=(0.64,0.08,0.08),metallic=0,roughness=0.26)
+  | group("moving_motor")
+
+buzzer_shell = revolve([(0,19),(10.8,19),(11.3,19.5),(11.3,20.8),(10.6,21.2),
+  (10.6,31.35),(10.3,31.55),(10.6,31.85),(10.6,33.25),(10.37,33.85),(9.9,34.1),
+  (2.95,34.1),(2.65,33.75),(2.65,32.4),(9.15,32.4),(9.15,23),(0,23)],segs=28)
+  | move(-83,-43,0)
+  | mat("bakelite_black",color=(0.06,0.06,0.07),metallic=0,roughness=0.38)
+  | group("realistic_buzzer")
+buzzer_diaphragm = cyl(9.15,0.24,segs=28,at=(-83,-43,28))
+  | mat("machined_brass",color=(0.76,0.56,0.2),metallic=0.9,roughness=0.32)
+  | group("realistic_buzzer")
+buzzer_witness = box(2.85,0.5,0.12,at=(-76,-43,34.14))
+  | add(box(0.5,2.85,0.12,at=(-76,-43,34.14)))
+  | add(box(2.85,0.5,0.12,at=(-90,-43,34.14)))
+  | mat("porcelain_ceramic",color=(0.82,0.80,0.74),metallic=0,roughness=0.32)
+  | group("realistic_buzzer")
+
+# CAD gates apply to adjacent components, both electrical configurations
+# and the active parts of each module. Interchangeable bases never co-exist.
+clearance(voltage_shoe,current_shoe)
+clearance(current_shoe,battery_holder)
+clearance(current_shoe,third_tray)
+clearance(current_shoe,third_negative)
+clearance(third_negative,third_tray)
+clearance(third_negative,third_tabs)
+clearance(third_negative,third_spring)
+clearance(third_negative,battery_holder)
+clearance(third_negative,battery_pigtail_red)
+clearance(third_negative,base_board)
+clearance(third_tray,battery_holder)
+clearance(battery_pigtail_black,battery_pigtail_red)
+clearance(battery_pigtail_black,battery_holder)
+clearance(battery_pigtail_red,battery_holder)
+clearance(battery_test_tab,battery_cell_right_body)
+clearance(battery_test_tab,battery_cell_left_body)
+clearance(load_base,nameplate)
+clearance(load_base,voltage_shoe)
+clearance(rheostat_brackets,load_base)
+clearance(rheostat_brackets,switch_base)
+clearance(voltage_pointer,voltage_pane)
+clearance(voltage_pointer,voltage_card)
+clearance(voltage_pointer,voltage_post)
+clearance(voltage_pointer,voltage_bezel)
+clearance(current_pointer,current_pane)
+clearance(current_pointer,current_card)
+clearance(current_pointer,current_post)
+clearance(current_pointer,current_bezel)
+clearance(lamp_button,lamp_shell)
+clearance(lamp_porcelain,nameplate)
+clearance(lamp_porcelain,voltage_shoe)
+clearance(lamp_porcelain,rheostat_brackets)
+clearance(lamp_tungsten,lamp_shell)
+clearance(lamp_tungsten,lamp_stem)
+clearance(lamp_leads,lamp_gasket)
+clearance(sample_slider,load_red)
+clearance(sample_slider,sample_studs)
+clearance(sample_specimen,sample_track)
+clearance(sample_slider,sample_ruler)
+clearance(device_shoe,nameplate)
+clearance(device_shoe,voltage_shoe)
+clearance(motor_tin,motor_fan)
+clearance(motor_fan,motor_bearing)
+clearance(motor_tin,device_studs)
+clearance(buzzer_shell,device_studs)
+clearance(buzzer_diaphragm,buzzer_witness)

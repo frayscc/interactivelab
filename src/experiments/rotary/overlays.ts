@@ -2,7 +2,7 @@ import * as T from 'three';
 import { createSleekChevronGeometry, updateChevronsAcrossCurves } from '../../core/OverlayPrimitives';
 import type { VisualSyncOptions } from '../../core/types';
 import { benchPaths as P, COIL_DIMENSIONS as D, s2t } from '../coil-in-magnetic-field/topology';
-import type { RotaryPhysics } from './physics';
+import type { RotaryPhysics, Load } from './physics';
 
 const center = s2t(D.xCoilC, D.yCoilC, D.zAxis);
 const up = new T.Vector3(0, 1, 0);
@@ -21,7 +21,7 @@ function brushPath(side: number) {
 
 // Positive flow begins at A, follows the switch to the source/load and
 // returns to B. Only the coil, beyond the brush contacts, changes partners.
-function cablePath(schematic: boolean, motor: boolean) {
+function cablePath(schematic: boolean, motor: boolean, load: Load = 'lamp') {
   const path = brushPath(-1).reverse();
   if (schematic) {
     path.push(s2t(-52,-37,27), s2t(-52,-54,27), s2t(48,-54,27),
@@ -38,6 +38,13 @@ function cablePath(schematic: boolean, motor: boolean) {
     if (motor) {
       path.push(...sample(P.negativeLead), P.negativeTab);
       supply.push(P.positiveTab, ...sample(P.positiveLead));
+    } else if (load === 'meter') {
+      path.push(...sample(new T.CubicBezierCurve3(s2t(82.8,8.3,17.6),s2t(82.8,13,18.6),s2t(90.4,13,20.5),s2t(90.4,17.8,20.5))),s2t(90.4,22,20.5));
+      supply.push(s2t(62.2,22,20.5),...sample(new T.CubicBezierCurve3(s2t(58,22,20.5),s2t(50,22,20.5),s2t(50,12.5,18.2),s2t(58,12.5,18.2))),
+        ...sample(new T.CubicBezierCurve3(s2t(58,12.5,18.2),s2t(65,12.5,18.2),s2t(69.2,12.5,17.6),s2t(69.2,8.3,17.6))));
+    } else if (load === 'led') {
+      path.push(...sample(new T.CubicBezierCurve3(s2t(82.8,8.3,17.6),s2t(82.8,14.8,18.6),s2t(92.72,11.5,20.5),s2t(92.72,15,20.5))), s2t(92.72,22,20.5));
+      supply.push(s2t(59.28,22,20.5),...sample(new T.CubicBezierCurve3(s2t(59.28,15,20.5),s2t(59.28,11.5,20.5),s2t(69.2,14.8,18.6),s2t(69.2,8.3,17.6))));
     } else {
       const lead = (side: number) => {
         const x = 76 + 13.5 * side, px = 76 + 6.8 * side;
@@ -138,6 +145,7 @@ export class RotaryOverlays {
       this.feeds.setMatrixAt(side < 0 ? 0 : 1,mat.compose(s2t(5.3 * side,y - D.yCoilC,0),q,scale));
     }
     this.external = [cablePath(false, motor), cablePath(true, motor)];
+    if (!motor) this.external.push(cablePath(false,false,'meter'),cablePath(false,false,'led'));
     const lines: T.LineCurve3[] = [];
     this.flux.material.opacity = 0.74;
     this.flux.geometry.scale(0.78, 0.78, 0.78);
@@ -168,7 +176,7 @@ export class RotaryOverlays {
         this.brushOffset = (this.brushOffset + elapsed * p.brushCurrent * 0.56) % 1;
         this.coilOffset = (this.coilOffset + elapsed * current * 0.82) % 1;
       }
-      const route = this.external[options.morphValue > 0.5 ? 1 : 0];
+      const route = this.external[options.morphValue > 0.5 ? 1 : p.load==='meter'?2:p.load==='led'?3:0];
       this.coil.rotation.z = p.theta;
       // Reverse the tangent in-place, preserving each contact's position.
       const matrices = this.brushes.instanceMatrix.array;

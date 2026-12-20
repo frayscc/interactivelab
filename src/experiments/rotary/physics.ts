@@ -7,6 +7,8 @@
  * and emf are relative signals. A single visible turn represents a winding,
  * with time and lamp brightness scaled for demonstration.
  */
+import { Galvanometer } from '../electromagnetic-induction/galvanometer';
+export type Load = 'lamp' | 'meter' | 'led';
 export type MachineId = 'dc-motor' | 'ac-generator';
 export type Fault = 'normal' | 'open' | 'jam';
 const H = 1 / 1600;
@@ -30,6 +32,25 @@ export class RotaryPhysics {
   driving = false;
   handCranking = false;
   private stillSeconds = 0;
+  load: Load = 'lamp';
+  readonly meter = new Galvanometer();
+  private meterRemainder = 0;
+  private manualSettle = false;
+  get loadTitle() { return this.load === 'lamp' ? '灯泡' : this.load === 'meter' ? '电流计' : '双 LED'; }
+  get ledColor() { return this.load !== 'led' || !this.current ? null : this.current > 0 ? 'green' : 'red'; }
+  // Brush A is connected via the switch to the black terminal of the
+  // galvanometer. Positive winding current thus drives a LEFT deflection.
+  private advanceMeter(dt:number) {
+    if (this.load !== 'meter') return false;
+    const target = Math.max(-50, Math.min(50, -46 * this.current)) || 0;
+    if (target === this.meter.pointerDeg && !this.meter.settling) return false;
+    this.meterRemainder += dt;
+    while (this.meterRemainder >= H-1e-12) {
+      this.meter.tick(target);
+      this.meterRemainder -= H;
+    }
+    return true;
+  }
   reversed = false;
   fast = false;
   private accum = 0;
@@ -68,11 +89,14 @@ export class RotaryPhysics {
   // a split-ring opening. Back emf opposes the applied motor voltage.
   get current() {
     if (!this.conducting) return 0;
+    // Relative units. Oppositely oriented diodes with equal threshold,
+    // internal series resistance and negligible reverse leakage.
+    if (this.load === 'led') return Math.sign(this.emf)*Math.max(0, Math.abs(this.emf)-0.105);
     return (this.motor ? this.connection : 0) + this.emf;
   }
   get brushCurrent() { return this.current * this.connection; }
   get torque() { return this.current * this.cos; }
-  get brightness() { return this.motor ? 0 : Math.min(1, this.current ** 2); }
+  get brightness() { return this.motor || this.load !== 'lamp' ? 0 : Math.min(1, this.current ** 2); }
   get stage() {
     if (this.fault !== 'normal') return -1;
     if (!this.motor) {
@@ -88,6 +112,10 @@ export class RotaryPhysics {
   }
 
   reset() {
+    this.load = 'lamp';
+    this.manualSettle = false;
+    this.meter.reset();
+    this.meterRemainder = 0;
     this.theta = this.omega = this.accum = 0;
     this.drive(false);
     this.switchClosed = !this.motor;
@@ -105,10 +133,12 @@ export class RotaryPhysics {
     if (value && !this.motor && !this.driving) this.drive(true);
     if (value && this.motor && !this.switchClosed && !this.omega) this.switchClosed = true;
     this.playing = value;
+    this.manualSettle = false;
   }
 
   toggleSwitch() {
     this.switchClosed = !this.switchClosed;
+    this.manualSettle = !this.playing;
     this.stepTarget = null;
     if (this.motor && this.switchClosed) this.playing = true;
   }
@@ -116,6 +146,7 @@ export class RotaryPhysics {
   setFault(id: string) {
     if (id !== 'normal' && id !== 'open' && id !== 'jam') return;
     this.fault = id;
+    this.manualSettle = !this.playing;
     this.stepTarget = null;
     if (id === 'jam') this.drive(false);
     if (this.motor && this.switchClosed && id === 'normal') this.playing = true;
@@ -155,6 +186,13 @@ export class RotaryPhysics {
   }
 
   action(id: string) {
+    if (!this.motor && id === 'load') {
+      this.load = this.load === 'lamp' ? 'meter' : this.load === 'meter' ? 'led' : 'lamp';
+      this.meter.reset();
+      this.meterRemainder = 0;
+      this.manualSettle = !this.playing && this.load === 'meter';
+      return;
+    }
     this.stepTarget = null;
     if (this.motor) {
       if (id === 'commutate' || id === 'neutral') {
@@ -176,7 +214,7 @@ export class RotaryPhysics {
       else this.reversed = !this.reversed;
       const paused = !this.playing;
       this.drive(this.driving);
-      if (paused) this.playing = false;
+      if (paused) { this.playing = false; this.manualSettle = true; }
     }
   }
 
@@ -193,6 +231,7 @@ export class RotaryPhysics {
     if (!this.motor && !this.driving) {
       this.drive(true);
       this.playing = false;
+      this.manualSettle = this.load === 'meter';
       return;
     }
     const dir = this.motor || this.reversed ? 1 : -1;
@@ -207,12 +246,21 @@ export class RotaryPhysics {
     const target = +this.switchClosed;
     const travel = target - this.switchAnim;
     if (travel !== 0) this.switchAnim += Math.sign(travel) * Math.min(Math.abs(travel), dt * 7);
-    if (!this.playing) return travel !== 0;
+    if (!this.playing) {
+      const settling = !this.omega || !this.conducting || !!travel || this.manualSettle;
+      if(this.load === 'meter' && settling) {
+        const moved = this.advanceMeter(dt);
+        if (!this.meter.settling) this.manualSettle=false;
+        return moved || travel!==0;
+      }
+      return travel!==0;
+    }
     if (this.handCranking) {
       this.stillSeconds += dt;
+      const needleMoved=this.advanceMeter(dt);
       // A held, motionless handle no longer generates voltage. No extrapolation
       // of theta while waiting for input, and no free-running frames at rest.
-      if (!this.omega || this.stillSeconds <= 0.05) return travel !== 0;
+      if (!this.omega || this.stillSeconds <= 0.05) return needleMoved || travel !== 0;
       this.omega = this.stillSeconds >= 0.12 ? 0 : this.omega * Math.exp(-dt / 0.025);
       return true;
     }
@@ -234,6 +282,7 @@ export class RotaryPhysics {
         break;
       }
       this.theta += H * this.omega;
+      this.advanceMeter(H);
       moved = true;
       const end = this.stepTarget;
       if (end !== null && (this.theta - end) * this.omega >= 0) {
@@ -254,13 +303,20 @@ export class RotaryPhysics {
     }
     if (this.fault === 'open') {
       if (this.motor) return '绕组断路，闭合开关也没有电流，不能持续转动。';
-      return '灯丝断路。摇动手柄仍有感应电动势，回路中没有电流。';
+      return '负载断路。摇动手柄仍有感应电动势，回路中没有电流。';
     }
     if (!this.motor) {
+      if (!this.omega && !this.handCranking && this.load === 'led') return '两只 LED 反向并联。摇动手柄，观察哪只先亮，再反转手柄试试。';
+      if (!this.omega && !this.handCranking && this.load === 'meter') return '电流计中央为零。慢慢摇动手柄，观察指针的偏转方向和回零过程。';
       if (!this.omega) return this.handCranking ? '绕转轴拖动红色手柄，改变方向，观察感应电流怎样变化。'
         : '拖动红色手柄绕轴转圈，或点「自动摇动」。切到「手柄」视角更方便操作。';
-      if (!this.switchClosed) return '电路断开。线圈转动仍可产生交变电动势，灯泡中没有电流。';
+      if (!this.conducting) return '电路断开。线圈转动仍可产生交变电动势，外电路中没有电流。';
       if (!this.cos) return '线圈平面与磁场垂直，两边沿磁场运动，感应电动势和电流过零。';
+      if (this.load === 'led') return !this.current ? '电动势尚未达到发光二极管的正向导通阈值，两灯均熄灭。'
+        : this.current>0 ? '电流从 A 经开关进入右侧，绿灯正向导通，红灯反向截止。'
+          : '电流从 B 进入左侧，红灯正向导通，绿灯反向截止。';
+      if (this.load === 'meter') return this.current>0 ? '电流从黑接线柱流入，驱使表针向左偏转。惯性使指针稍有滞后。'
+        : '电流从红接线柱流入，驱使表针向右偏转。惯性使指针稍有滞后。';
       if (Math.abs(this.cos) < 0.08) return '线圈平面接近与磁场垂直，感应电动势和电流接近零。';
       if (this.driving && this.fast) return '转速加倍，每秒交变次数和感应电动势的峰值也加倍。';
       return this.current > 0

@@ -1,0 +1,174 @@
+{
+  "staticTriangles": 18802,
+  "materials": 16,
+  "noSourceUV": [
+    "mark_n"
+  ],
+  "size": 1536,
+  "samples": 128,
+  "seed": 21,
+  "excluded": [
+    "balance",
+    "bottom_spring",
+    "former",
+    "lancet",
+    "resistor_body",
+    "resistor_caps",
+    "resistor_wire",
+    "resistor_wrap",
+    "shunt_long",
+    "terminal_hi",
+    "terminal_lo",
+    "top_spring",
+    "turns"
+  ],
+  "device": "GPU",
+  "env": 0.42,
+  "indirectMax": 2.545336961746216,
+  "skyMax": 0.5806646347045898,
+  "meshes": [
+    [
+      "base_board",
+      1872,
+      -602477437
+    ],
+    [
+      "base_corner_screws",
+      2460,
+      1045608136
+    ],
+    [
+      "base_corner_washers",
+      5088,
+      523473042
+    ],
+    [
+      "base_feet",
+      1728,
+      1672880181
+    ],
+    [
+      "nameplate",
+      84,
+      1064179731
+    ],
+    [
+      "bearing",
+      996,
+      856395214
+    ],
+    [
+      "bridge",
+      1176,
+      -285184716
+    ],
+    [
+      "bridge_base",
+      180,
+      1379532198
+    ],
+    [
+      "bridge_mount",
+      1236,
+      1652348059
+    ],
+    [
+      "spring_tag",
+      168,
+      -616137958
+    ],
+    [
+      "network_body",
+      468,
+      -765422393
+    ],
+    [
+      "network_taps",
+      4302,
+      -1962753070
+    ],
+    [
+      "card_frame",
+      1068,
+      2039617042
+    ],
+    [
+      "dial",
+      528,
+      -2127677131
+    ],
+    [
+      "dial_screws",
+      2472,
+      321572253
+    ],
+    [
+      "dial_supports",
+      5904,
+      -975896105
+    ],
+    [
+      "terminal_body",
+      5664,
+      -433118344
+    ],
+    [
+      "terminal_card",
+      180,
+      360583448
+    ],
+    [
+      "terminal_studs",
+      6012,
+      -1734345325
+    ],
+    [
+      "bed",
+      468,
+      -1165621048
+    ],
+    [
+      "core",
+      2868,
+      -731874355
+    ],
+    [
+      "core_cheek",
+      432,
+      -480714807
+    ],
+    [
+      "core_lip",
+      4200,
+      288817946
+    ],
+    [
+      "magnet_pole_n",
+      1860,
+      -432323990
+    ],
+    [
+      "magnet_pole_s",
+      1860,
+      -1470854618
+    ],
+    [
+      "mark_n",
+      288,
+      -1728090035
+    ],
+    [
+      "pole_screws",
+      2472,
+      -962252142
+    ],
+    [
+      "yoke",
+      372,
+      1076360156
+    ]
+  ],
+  "glb": "49a6c74429dab151db2db6bf0efbb6af9d9b8cfaf4b874354704f7b4d0af8d83",
+  "sha256": "e73a95c5340a00bedf82a4639f2433a2a0b10c78925b98a6a2c7909cc65c2a3b",
+  "bytes": 666958
+}

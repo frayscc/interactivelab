@@ -1,0 +1,10 @@
+[
+  "realistic_baseboard", "moving_kit", "realistic_battery", "realistic_cells",
+  "realistic_two_cell_link", "realistic_third_cell", "moving_crimp",
+  "realistic_switch", "switch_lever",
+  "realistic_current", "moving_current", "realistic_voltage", "moving_voltage",
+  "realistic_rheostat", "rheostat_wiper", "realistic_load",
+  "realistic_load_shoe", "realistic_sample", "moving_sample", "sample_wire",
+  "realistic_device_shoe", "realistic_motor", "moving_motor", "realistic_buzzer",
+  "realistic_lamp1", "lamp1_glass", "lamp1_filament"
+]

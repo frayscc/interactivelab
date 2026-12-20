@@ -39,8 +39,11 @@ def bake(folder):
         apply_card(bm.find_mesh_by_prefix(name), tex / f"{name}.png")
 
     if exp == 'diffusion':
-        for name in ('solid_plate', 'liquid_plate', 'gas_plate'):
+        for name in ('solid_plate', 'liquid_plate', 'gas_plate', 'cold_plate', 'hot_plate'):
             print_face(name)
+        clear('beaker_glass', ['cold_glass','hot_glass','ink_tubes'], (0.48,0.74,0.86),0.105)
+        clear('clean_water', ['cold_liquid','hot_liquid'], (0.11,0.52,0.77),0.25)
+        clear('blue_ink', ['ink_column','ink_drops'], (0.012,0.054,0.33),0.94)
         clear('clear_vessel', ['lower_jar', 'upper_jar', 'column_body'], (0.43, 0.65, 0.73), 0.105)
         clear('dye', ['column_blue'], (0.005, 0.16, 0.76), 0.83)
         clear('pure_water', ['column_clear'], (0.49, 0.76, 0.89), 0.23)
@@ -74,5 +77,15 @@ def bake(folder):
         ]
     bpy.context.scene.cycles.use_auto_tile = True
     bpy.context.scene.cycles.tile_size = 256
-    bm.render_studio_verification_shots(shots, str(out / 'renders'), hide_prefixes=("schem", "moving_film"))
+    if exp == 'diffusion':
+        # Two mutually exclusive trays occupy the same bench.
+        bm.render_studio_verification_shots(shots, str(out / 'renders'), hide_prefixes=('moving_ink_',))
+        other = tuple(o.name for o in bpy.context.scene.objects if not o.parent
+                      and not o.name.startswith(('moving_ink_', 'realistic_baseboard')))
+        bm.render_studio_verification_shots([
+            ('05-ink.png',(0.053,-0.405,0.195),(0,0,0.069),44),
+            ('06-pipette.png',(0.094,-0.121,0.115),(0.058,0,0.100),47)
+        ],str(out / 'renders'),hide_prefixes=other)
+    else:
+        bm.render_studio_verification_shots(shots, str(out / 'renders'), hide_prefixes=("schem", "moving_film"))
     bm.export_baked_outputs(str(out / f"{exp}-refined.blend"), str(out / f"{exp}-baked.glb"))

@@ -7,14 +7,7 @@ import { createClassroomStudio, loadStudioAssets, disposeGltf } from './Classroo
 import { createFallbackStudioEnvironment } from './StudioEnvironment';
 import type { CameraPose, DragHandleSpec, LabelDef, PipTargetSpec, StageHostContext, StudioProfile } from './types';
 
-// r170 reuses the shadow depth material across scene switches. For opaque
-// casters the RGB map has no effect on depth. Keeping it in that uniform can
-// upload a previously disposed ImageBitmap when the next experiment starts.
-const opaqueShadow: THREE.Mesh['onBeforeShadow'] = (_r, _s, _c, _sc, _g, depth) => {
-  if (depth instanceof THREE.MeshDepthMaterial && !depth.alphaTest && !depth.alphaHash) {
-    depth.map = null;
-  }
-};
+import { opaqueShadow } from './OpaqueShadow';
 
 interface FadeMaterialEntry {
   mat: THREE.MeshStandardMaterial;
@@ -245,11 +238,11 @@ export class StageHost {
         return gltf.scene;
       },
       disposeGltf,
-      useClassroomStudio: (model, dynamicRoots, receivers) => {
+      useClassroomStudio: (model, dynamicRoots, receivers, assetId = experimentId) => {
         // First paint may use the built-in studio. A late HDRI must never
         // install lights or own resources in a subsequently mounted scene.
         const mounted = this.mountId;
-        void loadStudioAssets(experimentId).then(assets => {
+        void loadStudioAssets(assetId).then(assets => {
           if (mounted !== this.mountId || model.parent !== this.scene) {
             assets[4]?.image.close();
             return;

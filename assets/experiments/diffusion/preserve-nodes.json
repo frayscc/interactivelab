@@ -1,1 +1,24 @@
-["realistic_baseboard","shared_pedestals","shared_press","moving_gold","moving_lead","shared_glass","shared_column","moving_water","moving_solution","moving_upper","moving_red","moving_air","moving_separator"]
+[
+  "realistic_baseboard",
+  "moving_pedestals",
+  "moving_press",
+  "moving_gold",
+  "moving_lead",
+  "shared_glass",
+  "moving_column",
+  "moving_water",
+  "moving_solution",
+  "moving_upper",
+  "moving_red",
+  "moving_air",
+  "moving_separator",
+  "moving_ink_support",
+  "moving_ink_pipettes",
+  "moving_ink_left",
+  "moving_ink_right",
+  "moving_ink_drops",
+  "cold_glass",
+  "hot_glass",
+  "cold_liquid",
+  "hot_liquid"
+]

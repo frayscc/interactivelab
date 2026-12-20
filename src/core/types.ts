@@ -86,7 +86,7 @@ export interface ExperimentTelemetry {
   showPoleBadges: boolean;
   hasActiveVisuals: boolean;
   faultId?: string;
-  actionStates?: Record<string, { label: string; active: boolean }>;
+  actionStates?: Record<string, { label: string; active: boolean; disabled?: boolean }>;
   sliderStates?: Record<string, { value: number; readout: string }>;
 }
 
@@ -139,7 +139,7 @@ export interface StageHostContext {
   loadGltf(url: string): Promise<THREE.Group>;
   disposeGltf(model: THREE.Group): void;
   /** Call after registerFadeBuckets. All moving or luminous objects go in dynamicRoots. */
-  useClassroomStudio(model: THREE.Group, dynamicRoots: (THREE.Object3D | null)[], receivers: string[]): void;
+  useClassroomStudio(model: THREE.Group, dynamicRoots: (THREE.Object3D | null)[], receivers: string[], assetId?: string): void;
   requestRender(frames?: number): void;
   invalidateShadows(): void;
   registerFadeBuckets(realisticRoots: THREE.Object3D[], schematicRoots: Array<THREE.Object3D | null>, dropMeters?: number): void;
@@ -166,7 +166,16 @@ export interface ExperimentIntroduction {
   goTo(index: number): void;
 }
 
+export interface ClassroomTable {
+  record(): void;
+  remove(index: number): void;
+  snapshot(): { columns:string[]; hint:string; allowed:boolean; rows:string[][]; group:string; summary:string; chart:string };
+}
+
 export interface ExperimentModule {
+  readonly observations?: ClassroomTable;
+  readonly separateView?: boolean;
+  readonly practiceMode?: boolean;
   readonly introduction?: ExperimentIntroduction;
   getReading?(): ExperimentReading;
   getHeatReading?(): { seconds: number; water: number; oil: number };
@@ -204,6 +213,7 @@ export interface ExperimentModule {
 }
 
 export interface PlannedExperimentEntry {
+  section: string;
   id: string;
   title: string;
   chapter: string;

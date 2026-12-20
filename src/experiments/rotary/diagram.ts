@@ -49,8 +49,22 @@ const generator = `
   <g fill="none" stroke-width="2.5" stroke="#606c79">
     <path d="M36 83H15v73h16M60 156h19M107 156h66V108h-22"/>
     <path data-switch/>
-    <circle cx="93" cy="156" r="14" data-bulb/>
-    <path d="M83 146l20 20M83 166l20 -20"/>
+    <g data-lamp><circle cx="93" cy="156" r="14" data-bulb/>
+    <path d="M83 146l20 20M83 166l20 -20"/></g>
+    <g data-meter>
+      <circle cx="93" cy="156" r="14"/>
+      <text x="93" y="152" font-size="10" stroke="none" fill="#505d6e">G</text>
+      <path data-needle d="M93 165V154" stroke="#ce2d24"/>
+      <text x="72" y="143" stroke="none" fill="#505d6e">−</text>
+      <text x="115" y="143" stroke="none" fill="#ce2d24">+</text>
+    </g>
+    <g data-diodes stroke-width="1.8">
+      <path d="M79 156V143H107V169H79Z"/>
+      <path data-green d="M87 137L99 143L87 149ZM99 137v12" stroke="#10965c"/>
+      <path data-red d="M99 163L87 169L99 175ZM87 163v12" stroke="#c83a33"/>
+      <path d="M91 136l6 -6h-4m4 0v4M97 136l6 -6h-4m4 0v4" stroke="#10965c"/>
+      <path d="M89 162l6 -6h-4m4 0v4M95 162l6 -6h-4m4 0v4" stroke="#c83a33"/>
+    </g>
   </g>
   <g stroke="#ac6226" fill="none" stroke-width="3.1">
     <path d="M68 77V37h50v26"/>
@@ -134,6 +148,12 @@ export class RotaryDiagram {
       const phase = (p.angle * (p.reversed ? 1 : -1) + 2 * Math.PI) % (2 * Math.PI);
       this.element('dot').setAttribute('cx', String(205 + (137 * phase) / (2 * Math.PI)));
       this.element('dot').setAttribute('cy', String(93 - 48 * p.emf / range));
+      this.element('lamp').style.display = p.load==='lamp'?'':'none';
+      this.element('meter').style.display = p.load==='meter'?'':'none';
+      this.element('diodes').style.display = p.load==='led'?'':'none';
+      this.element('needle').setAttribute('transform','rotate('+p.meter.pointerDeg+' 93 165)');
+      this.element('red').setAttribute('fill',p.ledColor==='red'?'#ff4a37':'white');
+      this.element('green').setAttribute('fill',p.ledColor==='green'?'#34e78d':'white');
       this.element('bulb').setAttribute('fill', 'rgba(25,197,116,' + Math.sqrt(p.brightness) + ')');
       pair.textContent = !p.omega ? '线圈静止' : '转角 ' + (Math.round(phase * 180 / Math.PI) % 360) + '°'
         + (range > 1 ? '　纵轴 ×' + range : '');

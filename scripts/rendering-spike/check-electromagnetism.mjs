@@ -106,7 +106,7 @@ async function select(id, first) {
     { timeout: 18000 },
   );
   await wait(850);
-  assert.equal(await p.locator('.exp-menu-item:not([disabled])').count(), 16 + kits.length);
+  assert.equal(await p.locator('.exp-menu-item:not([disabled])').count(), 26 + kits.length);
 }
 
 async function verify(id) {

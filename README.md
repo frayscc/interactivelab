@@ -1,12 +1,14 @@
 # InteractiveLab — 中学物理 3D 虚拟演示实验室
 
-运行 `npm run dev`，从左上角切换 28 个实验。
+运行 `npm run dev`，从左上角按教材章节切换 38 个实验。
+
+- [九年级首批电路实验](docs/grade-9-circuits.md)包含 10 个新实验、两种电表的内部结构与读数练习，还有比热容、冷热水扩散和手摇发电机的补充演示。
 
 - [电位器、静电、内燃机与分子热运动等 12 个实验](docs/extensions/README.md)提供课堂操作、实机截图、测量记录与模型适用范围。
 - [磁场、右手握持、焦耳定律和欧姆定律](docs/electricity/README.md)提供七个实验的课堂步骤、实物截图、数据表和拟合图。
 - [电动机、扬声器、感应电流、交流发电机和动圈式麦克风](docs/electromagnetism/README.md)包含声画同步、手动操作和方向验证。
 
-28 个实验沿用同一套 WebGL 2 课堂渲染管线，按实验加载代码和器材。参阅[首批四台仪器的器材复用与 28 组同机位对照](docs/instruments/README.md)和[渲染性能与新实验接入方法](docs/classroom/README.md)。
+38 个实验沿用同一套 WebGL 2 课堂渲染管线，按实验加载代码和器材。参阅[首批四台仪器的器材复用与 28 组同机位对照](docs/instruments/README.md)和[渲染性能与新实验接入方法](docs/classroom/README.md)。
 
 ## 核心亮点
 
@@ -15,6 +17,12 @@
 - **课堂操作**。切换实物、透视和 3D 原理，打开原理图或设置典型故障。空格播放或暂停，`S` 单步，`R` 复位，`P` 切换课堂演示，数字键选择对应的预设视角。
 
 ---
+
+## Cloudflare Workers 一键部署
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/frayscc/interactivelab)
+
+上方按钮供其他学校基于公开仓库建立副本。维护者可按[配置说明](docs/cloudflare-workers.md)设置两个 GitHub Secrets，然后在 **Actions → Deploy to Cloudflare Workers → Run workflow** 手动发布 `main`。本地运行 `npm run check:workers` 只做预演和资源校验。原有 Docker 自动发布仍独立运行。
 
 ## 学校服务器 Docker 一键部署
 

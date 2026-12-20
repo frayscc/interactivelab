@@ -21,7 +21,7 @@
   ],
   "experiments": {
     "ac-generator": {
-      "sourceSha256": "15c9f7ad5b6ae496bb8223f8bcefb7fe3e663d909b564d7914c79f2cd941ae31",
+      "sourceSha256": "79b8612a3994ace2660debc47b841a8773db9482e0d67781194d9e57d9aa4273",
       "xyzBoundsBlenderMm": {
         "base_board": [
           [
@@ -88,6 +88,39 @@
     },
     "ampere-rule": {
       "sourceSha256": "b2ee69fc7083ef5782e29eec7179c6d041ac89b83a9dde10a2a8ab9537e9a7d0",
+      "xyzBoundsBlenderMm": {
+        "base_board": [
+          [
+            -138.0,
+            -88.0,
+            0.0
+          ],
+          [
+            138.0,
+            88.0,
+            13.0
+          ]
+        ],
+        "base_feet": [
+          [
+            -130.0,
+            -82.0,
+            -3.5
+          ],
+          [
+            130.0,
+            82.0,
+            0.0
+          ]
+        ]
+      },
+      "centerVisibility": 0.0029296875,
+      "minimumBorderVisibility": 1.0,
+      "bytes": 46244,
+      "sha256": "2dd906d01efca42f35512d235cbba877cab7c62af0c8549971fc7287772298a4"
+    },
+    "circuit-bench": {
+      "sourceSha256": "679e44b370ee1dffe89228236cd8f96c178ad86c829c525be1f46469ba773c70",
       "xyzBoundsBlenderMm": {
         "base_board": [
           [
@@ -252,7 +285,7 @@
       "sha256": "2dd906d01efca42f35512d235cbba877cab7c62af0c8549971fc7287772298a4"
     },
     "diffusion": {
-      "sourceSha256": "68e06d27bcef0e179962f165ca3e5875c50e22ba23498ab89b5531a0c18bc2d2",
+      "sourceSha256": "704aee588bc877b04c3b0a2c9e89ce82f939d265cdf54b7ab7afdeaa092c2a2b",
       "xyzBoundsBlenderMm": {
         "base_board": [
           [
@@ -318,7 +351,7 @@
       "sha256": "2dd906d01efca42f35512d235cbba877cab7c62af0c8549971fc7287772298a4"
     },
     "electromagnetic-induction": {
-      "sourceSha256": "618a60cc06743b0247ab9be2c9c30c2459491210b1cc6204814115a9b3dd66d3",
+      "sourceSha256": "bb2a2e7edb0cea0e8168dee43880ed74ae7ebb7482cd8688c35f546c6327a2ca",
       "xyzBoundsBlenderMm": {
         "base_board": [
           [
@@ -615,7 +648,7 @@
       "sha256": "2dd906d01efca42f35512d235cbba877cab7c62af0c8549971fc7287772298a4"
     },
     "led-polarity": {
-      "sourceSha256": "2f5927815bcfc099d34dd3603f21d62788df493e32db44458a95d2e34d0ef027",
+      "sourceSha256": "cca17bce270c17705cd37dc3c9ac0533df064fcc9af6ef3938b077f0f1e3642c",
       "xyzBoundsBlenderMm": {
         "base_board": [
           [
@@ -649,6 +682,39 @@
     },
     "loudspeaker": {
       "sourceSha256": "e83138e94c4e53a4b4bf124e788ddbfd65673b1ca767c0d092493b2d81768005",
+      "xyzBoundsBlenderMm": {
+        "base_board": [
+          [
+            -138.0,
+            -88.0,
+            0.0
+          ],
+          [
+            138.0,
+            88.0,
+            13.0
+          ]
+        ],
+        "base_feet": [
+          [
+            -130.0,
+            -82.0,
+            -3.5
+          ],
+          [
+            130.0,
+            82.0,
+            0.0
+          ]
+        ]
+      },
+      "centerVisibility": 0.0029296875,
+      "minimumBorderVisibility": 1.0,
+      "bytes": 46244,
+      "sha256": "2dd906d01efca42f35512d235cbba877cab7c62af0c8549971fc7287772298a4"
+    },
+    "meter-movement": {
+      "sourceSha256": "360a622e8d0ae97618e0a856a18213b83e4dc8c5109bd8b792e82595e037eedf",
       "xyzBoundsBlenderMm": {
         "base_board": [
           [
@@ -813,7 +879,7 @@
       "sha256": "2dd906d01efca42f35512d235cbba877cab7c62af0c8549971fc7287772298a4"
     },
     "specific-heat": {
-      "sourceSha256": "1b8a2dd70b867c95e7149b0416101c5e38e06c7d6b8c62f72ba1d1906bcba21a",
+      "sourceSha256": "bf5e98a012b48cef101bf60588c3fa67d502f61f8f294e3e2e528ed589aa4ad4",
       "xyzBoundsBlenderMm": {
         "base_board": [
           [

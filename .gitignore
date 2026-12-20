@@ -14,3 +14,8 @@ assets/experiments/*/build/
 assets/source/blender/*.blend
 assets/source/blender/*-baked.glb
 assets/source/blender/textures/
+
+# Local Workers state and credentials
+.wrangler/
+.dev.vars*
+.env*

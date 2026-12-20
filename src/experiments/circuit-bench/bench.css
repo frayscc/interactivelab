@@ -1,0 +1,152 @@
+.patch-layer,
+.patch-layer svg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 9;
+}
+.patch-layer path {
+  stroke: #0278df;
+  stroke-width: 4;
+  fill: none;
+  stroke-linecap: round;
+}
+.patch-toolbar,
+.patch-layer button {
+  pointer-events: auto;
+  box-shadow: 0 2px 7px #142f4f25;
+  border: 1px solid #ccd5de;
+  background: white;
+  border-radius: 10px;
+}
+.patch-layer button {
+  font: 600 12px/1.5 system-ui;
+  color: #165799;
+  cursor: pointer;
+  padding: 4px 7px;
+  white-space: nowrap;
+  touch-action: none;
+}
+.patch-layer [data-post] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  user-select: none;
+}
+.patch-layer button:hover,
+.patch-layer button[aria-pressed='true'],
+.patch-layer [data-patch='done'] {
+  background: #0676df;
+  color: white;
+}
+.patch-toolbar {
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+}
+.patch-toolbar b {
+  white-space: nowrap;
+}
+.patch-toolbar button {
+  box-shadow: none;
+  border: 0;
+  background: #eff5fb;
+}
+@media (max-width: 480px) {
+  .patch-toolbar b {
+    display: none;
+  }
+}
+.inside-instrument :is(#cam-group, .segmented-control, #btn-notebook, [data-action='wiring']) {
+  display: none;
+}
+.circuit-lesson #extra-actions-group {
+  gap: 5px;
+}
+.circuit-lesson #extra-actions-group button {
+  white-space: nowrap;
+}
+@media (max-width: 1450px) {
+  .circuit-lesson .speed-group .ctrl-label,
+  .circuit-lesson #btn-present span {
+    display: none;
+  }
+  .circuit-lesson .controls-row {
+    gap: 6px;
+  }
+  .circuit-lesson .controls-row .secondary-btn {
+    padding-inline: 7px;
+  }
+  .circuit-lesson .speed-group {
+    min-width: 225px;
+  }
+}
+@media (max-width: 1290px) {
+  .circuit-lesson .controls-row .speed-presets {
+    display: none;
+  }
+  .circuit-lesson .speed-group {
+    min-width: 100px;
+  }
+  .circuit-lesson #top-bar .live-pill {
+    display: none;
+  }
+}
+.inside-instrument :is([data-action='practice'], #toggle-pip),
+body:not(.inside-instrument) [data-action='spring'],
+.reading-mode :is(#btn-diagram, #btn-notebook, .segmented-control),
+body:has(.patch-layer) :is(.label-3d, #cam-group, .segmented-control, #btn-diagram, #btn-notebook) {
+  display: none;
+}
+.circuit-lesson .controls-row {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.circuit-lesson .controls-row .ctrl-group {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.circuit-lesson #extra-actions-group:has([data-action='practice']) ~ .speed-group .speed-presets {
+  display: none;
+}
+.circuit-lesson:has([data-action='practice']) .speed-presets {
+  display: none;
+}
+.circuit-lesson:has(#mode-schem.active) .label-3d {
+  display: none !important;
+}
+
+.reading-mode #labels-layer {
+  display: none;
+}
+body.circuit-lesson:has(.patch-layer) #labels-layer {
+  visibility: hidden;
+}
+
+.circuit-lesson #extra-actions-group button:disabled {
+  display: none;
+}
+.circuit-lesson:has([data-action='practice']) .speed-group {
+  flex: 1 1 140px;
+  min-width: 135px;
+}
+.circuit-lesson:has([data-action='practice']) .speed-group .ctrl-label {
+  display: none;
+}
+@media (min-width: 1291px) {
+  .circuit-lesson:has([data-action='practice']) .controls-row {
+    gap: 7px;
+  }
+  .circuit-lesson:has([data-action='practice']) .controls-row :is(.secondary-btn, .primary-btn, .switch-btn) {
+    padding-inline: 7px;
+  }
+}

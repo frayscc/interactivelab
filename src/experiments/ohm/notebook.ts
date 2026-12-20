@@ -1,7 +1,7 @@
 import type { ExperimentModule, ExperimentReading } from '../../core/types';
 import './notebook.css';
 import { heatGraph, heatMeasurement } from '../specific-heat/notebook';
-import type { HeatReading } from '../specific-heat/physics';
+import type { Heating, HeatReading } from '../specific-heat/physics';
 
 type Sample = Omit<ExperimentReading, 'issue'>;
 const round = (v: number, digits: number) => Number(v.toFixed(digits));
@@ -84,7 +84,13 @@ export class Notebook {
   private readonly table = new Map<string, Sample[]>();
   private experiment?: ExperimentModule;
   private inverse = false;
-  private readonly thermalRows: HeatReading[] = [];
+  // Keep the two trials independent and retain both when switching experiments.
+  private readonly heatTrials: Heating['rows'] = [[], []];
+  private thermalRows: HeatReading[] = [];
+  private thermalCount = 0;
+  private heatLog() {
+    return (this.experiment as (ExperimentModule & {getHeatLog?(): Heating}) | undefined)?.getHeatLog?.();
+  }
   private thermal = false;
   private rows: Sample[] = [];
   private plotting = false;
@@ -105,10 +111,19 @@ export class Notebook {
     };
     document.getElementById('notebook-close')!.onclick = () => this.close();
     this.record.onclick = () => {
+      if(this.experiment?.observations) {
+        this.experiment.observations.record();
+        this.draw();
+        this.body.lastElementChild?.scrollIntoView({block:'nearest'});
+        return;
+      }
       // Check again on click. The switch may have moved since the last UI frame.
       const row = this.read();
       if (typeof row === 'string') return this.sync();
-      if ('seconds' in row) this.thermalRows.push(row);
+      if ('seconds' in row) {
+        this.thermalRows.push(row);
+        this.thermalRows.sort((a,b) => a.seconds - b.seconds);
+      }
       else this.rows.push(row);
       this.draw();
       this.body.lastElementChild?.scrollIntoView({ block: 'nearest' });
@@ -120,6 +135,11 @@ export class Notebook {
     this.body.onclick = (e) => {
       const btn = (e.target as Element).closest<HTMLButtonElement>('button[data-delete]');
       if (!btn) return;
+      if(this.experiment?.observations) {
+        this.experiment.observations.remove(Number(btn.dataset.delete));
+        this.draw();
+        return;
+      }
       const rows = this.thermal ? this.thermalRows : this.rows;
       rows.splice(Number(btn.dataset.delete), 1);
       if (!rows.length) this.plotting = false;
@@ -139,9 +159,23 @@ export class Notebook {
   bind(exp: ExperimentModule) {
     this.close();
     this.thermal = !!exp.getHeatReading;
-    this.experiment = exp.getReading || this.thermal ? exp : undefined;
+    this.experiment = exp.getReading || this.thermal || exp.observations ? exp : undefined;
+    const log = this.heatLog();
+    if (log) {
+      log.rows[0] = this.heatTrials[0];
+      log.rows[1] = this.heatTrials[1];
+      this.thermalCount = -1;
+    }
     this.button.classList.toggle('hidden', !this.experiment);
     if (!this.experiment) return;
+    this.button.textContent = exp.observations ? '实验记录' : '数据与作图';
+    this.card.querySelector('th')!.textContent = exp.observations ? '组别' : '组次';
+    if(exp.observations) {
+      this.plotting=false;
+      this.notice='';
+      this.card.querySelector('table')!.setAttribute('aria-label', exp.meta.title + '实验数据');
+      return;
+    }
     const columns = this.thermal ? ['t / s', '水 / ℃', '油 / ℃'] : ['R / Ω', 'U / V', 'I / A'];
     this.card
       .querySelector('table')!
@@ -176,6 +210,30 @@ export class Notebook {
 
   sync() {
     if (!this.experiment || this.card.classList.contains('hidden')) return;
+    if (this.experiment.observations) return this.drawTable();
+    if (this.syncHeatLog()) {
+      this.draw();
+      this.body.lastElementChild?.scrollIntoView({ block: 'nearest' });
+      return;
+    }
+    this.syncReading();
+  }
+
+  private syncHeatLog() {
+    if (this.thermal) {
+      const log = this.heatLog();
+      if (log && (this.thermalRows !== log.records || this.thermalCount !== log.records.length)) {
+        if (this.thermalRows !== log.records) this.plotting = false;
+        this.thermalRows = log.records;
+        this.thermalCount = log.records.length;
+        document.getElementById('record-constant')!.textContent = log.equalRise ? '同升 30 ℃ · 各 60 W' : '各 100 g · 各 60 W';
+        return true;
+      }
+    }
+    return false;
+  }
+
+  private syncReading() {
     const sample = this.read();
     const text =
       typeof sample === 'string'
@@ -189,8 +247,30 @@ export class Notebook {
     this.record.disabled = typeof sample === 'string';
   }
 
+  private drawTable(){
+    const obs=this.experiment?.observations;
+    if(!obs)return;
+    const data=obs.snapshot();
+    const key=JSON.stringify([data,this.plotting]);
+    if(key===this.notice)return;
+    this.notice=key;
+    this.record.disabled=!data.allowed;
+    this.hint.textContent=data.hint;
+    this.card.querySelectorAll('th').forEach((th,i)=>{if(i>0 && i<4) th.textContent=data.columns[i-1]});
+    document.getElementById('record-constant')!.textContent=data.group;
+    this.body.innerHTML=data.rows.map((row,i)=>'<tr>'+row.map(c=>'<td>'+c+'</td>').join('')+'<td><button data-delete="'+i+'" aria-label="删除第 '+(i+1)+' 条">×</button></td></tr>').join('')||'<tr><td colspan="5" class="empty-row">稳定后记录读数，可比较多组结果</td></tr>';
+    this.plot.disabled=!data.chart;
+    this.plot.textContent=this.plotting?'收起图表':'比较数据';
+    this.plot.setAttribute('aria-expanded',String(this.plotting));
+    this.chart.classList.toggle('hidden',!this.plotting||!data.chart);
+    this.chart.querySelector('svg')!.innerHTML=data.chart;
+    this.chart.querySelector('svg')!.setAttribute('aria-label',data.group+'数据比较');
+    this.chart.querySelector('figcaption')!.textContent=data.summary;
+  }
   private draw() {
-    this.sync();
+    if(this.experiment?.observations)return this.drawTable();
+    this.syncHeatLog();
+    this.syncReading();
     const name = this.thermal ? '温度–时间' : this.inverse ? 'I–R' : 'I–U';
     const total = this.thermal ? this.thermalRows.length : this.rows.length;
     this.body.innerHTML = this.thermal
@@ -218,7 +298,9 @@ export class Notebook {
     canvas.setAttribute('aria-label', name + ' 图，' + total + ' 个测量点');
     if (this.thermal) {
       canvas.innerHTML = heatGraph(this.thermalRows);
-      this.chart.querySelector('figcaption')!.textContent = '比较相同时间内两条曲线的温升';
+      this.chart.querySelector('figcaption')!.textContent = this.heatLog()?.equalRise
+        ? '横轴为实验时间。各杯到 50 ℃ 自动断电，温度保持不变。'
+        : '比较相同时间内两条曲线的温升';
       return;
     }
     const { svg, coefficient } = graph(this.rows, this.inverse);

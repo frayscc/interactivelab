@@ -1,0 +1,2 @@
+/exp/:id/ /?exp=:id 302
+/exp/:id /?exp=:id 302

@@ -4,9 +4,9 @@
   "experiments": {
     "ac-generator": {
       "cad": {
-        "sha256": "15c9f7ad5b6ae496bb8223f8bcefb7fe3e663d909b564d7914c79f2cd941ae31",
-        "watertightParts": 62,
-        "clearanceChecks": 68,
+        "sha256": "79b8612a3994ace2660debc47b841a8773db9482e0d67781194d9e57d9aa4273",
+        "watertightParts": 97,
+        "clearanceChecks": 85,
         "contacts": [
           "switch_blade, switch_contacts",
           "bearing_forks, bearing_stands",
@@ -20,20 +20,20 @@
       "models": [
         {
           "path": "public/models/ac-generator.glb",
-          "sha256": "3e4a8dec58953e05dd67d766140c550791199dd4c964e7217674eda4509ebf76",
-          "bytes": 2617124,
-          "triangles": 49086,
-          "trianglesWithInstances": 49086,
+          "sha256": "dde0ba0ebcf338187b8bd6ff6288fa49838a082ce82600af79c33e6e132ec5ec",
+          "bytes": 3008064,
+          "triangles": 71984,
+          "trianglesWithInstances": 71984,
           "belowTargetRange": false,
-          "preservedNodes": 19,
+          "preservedNodes": 33,
           "webpImages": 57,
-          "materials": 26,
+          "materials": 30,
           "normalMapped": 21,
           "errors": 0,
           "warnings": 0
         }
       ],
-      "staticReceivers": 36
+      "staticReceivers": 33
     },
     "ampere-force": {
       "cad": {
@@ -109,6 +109,31 @@
         }
       ],
       "staticReceivers": 26
+    },
+    "circuit-bench": {
+      "cad": {
+        "sha256": "679e44b370ee1dffe89228236cd8f96c178ad86c829c525be1f46469ba773c70",
+        "watertightParts": 113,
+        "clearanceChecks": 46,
+        "contacts": []
+      },
+      "models": [
+        {
+          "path": "public/models/circuit-bench.glb",
+          "sha256": "bfea59005e9cabe83212892e0ab0b03bea7d6d323b0a06c30c5ff44825e49cca",
+          "bytes": 3451180,
+          "triangles": 77100,
+          "trianglesWithInstances": 79522,
+          "belowTargetRange": false,
+          "preservedNodes": 27,
+          "webpImages": 66,
+          "materials": 36,
+          "normalMapped": 20,
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "staticReceivers": 5
     },
     "coil-in-magnetic-field": {
       "cad": {
@@ -225,28 +250,28 @@
     },
     "diffusion": {
       "cad": {
-        "sha256": "68e06d27bcef0e179962f165ca3e5875c50e22ba23498ab89b5531a0c18bc2d2",
-        "watertightParts": 28,
-        "clearanceChecks": 20,
+        "sha256": "704aee588bc877b04c3b0a2c9e89ce82f939d265cdf54b7ab7afdeaa092c2a2b",
+        "watertightParts": 49,
+        "clearanceChecks": 31,
         "contacts": []
       },
       "models": [
         {
           "path": "public/models/diffusion.glb",
-          "sha256": "8631508eaa2ec89ad413b974d8821b8cffcdd24d1c2e14ca4b8f0b8f520a64cb",
-          "bytes": 1872160,
-          "triangles": 33282,
-          "trianglesWithInstances": 33282,
+          "sha256": "0a480fe1022106f540e5682adfe2a69b959150167e2788cbe35e93be98bf1561",
+          "bytes": 2099496,
+          "triangles": 50790,
+          "trianglesWithInstances": 52374,
           "belowTargetRange": false,
-          "preservedNodes": 13,
-          "webpImages": 36,
-          "materials": 21,
+          "preservedNodes": 22,
+          "webpImages": 38,
+          "materials": 26,
           "normalMapped": 12,
           "errors": 0,
           "warnings": 0
         }
       ],
-      "staticReceivers": 16
+      "staticReceivers": 5
     },
     "dynamic-microphone": {
       "cad": {
@@ -315,7 +340,7 @@
     },
     "electromagnetic-induction": {
       "cad": {
-        "sha256": "618a60cc06743b0247ab9be2c9c30c2459491210b1cc6204814115a9b3dd66d3",
+        "sha256": "bb2a2e7edb0cea0e8168dee43880ed74ae7ebb7482cd8688c35f546c6327a2ca",
         "watertightParts": 48,
         "clearanceChecks": 50,
         "contacts": [
@@ -550,7 +575,7 @@
     },
     "led-polarity": {
       "cad": {
-        "sha256": "2f5927815bcfc099d34dd3603f21d62788df493e32db44458a95d2e34d0ef027",
+        "sha256": "cca17bce270c17705cd37dc3c9ac0533df064fcc9af6ef3938b077f0f1e3642c",
         "watertightParts": 55,
         "clearanceChecks": 55,
         "contacts": [
@@ -611,6 +636,31 @@
         }
       ],
       "staticReceivers": 41
+    },
+    "meter-movement": {
+      "cad": {
+        "sha256": "360a622e8d0ae97618e0a856a18213b83e4dc8c5109bd8b792e82595e037eedf",
+        "watertightParts": 50,
+        "clearanceChecks": 30,
+        "contacts": []
+      },
+      "models": [
+        {
+          "path": "public/models/meter-movement.glb",
+          "sha256": "49a6c74429dab151db2db6bf0efbb6af9d9b8cfaf4b874354704f7b4d0af8d83",
+          "bytes": 2248396,
+          "triangles": 37174,
+          "trianglesWithInstances": 41458,
+          "belowTargetRange": false,
+          "preservedNodes": 13,
+          "webpImages": 41,
+          "materials": 18,
+          "normalMapped": 14,
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "staticReceivers": 28
     },
     "oersted": {
       "cad": {
@@ -738,7 +788,7 @@
     },
     "specific-heat": {
       "cad": {
-        "sha256": "1b8a2dd70b867c95e7149b0416101c5e38e06c7d6b8c62f72ba1d1906bcba21a",
+        "sha256": "bf5e98a012b48cef101bf60588c3fa67d502f61f8f294e3e2e528ed589aa4ad4",
         "watertightParts": 48,
         "clearanceChecks": 41,
         "contacts": []

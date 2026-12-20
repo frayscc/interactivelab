@@ -10,3 +10,8 @@ assets/source
 electric-bell-3d.html
 电铃.svg
 docs
+
+# Local Workers state and credentials
+.wrangler/
+.dev.vars*
+.env*

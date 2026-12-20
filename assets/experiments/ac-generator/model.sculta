@@ -59,7 +59,7 @@ _socket_bore = cyl(2.5, 12.0, segs=32, at=(x_bat_c, y_bat_c, z_board+10.0))
 lamp_green_socket = _socket
   | cut(_left_lug) | cut(_socket_bore)
   | mat("machined_brass", color=(0.76, 0.56, 0.20), metallic=0.90, roughness=0.30)
-  | group("realistic_lamp")
+  | group("moving_lamp")
 lamp_centre_contact = union([
     # Intersect by cutting away the shell and lug on the right.
     _socket | cut(box(34,32,20,at=(x_bat_c+6.5,y_bat_c,z_board+9.0))),
@@ -68,7 +68,7 @@ lamp_centre_contact = union([
     cyl(1.4, 9.5, segs=24, at=(x_bat_c, y_bat_c, z_board + 8.75))
   ])
   | mat("machined_brass", color=(0.76, 0.56, 0.20), metallic=0.90, roughness=0.30)
-  | group("realistic_lamp")
+  | group("moving_lamp")
 lamp_green_base = union([
     make_lamp_base(x_bat_c, y_bat_c),
     box(1.3, 3.5, 1.2, at=(x_bat_c-9.85,y_bat_c,z_board+6.6)) | bevel(top_rim,0.07,segs=1),
@@ -76,14 +76,14 @@ lamp_green_base = union([
   ])
   | cut(lamp_green_socket) | cut(lamp_centre_contact)
   | mat("porcelain_ceramic", color=(0.82, 0.80, 0.74), metallic=0.0, roughness=0.32)
-  | group("realistic_lamp")
+  | group("moving_lamp")
 lamp_green_bulb = revolve(_bulb_prof, segs=36)
   | move(x_bat_c, y_bat_c, z_board + 13.5)
   | mat("glass_green_lamp", color=(0.10, 0.62, 0.26), metallic=0.0, roughness=0.14)
   | group("lamp_green_bulb")
 lamp_socket_gaskets = pipe(6.86, 5.68, 0.66, segs=32) | move(x_bat_c, y_bat_c, z_board + 14.25)
   | mat("bakelite_black", color=(0.05, 0.05, 0.06), roughness=0.32)
-  | group("realistic_lamp")
+  | group("moving_lamp")
 
 z_post_clamp = z_board + 4.6
 _bat_post_y = y_bat_c - 32.0
@@ -93,22 +93,26 @@ _bp_all = _bp_red + _bp_black
 # @use compact-posts prefix=lamp_posts group=realistic_lamp
 lamp_crimps = union([
     crimp(x_cell1, _bat_post_y, z_post_clamp, 180),
-    crimp(x_cell2, _bat_post_y, z_post_clamp, 0),
+    crimp(x_cell2, _bat_post_y, z_post_clamp, 0)
+  ])
+  | mat("stamped_nickel", color=(0.76, 0.78, 0.81), metallic=0.93, roughness=0.22)
+  | group("realistic_lamp")
+lamp_contacts = union([
     crimp(x_bat_c - 13.5, y_bat_c, 23.2, -90),
     crimp(x_bat_c + 13.5, y_bat_c, 23.2, -90)
   ])
   | mat("stamped_nickel", color=(0.76, 0.78, 0.81), metallic=0.93, roughness=0.22)
-  | group("realistic_lamp")
+  | group("moving_lamp")
 def lamp_drop(side) = tube(bezier([
     (x_bat_c + 13.5 * side, 29, 23.2), (x_bat_c + 13.5 * side, 18.6, 23.2),
     (x_bat_c + 6.8 * side, 16.8, z_post_clamp), (x_bat_c + 6.8 * side, 8.3, z_post_clamp)
   ], segs=22), r=1.05)
 lamp_lead_red = lamp_drop(-1)
   | mat("wire_insulation_red", color=(0.68, 0.09, 0.09), metallic=0.0, roughness=0.32)
-  | group("realistic_lamp")
+  | group("moving_lamp")
 lamp_lead_black = lamp_drop(1)
   | mat("wire_insulation_black", color=(0.07, 0.07, 0.08), metallic=0.0, roughness=0.54)
-  | group("realistic_lamp")
+  | group("moving_lamp")
 
 # Use the standard crossed circle for a filament lamp, centered on the same
 # two input nodes as the cell symbol in the motor.
@@ -142,3 +146,77 @@ clearance(wire_bat_pos_to_coil_d, lamp_posts_caps_red)
 clearance(wire_sw_to_bat_neg, lamp_posts_caps_black)
 clearance(lamp_centre_contact, lamp_green_socket)
 clearance(lamp_centre_contact, lamp_green_bulb)
+
+# Load cartridge 2. Same centre-zero instrument as the moving-rod experiment.
+# The module plugs into the same two binding posts as the lamp. Moving roots
+# are excluded from the desk and light bakes, including when hidden.
+# @use galvanometer s=0.6 dx=38.8 dy=34 dz=5.2 body=moving_galvanometer face=moving_galvanometer
+meter_red_drop = tube(bezier([(58,22,20.5),(50,22,20.5),(50,12.5,18.2),(58,12.5,18.2)],segs=16)+bezier([(58,12.5,18.2),(65,12.5,18.2),(69.2,12.5,17.6),(69.2,8.3,17.6)],segs=14),r=0.9)
+  | mat("wire_insulation_red", color=(0.68,0.09,0.09), roughness=0.32)
+  | group("moving_galvanometer")
+meter_black_drop = tube(bezier([(90.4,17.8,20.5),(90.4,13,20.5),(82.8,13,18.6),(82.8,8.3,17.6)],segs=24),r=0.9)
+  | mat("wire_insulation_black", color=(0.07,0.07,0.08), roughness=0.54)
+  | group("moving_galvanometer")
+# Load cartridge 3. Exactly the same LED rotated in its second socket.
+# Left rail feeds the anode of the red LED and cathode of the green LED.
+# @use diode anode=r_anode cathode=r_cathode die=r_die bond=r_bond lens=r_lens s=0.34 angle=0 x=62 y=34 z=8.82 frame=moving_diodes chip=moving_red dome=moving_red segs=40
+# @use diode anode=g_anode cathode=g_cathode die=g_die bond=g_bond lens=g_lens s=0.34 angle=180 x=90 y=34 z=8.82 frame=moving_diodes chip=moving_green dome=moving_green segs=40
+led_plate = box(66,43,5,at=(76,37,15.5)) | bevel(vertical,4,segs=4) | bevel(top_rim,0.65,segs=2)
+  | mat("bakelite_black",color=(0.06,0.06,0.07),roughness=0.36)
+  | group("moving_diodes")
+led_fittings = union([slotted_screw(2.1,1.35,x,y,18.44,x+y) for (x,y) in [(49,21),(49,53),(103,21),(103,53)]])
+  | mat("stamped_nickel",color=(0.77,0.78,0.83),metallic=0.9,roughness=0.24)
+  | group("moving_diodes")
+led_bus_left = union([box(28,1.8,0.5,at=(73.28,26,18.25)),
+    box(1.8,12,0.5,at=(59.28,28,18.25)),box(1.8,8,0.5,at=(87.28,30,18.25)),
+    cyl(2.2,1,segs=32,at=(59.28,34,18.5)),cyl(2.2,2.72,segs=32,at=(87.28,34,19.36)),
+    cyl(2.7,3.5,segs=32,at=(59.28,22,19.75)),crimp(59.28,22,20.5,-90)])
+  | mat("machined_brass",color=(0.76,0.56,0.20),metallic=0.9,roughness=0.30)
+  | group("moving_diodes")
+led_bus_right = union([box(28,1.8,0.5,at=(78.72,42,18.25)),
+    box(1.8,12,0.5,at=(92.72,28,18.25)),box(1.8,8,0.5,at=(92.72,38,18.25)),
+    box(1.8,8,0.5,at=(64.72,38,18.25)),
+    cyl(2.2,1,segs=32,at=(92.72,34,18.5)),cyl(2.2,2.72,segs=32,at=(64.72,34,19.36)),
+    cyl(2.7,3.5,segs=32,at=(92.72,22,19.75)),crimp(92.72,22,20.5,-90)])
+  | mat("machined_brass",color=(0.76,0.56,0.20),metallic=0.9,roughness=0.30)
+  | group("moving_diodes")
+led_pins = union([slotted_screw(2,1.4,x,22,22,36) for x in [59.28,92.72]])
+  | mat("stamped_nickel",color=(0.77,0.78,0.83),metallic=0.9,roughness=0.24)
+  | group("moving_diodes")
+led_red_drop = tube(bezier([(59.28,15,20.5),(59.28,11.5,20.5),(69.2,14.8,18.6),(69.2,8.3,17.6)],segs=24),r=1.05)
+  | mat("wire_insulation_red",color=(0.68,0.09,0.09),roughness=0.32)
+  | group("moving_diodes")
+led_black_drop = tube(bezier([(92.72,15,20.5),(92.72,11.5,20.5),(82.8,14.8,18.6),(82.8,8.3,17.6)],segs=24),r=1.05)
+  | mat("wire_insulation_black",color=(0.07,0.07,0.08),roughness=0.54)
+  | group("moving_diodes")
+# Schematics seen from above. Keep symbols centred on the same load leads.
+schem_g = pipe(8.95,7.05,1.7,segs=48)
+  | add(pipe(4.65,3.42,1.7,segs=40) | cut(box(5,3.4,4,at=(2.65,1.15,0))) | add(box(4,1.22,1.7,at=(2,-0.65,0))))
+  | move(76.5,36,27)
+  | mat("schematic_wire",color=(0.18,0.22,0.28),metallic=0.16,roughness=0.40)
+  | group("schem_meter")
+def diode_symbol() = extrude2d([(-3.2,-3.9),(3.2,0),(-3.2,3.9)],-0.9,0.9)
+  | add(box(1.2,8.4,1.8,at=(3.4,0,0)))
+  | add([box(4.9,1.3,1.6,at=(x,0,0)) for x in [-5.6,5.6]])
+schem_led_pair = union([box(1.3,13,1.6,at=(x,36,27)) for x in [68.5,84.5]])
+  | add(diode_symbol() | move(76.5,42.5,27))
+  | add(diode_symbol() | rot(0,0,180) | move(76.5,29.5,27))
+  | mat("schematic_wire",color=(0.18,0.22,0.28),metallic=0.16,roughness=0.40)
+  | group("schem_led")
+clearance(meter_needle,meter_card)
+clearance(meter_needle,meter_bezel)
+clearance(meter_needle,meter_ticks)
+clearance(meter_axle,meter_needle)
+clearance(meter_red_drop,meter_black_drop)
+clearance(meter_red_drop,meter_base)
+clearance(meter_black_drop,meter_base)
+clearance(meter_base,lamp_posts_caps_red)
+clearance(meter_base,lamp_posts_caps_black)
+clearance(led_bus_left,led_bus_right)
+clearance(led_red_drop,led_black_drop)
+clearance(led_red_drop,led_plate)
+clearance(led_black_drop,led_plate)
+clearance(r_anode,r_cathode)
+clearance(g_anode,g_cathode)
+clearance(led_red_drop,lamp_posts_caps_red)
+clearance(led_black_drop,lamp_posts_caps_black)

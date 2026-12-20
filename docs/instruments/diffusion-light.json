@@ -1,28 +1,54 @@
 {
-  "staticTriangles": 23138,
-  "materials": 14,
-  "noSourceUV": [
-    "column_ticks"
-  ],
+  "staticTriangles": 3744,
+  "materials": 5,
+  "noSourceUV": [],
   "size": 1536,
   "samples": 128,
   "seed": 21,
   "excluded": [
     "air_gas",
+    "bolts",
+    "cold_foot",
+    "cold_glass",
+    "cold_liquid",
+    "cold_pad",
+    "cold_plate",
     "column_blue",
     "column_body",
     "column_clear",
+    "column_ticks",
+    "gas_plate",
     "gold_sample",
+    "hot_glass",
+    "hot_liquid",
+    "hot_plate",
+    "ink_bulbs",
+    "ink_column",
+    "ink_drops",
+    "ink_locks",
+    "ink_marks",
+    "ink_rods",
+    "ink_screws",
+    "ink_seals",
+    "ink_tubes",
     "lead_sample",
+    "liquid_plate",
+    "plinths",
+    "press_frame",
+    "press_rods",
+    "press_spindle",
+    "rails",
     "red_gas",
     "separator",
     "separator_grip",
+    "solid_plate",
+    "stands",
     "upper_jar"
   ],
   "device": "GPU",
   "env": 0.42,
-  "indirectMax": 1.8295389413833618,
-  "skyMax": 0.6070551872253418,
+  "indirectMax": 1.9335627555847168,
+  "skyMax": 0.6448569893836975,
   "meshes": [
     [
       "base_board",
@@ -48,64 +74,9 @@
       "nameplate",
       84,
       -486251301
-    ],
-    [
-      "column_ticks",
-      14208,
-      1414160971
-    ],
-    [
-      "bolts",
-      7440,
-      1035306205
-    ],
-    [
-      "gas_plate",
-      276,
-      -2127773511
-    ],
-    [
-      "liquid_plate",
-      276,
-      -1155588114
-    ],
-    [
-      "plinths",
-      13068,
-      -1400277908
-    ],
-    [
-      "rails",
-      1080,
-      1576625912
-    ],
-    [
-      "solid_plate",
-      276,
-      -372729909
-    ],
-    [
-      "stands",
-      1764,
-      1600540025
-    ],
-    [
-      "press_frame",
-      3186,
-      1571371692
-    ],
-    [
-      "press_rods",
-      1992,
-      631633228
-    ],
-    [
-      "press_spindle",
-      14616,
-      1760504706
     ]
   ],
-  "glb": "8631508eaa2ec89ad413b974d8821b8cffcdd24d1c2e14ca4b8f0b8f520a64cb",
-  "sha256": "321b7fc1aacbe2cfad1c627e89ac1bcfa44ecd231edef55d404794b30d67d0d6",
-  "bytes": 751510
+  "glb": "0a480fe1022106f540e5682adfe2a69b959150167e2788cbe35e93be98bf1561",
+  "sha256": "3f0fd7eeec6f859d76c469e2f79c783cfc2b2eb75245731e534228943cc39606",
+  "bytes": 459800
 }

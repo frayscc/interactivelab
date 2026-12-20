@@ -1,8 +1,9 @@
-import type { HeatReading } from './physics';
+import { heat, type HeatReading } from './physics';
 
 export function heatMeasurement(r: HeatReading, rows: HeatReading[]) {
   const seconds = Number(r.seconds.toFixed(1));
-  if (rows.some((v) => v.seconds === seconds)) return '已记录这一时刻，请继续加热';
+  if (rows.some((v) => v.seconds === seconds))
+    return seconds === heat.end ? '加热结束，可比较两组记录。' : '已记录这一时刻，请继续加热';
   return { seconds, water: Number(r.water.toFixed(1)), oil: Number(r.oil.toFixed(1)) };
 }
 

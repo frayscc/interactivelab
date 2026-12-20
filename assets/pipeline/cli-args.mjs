@@ -15,6 +15,21 @@ export function resolveExperimentContext(argv = process.argv.slice(2)) {
     }
   }
 
+  // A lesson owns its behavior and URL. The light atlas and mesh are built
+  // once against the same set of interchangeable physical components.
+  const sharedKit = [
+    'circuit-states',
+    'series-parallel-circuit',
+    'ammeter',
+    'current-law',
+    'voltmeter',
+    'voltage-law',
+    'resistance-factors',
+    'rheostat',
+    'resistance-measurement',
+    'lamp-power',
+  ];
+  if (sharedKit.includes(expId)) expId = 'circuit-bench';
   const expDir = path.join(ROOT, 'assets', 'experiments', expId);
   const buildDir = path.join(expDir, 'build');
   return {

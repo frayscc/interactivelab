@@ -19,6 +19,8 @@ def card(filename, text, size=(768, 148)):
 out = Path(sys.argv[1])
 exp = sys.argv[2]
 if exp == 'diffusion':
+    card('hot_plate', '热水 60 ℃', (550,125))
+    card('cold_plate', '冷水 20 ℃', (550,125))
     card('solid_plate', '金 / 铅')
     card('liquid_plate', '水 / 硫酸铜溶液')
     card('gas_plate', '空气 / 二氧化氮')

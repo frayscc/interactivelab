@@ -17,5 +17,19 @@
   "realistic_wiring",
   "shared_magnets",
   "shared_coil_frame",
-  "schematic_only"
+  "schematic_only",
+  "moving_lamp",
+  "moving_galvanometer",
+  "moving_pointer",
+  "moving_diodes",
+  "moving_green",
+  "moving_red",
+  "schem_meter",
+  "schem_led",
+  "schem_led_pair",
+  "g_lens",
+  "r_lens",
+  "g_die",
+  "r_die",
+  "meter_needle"
 ]

@@ -1080,7 +1080,7 @@ body.presentation-mode .live-pill {
   position: absolute;
   top: calc(100% + 10px);
   left: 0;
-  width: 246px;
+  width: min(315px, calc(100vw - 36px));
   padding: 8px;
   border-radius: var(--radius-lg);
   background: var(--surface-elevated);
@@ -1094,6 +1094,33 @@ body.presentation-mode .live-pill {
   display: none;
 }
 
+.exp-menu-header, .exp-chapter h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.exp-chapter-select {
+  color: var(--accent-blue-ink);
+  font: inherit;
+  max-width: 155px;
+  padding: 4px;
+  background: var(--accent-blue-tint);
+  border-radius: 6px;
+  border: 0;
+}
+.exp-chapter { flex: none; }
+.exp-chapter h3 {
+  position: sticky;
+  top: 0;
+  margin: 0;
+  padding: 8px 10px;
+  color: #535865;
+  background: #f3f5f8;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.exp-chapter small { font-weight: 500; }
 .exp-menu-header {
   padding: 4px 10px 8px;
   font-size: 11px;
@@ -1161,7 +1188,7 @@ body.presentation-mode .live-pill {
 #diagram-close { cursor: pointer; }
 #btn-diagram { white-space: nowrap; }
 .exp-menu-list {
-  max-height: calc(100dvh - 135px);
+  max-height: min(590px, calc(100dvh - 154px));
   overflow-y: auto;
   overscroll-behavior: contain;
 }

@@ -5,7 +5,7 @@ import type {
 } from '../../core/types';
 import { s2t, COIL_DIMENSIONS as D } from '../coil-in-magnetic-field/topology';
 import { CoilAudio } from '../coil-in-magnetic-field/audio';
-import { RotaryPhysics, type MachineId } from './physics';
+import { RotaryPhysics, type Load, type MachineId } from './physics';
 import { RotaryOverlays } from './overlays';
 import { RotaryDiagram } from './diagram';
 import { CrankHandle } from './crank';
@@ -24,6 +24,7 @@ export function bench(id: MachineId) {
     motor ? { id: 'side', label: '轴端', pos: [-0.042,0.059,0.161], target: [-0.042,0.054,0.005] }
       : { id: 'crank', label: '手柄', pos: [0.003,0.094,-0.180], target: [-0.042,0.052,-0.058] },
   ];
+  if(!motor)cameraPresets.push({id:'load',label:'负载',pos:[.076,.153,.040],target:[.076,.032,-.037]});
   const pipTargets: PipTargetSpec[] = [
     {
       id: 'collector', tabLabel: cameraPresets[1].label,
@@ -33,20 +34,28 @@ export function bench(id: MachineId) {
     },
     { id: 'coil', tabLabel: '线圈', title: motor ? '线圈两边的受力' : '线圈两边的运动', zoom: '3.0×',
       pos: [-0.042,0.152,0.097], target: [-0.042,0.054,-0.009] },
-    { id: 'load', tabLabel: motor ? '开关' : '灯泡', title: motor ? '闸刀开关 S' : '灯泡的亮度变化', zoom: '3.2×',
-      pos: motor ? [0.104,0.072,0.101] : [0.114,0.088,0.038],
+    { id: 'load', tabLabel: motor ? '开关' : '负载', title: motor ? '闸刀开关 S' : '观察负载', zoom: '3.2×',
+      pos: motor ? [0.104,0.072,0.101] : [0.076,0.121,0.024],
       target: motor ? [0.074,0.027,0.034] : [0.076,0.033,-0.036] },
   ];
   return {
     grade: '初中物理', chapter: '电与磁', defaultSpeed: 1, cameraPresets, pipTargets,
     overviewBounds: [0.18, 0.94] as const,
     switchLabelPrefix: motor ? '开关 S' : '负载开关',
-    faults: [{id:'normal', label:'正常'}, {id:'open', label:motor ? '绕组断路' : '灯丝断路'},
+    faults: [{id:'normal', label:'正常'}, {id:'open', label:motor ? '绕组断路' : '负载断路'},
       {id:'jam', label:'转轴卡住'}],
   };
 }
 
+const loadGroups: Record<Load,string[]> = {
+  lamp:['moving_lamp','lamp_green_bulb','schem_load'],
+  meter:['moving_galvanometer','moving_pointer','schem_meter'],
+  led:['moving_diodes','moving_green','moving_red','schem_led'],
+};
+const switched = Object.values(loadGroups).flat();
+const meterAxis = new T.Vector3(0,Math.cos(32*Math.PI/180),Math.sin(32*Math.PI/180));
 function component(name: string) {
+  if(switched.includes(name)) return 'load';
   if (name === 'moving_collector' || name === 'shared_brushes') return 'collector';
   if (name === 'moving_crank') return 'crank';
   if (['moving_coil', 'shared_magnets', 'shared_coil_frame'].includes(name)) return 'coil';
@@ -56,6 +65,30 @@ function component(name: string) {
 }
 
 type Surface = T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>;
+
+// Both diode symbols share one CAD mesh. Sculta's +Y is Three's -Z.
+// The upper branch points left to right from the red terminal.
+function illuminateDiodes(m: T.MeshStandardMaterial, polarity: { value: number }) {
+  const previous = m.onBeforeCompile, key = m.customProgramCacheKey();
+  m.customProgramCacheKey = () => key + '-antiparallel-led';
+  m.onBeforeCompile = (shader, renderer) => {
+    previous.call(m, shader, renderer);
+    shader.uniforms.ledPolarity = polarity;
+    shader.vertexShader = 'varying float ledBranch;\n' + shader.vertexShader.replace(
+      '#include <project_vertex>',
+      '#include <project_vertex>\nledBranch = (modelMatrix * vec4(transformed,1.)).z + .036;',
+    );
+    shader.fragmentShader = 'varying float ledBranch; uniform float ledPolarity;\n' +
+      shader.fragmentShader.replace('#include <opaque_fragment>', `
+        if (abs(ledBranch) > .002) {
+          vec3 tint = ledBranch > 0. ? vec3(.004,.64,.12) : vec3(.94,.03,.01);
+          float weight = ledBranch * ledPolarity > 0. ? 1.65 : .12;
+          outgoingLight = outgoingLight * .5 + weight * tint;
+        }
+        #include <opaque_fragment>
+      `);
+  };
+}
 
 // Keep the physical copper feeds opaque behind the insulating sleeve. Preserve
 // the original material maps and bevels of the split ring and the brush boxes.
@@ -83,6 +116,12 @@ export class RotaryExperiment implements ExperimentModule {
   private readonly diagram = new RotaryDiagram();
   private readonly contacts = new Map<Surface, string>();
   private readonly rotors: T.Object3D[] = [];
+  private readonly leds: {mesh: Surface, color:'green'|'red'}[]=[];
+  private readonly ledPolarity = { value: 0 };
+  private pointer?: T.Object3D;
+  private lastNeedle = NaN;
+  private lastLoad?: Load;
+  private loadLabel?:LabelDef;
   private readonly lampMeshes: Surface[] = [];
   private readonly marks = [new T.Vector3(), new T.Vector3()];
   private readonly corners = [new T.Vector3(), new T.Vector3(), new T.Vector3(), new T.Vector3()];
@@ -125,6 +164,7 @@ export class RotaryExperiment implements ExperimentModule {
     const lamp = motor ? null : need('lamp_green_bulb');
     if (!motor) {
       this.rotors.push(need('moving_crank'));
+      this.pointer=need('moving_pointer');
       this.crank = new CrankHandle(this.physics);
       ctx.scene.add(this.glow,this.crank.hitbox);
     }
@@ -143,14 +183,23 @@ export class RotaryExperiment implements ExperimentModule {
         node.material = materials.get(source)!;
         if (id === 'collector') showCollectorInterior(node,motor);
         this.contacts.set(node, id);
+        if (group.name==='moving_red'||group.name==='moving_green') {
+          this.leds.push({mesh:node,color:group.name==='moving_red'?'red':'green'});
+          if(node.name.includes('lens')) {
+            node.castShadow=false;
+            node.material.name='glass_'+node.name;
+          }
+        }
         if (group === lamp || group.name === 'schem_load') this.lampMeshes.push(node);
       });
     }
     ctx.scene.add(model, this.handle, this.overlay.root);
-    ctx.registerFadeBuckets(model.children.filter(o => o.name.startsWith('realistic_') || o === lamp),
+    const loads=model.children.filter(o=>switched.includes(o.name) && !o.name.startsWith('schem'));
+    ctx.registerFadeBuckets(model.children.filter(o => o.name.startsWith('realistic_') || loads.includes(o)),
       model.children.filter(o => o.name.startsWith('schem')), 0);
-    ctx.useClassroomStudio(model, [...this.rotors, this.lever, lamp],
+    ctx.useClassroomStudio(model, [...this.rotors, this.lever, ...loads],
       ['coil_winding','coil_shaft','bearing_stands','track_e','brush_arms']);
+    if (!motor) illuminateDiodes((need('schem_led_pair') as Surface).material, this.ledPolarity);
     ctx.setSwitchHitbox(this.handle);
     ctx.setDragHandle(this.crank ?? null);
     ctx.setPickableMeshes([...this.contacts.keys()], o => this.contacts.get(o as Surface) ?? null);
@@ -163,6 +212,7 @@ export class RotaryExperiment implements ExperimentModule {
       { id: 'load', componentId: 'load', type: 'part', text: motor ? '直流电源' : '灯泡', pos: s2t(76,36,motor ? 38 : 56) },
       { id: 'switch', componentId: 'switch', type: 'part', text: '开关 S', pos: s2t(74,-34,45) },
     ];
+    this.loadLabel=labels.find(l=>l.id==='load');
     this.corners.forEach((pos,i) => labels.push({id: 'abcd'[i], componentId: 'coil',
       type:'part', text:'abcd'[i], pos}));
     if (!motor) labels.push({id:'crank', componentId:'crank', type:'part', text:'手柄', pos:this.crankLabel});
@@ -223,14 +273,53 @@ export class RotaryExperiment implements ExperimentModule {
       this.lastAngle = p.theta;
       this.lastSwitch = p.switchAnim;
     }
+    let loadMoved = false;
     if (!p.motor) {
-      this.glow.intensity = 0.00135 * p.brightness * (1 - opts.morphValue);
+      if (this.lastLoad!==p.load) {
+        this.lastLoad=p.load;
+        // The host controls the fade of each root. Use child visibility for
+        // the selected cartridge so a later view morph cannot resurrect it.
+        for(const name of switched){
+          const root=this.model?.getObjectByName(name);
+          if(root)for(const mesh of root.children)mesh.visible=loadGroups[p.load].includes(name);
+        }
+        if (this.loadLabel) {
+          this.loadLabel.text = p.loadTitle;
+          // Keep the zero and fine divisions fully visible in the meter close-up.
+          this.loadLabel.pos.x = p.load === 'meter' ? .112 : .076;
+        }
+        this.ctx?.setLabels(this.visibleLabels);
+        loadMoved=true;
+      }
+      if(this.pointer && this.lastNeedle!==p.meter.pointerDeg){
+        this.lastNeedle=p.meter.pointerDeg;
+        this.pointer.quaternion.setFromAxisAngle(meterAxis,-this.lastNeedle*Math.PI/180);
+        loadMoved=true;
+      }
+      this.ledPolarity.value = Math.sign(p.current);
+      for(const led of this.leds) {
+        const m=led.mesh.material;
+        m.emissive.setHex(led.color==='green'?0x03ff72:0xff1607);
+        m.emissiveIntensity=p.ledColor===led.color ? Math.min(5,Math.sqrt(Math.abs(p.current))*5) : 0;
+        if(led.mesh.name.includes('lens')) m.depthWrite=false;
+      }
+      if(loadMoved)this.ctx?.invalidateShadows();
+      if (p.ledColor) {
+        const green = p.ledColor === 'green';
+        this.glow.position.set(green ? .09 : .062, .037, -.034);
+        this.glow.color.setHex(green ? 0x03ff72 : 0xff1607);
+        this.glow.intensity = .00045 * Math.min(1, 2 * Math.abs(p.current)) * (1 - opts.morphValue);
+      } else {
+        this.glow.position.set(.076, .039, -.036);
+        this.glow.color.setHex(0x70ff92);
+        this.glow.intensity = .00135 * p.brightness * (1 - opts.morphValue);
+      }
       for (const surface of this.lampMeshes) {
         surface.material.emissive.copy(this.glow.color);
         surface.material.emissiveIntensity = 7.2 * p.brightness;
       }
     }
-    this.hasActiveVisuals = this.overlay.sync(dt, p, opts) || moved;
+    this.hasActiveVisuals = this.overlay.sync(dt, p, opts) || moved || loadMoved;
     return this.hasActiveVisuals;
   }
 
@@ -247,6 +336,7 @@ export class RotaryExperiment implements ExperimentModule {
       push: {label:'轻推转子', active:false},
     };
     const crankActions = {
+      load: {label:'换负载 · '+p.loadTitle,active:p.load!=='lamp'},
       drive: {label:p.driving ? '停下手柄' : '自动摇动', active:p.driving},
       reverse: {label:p.reversed ? '恢复正转' : '反转', active:p.reversed},
       fast: {label:p.fast ? '恢复转速' : '加快转速', active:p.fast},
@@ -292,6 +382,7 @@ export class RotaryExperiment implements ExperimentModule {
   getAudioPitchMultiplier(speed: number) { return this.audio.getPitchMultiplier(speed); }
   getComponentFocusPose(id: string): CameraPose | null {
     if (id === 'switch') return {pos:[0.104,0.082,0.112], target:[0.074,0.027,0.034]};
+    if(id==='load' && !this.physics.motor) return this.meta.cameraPresets.find(c=>c.id==='load')!;
     if (id === 'load') return {pos:[0.116,0.112,0.059], target:[0.076,0.026,-0.036]};
     return this.meta.cameraPresets.find(c => c.id === id) ?? null;
   }
@@ -325,7 +416,8 @@ export class RotaryExperiment implements ExperimentModule {
     this.ctx?.setPickableMeshes([], () => null);
     this.ctx?.setSwitchHitbox(null);
     this.contacts.clear();
-    this.rotors.length = this.lampMeshes.length = 0;
+    this.rotors.length = this.lampMeshes.length = this.leds.length = 0;
+    this.pointer=this.loadLabel=undefined;
     this.model = undefined;
     this.ctx = undefined;
   }

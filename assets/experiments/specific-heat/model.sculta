@@ -6,8 +6,10 @@ z_board=13
 # @use fluted-cap
 # @use posts
 # Equal masses; oil needs a greater fill volume. Matching ceramic heater heads.
-# @use calorimeter p=water x=-76 a=-24 b=-10 level=72
-# @use calorimeter p=oil x=76 a=10 b=24 level=76.5
+# @use beaker p=water x=-76 level=72 vessel=shared_glass support=realistic_bench
+# @use calorimeter p=water x=-76 a=-24 b=-10
+# @use beaker p=oil x=76 level=76.5 vessel=shared_glass support=realistic_bench
+# @use calorimeter p=oil x=76 a=10 b=24
 controller = box(68,62,16,at=(0,3,21)) | bevel(vertical,4,segs=3) | bevel(top_rim,1.3,segs=3)
   | mat("bakelite_black",color=(0.1,0.11,0.12),metallic=0,roughness=0.33)
   | group("realistic_bench")

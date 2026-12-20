@@ -25,7 +25,7 @@ export type MatterSpec = Pick<
 export abstract class MatterBench extends ThermalBench {
   readonly meta: ExperimentMeta;
   protected readonly p: MatterPhysics;
-  private readonly particles: MicroParticles;
+  protected readonly particles: MicroParticles;
   private micro = false;
   private detail?: ContactDetail;
   private lastMode = false;
@@ -66,6 +66,13 @@ export abstract class MatterBench extends ThermalBench {
       })),
     };
   }
+  protected invalidateVariant() {
+    this.lastTime = NaN;
+    this.lastSVG = undefined;
+    this.ctx?.invalidateShadows();
+    this.ctx?.requestRender(4);
+  }
+  protected syncParticles(micro:boolean) { this.particles.sync(this.p,micro); }
   protected component(root: string) {
     return this.spec.groups[root] ?? null;
   }
@@ -106,7 +113,7 @@ export abstract class MatterBench extends ThermalBench {
     )
       return false;
     this.updateModel?.(this.micro);
-    this.particles.sync(this.p, this.micro);
+    this.syncParticles(this.micro);
     if (
       this.p.kind !== 'diffusion' ||
       this.p.elapsed <= 1.25 ||

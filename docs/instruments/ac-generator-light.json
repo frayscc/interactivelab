@@ -1,8 +1,7 @@
 {
-  "staticTriangles": 35258,
-  "materials": 19,
+  "staticTriangles": 30072,
+  "materials": 18,
   "noSourceUV": [
-    "lamp_green_base",
     "magnet_pole_letters"
   ],
   "size": 1536,
@@ -19,8 +18,34 @@
     "crank_coupler",
     "crank_grip",
     "crank_spindle",
+    "g_anode",
+    "g_bond",
+    "g_die",
+    "g_lens",
+    "lamp_centre_contact",
+    "lamp_contacts",
+    "lamp_green_base",
     "lamp_green_bulb.001",
+    "lamp_lead_black",
+    "lamp_lead_red",
+    "lamp_socket_gaskets",
+    "led_black_drop",
+    "led_plate",
+    "led_red_drop",
+    "meter_axle",
+    "meter_base",
+    "meter_black_drop",
+    "meter_card",
+    "meter_needle",
+    "meter_neg",
+    "meter_pos",
+    "meter_red_drop",
+    "meter_terminals",
+    "r_die",
+    "r_lens",
+    "schem_g",
     "schem_lamp",
+    "schem_led_pair",
     "schem_switch_nodes",
     "schem_wires",
     "switch_blade",
@@ -29,8 +54,8 @@
   ],
   "device": "GPU",
   "env": 0.42,
-  "indirectMax": 2.6350607872009277,
-  "skyMax": 0.6014139652252197,
+  "indirectMax": 1.710404396057129,
+  "skyMax": 0.6252256035804749,
   "meshes": [
     [
       "base_board",
@@ -73,29 +98,14 @@
       1836074221
     ],
     [
-      "lamp_centre_contact",
-      12576,
-      -1100059163
-    ],
-    [
       "lamp_crimps",
-      2928,
-      1517317223
+      1464,
+      941592026
     ],
     [
-      "lamp_green_base",
-      3390,
-      1521368195
-    ],
-    [
-      "lamp_lead_black",
-      1644,
-      552533265
-    ],
-    [
-      "lamp_lead_red",
-      1644,
-      -1266771249
+      "lamp_posts_brass",
+      5928,
+      -1401028733
     ],
     [
       "lamp_posts_caps_black",
@@ -109,8 +119,8 @@
     ],
     [
       "lamp_posts_insulators",
-      2472,
-      -1512082329
+      1704,
+      -415418318
     ],
     [
       "switch_base",
@@ -205,7 +215,7 @@
     [
       "magnet_pole_n",
       1668,
-      -837976881
+      988309265
     ],
     [
       "magnet_pole_s",
@@ -213,7 +223,7 @@
       864227983
     ]
   ],
-  "glb": "3e4a8dec58953e05dd67d766140c550791199dd4c964e7217674eda4509ebf76",
-  "sha256": "01b079651578d5abcc2159ddd3dc288cd3afcd323a6498af4b93cccb5c559399",
-  "bytes": 961536
+  "glb": "dde0ba0ebcf338187b8bd6ff6288fa49838a082ce82600af79c33e6e132ec5ec",
+  "sha256": "6548f336833e3dcee3df6ff5ad5506d1f811ee884addbdcc477b41559a6f4927",
+  "bytes": 890636
 }

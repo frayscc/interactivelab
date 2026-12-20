@@ -1,3 +1,4 @@
+import { polishBeaker } from '../thermal/beaker';
 import type { ExperimentMeta, ExperimentTelemetry, StageHostContext } from '../../core/types';
 import { ThermalBench, label, material } from '../thermal/bench';
 import { Heating, heat } from './physics';
@@ -12,12 +13,24 @@ class SpecificHeat extends ThermalBench {
     modelUrl: './models/specific-heat.glb',
     defaultSpeed: 1,
     overviewBounds: [0.16, 0.92],
-    stages: ['等质量、等初温', '等功率加热', '比较温升', '分析结果'].map((label, index) => ({
+    stages: ['等质量、等初温', '等功率加热', '比较读数', '分析结果'].map((label, index) => ({
       label,
       index,
     })),
     switchLabels: ['接通加热', '切断加热'],
-    extraActions: [{ id: 'clock', label: '计时 ×10', title: '在 10 倍计时与正常计时之间切换' }],
+    extraActions: [
+      {
+        id: 'comparison',
+        label: '同温升计时',
+        title: '换一组实验。比较相同时间的温升，或分别升高 30 ℃ 所用的时间。',
+      },
+      {
+        id: 'sensor',
+        label: '自动记录',
+        title: '模拟温度传感器，每 30 秒及到温时自动采样。打开「数据与作图」查看。',
+      },
+      { id: 'clock', label: '计时 ×10', title: '在 10 倍计时与正常计时之间切换' },
+    ],
     cameraPresets: [
       { id: 'overview', label: '全景', pos: [0.046, 0.201, 0.416], target: [0, 0.078, 0] },
       { id: 'read', label: '平视读数', pos: [0, 0.088, 0.298], target: [0, 0.088, 0.011] },
@@ -59,32 +72,7 @@ class SpecificHeat extends ThermalBench {
       if (!('isMesh' in o)) return;
       const m = material(o);
       if (m.name !== 'clear_glass') return;
-      const previous = m.onBeforeCompile;
-      const key = m.customProgramCacheKey();
-      m.customProgramCacheKey = () => key + '-beaker';
-      m.onBeforeCompile = (shader, renderer) => {
-        previous.call(m, shader, renderer);
-        shader.vertexShader =
-          'varying float wallHeight;\n' +
-          shader.vertexShader.replace(
-            '#include <project_vertex>',
-            '#include <project_vertex>\nwallHeight = (modelMatrix * vec4(transformed,1.)).y;',
-          );
-        shader.fragmentShader =
-          'varying float wallHeight;\n' +
-          shader.fragmentShader.replace(
-            '#include <opaque_fragment>',
-            `
-          float edge = 1. - smoothstep(.04, .55, abs(dot(normal, normalize(vViewPosition))));
-          float lip = max(smoothstep(.094, .096, wallHeight), 1. - smoothstep(.020, .023, wallHeight));
-          float reflection = smoothstep(.08, .8, max(totalSpecular.r, totalSpecular.b));
-          outgoingLight = .18 * totalDiffuse + 2.4 * totalSpecular;
-          outgoingLight *= 1. - .78 * max(lip, edge);
-          diffuseColor.a = mix(.085, .87, max(max(lip * .8, edge), reflection));
-          #include <opaque_fragment>
-        `,
-          );
-      };
+      polishBeaker(m);
     });
     const water = this.node('moving_water_column'),
       oil = this.node('moving_oil_column'),
@@ -123,11 +111,27 @@ class SpecificHeat extends ThermalBench {
     }
     return this.active;
   }
+  getHeatLog() {
+    return this.p;
+  }
   getHeatReading() {
     return this.p.read();
   }
   syncDiagram(svg: SVGSVGElement) {
     const p = this.p;
+    if (p.equalRise) {
+      const timer = (name: string, color: string, t: number, seconds: number, y: number) =>
+        `<text x="18" y="${y}">${name}　${t.toFixed(1)} ℃　${seconds.toFixed(1)} s　${Math.round(seconds * heat.power)} J</text>
+        <rect x="18" y="${y + 8}" width="312" height="9" rx="4" fill="#edf2f6"/>
+        <rect x="18" y="${y + 8}" width="${(312 * seconds) / heat.end}" height="9" rx="4" fill="${color}"/>`;
+      svg.innerHTML = `<g font-size="14" fill="#293643">
+        <text x="18" y="25" font-weight="600">同升 30 ℃ · 达到 50 ℃ 各自停表</text>
+        ${timer('水　　', '#237cd4', p.water, p.waterTime, 60)}
+        ${timer('食用油', '#d58108', p.oil, p.oilTime, 117)}
+        <text x="18" y="168">Q ＝ Pt ＝ cmΔT</text>
+        <text x="18" y="198" font-size="12">两路功率均为 60 W，忽略散热和容器吸热。</text></g>`;
+      return;
+    }
     const row = (name: string, color: string, t: number, y: number) => `<text x="20" y="${y}">${name}</text>
       <rect x="78" y="${y - 14}" width="184" height="18" rx="5" fill="#edf2f6"/>
       <rect x="78" y="${y - 14}" width="${((t - heat.initial) * 184) / 63}" height="18" rx="5" fill="${color}"/>
@@ -139,26 +143,49 @@ class SpecificHeat extends ThermalBench {
       <text x="18" y="166">水 4 200　食用油约 2 000 J/(kg·℃)</text>
       <text x="18" y="201" font-size="12">按平均比热容估算，忽略容器吸热与散热。</text></g>`;
   }
+  private comparisonCaption() {
+    const p = this.p;
+    if (p.done) return '同升 30 ℃，水用 210 s、吸热 12 600 J，油用 100 s、吸热 6 000 J。水的比热容更大。';
+    if (!p.elapsed) return '目标 50 ℃，两杯到温后各自停止加热。预测哪杯先到温，再打开「数据与作图」。';
+    if (p.oilStopped)
+      return `油在 100 s 停止加热，吸热 6 000 J。水已吸热 ${Math.round(p.energy)} J，比较两杯到温的用时。`;
+    return '同样的加热功率下，先达到 50 ℃ 的液体吸收的热量更少。';
+  }
   getTelemetry(): ExperimentTelemetry {
     const p = this.p;
     return {
       pills: [
-        { text: `加热 ${p.elapsed.toFixed(1)} s`, dotClass: p.enabled ? 'on-current' : '' },
-        { text: `水 ${p.water.toFixed(1)} ℃`, dotClass: 'on-current' },
-        { text: `油 ${p.oil.toFixed(1)} ℃`, dotClass: 'on-contact' },
+        {
+          text: p.equalRise ? '目标 50 ℃' : `加热 ${p.elapsed.toFixed(1)} s`,
+          dotClass: p.enabled ? 'on-current' : '',
+        },
+        {
+          text: `水 ${p.water.toFixed(1)} ℃` + (p.equalRise ? ` · ${p.waterTime.toFixed(1)} s` : ''),
+          dotClass: 'on-current',
+        },
+        {
+          text: `油 ${p.oil.toFixed(1)} ℃` + (p.equalRise ? ` · ${p.oilTime.toFixed(1)} s` : ''),
+          dotClass: 'on-contact',
+        },
       ],
       activeStage: p.done ? 3 : p.elapsed >= 30 ? 2 : p.enabled || p.elapsed > 0 ? 1 : 0,
-      caption: p.done
-        ? '等质量、吸热相同时，水的温升较小，说明水的比热容较大。'
-        : p.elapsed === 0
-          ? '每杯 100 g，初温 20 ℃。接通加热或单步前进 30 s，用「数据与作图」记录。'
-          : `每杯吸热 ${p.energy.toFixed(0)} J，水升温 ${(p.water - 20).toFixed(1)} ℃，食用油升温 ${(p.oil - 20).toFixed(1)} ℃。忽略热损失。`,
+      caption: p.equalRise
+        ? this.comparisonCaption()
+        : p.done
+          ? '等质量、吸热相同时，水的温升较小，说明水的比热容较大。'
+          : p.elapsed === 0
+            ? '每杯 100 g，初温 20 ℃。接通加热或单步前进 30 s，用「数据与作图」记录。'
+            : `每杯吸热 ${p.energy.toFixed(0)} J，水升温 ${(p.water - 20).toFixed(1)} ℃，食用油升温 ${(p.oil - 20).toFixed(1)} ℃。忽略热损失。`,
       playing: p.playing,
       switchClosed: p.enabled,
       simSpeed: p.speed,
       hasActiveVisuals: this.active,
       showPoleBadges: false,
-      actionStates: { clock: { label: p.accelerated ? '计时 ×10' : '计时 ×1', active: p.accelerated } },
+      actionStates: {
+        comparison: { label: p.equalRise ? '返回等时加热' : '同温升计时', active: p.equalRise },
+        sensor: { label: p.automatic && p.playing ? '自动记录中' : '自动记录', active: p.automatic },
+        clock: { label: p.accelerated ? '计时 ×10' : '计时 ×1', active: p.accelerated },
+      },
     };
   }
   setPlaying(run: boolean) {
@@ -169,6 +196,8 @@ class SpecificHeat extends ThermalBench {
     this.audio.playContactTick(false, this.p.speed);
   }
   triggerAction(id: string) {
+    if (id === 'comparison') this.p.setMode(!this.p.equalRise);
+    if (id === 'sensor') this.p.setAutomatic(!this.p.automatic);
     if (id === 'clock') this.p.accelerated = !this.p.accelerated;
   }
   reset() {
@@ -188,6 +217,11 @@ class SpecificHeat extends ThermalBench {
         ...p.read(),
         enabled: p.enabled,
         playing: p.playing,
+        equalRise: p.equalRise,
+        automatic: p.automatic,
+        oilTime: p.oilTime,
+        records: p.records.length,
+        oilEnergy: p.oilEnergy,
         energy: p.energy,
         done: p.done,
       }),

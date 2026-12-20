@@ -28,6 +28,8 @@ export class LabShell {
 
   // Dirty-checked DOM state caches
   private lastPillTexts = ['', '', ''];
+  private separateView = false;
+  private practiceMode = false;
   private lastStage = -99;
   private lastCaption = '';
   private lastPlaying: boolean | null = null;
@@ -114,6 +116,8 @@ export class LabShell {
     const bottom = document.getElementById('bottom-dock')!.getBoundingClientRect().top;
     this.elTray.style.bottom = (window.innerHeight - bottom + 10) + 'px';
     const recording = !this.notebookCard.classList.contains('hidden');
+    const side = this.practiceMode ? document.querySelector<HTMLElement>('.reading-practice') :
+      this.diagramOpen && this.activeExperiment?.meta.modelUrl.endsWith('/circuit-bench.glb') ? this.diagramCard : null;
     if (recording) {
       this.notebookCard.style.top = (top + 10) + 'px';
       this.notebookCard.style.maxHeight = (bottom - top - 20) + 'px';
@@ -121,7 +125,7 @@ export class LabShell {
     if (bounds || recording) {
       const w = window.innerWidth, h = window.innerHeight;
       const [start, end] = bounds ?? [0.16, 0.84];
-      const inset = recording ? this.notebookCard.offsetWidth + 20 : 0;
+      const inset = recording ? this.notebookCard.offsetWidth + 20 : side ? side.offsetWidth + 24 : 0;
       const available = Math.max(h * 0.35, bottom - top - 30);
       camera.zoom = Math.min(1, available / ((end - start) * h), (w - inset) / (1.46 * h));
       const shift = ((start + end - 1) * camera.zoom * h + h - top - bottom) / 2;
@@ -147,6 +151,14 @@ export class LabShell {
     this.stepNotice = null;
     this.lastPillTexts = ['', '', ''];
     this.lastStage = -99;
+    this.separateView=false;
+    this.practiceMode=false;
+    this.elTray.classList.add('hidden');
+    this.elBtnTray.classList.remove('active');
+    this.elBtnTray.setAttribute('aria-expanded','false');
+    document.body.classList.remove('reading-mode');
+    document.body.classList.remove('inside-instrument');
+    document.body.classList.toggle('circuit-lesson',exp.meta.modelUrl.endsWith('/circuit-bench.glb'));
     this.lastCaption = '';
     this.lastPlaying = null;
     this.lastSwitch = null;
@@ -157,7 +169,7 @@ export class LabShell {
     this.renderExperimentSwitcher(meta.id);
     this.notebook.bind(exp);
     const engine = meta.chapter === '内能的利用';
-    const current = engine || ['电与磁', '电功率', '欧姆定律'].includes(meta.chapter)
+    const current = engine || !!exp.observations || meta.modelUrl.endsWith('/circuit-bench.glb') || ['电与磁', '电功率', '欧姆定律'].includes(meta.chapter)
       || ['led-polarity', 'fuel-gauge'].includes(meta.id);
     const flow = document.getElementById('toggle-current')!;
     flow.classList.toggle('hidden', !current);
@@ -226,6 +238,11 @@ export class LabShell {
       btn.title = act.title ?? act.label;
       btn.textContent = act.label;
       btn.addEventListener('click', () => {
+        if(act.id==='wiring'){
+          this.notebook.close();this.setDiagramOpen(false);
+          this.morphAnimating=false;this.host.setMorph(0);this.syncMorphUI(0);
+          this.selectPreset(meta.cameraPresets[0]);
+        }
         this.activeExperiment?.triggerAction?.(act.id);
         this.host.requestRender(24);
       });
@@ -324,18 +341,39 @@ export class LabShell {
   }
 
   private renderExperimentSwitcher(activeId: string): void {
+    const chapters = new Map<string, typeof EXPERIMENT_CATALOG[number][]>();
+    for (const item of EXPERIMENT_CATALOG) {
+      const number = item.section.split('.')[0];
+      const heading = `第 ${number} 章　${item.chapter.replace('电压与电阻', '电压 电阻')}`;
+      if (!chapters.has(heading)) chapters.set(heading, []);
+      chapters.get(heading)!.push(item);
+    }
     this.elExpPopover.innerHTML = `
-      <div class="exp-menu-header">初中物理 3D 实验室</div>
+      <div class="exp-menu-header">九年级全一册
+        <select class="exp-chapter-select" aria-label="跳转到教材章节">
+          <option value="">跳转章节</option>
+          ${[...chapters.keys()].map((title, i) => `<option value="${i}">${title}</option>`).join('')}
+        </select>
+      </div>
       <div class="exp-menu-list">
-        ${EXPERIMENT_CATALOG.map(item => `
-          <button class="exp-menu-item ${item.id === activeId ? 'active' : ''} ${item.status === 'planned' ? 'planned' : ''}"
-                  data-exp-id="${item.id}" ${item.status === 'planned' ? 'disabled' : ''}>
-            <span class="exp-item-title">${item.title}</span>
-            <span class="exp-item-meta">${item.status === 'ready' ? item.chapter : '规划中'}</span>
-          </button>
-        `).join('')}
+        ${[...chapters].map(([title, items]) => `
+          <section class="exp-chapter" aria-label="${title}">
+            <h3>${title}<small>${items.length} 项</small></h3>
+            ${items.map(item => `
+              <button class="exp-menu-item ${item.id === activeId ? 'active' : ''}" role="menuitem"
+                aria-current="${item.id === activeId}" data-exp-id="${item.id}">
+                <span class="exp-item-title">${item.title}</span>
+                <span class="exp-item-meta">${item.section}</span>
+              </button>`).join('')}
+          </section>`).join('')}
       </div>
     `;
+    const jump = this.elExpPopover.querySelector('select')!;
+    jump.onchange = () => {
+      if (!jump.value) return;
+      this.elExpPopover.querySelectorAll('.exp-chapter')[Number(jump.value)]?.scrollIntoView({ block: 'start' });
+      jump.value = '';
+    };
     this.elExpPopover.querySelectorAll<HTMLButtonElement>('.exp-menu-item:not([disabled])').forEach(btn => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.expId;
@@ -351,6 +389,7 @@ export class LabShell {
   private setDiagramOpen(open: boolean): void {
     if (open) this.notebook.close();
     this.diagramOpen = open;
+    this.frameApparatus();
     this.diagramBtn.classList.toggle('active', open);
     this.diagramBtn.setAttribute('aria-expanded', String(open));
     this.diagramCard.classList.toggle('hidden', !open);
@@ -377,11 +416,20 @@ export class LabShell {
     document.addEventListener('visibilitychange', () => { if (!document.hidden) resume(); });
 
     // Experiment Switcher Popover
+    this.elExpPopover.addEventListener('click', e => e.stopPropagation());
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !this.elExpPopover.classList.contains('hidden')) {
+        this.elExpPopover.classList.add('hidden');
+        this.elBtnExpMenu.setAttribute('aria-expanded', 'false');
+        this.elBtnExpMenu.focus();
+      }
+    });
     this.elBtnExpMenu.addEventListener('click', e => {
       e.stopPropagation();
       const willOpen = this.elExpPopover.classList.contains('hidden');
       this.elExpPopover.classList.toggle('hidden', !willOpen);
       this.elBtnExpMenu.setAttribute('aria-expanded', String(willOpen));
+      if (willOpen) this.elExpPopover.querySelector('.exp-menu-item.active')?.scrollIntoView({block: 'center'});
     });
     window.addEventListener('click', () => {
       if (!this.elExpPopover.classList.contains('hidden')) {
@@ -672,6 +720,30 @@ export class LabShell {
   }
 
   public syncTelemetry(nowMs: number, tel: ExperimentTelemetry, rendered: boolean): void {
+    if(this.activeExperiment && this.practiceMode !== !!this.activeExperiment.practiceMode){
+      this.practiceMode=!!this.activeExperiment.practiceMode;
+      document.body.classList.toggle('reading-mode',this.practiceMode);
+      if(this.practiceMode){
+        this.notebook.close();this.setDiagramOpen(false);
+        this.morphAnimating=false;this.host.setMorph(0);this.syncMorphUI(0);
+      }
+      this.frameApparatus();
+    }
+    if(this.activeExperiment && this.separateView !== !!this.activeExperiment.separateView){
+      this.separateView=!!this.activeExperiment.separateView;
+      document.body.classList.toggle('inside-instrument',this.separateView);
+      this.elTray.classList.add('hidden');
+      this.elBtnTray.classList.remove('active');
+      this.elBtnTray.setAttribute('aria-expanded','false');
+      this.rig.setPresets(this.separateView?[]:this.activeExperiment.meta.cameraPresets);
+      this.morphAnimating=false;
+      this.host.setMorph(0);
+      this.syncMorphUI(0);
+      this.setDiagramOpen(this.separateView);
+      this.host.setPipEnabled(!this.separateView&&this.showPip);
+      this.elPipFrame.classList.toggle('hidden',this.separateView||!this.showPip);
+      this.frameApparatus();
+    }
     const guide = this.activeExperiment?.introduction;
     if (this.activeExperiment && this.inIntro !== !!guide?.active) {
       this.bindStages(this.activeExperiment);
@@ -730,13 +802,14 @@ export class LabShell {
 
     if (tel.actionStates) {
       for (const [id, st] of Object.entries(tel.actionStates)) {
-        const key = `${st.label}|${st.active ? '1' : '0'}`;
+        const key = `${st.label}|${st.active ? '1' : '0'}|${!!st.disabled}`;
         if (this.lastActionStates.get(id) !== key) {
           this.lastActionStates.set(id, key);
           const btn = this.extraActionBtns.get(id);
           if (btn) {
             btn.textContent = st.label;
             btn.classList.toggle('active', st.active);
+            btn.disabled = !!st.disabled;
           }
         }
       }
