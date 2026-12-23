@@ -1,6 +1,6 @@
 // This gate controls WebGL submission only. Physics, UI and input keep their
 // own clocks. A skipped draw must never consume the last dirty frame.
-const motionScale = [1, 0.87, 0.76, 0.66, 0.57, 0.5];
+// On integrated GPUs shed shading work without sacrificing text or wire detail.
 export function nextDraw(now: number, due: number, period = 1000 / 30): number {
   const delta = now - due;
   if (delta < -1) return due;
@@ -24,7 +24,7 @@ export class ClassroomPacer {
   private lastUpgrade = -Infinity;
 
   get dpr(): number {
-    if (this.smooth) return this.moving ? motionScale[this.level] : 1;
+    if (this.smooth) return 1;
     if (!this.moving || this.level < 3) return 1;
     return this.level === 3 ? 0.85 : 0.72;
   }
@@ -49,7 +49,7 @@ export class ClassroomPacer {
     }
     if (!dirty || !moving) return dirty;
     // Ignore at most one isolated stall per window, e.g. compiling a
-    // newly visible shader. Sustained missed frames still reduce resolution.
+    // newly visible shader. Sustained missed frames still reduce shading cost.
     if (this.smooth && t >= this.windowStart) {
       this.longestPause = Math.max(this.longestPause, t - this.lastTick - 1000 / 60);
       this.lastTick = t;
@@ -59,10 +59,10 @@ export class ClassroomPacer {
       const fps = (1000 * this.samples) / elapsed;
       const prev = this.level;
       if (this.smooth) {
-        // Back off if a higher resolution immediately causes missed frames.
+        // Back off if higher quality immediately causes missed frames.
         if (fps < 57) {
           const drop = fps < 40 ? 2 : 1;
-          this.level = Math.min(motionScale.length - 1, prev + drop);
+          this.level = Math.min(2, prev + drop);
           if (t - this.lastUpgrade < 2200) {
             this.retryDelay = Math.min(60000, this.retryDelay * 2);
             this.lastUpgrade = -Infinity;

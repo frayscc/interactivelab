@@ -217,8 +217,8 @@ export function opticalShader(
       value=bounce(L,other,true,width);
       ${
         ball
-          ? `if(!bellFastMotion){vec4 shell=textureLod(movingMap,L,clamp(log2(max(1.,90.*width*width)),0.,6.));
-      value=mix(value,value*(1.-shell.a)+shell.rgb,.24);}`
+          ? `vec4 shell=textureLod(movingMap,L,clamp(log2(max(1.,90.*width*width)),0.,6.));
+      value=mix(value,value*(1.-shell.a)+shell.rgb,.24);`
           : ''
       }
    }
@@ -239,8 +239,8 @@ export function opticalShader(
  ${
    ball
      ? `
-    if(!bellFastMotion){vec4 hull=textureLod(movingMap,reflectVec,clamp(log2(max(1.,145.*roughness*roughness)),0.,7.));
-    localColor=localColor*(1.-hull.a)+hull.rgb;}
+    vec4 hull=textureLod(movingMap,reflectVec,clamp(log2(max(1.,145.*roughness*roughness)),0.,7.));
+    localColor=localColor*(1.-hull.a)+hull.rgb;
  `
      : ''
  }

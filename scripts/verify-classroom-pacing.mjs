@@ -36,13 +36,15 @@ try {
   for (let n = 0; n < 300; n++) {
     hitch.shouldDraw(n * 1000 / 60 + (n >= 66 ? 400 : 0), true, true);
   }
-  assert.equal(hitch.dpr, 1, 'one shader stall should not lower sustained quality');
+  assert.equal(hitch.level, 0, 'one shader stall should not lower sustained quality');
   const smooth = new ClassroomPacer();
   smooth.smooth = true;
   for (let t = 0; t < 5000; t += 35) smooth.shouldDraw(t, true, true);
-  assert.equal(smooth.dpr, 0.5);
+  assert.equal(smooth.level, 2);
+  assert.equal(smooth.dpr, 1);
   for (let t = 5000; t < 16000; t += 1000 / 60) smooth.shouldDraw(t, true, true);
-  assert.ok(smooth.dpr > 0.5);
+  assert.ok(smooth.level < 2);
+  assert.equal(smooth.dpr, 1);
   assert.equal(smooth.shouldDraw(16200, false, false), true);
   assert.equal(smooth.dpr, 1);
   assert.equal(smooth.shouldDraw(16220, false, false), false);

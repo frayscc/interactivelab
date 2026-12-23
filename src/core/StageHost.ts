@@ -482,6 +482,14 @@ export class StageHost {
     this.requestRender(2);
   }
 
+  private drawView(camera: THREE.Camera, inset: boolean): void {
+    if (this.pacing.smooth && this.studioProfile?.renderSmooth) {
+      this.studioProfile.renderSmooth(this.scene, camera, this.studioTableMesh, inset);
+    } else {
+      this.renderer.render(this.scene, camera);
+    }
+  }
+
   public renderIfNeeded(experimentActive: boolean, cameraAnimating: boolean, now = performance.now()): boolean {
     this.controls.update();
     const camDelta =
@@ -505,9 +513,12 @@ export class StageHost {
     this.frames++;
     const w = window.innerWidth;
     const h = window.innerHeight;
-    const scale = this.pacing.smooth && this.pacing.moving
-      ? Math.min(1, Math.sqrt((1920 * 1080) / (w * h))) : 1;
-    const dpr = scale * this.pacing.dpr;
+    // A 1080p projector at 150% desktop scaling exposes only 1280×720
+    // CSS pixels. Keep native detail within the same 2 MP motion budget.
+    const budget = Math.sqrt((1920 * 1080) / (w * h));
+    const dpr = this.pacing.smooth
+      ? Math.min(window.devicePixelRatio, this.pacing.moving ? budget : Math.max(1, budget))
+      : this.pacing.dpr;
     if (this.currentDpr !== dpr) {
       this.currentDpr = dpr;
       this.renderer.setPixelRatio(this.currentDpr);
@@ -518,7 +529,7 @@ export class StageHost {
     this.renderer.setScissorTest(false);
     this.renderer.setViewport(0, 0, w, h);
     this.renderer.clear();
-    this.renderer.render(this.scene, this.camera);
+    this.drawView(this.camera, false);
 
     // Optional PIP Optical Magnifier
     if (this.pipEnabled && this.pipFrameEl && this.pipTarget) {
@@ -541,7 +552,7 @@ export class StageHost {
         this.renderer.setScissor(left, bottom, pw, ph);
         this.renderer.setViewport(left, bottom, pw, ph);
         this.renderer.clear(true, true, false);
-        this.renderer.render(this.scene, this.pipCamera);
+        this.drawView(this.pipCamera, true);
         this.renderer.setScissorTest(false);
         this.renderer.shadowMap.needsUpdate = prevShadowUpdate;
       }

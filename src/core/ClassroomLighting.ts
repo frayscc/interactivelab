@@ -87,7 +87,7 @@ export function matchColor(m: T.Material, lut: T.Data3DTexture) {
 }
 // Sample the two finite suns with a deterministic equal-area spiral on the
 // spherical cap. This changes the lighting integral, never the material maps.
-export function diskLights(shader: string, samples: 16 | 96 = 16, motion?: number, single = false) {
+export function diskLights(shader: string, samples: 16 | 96 = 16, motion?: number) {
   const physical = T.ShaderChunk.lights_physical_pars_fragment;
   const start = physical.indexOf('float dotNL =', physical.indexOf('void RE_Direct_Physical('));
   const end = physical.indexOf('\n}', start);
@@ -117,7 +117,6 @@ export function diskLights(shader: string, samples: 16 | 96 = 16, motion?: numbe
       ? integral(samples)
       : 'if(bellSunSteps==16){' +
         integral(16) +
-        (single ? '}else if(bellSunSteps==1){' + physical.slice(start, end) : '') +
         '}else if(bellSunSteps==3){' +
         (motion === 1 ? physical.slice(start, end) : integral(3)) +
         '}else{' +

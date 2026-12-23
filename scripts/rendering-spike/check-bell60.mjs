@@ -42,8 +42,8 @@ try {
   const ready = () => p.waitForFunction(() => window.__INTERACTIVE_LAB?.getBellQuality?.() === 'ready');
   const idle = () => p.waitForFunction(() => window.__INTERACTIVE_LAB.getDiagnostics().isIdle);
   const measure = async (name, travel = false) => {
-    const seconds = travel ? 6 : 20;
-    const counters = !travel && process.argv.includes('--apple-gpu')
+    const seconds = travel || name === 'inset' ? 6 : 20;
+    const counters = seconds === 20 && process.argv.includes('--apple-gpu')
       ? promisify(execFile)('python3', ['scripts/rendering-spike/gpu-power.py', String(seconds - 1)])
           .then(({ stdout }) => JSON.parse(stdout)).catch(e => ({ error: e.message }))
       : null;
@@ -77,6 +77,10 @@ try {
       m.systemGPU = hw.error || { utilization: hw.gpuBusyPct, watts: hw.gpuWatts };
     }
     assert.ok(m.frames > 5);
+    if (name === 'smooth' || name === 'smooth-camera') {
+      assert.deepEqual(m.dpr, [1], '1080p must remain full resolution');
+      assert.ok(m.callsPerFrame < (travel ? 75 : 45), 'Check static cache and shadow passes');
+    }
     console.log(name, m);
     report[name] = m;
   };
@@ -127,6 +131,12 @@ try {
       await p.waitForTimeout(2000);
       assert.match(await p.locator('#bell-performance').innerText(), /FPS/);
       await shot('settings');
+      await click('#toggle-pip');
+      await p.waitForTimeout(1000);
+      await measure('inset');
+      await shot('inset');
+      assert.equal((await stats()).pipEnabled, true);
+      await click('#toggle-pip');
       await click('#btn-tray');
     }
   }
@@ -137,6 +147,31 @@ try {
     await click('#btn-tray');
     await click('#bell-smooth');
     await click('#btn-tray');
+    await p.waitForTimeout(1800);
+    assert.equal((await stats()).targetFps, 60);
+    await shot('restored');
+    await p.setViewportSize({ width: 1366, height: 768 });
+    await p.waitForTimeout(1300);
+    assert.equal((await stats()).dpr, 1);
+    assert.equal(await p.evaluate(() => {
+      const canvas = document.querySelector('#webgl-canvas');
+      return canvas.width === 1366 && canvas.height === 768;
+    }), true);
+    await shot('resized');
+    const cdp = await p.context().newCDPSession(p);
+    await cdp.send('Emulation.setDeviceMetricsOverride', {
+      width: 1280, height: 720, deviceScaleFactor: 1.5, mobile: false,
+    });
+    await p.waitForTimeout(1200);
+    const pixels = await p.locator('#webgl-canvas').evaluate(c => [c.width, c.height]);
+    assert.deepEqual(pixels, [1920, 1080], '150% desktop scaling on 1080p');
+    await shot('scaled');
+    await click('#mode-cutaway');
+    await p.waitForTimeout(1400);
+    await shot('cutaway');
+    await click('#mode-real');
+    await p.waitForTimeout(1400);
+    await cdp.send('Emulation.clearDeviceMetricsOverride');
     await click('#btn-exp-switcher');
     await click('[data-exp-id="electromagnetic-relay"]');
     await p.waitForFunction(() => window.__INTERACTIVE_LAB?.experimentId === 'electromagnetic-relay');

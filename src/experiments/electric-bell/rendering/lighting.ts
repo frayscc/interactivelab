@@ -3,13 +3,13 @@ import { diskLights, matchColor, softenReceiver } from '../../../core/ClassroomL
 import { type BellAssets, upgrade } from './assets';
 import { orientBrass, diskOcclusion } from './brass';
 import { liveReflections, type LiveSet } from './live';
+import { createSmoothView } from './smooth';
 import { rig } from '../../../core/ClassroomRig';
 import { traced, opticalShader, windingRay, windingVisibility, flangeEnvironment, packFaces } from './optics';
 type Mesh = T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>;
 type Parameters = {
   sky: T.DataTexture;
   lut: T.Data3DTexture;
-  fastMotion: T.IUniform<boolean>;
   directSteps: T.IUniform<number>;
   reflectionSteps: T.IUniform<number>;
 };
@@ -40,9 +40,9 @@ export function installLighting(
 ) {
   const { source, layout, fields, lut } = assets;
   const sky = fields.get('sky')!;
-  const shadowSteps = { value: 16 };
+  const smooth = { value: false };
   const opts: Parameters = {
-    sky, lut, fastMotion: { value: false },
+    sky, lut,
     directSteps: { value: 16 }, reflectionSteps: { value: 96 },
   };
   const names = Object.keys(source);
@@ -108,6 +108,7 @@ export function installLighting(
     // draw. Install shader customizations on the final instances once.
     const before = mesh.onBeforeRender;
     mesh.onBeforeRender = function (...args) {
+      if (smooth.value) return;
       mesh.onBeforeRender = before;
       before.apply(mesh, args);
       const final = mesh.material;
@@ -115,18 +116,20 @@ export function installLighting(
         final.aoMapIntensity = 1;
         orientBrass(mesh);
       } else {
-        softenReceiver(final, shadowSteps);
+        softenReceiver(final);
         if (name === 'base_board') diskOcclusion(mesh, byName.get('bell_dome')!, 0.16);
       }
       patch(final, name, id, environment, probes, fade, overlays, model, opts);
     };
   }
-  softenReceiver(table, shadowSteps);
+  softenReceiver(table);
   matchColor(table, lut);
-  const overlays = liveReflections(model, lights, byName, layout.prior.probes, dynamicNames, fade, opts.fastMotion);
+  const overlays = liveReflections(model, lights, byName, layout.prior.probes, dynamicNames, fade, smooth);
+  const quick = createSmoothView(renderer, model, lights, byName, dynamicNames, lut, sky);
   void upgrade(renderer, model, probes, atlas, sky, signal, layout.revision)
     .then(() => {
       if (signal.aborted) return;
+      quick.invalidate();
       overlays.forceRefresh();
       renderer.shadowMap.needsUpdate = true;
       onComplete(true);
@@ -138,21 +141,19 @@ export function installLighting(
       }
     });
   return {
-    applyQuality(moving: boolean, level: number, smooth: boolean) {
-      const fast = smooth && moving;
-      opts.fastMotion.value = fast;
-      const board = byName.get('base_board')!;
-      board.renderOrder = fast && !board.material.transparent ? 1 : 0;
-      shadowSteps.value = fast ? (level >= 2 ? 2 : 4) : 16;
-      if (fast) {
-        opts.directSteps.value = level >= 3 ? 1 : 3;
-        opts.reflectionSteps.value = level >= 2 ? 2 : 4;
+    renderSmooth: quick.draw,
+    applyQuality(moving: boolean, level: number, enabled: boolean) {
+      if (enabled !== smooth.value) quick.invalidate();
+      smooth.value = enabled;
+      if (enabled) {
+        quick.quality(moving, level);
         return;
       }
       opts.directSteps.value = moving ? (level >= 2 ? 3 : 5) : 16;
       opts.reflectionSteps.value = moving ? (level >= 2 ? 8 : 16) : 96;
     },
     dispose() {
+      quick.dispose();
       overlays.dispose();
       probes.forEach((p) => p.dispose());
       sky.dispose();
@@ -184,7 +185,7 @@ function patch(
   fade: { value: number },
   overlays: LiveSet,
   model: T.Group,
-  { sky, lut, directSteps, reflectionSteps, fastMotion }: Parameters,
+  { sky, lut, directSteps, reflectionSteps }: Parameters,
 ) {
   const prev = m.onBeforeCompile;
   const key = m.customProgramCacheKey();
@@ -197,8 +198,6 @@ function patch(
     prev.call(m, s, r);
     let declarations = 'uniform float roomMix;\n';
     s.uniforms.roomMix = fade;
-    declarations += 'uniform bool bellFastMotion;\n';
-    s.uniforms.bellFastMotion = fastMotion;
     let code = s.fragmentShader;
     if (m.lightMap) {
       // Diffuse/Indirect (no albedo) is outgoing diffuse per unit reflectance.
@@ -342,7 +341,7 @@ function patch(
 
     declarations += 'uniform int bellSunSteps;\n';
     s.uniforms.bellSunSteps = directSteps;
-    s.fragmentShader = declarations + diskLights(code, 16, 5, true);
+    s.fragmentShader = declarations + diskLights(code, 16, 5);
   };
   matchColor(m, lut);
   m.needsUpdate = true;
