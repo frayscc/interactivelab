@@ -7,6 +7,8 @@ import type { ExperimentModule } from './core/types';
 
 async function bootstrap(): Promise<void> {
   const canvas = document.getElementById('webgl-canvas') as HTMLCanvasElement;
+  const stage = canvas.parentElement!;
+  const initialExperiment = resolveInitialExperimentId();
   const labelsLayer = document.getElementById('labels-layer') as HTMLElement;
   const pipFrame = document.getElementById('pip-frame') as HTMLElement;
   const loaderOverlay = document.getElementById('loader-overlay') as HTMLElement;
@@ -21,12 +23,12 @@ async function bootstrap(): Promise<void> {
   ];
 
   const labels = new LabelProjector(labelsLayer, hudPanels);
-  const host = new StageHost(canvas, pipFrame, defs => labels.setItems(defs));
+  const host = new StageHost(canvas, pipFrame, defs => labels.setItems(defs), initialExperiment);
 
   let activeExp: ExperimentModule | null = null;
   let shell!: LabShell;
 
-  const rig = new CameraRig(host, canvas, {
+  const rig = new CameraRig(host, stage, {
     onSwitchClick: () => shell.toggleSwitch(),
     onComponentSelect: compId => {
       if (compId) activeExp?.onComponentClick?.(compId);
@@ -85,7 +87,7 @@ async function bootstrap(): Promise<void> {
       getDiagnostics: () => host.getDiagnostics(),
       project(x: number, y: number, z: number) {
         const pos = host.camera.position.clone().set(x, y, z).project(host.camera);
-        return { x: (pos.x + 1) * canvas.clientWidth / 2, y: (1 - pos.y) * canvas.clientHeight / 2 };
+        return { x: (pos.x + 1) * stage.clientWidth / 2, y: (1 - pos.y) * stage.clientHeight / 2 };
       },
       setMorph: (m: number) => host.setMorph(m),
       flyTo: (presetId: string) => rig.flyToPreset(presetId),
@@ -97,7 +99,7 @@ async function bootstrap(): Promise<void> {
     void loadExperiment(expId);
   });
 
-  await loadExperiment(resolveInitialExperimentId());
+  await loadExperiment(initialExperiment);
 
   window.addEventListener('resize', () => {
     host.resize(window.innerWidth, window.innerHeight);

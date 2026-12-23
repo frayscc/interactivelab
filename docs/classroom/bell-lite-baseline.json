@@ -1,0 +1,42 @@
+{
+  "browser": "159.0.8154.110",
+  "errors": [],
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+  "defaultSamples": 4,
+  "before": {
+    "fps": 60,
+    "callbackHz": 60,
+    "webglBuffer": [
+      1466,
+      676
+    ],
+    "slowFrames": 0,
+    "p95": 16.7,
+    "trianglesPerFrame": 26152,
+    "callsPerFrame": 17.2,
+    "dpr": [
+      1
+    ],
+    "frames": 1201,
+    "systemGPU": {
+      "utilization": 19.930953507563427,
+      "watts": 0.2593070385331125
+    }
+  },
+  "before-camera": {
+    "fps": 60,
+    "callbackHz": 60,
+    "webglBuffer": [
+      1920,
+      1080
+    ],
+    "slowFrames": 0,
+    "p95": 16.8,
+    "trianglesPerFrame": 66544,
+    "callsPerFrame": 44.5,
+    "dpr": [
+      1
+    ],
+    "frames": 361
+  }
+}

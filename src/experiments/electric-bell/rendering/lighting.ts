@@ -142,6 +142,7 @@ export function installLighting(
     });
   return {
     renderSmooth: quick.draw,
+    renderFull: quick.renderFull,
     applyQuality(moving: boolean, level: number, enabled: boolean) {
       if (enabled !== smooth.value) quick.invalidate();
       smooth.value = enabled;

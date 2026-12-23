@@ -7,7 +7,7 @@ import * as T from 'three';
 export function cachedOcclusion() {
   const depth: T.IUniform<T.DepthTexture | null> = { value: null };
   const active = { value: false };
-  const offset = { value: new T.Vector4() };
+  const offset = { value: new T.Vector2() };
   const patched = new WeakSet<T.Material>();
 
   function attach(material: T.Material) {
@@ -24,11 +24,11 @@ export function cachedOcclusion() {
       s.fragmentShader = `
         uniform highp sampler2D bellDepth;
         uniform bool bellCached;
-        uniform vec4 bellOffset;
+        uniform vec2 bellOffset;
       ` + s.fragmentShader.replace(/void\s+main\s*\(\s*\)\s*\{/, `
         void main() {
           if (bellCached) {
-            ivec2 pixel = ivec2((gl_FragCoord.xy - bellOffset.xy) * bellOffset.zw);
+            ivec2 pixel = ivec2(gl_FragCoord.xy - bellOffset);
             if (gl_FragCoord.z > texelFetch(bellDepth, pixel, 0).r) discard;
           }
       `);
@@ -40,7 +40,7 @@ export function cachedOcclusion() {
     attach,
     begin(target: T.WebGLRenderTarget, viewport: T.Vector4) {
       depth.value = target.depthTexture;
-      offset.value.set(viewport.x, viewport.y, target.width / viewport.z, target.height / viewport.w);
+      offset.value.set(viewport.x, viewport.y);
       active.value = true;
     },
     end() {

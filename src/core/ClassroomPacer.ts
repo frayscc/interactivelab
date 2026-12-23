@@ -23,6 +23,14 @@ export class ClassroomPacer {
   private retryDelay = 8000;
   private lastUpgrade = -Infinity;
 
+  // Fixed pixel budgets avoid reducing already-small classroom windows.
+  // Leave a margin above the old 540p floor even during sustained overload.
+  pixelRatio(width: number, height: number, device: number): number {
+    if (!this.smooth) return this.dpr;
+    const lines = !this.moving ? 1080 : [900, 810, 720][this.level];
+    return Math.min(device, Math.sqrt((lines * lines * 16 / 9) / (width * height)));
+  }
+
   get dpr(): number {
     if (this.smooth) return 1;
     if (!this.moving || this.level < 3) return 1;

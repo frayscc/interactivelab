@@ -1,7 +1,6 @@
 import * as T from 'three';
 import { FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
 import { gongSurface } from './gong';
-import { foreground } from './foreground';
 import { cachedOcclusion } from './occlusion';
 import { contactShadows } from './contactShadows';
 import { softenReceiver } from '../../../core/ClassroomLighting';
@@ -37,6 +36,23 @@ function lightweight(source: T.MeshStandardMaterial, lut: T.Data3DTexture, sky: 
   return m;
 }
 
+// Keep the original base colour maps on the moving hardware. A single
+// Blinn-Phong lobe replaces the normal/roughness/PMREM and AgX lookups.
+// The much larger gong still uses its separately captured brass surface.
+function movingFinish(source: T.MeshStandardMaterial) {
+  const metal = source.metalness > 0.5;
+  const m = new T.MeshPhongMaterial({
+    color: source.color, map: source.map, side: source.side,
+    vertexColors: source.vertexColors, toneMapped: false,
+    specular: metal ? 0x989898 : 0x333333, shininess: metal ? 38 : 14,
+  });
+  m.onBeforeCompile = shader => {
+    shader.fragmentShader = shader.fragmentShader.replace('#include <lights_fragment_end>',
+      '#include <lights_fragment_end>\nreflectedLight.indirectDiffuse += diffuseColor.rgb * 0.18;');
+  };
+  return m;
+}
+
 // The board, wires and fixed hardware share a view-dependent color + depth
 // snapshot. The depth test still resolves the real hammer behind the terminal,
 // and current/field overlays are drawn live against that same depth.
@@ -45,14 +61,23 @@ export function createSmoothView(
   dynamic: string[], lut: T.Data3DTexture, sky: T.DataTexture,
 ) {
   const samples = { value: 3 };
-  const parts = [...meshes].map(([name, mesh]) => ({
-    mesh, actor: dynamic.includes(name), original: mesh.material, visible: true, cast: true,
-    lite: lightweight(mesh.material, lut, sky, samples),
-  }));
+  // The threaded screw and knife stay put throughout a normal ringing cycle.
+  // Never include these parts in baked lighting or the fixed shadow map.
+  const adjustable = new Set(['contact_screw001', 'switch_blade', 'switch_handle']);
+  const parts = [...meshes].map(([name, mesh]) => {
+    const actor = dynamic.includes(name);
+    const pose = adjustable.has(name) ? new T.Matrix4() : null;
+    return {
+      mesh, actor, pose, original: mesh.material, visible: true, cast: true, receive: true,
+      lite: actor && !pose && name !== 'bell_dome'
+        ? movingFinish(mesh.material)
+        : lightweight(mesh.material, lut, sky, samples),
+    };
+  });
   const contacts = contactShadows(meshes);
   const key = lights.children[0] as T.DirectionalLight;
-  const actors = parts.filter(p => p.actor);
-  const fixed = parts.filter(p => !p.actor);
+  const actors = parts.filter(p => p.actor && !p.pose);
+  const fixed = parts.filter(p => !p.actor || p.pose);
   const occlusion = cachedOcclusion();
   const dome = meshes.get('bell_dome')!;
   const gong = gongSurface(renderer, dome);
@@ -73,9 +98,7 @@ export function createSmoothView(
     }),
   });
   const main = makeCache(), lens = makeCache();
-  const layer = foreground(renderer);
   const invalidateViews = () => {
-    layer.restore();
     main.valid = lens.valid = false;
   };
   const blit = new T.ShaderMaterial({
@@ -98,15 +121,41 @@ export function createSmoothView(
     renderer.clear();
     quad.render(renderer);
   };
+  // On the bell's single-sample canvas, resolve MSAA explicitly only for
+  // high quality and the final still. Three r170 treats display targets as
+  // presentation surfaces (tone mapping and sRGB conversion happen once).
+  function displayTarget() {
+    const target = new T.WebGLRenderTarget(1, 1, {
+      samples: Math.min(4, renderer.capabilities.maxSamples),
+      colorSpace: T.SRGBColorSpace, internalFormat: 'RGBA8',
+    });
+    return Object.assign(target, { isXRRenderTarget: true });
+  }
+  const full = displayTarget(), fullLens = displayTarget();
+  function renderFull(scene: T.Scene, camera: T.Camera, inset: boolean) {
+    const target = inset ? fullLens : full;
+    renderer.getCurrentViewport(viewport);
+    target.setSize(viewport.z, viewport.w);
+    try {
+      renderer.setRenderTarget(target);
+      renderer.clear();
+      renderer.render(scene, camera);
+    } finally {
+      renderer.setRenderTarget(null);
+    }
+    origin.set(viewport.x, viewport.y);
+    blit.uniforms.rgb.value = target.texture;
+    copyBackground();
+  }
+
   const clear = new T.Color();
   let table: T.MeshStandardMaterial | undefined;
   let moving = false, reduced = false;
   let shadowReady = false;
   let overlays: T.Object3D | undefined;
 
-  function draw(scene: T.Scene, camera: T.Camera, desk: T.Mesh, inset: boolean, pip: boolean) {
+  function draw(scene: T.Scene, camera: T.Camera, desk: T.Mesh, inset: boolean) {
     const real = !model.userData.bellMorph;
-    if (!moving || !real || pip) layer.restore();
     const background = scene.background;
     const deskMaterial = desk.material as T.MeshStandardMaterial;
     const deskVisible = desk.visible;
@@ -128,16 +177,26 @@ export function createSmoothView(
     // the entire static depth map must be cleared before we reuse it.
     if (!shadowReady && key.shadow.map) key.shadow.map.scissorTest = false;
     renderer.shadowMap.needsUpdate = !shadowReady;
+    let adjusting = false;
     try {
       for (const p of parts) {
         const { mesh, lite } = p;
         const src = mesh.material;
         p.original = src;
-        p.visible = mesh.visible;
         p.cast = mesh.castShadow;
-        if ((!p.actor || mesh === dome) && (lite.emissiveIntensity !== src.emissiveIntensity || !lite.emissive.equals(src.emissive))) {
+        p.receive = mesh.receiveShadow;
+        if (p.pose && !inset) {
+          mesh.updateWorldMatrix(true, false);
+          if (!p.pose.equals(mesh.matrixWorld) || p.visible !== mesh.visible) {
+            adjusting = true;
+            p.pose.copy(mesh.matrixWorld);
+            invalidateViews();
+          }
+        }
+        if ((!p.actor || p.pose || mesh === dome) && (lite.emissiveIntensity !== src.emissiveIntensity || !lite.emissive.equals(src.emissive))) {
           invalidateViews();
         }
+        p.visible = mesh.visible;
         lite.emissive.copy(src.emissive);
         lite.emissiveIntensity = src.emissiveIntensity;
         lite.opacity = src.opacity;
@@ -146,19 +205,21 @@ export function createSmoothView(
           lite.transparent = src.transparent;
           lite.needsUpdate = true;
         }
-        mesh.material = lite;
+        (mesh as T.Mesh).material = lite;
+        if (lite instanceof T.MeshPhongMaterial) mesh.receiveShadow = false;
         if (p.actor) mesh.castShadow = false;
       }
 
-      if (real) contacts.show(scene);
+      if (real && !reduced) contacts.show(scene);
       // The inset uses a separate camera and scissor. Never overwrite the
       // main cache with its view, or sample one view through the other.
-      if (!moving || !real || !overlays) {
+      if (!moving || !real || !overlays || adjusting) {
         if (!real) invalidateViews();
         // Transitioning to the diagram moves the base and changes visibility.
         // Rebuild shadows on returning to the physical apparatus.
         if (!real) renderer.shadowMap.needsUpdate = false;
-        renderer.render(scene, camera);
+        if (!moving) renderFull(scene, camera, inset);
+        else renderer.render(scene, camera);
         shadowReady = real;
         return;
       }
@@ -168,7 +229,6 @@ export function createSmoothView(
       const { previous, backdrop } = cache;
       renderer.getCurrentViewport(viewport);
       if (!view.equals(previous) || viewport.z !== backdrop.width || viewport.w !== backdrop.height) {
-        if (!inset) layer.restore();
         previous.copy(view);
         backdrop.setSize(viewport.z, viewport.w);
         cache.valid = false;
@@ -197,7 +257,7 @@ export function createSmoothView(
         }
         for (const p of actors) p.mesh.visible = p.visible;
         overlays.visible = !!showOverlays;
-        contacts.show(scene);
+        if (!reduced) contacts.show(scene);
         cache.valid = shadowReady = true;
       }
       desk.visible = false;
@@ -205,8 +265,7 @@ export function createSmoothView(
       scene.background = null;
       origin.set(viewport.x, viewport.y);
       blit.uniforms.rgb.value = backdrop.texture;
-      if (inset || pip) copyBackground();
-      else layer.draw(view, viewport, copyBackground, reduced);
+      copyBackground();
       if (!inset) gong.apply();
       occlusion.begin(backdrop, viewport);
       renderer.render(scene, camera);
@@ -223,24 +282,27 @@ export function createSmoothView(
         p.mesh.material = p.original;
         p.mesh.visible = p.visible;
         p.mesh.castShadow = p.cast;
+        p.mesh.receiveShadow = p.receive;
       }
     }
   }
 
   return {
     draw,
+    renderFull,
     quality(active: boolean, level: number) {
       moving = active;
-      reduced = active && level >= 2;
-      samples.value = !active ? 8 : level === 0 ? 3 : level === 1 ? 2 : 1;
+      reduced = active && level >= 1;
+      samples.value = !active ? 6 : level === 0 ? 2 : 1;
     },
     invalidate() { invalidateViews(); shadowReady = false; },
     dispose() {
-      layer.restore();
       for (const p of parts) p.lite.dispose();
       gong.dispose();
       contacts.dispose();
       table?.dispose();
+      full.dispose();
+      fullLens.dispose();
       main.backdrop.dispose();
       lens.backdrop.dispose();
       blit.dispose();

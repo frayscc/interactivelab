@@ -27,11 +27,16 @@ try {
   // Count shadow and cube-camera passes too. renderer.info resets on nested renders.
   await p.addInitScript(() => {
     window.calls = 0;
+    window.tris = 0;
     const proto = WebGL2RenderingContext.prototype;
     for (const name of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced']) {
       const draw = proto[name];
       proto[name] = function (...args) {
         window.calls++;
+        if (args[0] === this.TRIANGLES) {
+          const count = name.startsWith('drawArrays') ? args[2] : args[1];
+          window.tris += count / 3 * (name.endsWith('Instanced') ? args.at(-1) : 1);
+        }
         return draw.apply(this, args);
       };
     }
@@ -42,20 +47,12 @@ try {
   const ready = () => p.waitForFunction(() => window.__INTERACTIVE_LAB?.getBellQuality?.() === 'ready');
   const idle = () => p.waitForFunction(() => window.__INTERACTIVE_LAB.getDiagnostics().isIdle);
   const checkOutput = async (width, height) => {
-    const { output, padding, live, hitArea } = await p.evaluate(() => {
+    const dims = await p.evaluate(() => {
       const c = document.querySelector('#webgl-canvas');
-      const plate = document.querySelector('#stage-container canvas[aria-hidden="true"]');
-      const style = getComputedStyle(c);
-      const pad = ['Left', 'Right', 'Top', 'Bottom'].map(k => parseFloat(style['padding' + k]) * devicePixelRatio);
-      return {
-        output: plate && [plate.width, plate.height], live: [c.width, c.height], padding: pad,
-        hitArea: [c.clientWidth * devicePixelRatio, c.clientHeight * devicePixelRatio],
-      };
+      return [c.width, c.height, c.clientWidth === innerWidth, c.clientHeight === innerHeight,
+        document.querySelectorAll('#stage-container canvas').length];
     });
-    assert.deepEqual(output, [width, height]);
-    assert.deepEqual(hitArea, output, 'pointer target must stay full size');
-    assert.ok(Math.abs(live[0] + padding[0] + padding[1] - width) < .5);
-    assert.ok(Math.abs(live[1] + padding[2] + padding[3] - height) < .5);
+    assert.deepEqual(dims, [width, height, true, true, 1]);
   };
   const measure = async (name, travel = false) => {
     const seconds = travel || name === 'inset' ? 6 : 20;
@@ -78,7 +75,7 @@ try {
           next += 750;
         }
         if (d.frames !== rows.at(-1)?.frame)
-          rows.push({ frame: d.frames, time: d.lastFrameTime, calls: window.calls, dpr: d.dpr });
+          rows.push({ frame: d.frames, time: d.lastFrameTime, calls: window.calls, tris: window.tris, dpr: d.dpr });
       } while (performance.now() - start < seconds * 1000);
       const callbackHz = +(callbacks * 1000 / (performance.now() - start)).toFixed(1);
       const canvas = document.getElementById('webgl-canvas');
@@ -89,6 +86,7 @@ try {
         webglBuffer: [canvas.width, canvas.height],
         slowFrames: dt.filter(ms => ms > (nameTarget > 30 ? 25 : 42)).length,
         p95: +dt[Math.ceil(dt.length * .95) - 1].toFixed(2),
+        trianglesPerFrame: Math.round((rows.at(-1).tris - rows[0].tris) / dt.length),
         callsPerFrame: +((rows.at(-1).calls - rows[0].calls) / dt.length).toFixed(1),
         dpr: [...new Set(rows.map(r => r.dpr))], frames: rows.length,
       };
@@ -99,10 +97,11 @@ try {
     }
     assert.ok(m.frames > 5);
     if (name === 'smooth' || name === 'smooth-camera') {
-      assert.deepEqual(m.dpr, [1], '1080p must remain full resolution');
+      assert.ok(m.dpr.every(v => v >= 2 / 3 && v <= 5 / 6));
       if (!travel) {
-        assert.ok(m.webglBuffer[0] * m.webglBuffer[1] < 1920 * 1080 * .60);
-        await checkOutput(1920, 1080);
+        assert.ok([[1600,900],[1440,810],[1280,720]].some(([w,h]) =>
+          w === m.webglBuffer[0] && h === m.webglBuffer[1]));
+        await checkOutput(...m.webglBuffer);
       }
       assert.ok(m.callsPerFrame < (travel ? 75 : 22), 'Check static cache and shadow passes');
     }
@@ -116,6 +115,11 @@ try {
     const ext = gl.getExtension('WEBGL_debug_renderer_info');
     return ext && gl.getParameter(ext.UNMASKED_RENDERER_WEBGL);
   });
+  report.defaultSamples = await p.evaluate(() => {
+    const gl = document.querySelector('#webgl-canvas').getContext('webgl2');
+    return gl.getParameter(gl.SAMPLES);
+  });
+  if (!baseline) assert.equal(report.defaultSamples, 0);
   console.log(report.renderer);
   for (const mode of baseline ? ['before'] : ['smooth', 'high']) {
     if (mode === 'high') {
@@ -139,6 +143,7 @@ try {
     assert.equal((await stats()).frames, s.frames);
     assert.equal(s.dpr, 1);
     assert.equal(s.moving, false);
+    if (!baseline) await checkOutput(1920, 1080);
     assert.equal(await p.locator('#stage-container canvas').count(), 1);
     await shot(mode + '-idle');
     if (mode === 'smooth') {
@@ -187,7 +192,7 @@ try {
       width: 1280, height: 720, deviceScaleFactor: 1.5, mobile: false,
     });
     await p.waitForTimeout(1200);
-    await checkOutput(1920, 1080);
+    await checkOutput(1600, 900);
     // Playwright's normal screenshot restores the original 1366 × 768
     // viewport. Capture through the same CDP session as the DPR override.
     const captureScaled = async name => {
@@ -202,15 +207,9 @@ try {
       window.requestAnimationFrame = fn => native(() => native(fn));
       window.restoreClock = () => { window.requestAnimationFrame = native; };
     });
-    await p.waitForFunction(() => document.querySelector('#webgl-canvas').dataset.bellScale === '80');
-    const fallback = await p.evaluate(() => {
-      const c = document.querySelector('#webgl-canvas');
-      const plate = document.querySelector('#stage-container canvas[aria-hidden="true"]');
-      window.restoreClock();
-      return { output: [plate.width, plate.height], foreground: [c.width, c.height] };
-    });
-    assert.deepEqual(fallback.output, [1920, 1080]);
-    assert.ok(fallback.foreground[0] * fallback.foreground[1] < 1920 * 1080 * .4);
+    await p.waitForFunction(() => window.__INTERACTIVE_LAB.getDiagnostics().level === 2);
+    await checkOutput(1280, 720);
+    await p.evaluate(() => window.restoreClock());
     await captureScaled('scaled-fallback');
     await cdp.send('Emulation.clearDeviceMetricsOverride');
     await click('#mode-cutaway');
@@ -224,6 +223,13 @@ try {
     assert.equal((await stats()).targetFps, 30);
     await click('#btn-tray');
     assert.equal(await p.locator('#bell-quality').isVisible(), false);
+    await click('#btn-tray');
+    await click('#btn-exp-switcher');
+    await click('[data-exp-id="electric-bell"]');
+    await ready();
+    await p.waitForTimeout(1500);
+    assert.equal((await stats()).targetFps, 60);
+    await shot('remounted');
   }
   console.log('Screenshots and report:', out);
   await writeFile(out + (baseline ? '/baseline.json' : '/results.json'), JSON.stringify(report, null, 2));

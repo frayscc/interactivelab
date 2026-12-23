@@ -27,7 +27,7 @@ export class CameraRig {
   private downPos = new THREE.Vector2();
   private lastHoverMs = 0;
   private lastHoverId: string | null = null;
-  private drag: { pointer: number; handle: DragHandleSpec; canvas: HTMLCanvasElement } | null = null;
+  private drag: { pointer: number; handle: DragHandleSpec; canvas: HTMLElement } | null = null;
   private dragPlane = new THREE.Plane();
   private dragIntersect = new THREE.Vector3();
   private dragOffset = new THREE.Vector3();
@@ -43,7 +43,7 @@ export class CameraRig {
 
   public activePresetId: string | null = null;
 
-  constructor(host: StageHost, canvas: HTMLCanvasElement, callbacks: CameraRigCallbacks) {
+  constructor(host: StageHost, canvas: HTMLElement, callbacks: CameraRigCallbacks) {
     this.host = host;
 
     this.host.controls.addEventListener('start', () => {

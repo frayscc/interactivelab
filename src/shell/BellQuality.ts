@@ -60,10 +60,8 @@ export class BellQuality {
     }
     if (this.start && now - this.start < 1000) return;
     const d = this.host.getDiagnostics();
-    // Output resolution stays constant even when the WebGL layer covers
-    // a subset of the display. Count browser callbacks separately from draws.
-    const w = Math.floor(window.innerWidth * d.dpr), h = Math.floor(window.innerHeight * d.dpr);
-    const size = w + ' × ' + h;
+    const canvas = this.host.renderer.domElement;
+    const size = canvas.width + ' × ' + canvas.height;
     if (d.isIdle) {
       if (this.start || !this.meter.textContent?.startsWith('静止')) {
         this.meter.textContent = '静止 · ' + size;
@@ -77,8 +75,7 @@ export class BellQuality {
       const hz = this.ticks * 1000 / (now - this.start);
       const times = this.intervals.sort((a, b) => a - b);
       const p95 = times[Math.ceil(times.length * 0.95) - 1];
-      const layer = this.host.renderer.domElement.dataset.bellScale;
-      this.timing.textContent = (layer ? '前景 ' + layer + '% · ' : '') + '回调 ' + hz.toFixed(0) + ' 次/秒' +
+      this.timing.textContent = '浏览器回调 ' + hz.toFixed(0) + ' 次/秒' +
         (p95 ? ' · P95 ' + p95.toFixed(1) + ' ms' : '');
       this.meter.textContent = fps.toFixed(1) + ' FPS · ' + size;
     } else {

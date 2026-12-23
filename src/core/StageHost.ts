@@ -66,7 +66,9 @@ function createWorkbenchTableTexture(): THREE.CanvasTexture {
  * On-Demand Rendering, Dynamic DPR Governor, Morph Fade System, and PIP Magnifier.
  */
 export class StageHost {
-  public readonly renderer: THREE.WebGLRenderer;
+  public renderer: THREE.WebGLRenderer;
+  private bellSurface: boolean;
+  private spare?: { renderer: THREE.WebGLRenderer; environment: THREE.Texture };
   public readonly scene: THREE.Scene;
   public readonly camera: THREE.PerspectiveCamera;
   public readonly controls: OrbitControls;
@@ -117,26 +119,14 @@ export class StageHost {
   constructor(
     canvas: HTMLCanvasElement,
     pipFrameEl: HTMLElement | null,
-    onLabelsUpdate: (defs: LabelDef[]) => void
+    onLabelsUpdate: (defs: LabelDef[]) => void,
+    initialExperiment: string,
   ) {
     this.pipFrameEl = pipFrameEl;
     this.onLabelsUpdate = onLabelsUpdate;
 
-    this.renderer = new THREE.WebGLRenderer({
-      canvas,
-      antialias: true,
-      powerPreference: 'high-performance',
-      alpha: false,
-    });
-    this.renderer.setPixelRatio(this.currentDpr);
-    this.renderer.setSize(window.innerWidth, window.innerHeight, false);
-    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
-    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.04;
-    this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    this.renderer.shadowMap.autoUpdate = false;
-    this.renderer.autoClear = false;
+    this.bellSurface = initialExperiment === 'electric-bell';
+    this.renderer = this.createRenderer(canvas, this.bellSurface);
 
     this.scene = new THREE.Scene();
     this.scene.background = this.bgReal.clone();
@@ -149,7 +139,7 @@ export class StageHost {
     this.camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.005, 4.0);
     this.camera.position.set(0.036, 0.278, 0.258);
 
-    this.controls = new OrbitControls(this.camera, canvas);
+    this.controls = new OrbitControls(this.camera, canvas.parentElement!);
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.08;
     this.controls.minDistance = 0.052;
@@ -216,9 +206,50 @@ export class StageHost {
     this.scene.add(this.schematicGridGroup);
   }
 
+  private createRenderer(canvas: HTMLCanvasElement, bell: boolean) {
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: !bell,
+      powerPreference: 'high-performance',
+      alpha: false,
+    });
+    renderer.setPixelRatio(this.currentDpr);
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.04;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.autoUpdate = false;
+    renderer.autoClear = false;
+
+    return renderer;
+  }
+
+  // Default framebuffer MSAA is immutable after context creation. Keep just
+  // one canvas in the DOM and reuse the other context at 1×1 across visits.
+  // Select before loading any GL resources for the new experiment.
+  private selectSurface(bell: boolean) {
+    if (this.bellSurface === bell) return;
+    const old = this.renderer;
+    const next = this.spare?.renderer ?? this.createRenderer(document.createElement('canvas'), bell);
+    const environment = this.spare?.environment ?? createFallbackStudioEnvironment(next);
+    next.domElement.id = old.domElement.id;
+    old.domElement.replaceWith(next.domElement);
+    old.setSize(1, 1, false);
+    this.spare = { renderer: old, environment: this.defaultEnvironment };
+    this.renderer = next;
+    this.defaultEnvironment = this.scene.environment = environment;
+    next.setPixelRatio(this.currentDpr);
+    next.setSize(window.innerWidth, window.innerHeight, false);
+    next.shadowMap.needsUpdate = true;
+    this.bellSurface = bell;
+  }
+
   private boardVisibility = 1;
 
   public createContext(experimentId: string): StageHostContext {
+    this.selectSurface(experimentId === 'electric-bell');
     return {
       scene: this.scene,
       camera: this.camera,
@@ -484,7 +515,9 @@ export class StageHost {
 
   private drawView(camera: THREE.Camera, inset: boolean): void {
     if (this.pacing.smooth && this.studioProfile?.renderSmooth) {
-      this.studioProfile.renderSmooth(this.scene, camera, this.studioTableMesh, inset, this.pipEnabled);
+      this.studioProfile.renderSmooth(this.scene, camera, this.studioTableMesh, inset);
+    } else if (this.studioProfile?.renderFull) {
+      this.studioProfile.renderFull(this.scene, camera, inset);
     } else {
       this.renderer.render(this.scene, camera);
     }
@@ -513,12 +546,7 @@ export class StageHost {
     this.frames++;
     const w = window.innerWidth;
     const h = window.innerHeight;
-    // A 1080p projector at 150% desktop scaling exposes only 1280×720
-    // CSS pixels. Keep native detail within the same 2 MP motion budget.
-    const budget = Math.sqrt((1920 * 1080) / (w * h));
-    const dpr = this.pacing.smooth
-      ? Math.min(window.devicePixelRatio, this.pacing.moving ? budget : Math.max(1, budget))
-      : this.pacing.dpr;
+    const dpr = this.pacing.pixelRatio(w, h, window.devicePixelRatio);
     if (this.currentDpr !== dpr) {
       this.currentDpr = dpr;
       this.renderer.setPixelRatio(this.currentDpr);

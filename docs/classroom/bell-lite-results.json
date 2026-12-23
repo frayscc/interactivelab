@@ -1,0 +1,94 @@
+{
+  "browser": "159.0.8154.110",
+  "errors": [],
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+  "defaultSamples": 0,
+  "smooth": {
+    "fps": 60,
+    "callbackHz": 60,
+    "webglBuffer": [
+      1600,
+      900
+    ],
+    "slowFrames": 0,
+    "p95": 16.7,
+    "trianglesPerFrame": 16251,
+    "callsPerFrame": 15.2,
+    "dpr": [
+      0.8333333333333334
+    ],
+    "frames": 1201,
+    "systemGPU": {
+      "utilization": 16.107355363233953,
+      "watts": 0.15880520757489489
+    }
+  },
+  "smooth-camera": {
+    "fps": 60,
+    "callbackHz": 60.1,
+    "webglBuffer": [
+      1600,
+      900
+    ],
+    "slowFrames": 0,
+    "p95": 16.7,
+    "trianglesPerFrame": 66232,
+    "callsPerFrame": 44.5,
+    "dpr": [
+      0.8333333333333334
+    ],
+    "frames": 361
+  },
+  "inset": {
+    "fps": 60,
+    "callbackHz": 60,
+    "webglBuffer": [
+      1600,
+      900
+    ],
+    "slowFrames": 0,
+    "p95": 16.8,
+    "trianglesPerFrame": 24236,
+    "callsPerFrame": 25.2,
+    "dpr": [
+      0.8333333333333334
+    ],
+    "frames": 361
+  },
+  "high": {
+    "fps": 30,
+    "callbackHz": 60,
+    "webglBuffer": [
+      1920,
+      1080
+    ],
+    "slowFrames": 0,
+    "p95": 33.4,
+    "trianglesPerFrame": 431826,
+    "callsPerFrame": 233.2,
+    "dpr": [
+      1
+    ],
+    "frames": 601,
+    "systemGPU": {
+      "utilization": 69.77486182570084,
+      "watts": 2.814359336114648
+    }
+  },
+  "high-camera": {
+    "fps": 30,
+    "callbackHz": 60,
+    "webglBuffer": [
+      1920,
+      1080
+    ],
+    "slowFrames": 0,
+    "p95": 33.4,
+    "trianglesPerFrame": 425745,
+    "callsPerFrame": 226.1,
+    "dpr": [
+      1
+    ],
+    "frames": 181
+  }
+}

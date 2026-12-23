@@ -37,6 +37,17 @@ try {
     const now = 20 + n * 1000 / 60 + (n % 2 ? -1.25 : 1.25);
     assert.ok(jitter.shouldDraw(now, true, true), 'missed a jittered 60 Hz refresh');
   }
+  for (const [level, width, height] of [[0,1600,900], [1,1440,810], [2,1280,720]]) {
+    jitter.level = level;
+    for (const zoom of [1, 1.25, 1.5]) {
+      const ratio = jitter.pixelRatio(1920 / zoom, 1080 / zoom, zoom);
+      assert.equal(Math.floor(1920 / zoom * ratio), width);
+      assert.equal(Math.floor(1080 / zoom * ratio), height);
+    }
+    assert.equal(jitter.pixelRatio(1280, 720, 1), 1);
+  }
+  jitter.reset();
+  assert.equal(jitter.pixelRatio(1920, 1080, 1), 1);
   const hitch = new ClassroomPacer();
   hitch.smooth = true;
   for (let n = 0; n < 300; n++) {
