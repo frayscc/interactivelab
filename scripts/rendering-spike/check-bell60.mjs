@@ -212,11 +212,7 @@ try {
     await p.evaluate(() => window.restoreClock());
     await captureScaled('scaled-fallback');
     await cdp.send('Emulation.clearDeviceMetricsOverride');
-    await click('#mode-cutaway');
-    await p.waitForTimeout(1400);
-    await shot('cutaway');
-    await click('#mode-real');
-    await p.waitForTimeout(1400);
+    assert.equal(await p.locator('#mode-cutaway').count(), 0);
     await click('#btn-exp-switcher');
     await click('[data-exp-id="electromagnetic-relay"]');
     await p.waitForFunction(() => window.__INTERACTIVE_LAB?.experimentId === 'electromagnetic-relay');

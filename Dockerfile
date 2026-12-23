@@ -12,6 +12,7 @@ COPY tsconfig.json vite.config.ts index.html ./
 COPY src ./src
 COPY public ./public
 
+ARG VITE_CLASSROOM_TEST=0
 RUN npm run build
 
 # Stage 2: Lightweight Nginx static server for classroom / school server deployment

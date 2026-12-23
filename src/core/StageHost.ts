@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'meshoptimizer';
+import { createStudioPilot, studioPixelRatio, type StudioQuality } from './StudioPilot';
 import { ClassroomPacer } from './ClassroomPacer';
 import { createClassroomStudio, loadStudioAssets, disposeGltf } from './ClassroomStudio';
 import { createFallbackStudioEnvironment } from './StudioEnvironment';
@@ -68,6 +69,10 @@ function createWorkbenchTableTexture(): THREE.CanvasTexture {
 export class StageHost {
   public renderer: THREE.WebGLRenderer;
   private bellSurface: boolean;
+  private readonly pilotExperiment: string | null;
+  private studioPilot = false;
+  private studioQuality: StudioQuality = 'classroom';
+
   private spare?: { renderer: THREE.WebGLRenderer; environment: THREE.Texture };
   public readonly scene: THREE.Scene;
   public readonly camera: THREE.PerspectiveCamera;
@@ -121,11 +126,13 @@ export class StageHost {
     pipFrameEl: HTMLElement | null,
     onLabelsUpdate: (defs: LabelDef[]) => void,
     initialExperiment: string,
+    pilot = false,
   ) {
     this.pipFrameEl = pipFrameEl;
     this.onLabelsUpdate = onLabelsUpdate;
 
-    this.bellSurface = initialExperiment === 'electric-bell';
+    this.pilotExperiment = pilot ? initialExperiment : null;
+    this.bellSurface = initialExperiment === 'electric-bell' && !pilot;
     this.renderer = this.createRenderer(canvas, this.bellSurface);
 
     this.scene = new THREE.Scene();
@@ -249,8 +256,11 @@ export class StageHost {
   private boardVisibility = 1;
 
   public createContext(experimentId: string): StageHostContext {
-    this.selectSurface(experimentId === 'electric-bell');
+    this.studioPilot = this.pilotExperiment === experimentId;
+    this.selectSurface(experimentId === 'electric-bell' && !this.studioPilot);
+    if (this.studioPilot) this.pacing.smooth = true;
     return {
+      studioPilot: this.studioPilot,
       scene: this.scene,
       camera: this.camera,
       setSceneView: (pose, boardVisibility) => {
@@ -271,6 +281,12 @@ export class StageHost {
       },
       disposeGltf,
       useClassroomStudio: (model, dynamicRoots, receivers, assetId = experimentId) => {
+        if (this.studioPilot) {
+          this.applyStudioProfile(renderer => createStudioPilot(
+            renderer, assetId, model, dynamicRoots, this.defaultEnvironment, () => this.requestRender(),
+          ));
+          return;
+        }
         // First paint may use the built-in studio. A late HDRI must never
         // install lights or own resources in a subsequently mounted scene.
         const mounted = this.mountId;
@@ -311,13 +327,13 @@ export class StageHost {
     this.studioProfile = profile;
     this.defaultStudioLights.visible = false;
     this.scene.add(profile.lights);
-    this.scene.environment = profile.environment.texture;
+    this.scene.environment = profile.environment?.texture ?? null;
     this.scene.environmentIntensity = profile.environmentIntensity;
     this.scene.environmentRotation.set(0, 0, 0);
     this.renderer.toneMapping = profile.toneMapping;
     this.renderer.toneMappingExposure = profile.exposure;
     this.renderer.shadowMap.type = profile.shadowMapType;
-    this.studioTableMesh.material = profile.tableMaterial;
+    this.studioTableMesh.material = profile.tableMaterial ?? this.defaultTableMaterial;
     this.lastMorph = -1;
     this.setMorph(this.morphValue);
     return () => {
@@ -342,8 +358,8 @@ export class StageHost {
     this.renderer.toneMappingExposure = 1.04;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.studioTableMesh.material = this.defaultTableMaterial;
-    profile.environment.dispose();
-    profile.tableMaterial.dispose();
+    profile.environment?.dispose();
+    profile.tableMaterial?.dispose();
     this.lastMorph = -1;
     this.setMorph(this.morphValue);
   }
@@ -453,8 +469,8 @@ export class StageHost {
       if (grp) grp.visible = schemVis;
     }
     this.schematicGridGroup.visible = m > 0.35;
-    this.studioTableMesh.visible = realAlpha > 0.2;
-    if (this.studioProfile?.tableMaterial.aoMap) {
+    this.studioTableMesh.visible = realAlpha > 0.2 && (!this.studioProfile || !!this.studioProfile.tableMaterial);
+    if (this.studioProfile?.tableMaterial?.aoMap) {
       this.studioProfile.tableMaterial.aoMapIntensity = realAlpha * this.boardVisibility;
     }
 
@@ -500,7 +516,13 @@ export class StageHost {
     this.requestRender(4);
   }
 
+  public setStudioQuality(quality: StudioQuality): void {
+    this.studioQuality = quality;
+    if (this.studioPilot) this.resetPacing();
+  }
+
   public setSmoothMotion(enabled: boolean): void {
+    if (this.studioPilot) return;
     if (this.pacing.smooth === enabled) return;
     this.pacing.smooth = enabled;
     // Let opaque apparatus depth reject hidden desk fragments before shading.
@@ -546,7 +568,9 @@ export class StageHost {
     this.frames++;
     const w = window.innerWidth;
     const h = window.innerHeight;
-    const dpr = this.pacing.pixelRatio(w, h, window.devicePixelRatio);
+    const dpr = this.studioPilot
+      ? studioPixelRatio(w, h, window.devicePixelRatio, this.studioQuality)
+      : this.pacing.pixelRatio(w, h, window.devicePixelRatio);
     if (this.currentDpr !== dpr) {
       this.currentDpr = dpr;
       this.renderer.setPixelRatio(this.currentDpr);

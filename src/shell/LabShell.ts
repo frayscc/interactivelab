@@ -12,6 +12,8 @@ import { EXPERIMENT_CATALOG } from '../core/ExperimentRegistry';
  * 2D schematic card, PIP magnifier, display/fault popover, and bottom dock to any ExperimentModule.
  */
 export class LabShell {
+  public cleanView = false;
+  private studio = false;
   public showCurrent = true;
   public showMagnet = true;
   public showLabels = true;
@@ -114,13 +116,21 @@ export class LabShell {
   // to allow for both the fixed header and the variable-height control dock.
   private frameApparatus(): void {
     const camera = this.host.camera;
-    const bounds = this.activeExperiment?.meta.overviewBounds;
+    const bounds = this.activeExperiment?.meta.overviewBounds ??
+      (this.studio ? [0.215, 0.92] : null);
     const top = document.getElementById('top-bar')!.getBoundingClientRect().bottom;
-    const bottom = document.getElementById('bottom-dock')!.getBoundingClientRect().top;
+    const dock = document.getElementById('bottom-dock')!;
+    let bottom = dock.getBoundingClientRect().top;
+    // Reserve two lines even for a short caption. Changing the telemetry
+    // must not pan the camera during a swing or a single step.
+    if (this.studio && document.body.classList.contains('studio')) {
+      const controls = dock.querySelector('.controls-row')!.getBoundingClientRect();
+      bottom = Math.min(bottom, controls.top - 5.2 * parseFloat(getComputedStyle(dock).fontSize));
+    }
     this.elTray.style.bottom = (window.innerHeight - bottom + 10) + 'px';
     const recording = !this.notebookCard.classList.contains('hidden');
     const side = this.practiceMode ? document.querySelector<HTMLElement>('.reading-practice') :
-      this.diagramOpen && this.activeExperiment?.meta.modelUrl.endsWith('/circuit-bench.glb') ? this.diagramCard : null;
+      this.diagramOpen && (this.studio || this.activeExperiment?.meta.modelUrl.endsWith('/circuit-bench.glb')) ? this.diagramCard : null;
     if (recording) {
       this.notebookCard.style.top = (top + 10) + 'px';
       this.notebookCard.style.maxHeight = (bottom - top - 20) + 'px';
@@ -149,9 +159,10 @@ export class LabShell {
     if (this.audioEnabled) exp.unlockAudio();
   }
 
-  public bindExperiment(exp: ExperimentModule): void {
+  public bindExperiment(exp: ExperimentModule, studio = false): void {
+    this.studio = studio;
     this.activeExperiment = exp;
-    this.bellQuality.bind(exp.meta.id === 'electric-bell');
+    this.bellQuality.bind(!studio && exp.meta.id === 'electric-bell');
     this.stepNotice = null;
     this.lastPillTexts = ['', '', ''];
     this.lastStage = -99;
@@ -170,7 +181,7 @@ export class LabShell {
     const { meta } = exp;
     document.title = `${meta.title} · 3D 物理实验室`;
     this.elAppTitle.textContent = meta.title;
-    this.renderExperimentSwitcher(meta.id);
+    if (!studio) this.renderExperimentSwitcher(meta.id);
     this.notebook.bind(exp);
     const engine = meta.chapter === '内能的利用';
     const current = engine || !!exp.observations || meta.modelUrl.endsWith('/circuit-bench.glb') || ['电与磁', '电功率', '欧姆定律'].includes(meta.chapter)
@@ -444,7 +455,6 @@ export class LabShell {
 
     // Top Segmented Control (Physical / Cutaway / 3D Schematic)
     document.getElementById('mode-real')!.addEventListener('click', () => this.animateMorphTo(0));
-    document.getElementById('mode-cutaway')!.addEventListener('click', () => this.animateMorphTo(0.52));
     document.getElementById('mode-schem')!.addEventListener('click', () => this.animateMorphTo(1));
 
     // Presentation Mode
@@ -710,22 +720,18 @@ export class LabShell {
   }
 
   private syncMorphUI(m: number): void {
-    const isReal = m < 0.22;
-    const isCut = m >= 0.22 && m <= 0.78;
-    const isSchem = m > 0.78;
+    const isReal = m < 0.5;
+    const isSchem = !isReal;
     const elR = document.getElementById('mode-real')!;
-    const elC = document.getElementById('mode-cutaway')!;
     const elS = document.getElementById('mode-schem')!;
     elR.classList.toggle('active', isReal);
     elR.setAttribute('aria-selected', String(isReal));
-    elC.classList.toggle('active', isCut);
-    elC.setAttribute('aria-selected', String(isCut));
     elS.classList.toggle('active', isSchem);
     elS.setAttribute('aria-selected', String(isSchem));
   }
 
   public syncTelemetry(nowMs: number, tel: ExperimentTelemetry, rendered: boolean): void {
-    if (this.activeExperiment?.meta.id === 'electric-bell' && !this.elTray.classList.contains('hidden')) {
+    if ((this.studio || this.activeExperiment?.meta.id === 'electric-bell') && !this.elTray.classList.contains('hidden')) {
       this.bellQuality.update(nowMs, rendered);
     }
     if(this.activeExperiment && this.practiceMode !== !!this.activeExperiment.practiceMode){
@@ -775,6 +781,13 @@ export class LabShell {
     const manualMove = !tel.playing && tel.hasActiveVisuals && rendered;
     if (!manualMove && nowMs - this.lastUiSyncMs < 65 && tel.activeStage === this.lastStage) return;
     this.lastUiSyncMs = nowMs;
+    if (this.studio) {
+      // A sentence changing every strike is unreadable at normal playback.
+      const cycle = this.activeExperiment?.meta.id === 'electric-bell' && tel.playing &&
+        tel.switchClosed && tel.simSpeed > 0.2 && tel.faultId === 'none';
+      document.body.classList.toggle('continuous-bell', cycle);
+      document.body.classList.toggle('faulted', !!tel.faultId && !['normal', 'none'].includes(tel.faultId));
+    }
     this.notebook.sync();
     if (tel.faultId && this.faultSelect.value !== tel.faultId) this.faultSelect.value = tel.faultId;
     if (Number(this.elSliderSpeed.value) !== tel.simSpeed) this.syncSpeedUI(tel.simSpeed);

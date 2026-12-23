@@ -156,17 +156,9 @@ export class CoilPhysics {
       this.settledAtBalance = false;
       this.playing = true;
       this.stepActive = true;
-      // If starting from 乙(90°), stay at stage 1; if from 甲(0°), advance until reaching balance (stage 2)
-      const deg = this.thetaDeg;
-      if (deg < 82) {
-        this.stepTargetStage = 2;
-      } else if (deg > 98) {
-        this.stepTargetStage = 2;
-      } else {
-        this.stepActive = false;
-        this.stepTargetStage = null;
-        this.playing = false;
-      }
+      // Stage 2 requires current. Even at 乙 (90°) the blade must make
+      // contact and energize the stationary coil before the solver pauses.
+      this.stepTargetStage = 2;
       this.callbacks.onSwitchToggle?.(true);
       this.updateDerivedState();
       return;

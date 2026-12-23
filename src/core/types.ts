@@ -103,9 +103,9 @@ export interface StudioProfile {
   renderSmooth?(scene: THREE.Scene, camera: THREE.Camera, desk: THREE.Mesh, inset: boolean): void;
   beforeDraw?(morph: number, invalidate: boolean): void;
   dispose?(): void;
-  environment: THREE.WebGLRenderTarget;
+  environment?: THREE.WebGLRenderTarget;
   lights: THREE.Group;
-  tableMaterial: THREE.MeshStandardMaterial;
+  tableMaterial?: THREE.MeshStandardMaterial;
   background: THREE.Color;
   toneMapping: THREE.ToneMapping;
   shadowMapType: THREE.ShadowMapType;
@@ -134,6 +134,7 @@ export type DragHandleSpec = {
 });
 
 export interface StageHostContext {
+  readonly studioPilot?: boolean;
   scene: THREE.Scene;
   camera: THREE.PerspectiveCamera;
   /** Match the orbit pivot and table occlusion to a guided camera move. */

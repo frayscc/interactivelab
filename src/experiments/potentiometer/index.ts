@@ -53,7 +53,7 @@ class Potentiometer extends Instrument {
     cameraPresets: [
       { id: 'overview', label: '全景', morph: 0, pos: [0.054, 0.335, 0.249], target: [0, 0.02, 0] },
       { id: 'rotor', label: '单看电位器', morph: 1, ...cut },
-      { id: 'contacts', label: '三脚接线', morph: 0.5, ...tabs },
+      { id: 'contacts', label: '三脚接线', morph: 0, ...tabs },
       { id: 'player', label: '随身听', morph: 0, pos: [0.07, 0.181, 0.077], target: [0.069, 0.03, -0.026] },
     ],
     pipTargets: [

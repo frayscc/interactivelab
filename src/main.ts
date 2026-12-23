@@ -3,6 +3,7 @@ import { CameraRig } from './core/CameraRig';
 import { LabelProjector } from './core/LabelProjector';
 import { LabShell } from './shell/LabShell';
 import { createExperimentById, resolveInitialExperimentId } from './core/ExperimentRegistry';
+import { pilots } from './studio/catalog';
 import type { ExperimentModule } from './core/types';
 
 async function bootstrap(): Promise<void> {
@@ -23,7 +24,10 @@ async function bootstrap(): Promise<void> {
   ];
 
   const labels = new LabelProjector(labelsLayer, hudPanels);
-  const host = new StageHost(canvas, pipFrame, defs => labels.setItems(defs), initialExperiment);
+  const params = new URLSearchParams(location.search);
+  const isPilot = params.get('lab') === 'studio' && params.get('exp') === initialExperiment &&
+    pilots.some(p => p.id === initialExperiment);
+  const host = new StageHost(canvas, pipFrame, defs => labels.setItems(defs), initialExperiment, isPilot);
 
   let activeExp: ExperimentModule | null = null;
   let shell!: LabShell;
@@ -69,9 +73,12 @@ async function bootstrap(): Promise<void> {
 
     const exp = await createExperimentById(expId);
     shell.prepareAudio(exp);
-    await exp.mount(host.createContext(exp.meta.id));
+    const context = host.createContext(exp.meta.id);
+    const studio = context.studioPilot ? import('./studio/controls') : null;
+    await exp.mount(context);
     activeExp = exp;
-    shell.bindExperiment(exp);
+    shell.bindExperiment(exp, !!studio);
+    if (studio) (await studio).installControls(exp.meta.id, host, shell);
 
     const url = new URL(window.location.href);
     url.searchParams.set('exp', exp.meta.id);
@@ -95,11 +102,21 @@ async function bootstrap(): Promise<void> {
     };
   }
 
+  const testing = params.get('bench') === '1' && pilots.some(p => p.id === initialExperiment);
   shell = new LabShell(host, rig, labels, expId => {
+    if (testing) {
+      const url = new URL(location.href);
+      url.searchParams.set('exp', expId);
+      location.assign(url);
+      return;
+    }
     void loadExperiment(expId);
   });
 
   await loadExperiment(initialExperiment);
+  const monitor = testing
+    ? (await import('./studio/monitor')).monitorPerformance(host, initialExperiment, isPilot)
+    : undefined;
 
   window.addEventListener('resize', () => {
     host.resize(window.innerWidth, window.innerHeight);
@@ -131,8 +148,8 @@ async function bootstrap(): Promise<void> {
 
     const visualActive = activeExp.syncVisuals(dt, {
       morphValue: host.getMorph(),
-      showCurrent: shell.showCurrent,
-      showMagnet: shell.showMagnet,
+      showCurrent: !shell.cleanView && shell.showCurrent,
+      showMagnet: !shell.cleanView && shell.showMagnet,
     });
 
     if (physMoved || morphMoved || camMoved) {
@@ -140,6 +157,7 @@ async function bootstrap(): Promise<void> {
     }
 
     const didRender = host.renderIfNeeded(visualActive || physMoved, camMoved || morphMoved, now);
+    monitor?.(now, didRender);
     const tel = activeExp.getTelemetry();
 
     if (didRender) {
