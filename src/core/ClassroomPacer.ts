@@ -78,7 +78,12 @@ export class ClassroomPacer {
       this.windowStart = t;
     }
 
-    const next = nextDraw(t, this.due, 1000 / this.targetFps);
+    // Keep the 60 Hz deadline phase through small scheduling jitters. A late
+    // callback followed by an early one must not cost an entire refresh.
+    const period = 1000 / this.targetFps;
+    const next = this.smooth
+      ? (t + 3 < this.due ? this.due : (this.due && t - this.due < period ? this.due : t) + period)
+      : nextDraw(t, this.due, period);
     if (next === this.due) return false;
     this.due = next;
     if (t >= this.windowStart) this.samples++;

@@ -31,6 +31,12 @@ try {
     assert.ok(Math.abs(fps - 60) < 0.1, hz + ' Hz produced ' + fps);
     assert.equal(controller.level, 0);
   }
+  const jitter = new ClassroomPacer();
+  jitter.smooth = true;
+  for (let n = 0; n < 600; n++) {
+    const now = 20 + n * 1000 / 60 + (n % 2 ? -1.25 : 1.25);
+    assert.ok(jitter.shouldDraw(now, true, true), 'missed a jittered 60 Hz refresh');
+  }
   const hitch = new ClassroomPacer();
   hitch.smooth = true;
   for (let n = 0; n < 300; n++) {

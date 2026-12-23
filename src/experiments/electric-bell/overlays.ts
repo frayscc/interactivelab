@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {
   createSleekChevronGeometry,
   createSparkTexture,
@@ -63,6 +64,7 @@ export class BellOverlays {
       { archY: 24.0, zOff: 2.8, r: 0.00038 },
       { archY: 24.0, zOff: -2.8, r: 0.00038 },
     ];
+    const lines: THREE.BufferGeometry[] = [];
     for (const f of fluxSpecs) {
       const curve = new THREE.CubicBezierCurve3(
         s2t(D.xMagL, D.yPole + 0.4, D.zMid + f.zOff * 0.35),
@@ -71,8 +73,10 @@ export class BellOverlays {
         s2t(D.xMagR, D.yPole + 0.4, D.zMid + f.zOff * 0.35)
       );
       this.fluxCurves.push(curve);
-      this.magnetGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 24, f.r, 6, false), this.fluxLineMat));
+      lines.push(new THREE.TubeGeometry(curve, 24, f.r, 6, false));
     }
+    this.magnetGroup.add(new THREE.Mesh(mergeGeometries(lines), this.fluxLineMat));
+    lines.forEach(line => line.dispose());
 
     const fluxChevronGeo = createSleekChevronGeometry(0.0038, 0.0014, 0.0005);
     this.fluxArrowMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0 });
@@ -94,13 +98,14 @@ export class BellOverlays {
     stemGeo.rotateX(Math.PI / 2);
     const tipGeo = createSleekChevronGeometry(0.0036, 0.0016, 0.0006);
     tipGeo.rotateX(Math.PI / 2);
-    for (const fx of [D.xMagL, D.xMagR]) {
-      const stem = new THREE.Mesh(stemGeo, this.forceArrowMat);
-      stem.position.copy(s2t(fx, 14.5, D.zMid + 8.5));
-      const head = new THREE.Mesh(tipGeo, this.forceArrowMat);
-      head.position.copy(s2t(fx, 10.8, D.zMid + 8.5));
-      this.forceArrowGroup.add(stem, head);
-    }
+    stemGeo.deleteAttribute('uv');
+    const arrow = mergeGeometries([stemGeo, tipGeo.translate(0, 0, 0.0037)]);
+    stemGeo.dispose();
+    tipGeo.dispose();
+    const forces = new THREE.InstancedMesh(arrow, this.forceArrowMat, 2);
+    forces.setMatrixAt(0, new THREE.Matrix4().makeTranslation(s2t(D.xMagL, 14.5, D.zMid + 8.5)));
+    forces.setMatrixAt(1, new THREE.Matrix4().makeTranslation(s2t(D.xMagR, 14.5, D.zMid + 8.5)));
+    this.forceArrowGroup.add(forces);
     this.magnetGroup.add(this.forceArrowGroup);
     this.group.add(this.magnetGroup);
 
@@ -127,6 +132,7 @@ export class BellOverlays {
         transparent: true,
         opacity: 0,
         side: THREE.DoubleSide,
+        forceSinglePass: true,
         depthWrite: false,
       });
       const mesh = new THREE.Mesh(ringWaveGeo, mat);
@@ -233,9 +239,8 @@ export class BellOverlays {
   }
 
   public dispose(): void {
-    this.currentInstanced.dispose();
-    this.fluxInstanced.dispose();
     this.group.traverse(obj => {
+      if (obj instanceof THREE.InstancedMesh) obj.dispose();
       const m = obj as THREE.Mesh;
       if (m.geometry) m.geometry.dispose();
       if (m.material) {

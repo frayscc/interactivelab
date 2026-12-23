@@ -1,5 +1,8 @@
 import * as T from 'three';
 import { FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
+import { gongSurface } from './gong';
+import { foreground } from './foreground';
+import { cachedOcclusion } from './occlusion';
 import { contactShadows } from './contactShadows';
 import { softenReceiver } from '../../../core/ClassroomLighting';
 
@@ -50,6 +53,12 @@ export function createSmoothView(
   const key = lights.children[0] as T.DirectionalLight;
   const actors = parts.filter(p => p.actor);
   const fixed = parts.filter(p => !p.actor);
+  const occlusion = cachedOcclusion();
+  const dome = meshes.get('bell_dome')!;
+  const gong = gongSurface(renderer, dome);
+  occlusion.attach(gong.material);
+  for (const p of actors) occlusion.attach(p.lite);
+  occlusion.attach(contacts.material);
   const fill = lights.children[1] as T.DirectionalLight;
   const viewport = new T.Vector4();
   const origin = new T.Vector2();
@@ -64,38 +73,49 @@ export function createSmoothView(
     }),
   });
   const main = makeCache(), lens = makeCache();
-  const invalidateViews = () => { main.valid = lens.valid = false; };
+  const layer = foreground(renderer);
+  const invalidateViews = () => {
+    layer.restore();
+    main.valid = lens.valid = false;
+  };
   const blit = new T.ShaderMaterial({
     uniforms: {
       rgb: { value: main.backdrop.texture },
-      zBuffer: { value: main.backdrop.depthTexture },
       origin: { value: origin },
     },
-    depthFunc: T.AlwaysDepth, blending: T.NoBlending, toneMapped: false,
+    depthTest: false, depthWrite: false, blending: T.NoBlending, toneMapped: false,
     vertexShader: 'void main(){gl_Position=vec4(position.xy,0.,1.);}',
     fragmentShader: `
       uniform vec2 origin;
       uniform sampler2D rgb;
-      uniform highp sampler2D zBuffer;
       void main(){
         ivec2 pixel=ivec2(gl_FragCoord.xy-origin);
-        gl_FragDepth=texelFetch(zBuffer,pixel,0).r;
         gl_FragColor=texelFetch(rgb,pixel,0);
       }`,
   });
   const quad = new FullScreenQuad(blit);
+  const copyBackground = () => {
+    renderer.clear();
+    quad.render(renderer);
+  };
   const clear = new T.Color();
   let table: T.MeshStandardMaterial | undefined;
-  let moving = false;
+  let moving = false, reduced = false;
   let shadowReady = false;
   let overlays: T.Object3D | undefined;
 
-  function draw(scene: T.Scene, camera: T.Camera, desk: T.Mesh, inset: boolean) {
+  function draw(scene: T.Scene, camera: T.Camera, desk: T.Mesh, inset: boolean, pip: boolean) {
     const real = !model.userData.bellMorph;
+    if (!moving || !real || pip) layer.restore();
     const background = scene.background;
     const deskMaterial = desk.material as T.MeshStandardMaterial;
     const deskVisible = desk.visible;
-    overlays ??= scene.getObjectByName('electric_bell_overlays');
+    if (!overlays) {
+      overlays = scene.getObjectByName('electric_bell_overlays');
+      overlays?.traverse(object => {
+        if (object instanceof T.Mesh || object instanceof T.Sprite) occlusion.attach(object.material);
+      });
+    }
     const showOverlays = overlays?.visible;
     table ??= lightweight(deskMaterial, lut, sky, samples);
     table.aoMapIntensity = deskMaterial.aoMapIntensity;
@@ -115,7 +135,7 @@ export function createSmoothView(
         p.original = src;
         p.visible = mesh.visible;
         p.cast = mesh.castShadow;
-        if (!p.actor && (lite.emissiveIntensity !== src.emissiveIntensity || !lite.emissive.equals(src.emissive))) {
+        if ((!p.actor || mesh === dome) && (lite.emissiveIntensity !== src.emissiveIntensity || !lite.emissive.equals(src.emissive))) {
           invalidateViews();
         }
         lite.emissive.copy(src.emissive);
@@ -148,6 +168,7 @@ export function createSmoothView(
       const { previous, backdrop } = cache;
       renderer.getCurrentViewport(viewport);
       if (!view.equals(previous) || viewport.z !== backdrop.width || viewport.w !== backdrop.height) {
+        if (!inset) layer.restore();
         previous.copy(view);
         backdrop.setSize(viewport.z, viewport.w);
         cache.valid = false;
@@ -168,6 +189,12 @@ export function createSmoothView(
         } finally {
           renderer.setRenderTarget(null);
         }
+        if (!inset) {
+          scene.background = null;
+          desk.visible = false;
+          for (const p of fixed) p.mesh.visible = false;
+          gong.capture(scene, camera, view, viewport.z, viewport.w);
+        }
         for (const p of actors) p.mesh.visible = p.visible;
         overlays.visible = !!showOverlays;
         contacts.show(scene);
@@ -178,10 +205,13 @@ export function createSmoothView(
       scene.background = null;
       origin.set(viewport.x, viewport.y);
       blit.uniforms.rgb.value = backdrop.texture;
-      blit.uniforms.zBuffer.value = backdrop.depthTexture;
-      quad.render(renderer);
+      if (inset || pip) copyBackground();
+      else layer.draw(view, viewport, copyBackground, reduced);
+      if (!inset) gong.apply();
+      occlusion.begin(backdrop, viewport);
       renderer.render(scene, camera);
     } finally {
+      occlusion.end();
       scene.background = background;
       desk.visible = deskVisible;
       desk.material = deskMaterial;
@@ -201,11 +231,14 @@ export function createSmoothView(
     draw,
     quality(active: boolean, level: number) {
       moving = active;
+      reduced = active && level >= 2;
       samples.value = !active ? 8 : level === 0 ? 3 : level === 1 ? 2 : 1;
     },
     invalidate() { invalidateViews(); shadowReady = false; },
     dispose() {
+      layer.restore();
       for (const p of parts) p.lite.dispose();
+      gong.dispose();
       contacts.dispose();
       table?.dispose();
       main.backdrop.dispose();

@@ -484,7 +484,7 @@ export class StageHost {
 
   private drawView(camera: THREE.Camera, inset: boolean): void {
     if (this.pacing.smooth && this.studioProfile?.renderSmooth) {
-      this.studioProfile.renderSmooth(this.scene, camera, this.studioTableMesh, inset);
+      this.studioProfile.renderSmooth(this.scene, camera, this.studioTableMesh, inset, this.pipEnabled);
     } else {
       this.renderer.render(this.scene, camera);
     }
@@ -528,7 +528,7 @@ export class StageHost {
 
     this.renderer.setScissorTest(false);
     this.renderer.setViewport(0, 0, w, h);
-    this.renderer.clear();
+    if (!this.pacing.smooth || !this.studioProfile?.renderSmooth) this.renderer.clear();
     this.drawView(this.camera, false);
 
     // Optional PIP Optical Magnifier

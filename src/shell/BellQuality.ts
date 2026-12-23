@@ -10,6 +10,10 @@ export class BellQuality {
   private preferSmooth = true;
   private start = 0;
   private frames = 0;
+  private ticks = 0;
+  private lastDraw = 0;
+  private readonly intervals: number[] = [];
+  private readonly timing = document.getElementById('bell-timing')!;
 
   constructor(private readonly host: StageHost) {
     try {
@@ -40,29 +44,49 @@ export class BellQuality {
   }
 
   resetMeter(): void {
-    this.start = 0;
+    this.start = this.lastDraw = this.ticks = this.intervals.length = 0;
+    this.timing.textContent = '';
     this.meter.textContent = '测量中…';
   }
 
   // Count WebGL submissions, including skipped animation ticks in elapsed time.
-  update(now: number): void {
+  update(now: number, rendered: boolean): void {
+    if (this.start) {
+      this.ticks++;
+      if (rendered) {
+        if (this.lastDraw) this.intervals.push(now - this.lastDraw);
+        this.lastDraw = now;
+      }
+    }
     if (this.start && now - this.start < 1000) return;
     const d = this.host.getDiagnostics();
-    const canvas = this.host.renderer.domElement;
-    const size = canvas.width + ' × ' + canvas.height;
+    // Output resolution stays constant even when the WebGL layer covers
+    // a subset of the display. Count browser callbacks separately from draws.
+    const w = Math.floor(window.innerWidth * d.dpr), h = Math.floor(window.innerHeight * d.dpr);
+    const size = w + ' × ' + h;
     if (d.isIdle) {
       if (this.start || !this.meter.textContent?.startsWith('静止')) {
         this.meter.textContent = '静止 · ' + size;
       }
-      this.start = 0;
+      if (this.start) this.timing.textContent = '';
+      this.start = this.lastDraw = 0;
       return;
     }
     if (this.start && now - this.start < 2000) {
       const fps = (d.frames - this.frames) * 1000 / (now - this.start);
+      const hz = this.ticks * 1000 / (now - this.start);
+      const times = this.intervals.sort((a, b) => a - b);
+      const p95 = times[Math.ceil(times.length * 0.95) - 1];
+      const layer = this.host.renderer.domElement.dataset.bellScale;
+      this.timing.textContent = (layer ? '前景 ' + layer + '% · ' : '') + '回调 ' + hz.toFixed(0) + ' 次/秒' +
+        (p95 ? ' · P95 ' + p95.toFixed(1) + ' ms' : '');
       this.meter.textContent = fps.toFixed(1) + ' FPS · ' + size;
     } else {
+      this.timing.textContent = '';
+      this.lastDraw = rendered ? now : 0;
       this.meter.textContent = '测量中…';
     }
+    this.ticks = this.intervals.length = 0;
     this.start = now;
     this.frames = d.frames;
   }

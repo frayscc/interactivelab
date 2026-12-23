@@ -461,6 +461,11 @@ input:focus-visible {
 #bell-quality .tray-header {
   margin-bottom: 8px;
 }
+#bell-timing:not(:empty) {
+  margin-top: 6px;
+  font-size: 12px;
+  text-align: right;
+}
 #bell-quality button {
   justify-content: center;
   white-space: nowrap;

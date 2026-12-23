@@ -40,6 +40,7 @@ export function contactShadows(meshes: ReadonlyMap<string, T.Mesh>) {
   const box = new T.Box3(), center = new T.Vector3(), size = new T.Vector3();
   const pose = new T.Matrix4(), attr = new T.Color();
   return {
+    material,
     show(scene: T.Scene) {
       if (!shadow.parent) scene.add(shadow);
       shadow.visible = true;

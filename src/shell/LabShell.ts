@@ -726,7 +726,7 @@ export class LabShell {
 
   public syncTelemetry(nowMs: number, tel: ExperimentTelemetry, rendered: boolean): void {
     if (this.activeExperiment?.meta.id === 'electric-bell' && !this.elTray.classList.contains('hidden')) {
-      this.bellQuality.update(nowMs);
+      this.bellQuality.update(nowMs, rendered);
     }
     if(this.activeExperiment && this.practiceMode !== !!this.activeExperiment.practiceMode){
       this.practiceMode=!!this.activeExperiment.practiceMode;
