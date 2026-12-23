@@ -108,7 +108,7 @@ try {
     console.log(name, m);
     report[name] = m;
   };
-  await p.goto(base + '/?exp=electric-bell');
+  await p.goto(base + '/?lab=legacy&exp=electric-bell');
   await ready();
   report.renderer = await p.evaluate(() => {
     const gl = [...document.querySelectorAll('canvas')].map(c => c.getContext('webgl2')).find(Boolean);
@@ -212,11 +212,7 @@ try {
     await p.evaluate(() => window.restoreClock());
     await captureScaled('scaled-fallback');
     await cdp.send('Emulation.clearDeviceMetricsOverride');
-    await click('#mode-cutaway');
-    await p.waitForTimeout(1400);
-    await shot('cutaway');
-    await click('#mode-real');
-    await p.waitForTimeout(1400);
+    assert.equal(await p.locator('#mode-cutaway').count(), 0);
     await click('#btn-exp-switcher');
     await click('[data-exp-id="electromagnetic-relay"]');
     await p.waitForFunction(() => window.__INTERACTIVE_LAB?.experimentId === 'electromagnetic-relay');

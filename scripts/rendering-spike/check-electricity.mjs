@@ -31,7 +31,7 @@ export async function checkBench(id, { p, report, click, action, stats, snap, wa
     const fixedU = id === 'current-resistance';
     await click('#btn-notebook');
     await wait(150);
-    if (fixedU) assert(await p.isDisabled('#record-reading'));
+    assert.equal(await p.locator('#notebook input').count(),0);
     const values = fixedU ? [5, 10, 15, 20, 25] : [50, 20, 10, 5, 0];
     for (const [i, value] of values.entries()) {
       if (i && fixedU) {
@@ -46,7 +46,12 @@ export async function checkBench(id, { p, report, click, action, stats, snap, wa
       }, value);
       await p.waitForFunction(() => !window.__INTERACTIVE_LAB.getState().issue);
       await click('#record-reading');
-      assert(await p.isDisabled('#record-reading'));
+      const fields = p.locator('#notebook tbody tr:last-child input');
+      const entry = fixedU ? [value, 1.5, (1.5/value).toFixed(3)] : [[.5,1,1.5,2,3][i],[.05,.1,.15,.2,.3][i]];
+      for (const [index, reading] of entry.entries()) {
+        assert.equal(await fields.nth(index).inputValue(),'');
+        await fields.nth(index).fill(String(reading));
+      }
       if (i === 0) {
         await click('#plot-readings');
         assert.equal(await p.locator('#reading-chart circle').count(), 1);
@@ -55,13 +60,16 @@ export async function checkBench(id, { p, report, click, action, stats, snap, wa
     }
     const rows = (scene.rows = await p
       .locator('#notebook tbody tr')
-      .evaluateAll((list) => list.map((tr) => [...tr.cells].slice(1, 4).map((td) => Number(td.textContent)))));
+      .evaluateAll((list) => list.map((tr) => [...tr.querySelectorAll('input')].map((el) => Number(el.value)))));
+    if (!fixedU) rows.forEach(row => row.unshift(10));
     assert.equal(rows.length, 5);
     for (const [r, u, i] of rows) {
       assert.equal(fixedU ? u : r, fixedU ? 1.5 : 10);
       assert.ok(Math.abs(i - u / r) < 0.00051);
     }
     assert.equal(await p.locator('#reading-chart circle').count(), 5);
+    assert.equal(await p.locator('#reading-chart path.fit').count(), 0);
+    await click('#fit-readings');
     assert.equal(await p.locator('#reading-chart path.fit').count(), 1);
     await wait(350);
     await capture('plot');

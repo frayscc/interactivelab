@@ -40,6 +40,14 @@ export class CircuitExperiment implements ExperimentModule {
   private wiring?: Wiring;
   private reading?: ReadingPractice;
   private magnified = false;
+  get controlWarning() {
+    const p = this.p;
+    const wire = this.wiring?.message ?? '';
+    if (this.message) return this.message;
+    if (wire.includes('请先拆')) return wire;
+    return p.result.short || p.backwards || p.overload || (p.custom && p.switchClosed && p.steady)
+      ? p.issue : '';
+  }
   get practiceMode() {
     return !!this.reading?.active;
   }

@@ -42,7 +42,7 @@ page.on('response', (r) => {
   if (r.status() >= 400) report.errors.push(r.url());
 });
 try {
-  await page.goto((process.env.LAB_URL || 'http://127.0.0.1:5197/') + '?exp=four-stroke-engine');
+  await page.goto((process.env.LAB_URL || 'http://127.0.0.1:5197/') + '?lab=legacy&exp=four-stroke-engine');
   await page.waitForFunction(() => window.__INTERACTIVE_LAB?.getDiagnostics().studio, null, {
     timeout: 14000,
   });

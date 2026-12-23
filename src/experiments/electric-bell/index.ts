@@ -10,6 +10,7 @@ import type {
 } from '../../core/types';
 import {
   BELL_DIMENSIONS,
+  FAULT_DEFINITIONS,
   COMPONENT_SPECS,
   s2t,
   type ComponentId,
@@ -55,7 +56,7 @@ const ELECTRIC_BELL_META: ExperimentMeta = {
 };
 
 export class ElectricBellExperiment implements ExperimentModule {
-  public readonly meta = ELECTRIC_BELL_META;
+  public readonly meta = { ...ELECTRIC_BELL_META };
 
   private readonly abort = new AbortController();
   private quality: 'loading' | 'preview' | 'ready' | 'fallback' = 'loading';
@@ -135,12 +136,16 @@ export class ElectricBellExperiment implements ExperimentModule {
 
   public async mount(ctx: StageHostContext): Promise<void> {
     this.ctx = ctx;
+    if (ctx.studioPilot) {
+      this.meta.faults = FAULT_DEFINITIONS;
+      this.meta.modelUrl = './models/electric-bell.glb';
+    }
     const { signal } = this.abort;
     // Lighting and texture code is bell-specific. Keep its download off the
     // critical path of other experiments. Failed HD upgrades keep a usable GLB.
     const [scene, lighting] = await Promise.allSettled([
       ctx.loadGltf(this.meta.modelUrl),
-      Promise.all([import('./rendering/assets'), import('./rendering/studio')])
+      ctx.studioPilot ? null : Promise.all([import('./rendering/assets'), import('./rendering/studio')])
         .then(async ([loader, studio]) => ({
           assets: await loader.loadLighting(signal),
           create: studio.createClassroomBellStudio,
@@ -155,7 +160,7 @@ export class ElectricBellExperiment implements ExperimentModule {
     if (scene.status === 'fulfilled' && lighting.status === 'fulfilled') {
       model = scene.value;
       classroom = lighting.value;
-      this.quality = 'preview';
+      this.quality = ctx.studioPilot ? 'ready' : 'preview';
     } else {
       if (scene.status === 'fulfilled') ctx.disposeGltf(scene.value);
       console.warn('Classroom bell assets unavailable. Loading built-in model.');
@@ -168,13 +173,13 @@ export class ElectricBellExperiment implements ExperimentModule {
     }
     model.name = 'electric_bell_root';
     this.modelRoot = model;
-    this.brassDirectionMap = upgradeBellMaterials(model);
+    if (!ctx.studioPilot) this.brassDirectionMap = upgradeBellMaterials(model);
     const captureMaterials = new Set<THREE.Material>();
     model.traverse(object => {
       if (!(object instanceof THREE.Mesh)) return;
       for (const material of Array.isArray(object.material) ? object.material : [object.material]) captureMaterials.add(material);
     });
-    this.restoreStudio = ctx.applyStudioProfile(renderer => {
+    if (!ctx.studioPilot) this.restoreStudio = ctx.applyStudioProfile(renderer => {
       const profile = classroom
         ? classroom.create(renderer, model, classroom.assets, signal, ready => {
             this.quality = ready ? 'ready' : 'fallback';
@@ -251,6 +256,11 @@ export class ElectricBellExperiment implements ExperimentModule {
     ctx.setSwitchHitbox(this.switchHitbox);
     ctx.setPickableMeshes(pickableMeshes, m => this.meshToComponent.get(m as THREE.Mesh) ?? this.resolveComponentId(m));
     ctx.registerFadeBuckets(realisticGroups, [schematicOnlyGroup, schematicCoilsGroup]);
+    if (ctx.studioPilot) {
+      ctx.useClassroomStudio(model, [
+        this.movingArmatureNode, this.switchLeverNode, this.bellGongNode, this.contactScrewNode,
+      ], []);
+    }
     // Assign only after component-level material cloning. The probe textures
     // are owned by this experiment and never affect other shared materials.
     for (const [name, probe] of this.localReflections) {
@@ -283,11 +293,16 @@ export class ElectricBellExperiment implements ExperimentModule {
     ctx.setLabels(labels);
   }
 
+  // An open circuit can also result from a fault with the knife closed.
+  private trackStillness(): boolean {
+    return !this.physics.switchClosed || (!!this.ctx?.studioPilot && this.physics.faultMode !== 'none');
+  }
+
   private openBellChanged = false;
   private openBellVisuals = false;
   public updatePhysics(dtRealSec: number): boolean {
     const p = this.physics;
-    if (p.switchClosed) return p.update(dtRealSec);
+    if (!this.trackStillness()) return p.update(dtRealSec);
 
     // The solver still integrates while the switch is open. Wake the WebGL
     // stage only for actual pose, vibration, current or overlay changes.
@@ -364,7 +379,7 @@ export class ElectricBellExperiment implements ExperimentModule {
         (opts.showMagnet && snap.magnetism > 0.04) ||
         ((opts.showCurrent || opts.showMagnet) && snap.sparkIntensity > 0.01)));
 
-    if (!snap.switchClosed) {
+    if (this.trackStillness()) {
       this.openBellVisuals = this.openBellChanged || overlaysActive || geomChanged;
       return this.openBellVisuals;
     }
@@ -376,7 +391,10 @@ export class ElectricBellExperiment implements ExperimentModule {
     const hasMag = snap.magnetism > 0.14;
 
     let caption: string;
-    if (snap.stage === -1) {
+    if (this.ctx?.studioPilot && snap.switchClosed && snap.faultMode !== 'none') {
+      const fault = FAULT_DEFINITIONS.find(f => f.id === snap.faultMode)!;
+      caption = fault.label + ' · ' + fault.symptom;
+    } else if (snap.stage === -1) {
       caption = '开关 S 已断开：闸刀向上抬起，总回路断路、无电流与磁性，小锤静止。';
     } else {
       caption = STAGE_METADATA[snap.stage].detail;
@@ -388,16 +406,24 @@ export class ElectricBellExperiment implements ExperimentModule {
         { text: snap.circuitClosed ? '通路' : '断路', dotClass: snap.circuitClosed ? 'on-current' : '' },
         { text: hasMag ? '左N右S' : '无磁性', dotClass: hasMag ? 'on-magnet' : '' },
       ],
+      faultId: snap.faultMode,
       activeStage: snap.stage,
       caption,
       playing: snap.playing,
       switchClosed: snap.switchClosed,
       simSpeed: snap.simSpeed,
       showPoleBadges: hasMag,
-      hasActiveVisuals: !snap.switchClosed
+      hasActiveVisuals: this.trackStillness()
         ? this.openBellVisuals
         : snap.playing || snap.isStepping || this.overlays.hasActiveTransients(),
     };
+  }
+
+  public setFault(id: string): void {
+    const fault = FAULT_DEFINITIONS.find(f => f.id === id);
+    if (!fault) return;
+    this.physics.setFaultMode(fault.id);
+    this.ctx?.requestRender(8);
   }
 
   public togglePlay(): void {

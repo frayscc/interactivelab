@@ -24,11 +24,6 @@ class SpecificHeat extends ThermalBench {
         label: '同温升计时',
         title: '换一组实验。比较相同时间的温升，或分别升高 30 ℃ 所用的时间。',
       },
-      {
-        id: 'sensor',
-        label: '自动记录',
-        title: '模拟温度传感器，每 30 秒及到温时自动采样。打开「数据与作图」查看。',
-      },
       { id: 'clock', label: '计时 ×10', title: '在 10 倍计时与正常计时之间切换' },
     ],
     cameraPresets: [
@@ -146,7 +141,7 @@ class SpecificHeat extends ThermalBench {
   private comparisonCaption() {
     const p = this.p;
     if (p.done) return '同升 30 ℃，水用 210 s、吸热 12 600 J，油用 100 s、吸热 6 000 J。水的比热容更大。';
-    if (!p.elapsed) return '目标 50 ℃，两杯到温后各自停止加热。预测哪杯先到温，再打开「数据与作图」。';
+    if (!p.elapsed) return '目标 50 ℃，两杯到温后各自停止加热。预测哪杯先到温，再打开「实验记录」。';
     if (p.oilStopped)
       return `油在 100 s 停止加热，吸热 6 000 J。水已吸热 ${Math.round(p.energy)} J，比较两杯到温的用时。`;
     return '同样的加热功率下，先达到 50 ℃ 的液体吸收的热量更少。';
@@ -174,7 +169,7 @@ class SpecificHeat extends ThermalBench {
         : p.done
           ? '等质量、吸热相同时，水的温升较小，说明水的比热容较大。'
           : p.elapsed === 0
-            ? '每杯 100 g，初温 20 ℃。接通加热或单步前进 30 s，用「数据与作图」记录。'
+            ? '每杯 100 g，初温 20 ℃。接通加热或单步前进 30 s，用「实验记录」记录。'
             : `每杯吸热 ${p.energy.toFixed(0)} J，水升温 ${(p.water - 20).toFixed(1)} ℃，食用油升温 ${(p.oil - 20).toFixed(1)} ℃。忽略热损失。`,
       playing: p.playing,
       switchClosed: p.enabled,
@@ -183,7 +178,6 @@ class SpecificHeat extends ThermalBench {
       showPoleBadges: false,
       actionStates: {
         comparison: { label: p.equalRise ? '返回等时加热' : '同温升计时', active: p.equalRise },
-        sensor: { label: p.automatic && p.playing ? '自动记录中' : '自动记录', active: p.automatic },
         clock: { label: p.accelerated ? '计时 ×10' : '计时 ×1', active: p.accelerated },
       },
     };
@@ -197,7 +191,6 @@ class SpecificHeat extends ThermalBench {
   }
   triggerAction(id: string) {
     if (id === 'comparison') this.p.setMode(!this.p.equalRise);
-    if (id === 'sensor') this.p.setAutomatic(!this.p.automatic);
     if (id === 'clock') this.p.accelerated = !this.p.accelerated;
   }
   reset() {
@@ -218,9 +211,7 @@ class SpecificHeat extends ThermalBench {
         enabled: p.enabled,
         playing: p.playing,
         equalRise: p.equalRise,
-        automatic: p.automatic,
         oilTime: p.oilTime,
-        records: p.records.length,
         oilEnergy: p.oilEnergy,
         energy: p.energy,
         done: p.done,

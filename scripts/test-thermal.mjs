@@ -10,7 +10,7 @@ try {
   const load = (id) => vite.ssrLoadModule('/src/experiments/' + id + '.ts');
   const { Cycle, chamber } = await load('four-stroke-engine/physics');
   const { Heating } = await load('specific-heat/physics');
-  const { heatMeasurement, heatGraph } = await load('specific-heat/notebook');
+  const { heatGraph } = await load('specific-heat/notebook');
   const p = new Cycle();
   for (let tick = 0; tick < 7200; tick++) {
     p.seek(tick / 10);
@@ -54,7 +54,7 @@ try {
   const trial = new Heating(),
     rows = [];
   assert(!trial.update(3));
-  rows.push(heatMeasurement(trial.read(), rows));
+  rows.push(trial.read());
   trial.togglePower();
   trial.speed = 0.1;
   trial.update(3);
@@ -68,8 +68,7 @@ try {
     eq(trial.elapsed, 30 * i);
     eq((trial.water - 20) * 420, trial.energy);
     eq((trial.oil - 20) * 200, trial.energy);
-    rows.push(heatMeasurement(trial.read(), rows));
-    assert.equal(typeof heatMeasurement(trial.read(), rows), 'string');
+    rows.push(trial.read());
   }
   assert.equal(trial.done, true);
   eq(trial.water, 50);
@@ -77,6 +76,7 @@ try {
   const graph = heatGraph(rows.reverse());
   assert.equal(graph.match(/<circle /g).length, 16);
   assert(!/NaN|undefined/.test(graph));
+  assert.match(heatGraph([{seconds:12,water:26.33,oil:35.5}]),/26\.33 ℃/);
   trial.setPlaying(true);
   assert(!trial.done);
   eq(trial.elapsed, 0);

@@ -1211,7 +1211,7 @@ body.presentation-mode .live-pill {
   max-height: calc(100dvh - 250px);
   overflow-y: auto;
 }
-#bottom-dock:has(#extra-actions-group:not(:empty)) {
+body:not(.studio) #bottom-dock:has(#extra-actions-group:not(:empty)) {
   width: min(1240px, calc(100vw - 32px));
 }
 #extra-actions-group .secondary-btn { padding-inline: 10px; }

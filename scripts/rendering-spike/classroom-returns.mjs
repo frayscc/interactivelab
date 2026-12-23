@@ -140,7 +140,6 @@ async function run(id) {
         await cycle('magnet', '[data-action=flip-magnet]');
       }
     }
-    await cycle('cutaway', '#mode-cutaway', '#mode-real');
     await cycle('schematic', '#mode-schem', '#mode-real');
   } finally {
     await p.close();

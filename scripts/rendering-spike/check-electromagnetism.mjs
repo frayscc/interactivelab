@@ -92,7 +92,7 @@ async function measure() {
 }
 
 async function select(id, first) {
-  if (first) await p.goto(base + '?exp=' + id);
+  if (first) await p.goto(base + '?lab=legacy&exp=' + id);
   else {
     await click('#btn-exp-switcher');
     await click('[data-exp-id="' + id + '"]');

@@ -19,3 +19,7 @@ assets/source/blender/textures/
 .wrangler/
 .dev.vars*
 .env*
+
+# Local classroom reference only
+/初中物理三维实验合集-72项.zip
+/releases/

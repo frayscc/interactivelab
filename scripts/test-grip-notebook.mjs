@@ -7,30 +7,37 @@ import { createServer } from 'vite';
 
 const vite = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' });
 try {
-  const { graph, measurement } = await vite.ssrLoadModule('/src/experiments/ohm/notebook.ts');
+  const { graph, validateEntry } = await vite.ssrLoadModule('/src/experiments/ohm/notebook.ts');
   for (const inverse of [false, true]) {
     const rows = [];
     for (let n = 1; n <= 5; n++) {
       const resistance = inverse ? n * 5 : 10;
       const voltage = inverse ? 1.5 : n * 0.5;
       const r = { voltage, resistance, current: voltage / resistance, issue: '' };
-      assert.equal(measurement({ ...r, issue: '断路' }, rows, inverse), '断路');
-      rows.push(measurement(r, rows, inverse));
-      assert.equal(typeof measurement(r, rows, inverse), 'string');
-      const { coefficient, svg, points } = graph(rows, inverse);
+      rows.push(r);
+      assert.equal(graph(rows, inverse).coefficient, 0, 'fitting is opt-in');
+      const { coefficient, svg, points } = graph(rows, inverse, true);
       assert(!/Infinity|NaN/.test(svg));
       assert.equal(points.length, n);
       assert.equal((svg.match(/<circle/g) ?? []).length, n);
       if (n < 3) assert.equal(coefficient, 0);
       else assert(Math.abs(coefficient - (inverse ? 1.5 : 0.1)) < 0.001);
     }
-    const c = graph(rows, inverse).coefficient;
+    const c = graph(rows, inverse, true).coefficient;
     rows[0].current *= 0.8;
-    assert.notEqual(graph(rows, inverse).coefficient, c, 'fit must use measurements');
+    assert.notEqual(graph(rows, inverse, true).coefficient, c, 'fit must use measurements');
     rows.splice(1, 3);
     assert(!graph(rows, inverse).svg.includes('class="fit"'));
   }
-  console.log('Tables tested for blocked, repeated and deleted readings, plot points and both fits.');
+  const fields = [{name:'U / V',max:3},{name:'I / A',max:.6}];
+  const read = (...row) => validateEntry('current-voltage', fields, row);
+  assert.match(read('', '0.10'), /请填写/);
+  assert.match(read('1e6', '0.10'), /非负数/);
+  assert.match(read('1.50', '0.61'), /量程/);
+  assert.deepEqual(read('１．５０', '0.160'), [1.5, .16]);
+  assert.deepEqual(read('1.5', '0.160'), [1.5, .16]);
+  assert.match(validateEntry('resistance-measurement', [...fields,{name:'R / Ω'}], ['1.5','0','']), /不能计算/);
+  console.log('Manual entry, range, repeat measurements, plot points and opt-in fits passed.');
 
   const { createHand } = await vite.ssrLoadModule('/src/experiments/ampere-rule/hand.ts');
   const parent = new Group();

@@ -88,6 +88,24 @@ try {
       assert(!coil.playing);
     }
   }
+  // 乙 starts at the balance angle. A single step must still energize
+  // both sides of the winding so their opposing forces can be inspected.
+  for (const speed of [0.05, 0.1, 0.2, 1, 2]) {
+    const coil = new CoilPhysics();
+    coil.setPreset('yi');
+    coil.setSpeed(speed);
+    coil.triggerSingleStep();
+    run(1, h => coil.step(h));
+    assert(coil.switchClosed && coil.switchAnim === 1 && coil.currentNorm > 0.08);
+    assert.equal(coil.stageIndex, 2);
+    assert(!coil.playing);
+    const current = coil.currentNorm;
+    run(1, h => coil.step(h));
+    assert.equal(coil.currentNorm, current);
+    assert.equal(coil.thetaDeg, 90);
+    assert.equal(coil.omega, 0);
+    assert.equal(coil.torqueNorm, 0);
+  }
   console.log('Coil torque direction, balance, reset and step passed');
 
   // Drive the same solver and overlay code as main.ts without mounting a GPU.

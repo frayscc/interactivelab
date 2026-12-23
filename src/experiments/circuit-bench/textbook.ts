@@ -206,9 +206,7 @@ function annotation(p: Circuit, open: boolean, shunt: boolean, short: boolean) {
   const reading = (unit: 'A' | 'V') => {
     const a = unit === 'A',
       range = a ? p.aRange : p.vRange;
-    const val = a ? p.a : p.v;
-    const n = Math.abs(val) < 1e-5 ? 0 : val;
-    return n.toFixed(a ? 3 : 2) + ' ' + unit + '  /  ' + range + ' ' + unit;
+    return '量程 ' + range + ' ' + unit;
   };
   if (warn && !(open && (p.hasA || p.hasV) && !p.regulator)) return label(180, 209, warn, red, 14);
   if (p.regulator) return label(94, 209, reading('A'), blue, 13) + label(266, 209, reading('V'), blue, 13);

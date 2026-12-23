@@ -15,3 +15,7 @@ docs
 .wrangler/
 .dev.vars*
 .env*
+
+# Exclude local classroom reference from the Docker context
+初中物理三维实验合集-72项.zip
+/releases/

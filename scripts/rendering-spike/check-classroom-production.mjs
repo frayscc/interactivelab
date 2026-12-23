@@ -42,7 +42,7 @@ const ui = async (id, s) =>
 const waitIdle = () =>
   p.waitForFunction(() => window.__INTERACTIVE_LAB.getDiagnostics().isIdle, null, { timeout: 12000 });
 async function select(id, first = false) {
-  if (first) await p.goto(base + '/?exp=' + id);
+  if (first) await p.goto(base + '/?lab=legacy&exp=' + id);
   else {
     await click('#btn-exp-switcher');
     await click('[data-exp-id="' + id + '"]');

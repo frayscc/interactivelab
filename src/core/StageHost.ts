@@ -2,10 +2,11 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'meshoptimizer';
+import { createStudioPilot, studioPixelRatio } from './StudioPilot';
 import { ClassroomPacer } from './ClassroomPacer';
 import { createClassroomStudio, loadStudioAssets, disposeGltf } from './ClassroomStudio';
 import { createFallbackStudioEnvironment } from './StudioEnvironment';
-import type { CameraPose, DragHandleSpec, LabelDef, PipTargetSpec, StageHostContext, StudioProfile } from './types';
+import type { CacheState, CameraPose, DragHandleSpec, LabelDef, PipTargetSpec, StageHostContext, StudioProfile } from './types';
 
 import { opaqueShadow } from './OpaqueShadow';
 
@@ -16,6 +17,7 @@ interface FadeMaterialEntry {
 }
 
 export interface RenderDiagnostics {
+  cache: CacheState;
   frames: number;
   lastFrameTime: number;
   targetFps: number;
@@ -68,6 +70,9 @@ function createWorkbenchTableTexture(): THREE.CanvasTexture {
 export class StageHost {
   public renderer: THREE.WebGLRenderer;
   private bellSurface: boolean;
+  private readonly pilotExperiment: string | null;
+  private studioPilot = false;
+
   private spare?: { renderer: THREE.WebGLRenderer; environment: THREE.Texture };
   public readonly scene: THREE.Scene;
   public readonly camera: THREE.PerspectiveCamera;
@@ -121,12 +126,19 @@ export class StageHost {
     pipFrameEl: HTMLElement | null,
     onLabelsUpdate: (defs: LabelDef[]) => void,
     initialExperiment: string,
+    pilot = false,
+    private readonly pilotMode: 'standard' | 'optimized' | 'adaptive' | 'efficient' = 'standard',
+    private readonly testResolution: 'default' | '1080p' | '1440p' | 'native' = 'default',
   ) {
     this.pipFrameEl = pipFrameEl;
     this.onLabelsUpdate = onLabelsUpdate;
 
-    this.bellSurface = initialExperiment === 'electric-bell';
+    this.pilotExperiment = pilot ? initialExperiment : null;
+    this.bellSurface = initialExperiment === 'electric-bell' && !pilot;
     this.renderer = this.createRenderer(canvas, this.bellSurface);
+    // Studio diagnostics count the complete frame, including snapshot, copy
+    // and magnifier passes. Three's default resets counters on every render().
+    if (pilot) this.renderer.info.autoReset = false;
 
     this.scene = new THREE.Scene();
     this.scene.background = this.bgReal.clone();
@@ -249,8 +261,11 @@ export class StageHost {
   private boardVisibility = 1;
 
   public createContext(experimentId: string): StageHostContext {
-    this.selectSurface(experimentId === 'electric-bell');
+    this.studioPilot = this.pilotExperiment === experimentId;
+    this.selectSurface(experimentId === 'electric-bell' && !this.studioPilot);
+    if (this.studioPilot) this.pacing.smooth = true;
     return {
+      studioPilot: this.studioPilot,
       scene: this.scene,
       camera: this.camera,
       setSceneView: (pose, boardVisibility) => {
@@ -271,6 +286,12 @@ export class StageHost {
       },
       disposeGltf,
       useClassroomStudio: (model, dynamicRoots, receivers, assetId = experimentId) => {
+        if (this.studioPilot) {
+          this.applyStudioProfile(renderer => createStudioPilot(
+            renderer, assetId, model, dynamicRoots, this.defaultEnvironment, () => this.requestRender(), this.pilotMode,
+          ));
+          return;
+        }
         // First paint may use the built-in studio. A late HDRI must never
         // install lights or own resources in a subsequently mounted scene.
         const mounted = this.mountId;
@@ -283,7 +304,8 @@ export class StageHost {
         }).catch(error => console.warn('Using fallback lighting', error));
       },
       requestRender: (frames = 2) => this.requestRender(frames),
-      invalidateShadows: () => {
+      invalidateShadows: (layoutChanged = false) => {
+        if (layoutChanged) this.studioProfile?.invalidateLayout?.();
         this.renderer.shadowMap.needsUpdate = true;
       },
       registerFadeBuckets: (realisticRoots, schematicRoots, dropMeters = 0.006) => {
@@ -311,13 +333,13 @@ export class StageHost {
     this.studioProfile = profile;
     this.defaultStudioLights.visible = false;
     this.scene.add(profile.lights);
-    this.scene.environment = profile.environment.texture;
+    this.scene.environment = profile.environment?.texture ?? null;
     this.scene.environmentIntensity = profile.environmentIntensity;
     this.scene.environmentRotation.set(0, 0, 0);
     this.renderer.toneMapping = profile.toneMapping;
     this.renderer.toneMappingExposure = profile.exposure;
     this.renderer.shadowMap.type = profile.shadowMapType;
-    this.studioTableMesh.material = profile.tableMaterial;
+    this.studioTableMesh.material = profile.tableMaterial ?? this.defaultTableMaterial;
     this.lastMorph = -1;
     this.setMorph(this.morphValue);
     return () => {
@@ -342,8 +364,8 @@ export class StageHost {
     this.renderer.toneMappingExposure = 1.04;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.studioTableMesh.material = this.defaultTableMaterial;
-    profile.environment.dispose();
-    profile.tableMaterial.dispose();
+    profile.environment?.dispose();
+    profile.tableMaterial?.dispose();
     this.lastMorph = -1;
     this.setMorph(this.morphValue);
   }
@@ -453,8 +475,8 @@ export class StageHost {
       if (grp) grp.visible = schemVis;
     }
     this.schematicGridGroup.visible = m > 0.35;
-    this.studioTableMesh.visible = realAlpha > 0.2;
-    if (this.studioProfile?.tableMaterial.aoMap) {
+    this.studioTableMesh.visible = realAlpha > 0.2 && (!this.studioProfile || !!this.studioProfile.tableMaterial);
+    if (this.studioProfile?.tableMaterial?.aoMap) {
       this.studioProfile.tableMaterial.aoMapIntensity = realAlpha * this.boardVisibility;
     }
 
@@ -496,11 +518,12 @@ export class StageHost {
   public resize(width: number, height: number): void {
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
-    this.renderer.setSize(width, height, false);
+    if (this.testResolution === 'default') this.renderer.setSize(width, height, false);
     this.requestRender(4);
   }
 
   public setSmoothMotion(enabled: boolean): void {
+    if (this.studioPilot) return;
     if (this.pacing.smooth === enabled) return;
     this.pacing.smooth = enabled;
     // Let opaque apparatus depth reject hidden desk fragments before shading.
@@ -546,29 +569,45 @@ export class StageHost {
     this.frames++;
     const w = window.innerWidth;
     const h = window.innerHeight;
-    const dpr = this.pacing.pixelRatio(w, h, window.devicePixelRatio);
+    // Keep the camera and picking in CSS coordinates. Benchmarks only
+    // change backing pixels, even for a scaled desktop or a non-16:9 window.
+    const testing = this.studioPilot && this.testResolution !== 'default';
+    const fixed = this.testResolution === '1080p';
+    const qhd = this.testResolution === '1440p';
+    const width = !testing ? w : fixed ? 1920 : qhd ? 2560 : Math.round(w * window.devicePixelRatio);
+    const height = !testing ? h : fixed ? 1080 : qhd ? 1440 : Math.round(h * window.devicePixelRatio);
+    if (testing && (width !== this.renderer.domElement.width || height !== this.renderer.domElement.height)) {
+      this.renderer.setSize(width, height, false);
+    }
+    const dpr = testing ? 1 : this.studioPilot
+      ? studioPixelRatio(w, h, window.devicePixelRatio)
+      : this.pacing.pixelRatio(w, h, window.devicePixelRatio);
     if (this.currentDpr !== dpr) {
       this.currentDpr = dpr;
       this.renderer.setPixelRatio(this.currentDpr);
     }
     this.studioProfile?.applyQuality?.(this.pacing.moving, this.pacing.level, this.pacing.smooth);
-    this.studioProfile?.beforeDraw?.(this.morphValue, this.renderer.shadowMap.needsUpdate);
+    if (this.studioPilot) this.renderer.info.reset();
+    this.studioProfile?.beforeDraw?.(this.morphValue, this.renderer.shadowMap.needsUpdate, this.boardVisibility);
 
     this.renderer.setScissorTest(false);
-    this.renderer.setViewport(0, 0, w, h);
-    if (!this.pacing.smooth || !this.studioProfile?.renderSmooth) this.renderer.clear();
+    this.renderer.setViewport(0, 0, width, height);
+    // Three clears a Color background even with autoClear off. D also
+    // clears depth explicitly when copying its full-screen snapshot.
+    const handlesClear = this.studioPilot && this.pilotMode === 'efficient' && this.scene.background instanceof THREE.Color;
+    if (!handlesClear && (!this.pacing.smooth || !this.studioProfile?.renderSmooth)) this.renderer.clear();
     this.drawView(this.camera, false);
 
     // Optional PIP Optical Magnifier
     if (this.pipEnabled && this.pipFrameEl && this.pipTarget) {
       const rect = this.pipFrameEl.getBoundingClientRect();
       if (rect.width > 16 && rect.height > 16) {
-        const left = Math.round(rect.left);
-        const bottom = Math.round(h - rect.bottom);
-        const pw = Math.round(rect.width);
-        const ph = Math.round(rect.height);
+        const left = Math.round(rect.left * width / w);
+        const bottom = Math.round((h - rect.bottom) * height / h);
+        const pw = Math.round(rect.width * width / w);
+        const ph = Math.round(rect.height * height / h);
 
-        this.pipCamera.aspect = pw / ph;
+        this.pipCamera.aspect = testing ? rect.width / rect.height : pw / ph;
         this.pipCamera.updateProjectionMatrix();
         this.pipCamera.position.set(...this.pipTarget.pos);
         this.pipCamera.lookAt(...this.pipTarget.target);
@@ -589,9 +628,12 @@ export class StageHost {
     return true;
   }
 
+  public get cacheStatus(): CacheState { return this.studioProfile?.cacheState ?? 'off'; }
+
   public getDiagnostics(): RenderDiagnostics {
     const info = this.renderer.info;
     return {
+      cache: this.cacheStatus,
       frames: this.frames,
       lastFrameTime: this.lastFrameTime,
       targetFps: this.pacing.targetFps,

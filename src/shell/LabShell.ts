@@ -6,12 +6,28 @@ import type { CameraPresetSpec, ExperimentModule, ExperimentTelemetry } from '..
 import { Notebook } from '../experiments/ohm/notebook';
 import { EXPERIMENT_CATALOG } from '../core/ExperimentRegistry';
 
+// Projected vertical limits in the classroom overview, before zoom and offset.
+// Include raised lids, switches and the near edge of the base. Legacy cameras
+// retain their original framing for the comparison tools.
+const classroomBounds: Partial<Record<string, readonly [number, number]>> = {
+  'resistance-box': [0.10, 1.05],
+  potentiometer: [0.19, 0.99],
+  'fuel-gauge': [0.21, 1.01],
+  'specific-heat': [0.18, 1.00],
+  diffusion: [0.28, 1.02],
+  'engine-comparison': [0.23, 1.00],
+  'four-stroke-engine': [0.23, 1.00],
+  'electromagnetic-relay': [0.27, 0.98],
+};
+
 /**
- * InteractiveLab Unified Apple Industrial Teaching Shell.
+ * InteractiveLab classroom and comparison controls.
  * Experiment-agnostic UI coordinator that dynamically binds top bar, camera presets,
  * 2D schematic card, PIP magnifier, display/fault popover, and bottom dock to any ExperimentModule.
  */
 export class LabShell {
+  public cleanView = false;
+  private studio = false;
   public showCurrent = true;
   public showMagnet = true;
   public showLabels = true;
@@ -35,6 +51,8 @@ export class LabShell {
   private lastCaption = '';
   private lastPlaying: boolean | null = null;
   private lastSwitch: boolean | null = null;
+  private readonly timer = document.createElement('span');
+  private readonly warning = document.createElement('span');
 
   // Element handles
   private elAppTitle = document.getElementById('app-title-text')!;
@@ -114,13 +132,23 @@ export class LabShell {
   // to allow for both the fixed header and the variable-height control dock.
   private frameApparatus(): void {
     const camera = this.host.camera;
-    const bounds = this.activeExperiment?.meta.overviewBounds;
+    const meta = this.activeExperiment?.meta;
+    const bounds = this.studio && meta
+      ? meta.modelUrl.endsWith('/circuit-bench.glb') ? [0.15, 0.95]
+        : classroomBounds[meta.id] ?? meta.overviewBounds ?? [0.215, 0.92]
+      : meta?.overviewBounds;
     const top = document.getElementById('top-bar')!.getBoundingClientRect().bottom;
-    const bottom = document.getElementById('bottom-dock')!.getBoundingClientRect().top;
+    const dock = document.getElementById('bottom-dock')!;
+    const bottom = dock.getBoundingClientRect().top;
+    if (this.studio) {
+      // Leave the actual area between toolbars to the apparatus and popovers.
+      document.body.style.setProperty('--bar-end', (top + 10) + 'px');
+      document.body.style.setProperty('--open-height', Math.max(110, bottom - top - 20) + 'px');
+    }
     this.elTray.style.bottom = (window.innerHeight - bottom + 10) + 'px';
     const recording = !this.notebookCard.classList.contains('hidden');
     const side = this.practiceMode ? document.querySelector<HTMLElement>('.reading-practice') :
-      this.diagramOpen && this.activeExperiment?.meta.modelUrl.endsWith('/circuit-bench.glb') ? this.diagramCard : null;
+      this.diagramOpen && (this.studio || this.activeExperiment?.meta.modelUrl.endsWith('/circuit-bench.glb')) ? this.diagramCard : null;
     if (recording) {
       this.notebookCard.style.top = (top + 10) + 'px';
       this.notebookCard.style.maxHeight = (bottom - top - 20) + 'px';
@@ -129,10 +157,13 @@ export class LabShell {
       const w = window.innerWidth, h = window.innerHeight;
       const [start, end] = bounds ?? [0.16, 0.84];
       const inset = recording ? this.notebookCard.offsetWidth + 20 : side ? side.offsetWidth + 24 : 0;
+      // On portrait displays the notebook is an overlay. A full-width
+      // side reservation would otherwise collapse the camera's zoom to zero.
+      const reserve = inset > w * .6 ? 0 : inset;
       const available = Math.max(h * 0.35, bottom - top - 30);
-      camera.zoom = Math.min(1, available / ((end - start) * h), (w - inset) / (1.46 * h));
+      camera.zoom = Math.min(1, available / ((end - start) * h), (w - reserve) / (1.46 * h));
       const shift = ((start + end - 1) * camera.zoom * h + h - top - bottom) / 2;
-      camera.setViewOffset(w, h, -inset / 2, shift, w, h);
+      camera.setViewOffset(w, h, -reserve / 2, shift, w, h);
     } else if (camera.view?.enabled) {
       camera.zoom = 1;
       camera.clearViewOffset();
@@ -149,9 +180,10 @@ export class LabShell {
     if (this.audioEnabled) exp.unlockAudio();
   }
 
-  public bindExperiment(exp: ExperimentModule): void {
+  public bindExperiment(exp: ExperimentModule, studio = false): void {
+    this.studio = studio;
     this.activeExperiment = exp;
-    this.bellQuality.bind(exp.meta.id === 'electric-bell');
+    this.bellQuality.bind(!studio && exp.meta.id === 'electric-bell');
     this.stepNotice = null;
     this.lastPillTexts = ['', '', ''];
     this.lastStage = -99;
@@ -168,9 +200,24 @@ export class LabShell {
     this.lastSwitch = null;
 
     const { meta } = exp;
+    if (studio) {
+      // Start on the working apparatus. The optional engine tour can still
+      // be opened from the dock and scrubbed or stepped through normally.
+      if (exp.introduction?.active) exp.introduction.seek(1);
+      if (meta.id === 'specific-heat' || meta.id.startsWith('joule-')) {
+        this.timer.className = 'lesson-timer';
+        this.timer.setAttribute('role', 'timer');
+        this.elBtnSwitch.after(this.timer);
+      }
+      if ('controlWarning' in exp) {
+        this.warning.className = 'control-warning';
+        this.warning.setAttribute('role', 'alert');
+        document.querySelector('.bar-left')!.append(this.warning);
+      }
+    }
     document.title = `${meta.title} · 3D 物理实验室`;
     this.elAppTitle.textContent = meta.title;
-    this.renderExperimentSwitcher(meta.id);
+    if (!studio) this.renderExperimentSwitcher(meta.id);
     this.notebook.bind(exp);
     const engine = meta.chapter === '内能的利用';
     const current = engine || !!exp.observations || meta.modelUrl.endsWith('/circuit-bench.glb') || ['电与磁', '电功率', '欧姆定律'].includes(meta.chapter)
@@ -236,6 +283,8 @@ export class LabShell {
     const extraActions = meta.extraActions ?? [];
     this.elExtraActions.style.display = extraActions.length ? '' : 'none';
     for (const act of extraActions) {
+      // Adjustment to a target voltage is a student action.
+      if (studio && ['rated', 'balance', 'sensor'].includes(act.id)) continue;
       const btn = document.createElement('button');
       btn.className = 'secondary-btn';
       btn.dataset.action = act.id;
@@ -312,7 +361,7 @@ export class LabShell {
     this.elStageTrack.replaceChildren();
     this.elStageTrack.setAttribute('aria-label', guide ? '导览镜头' : '工作循环阶段');
     this.elStageItems = [];
-    for (const st of guide?.stages ?? exp.meta.stages) {
+    for (const st of guide?.stages ?? (this.studio ? [] : exp.meta.stages)) {
       const li = document.createElement('li');
       const item = guide ? document.createElement('button') : li;
       item.className = 'stage-item';
@@ -393,10 +442,10 @@ export class LabShell {
   private setDiagramOpen(open: boolean): void {
     if (open) this.notebook.close();
     this.diagramOpen = open;
-    this.frameApparatus();
     this.diagramBtn.classList.toggle('active', open);
     this.diagramBtn.setAttribute('aria-expanded', String(open));
     this.diagramCard.classList.toggle('hidden', !open);
+    this.frameApparatus();
     if (open) this.activeExperiment?.syncDiagram?.(this.diagram);
     this.labels.invalidateLayoutCache();
     this.host.requestRender(2);
@@ -442,9 +491,8 @@ export class LabShell {
       }
     });
 
-    // Top Segmented Control (Physical / Cutaway / 3D Schematic)
+    // Optional second teaching view
     document.getElementById('mode-real')!.addEventListener('click', () => this.animateMorphTo(0));
-    document.getElementById('mode-cutaway')!.addEventListener('click', () => this.animateMorphTo(0.52));
     document.getElementById('mode-schem')!.addEventListener('click', () => this.animateMorphTo(1));
 
     // Presentation Mode
@@ -479,7 +527,7 @@ export class LabShell {
       const willOpen = this.elTray.classList.contains('hidden');
       this.elTray.classList.toggle('hidden', !willOpen);
       this.elBtnTray.classList.toggle('active', willOpen);
-      if (willOpen) this.bellQuality.resetMeter();
+      if (willOpen && !this.studio) this.bellQuality.resetMeter();
       this.elBtnTray.setAttribute('aria-expanded', String(willOpen));
       requestAnimationFrame(() => this.labels.invalidateLayoutCache());
     });
@@ -529,6 +577,7 @@ export class LabShell {
       ) {
         return;
       }
+      if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
       if (e.code === 'Space') {
         e.preventDefault();
         this.togglePlay();
@@ -545,6 +594,7 @@ export class LabShell {
           this.host.requestRender(4);
           return;
         }
+        if (this.separateView || document.querySelector('.patch-layer')) return;
         const preset = this.activeExperiment.meta.cameraPresets[idx];
         if (preset) {
           this.selectPreset(preset);
@@ -710,22 +760,18 @@ export class LabShell {
   }
 
   private syncMorphUI(m: number): void {
-    const isReal = m < 0.22;
-    const isCut = m >= 0.22 && m <= 0.78;
-    const isSchem = m > 0.78;
+    const isReal = m < 0.5;
+    const isSchem = !isReal;
     const elR = document.getElementById('mode-real')!;
-    const elC = document.getElementById('mode-cutaway')!;
     const elS = document.getElementById('mode-schem')!;
     elR.classList.toggle('active', isReal);
     elR.setAttribute('aria-selected', String(isReal));
-    elC.classList.toggle('active', isCut);
-    elC.setAttribute('aria-selected', String(isCut));
     elS.classList.toggle('active', isSchem);
     elS.setAttribute('aria-selected', String(isSchem));
   }
 
   public syncTelemetry(nowMs: number, tel: ExperimentTelemetry, rendered: boolean): void {
-    if (this.activeExperiment?.meta.id === 'electric-bell' && !this.elTray.classList.contains('hidden')) {
+    if (!this.studio && this.activeExperiment?.meta.id === 'electric-bell' && !this.elTray.classList.contains('hidden')) {
       this.bellQuality.update(nowMs, rendered);
     }
     if(this.activeExperiment && this.practiceMode !== !!this.activeExperiment.practiceMode){
@@ -775,16 +821,41 @@ export class LabShell {
     const manualMove = !tel.playing && tel.hasActiveVisuals && rendered;
     if (!manualMove && nowMs - this.lastUiSyncMs < 65 && tel.activeStage === this.lastStage) return;
     this.lastUiSyncMs = nowMs;
+    if (this.studio) {
+      const exp = this.activeExperiment;
+      if (this.timer.isConnected) {
+        let reading = tel.pills[0].text;
+        if (exp && 'getHeatLog' in exp && typeof exp.getHeatLog === 'function') {
+          const heat = exp.getHeatLog();
+          reading = heat.equalRise
+            ? '水 ' + heat.waterTime.toFixed(1) + ' s · 油 ' + heat.oilTime.toFixed(1) + ' s'
+            : heat.elapsed.toFixed(1) + ' s';
+        }
+        if (this.timer.textContent !== reading) this.timer.textContent = reading;
+      }
+      if (this.warning.isConnected) {
+        const message = exp?.controlWarning ?? '';
+        if (this.warning.textContent !== message) this.warning.textContent = message;
+      }
+      document.body.classList.toggle('faulted', !!tel.faultId && !['normal', 'none'].includes(tel.faultId));
+    }
     this.notebook.sync();
     if (tel.faultId && this.faultSelect.value !== tel.faultId) this.faultSelect.value = tel.faultId;
     if (Number(this.elSliderSpeed.value) !== tel.simSpeed) this.syncSpeedUI(tel.simSpeed);
 
-    for (let i = 0; i < 3; i++) {
-      const pill = tel.pills[i];
-      if (pill.text !== this.lastPillTexts[i]) {
-        this.lastPillTexts[i] = pill.text;
-        this.elTextPills[i].textContent = pill.text;
-        this.elDotPills[i].className = `status-dot${pill.dotClass ? ' ' + pill.dotClass : ''}`;
+    if (!this.studio) {
+      for (let i = 0; i < 3; i++) {
+        const pill = tel.pills[i];
+        if (pill.text !== this.lastPillTexts[i]) {
+          this.lastPillTexts[i] = pill.text;
+          this.elTextPills[i].textContent = pill.text;
+          this.elDotPills[i].className = `status-dot${pill.dotClass ? ' ' + pill.dotClass : ''}`;
+        }
+      }
+      const cap = this.stepNotice && nowMs < this.stepNoticeUntilMs ? this.stepNotice : tel.caption;
+      if (cap !== this.lastCaption) {
+        this.lastCaption = cap;
+        this.elCaption.textContent = cap;
       }
     }
 
@@ -800,12 +871,6 @@ export class LabShell {
           el.classList.add(spec.isHighlightStrike ? 'active-strike' : 'active');
         }
       }
-    }
-
-    const cap = this.stepNotice && nowMs < this.stepNoticeUntilMs ? this.stepNotice : tel.caption;
-    if (cap !== this.lastCaption) {
-      this.lastCaption = cap;
-      this.elCaption.textContent = cap;
     }
 
     if (tel.actionStates) {

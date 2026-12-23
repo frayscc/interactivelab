@@ -28,12 +28,12 @@ async function verify(id) {
 
 async function heat() {
   const { createSpecificHeatExperiment } = await load('specific-heat/index');
-  const { heatGraph } = await load('specific-heat/notebook');
   const exp = createSpecificHeatExperiment(),
     p = exp.getHeatLog();
   const { obj } = await sceneFor(exp);
   exp.triggerAction('comparison');
-  assert.ok(p.automatic && p.equalRise);
+  assert.ok(p.equalRise);
+  assert(!exp.meta.extraActions.some(action => action.id === 'sensor'));
   for (const t of [30, 60, 90, 100]) {
     exp.triggerSingleStep();
     sync(exp);
@@ -47,25 +47,18 @@ async function heat() {
   exp.setPlaying(true);
   exp.updatePhysics(30);
   sync(exp);
-  assert.deepEqual(
-    p.records.map((r) => r.seconds),
-    [0, 30, 60, 90, 100, 120, 150, 180, 210],
-  );
+  assert.equal(p.records, undefined, 'physical clock does not collect student observations');
   assert.equal(p.energy, 12600);
   assert.equal(p.water, 50);
   assert.equal(p.oilTime, 100);
   near(obj('moving_oil_column').scale.y, oilY);
   near(obj('moving_water_column').scale.y, oilY);
   assert.ok(p.done && !p.enabled && !p.playing && !sync(exp));
-  assert.equal(heatGraph(p.records).match(/data-row=/g).length, 18);
   const svg = {};
   exp.syncDiagram(svg);
   assert.match(svg.innerHTML, /100\.0 s/);
   assert.match(svg.innerHTML, /12600 J/);
-  const history = p.records;
   exp.triggerAction('comparison');
-  assert.equal(p.records.length, 0);
-  exp.triggerAction('sensor');
   exp.setSpeed(0.2);
   exp.setPlaying(true);
   exp.updatePhysics(15);
@@ -75,16 +68,11 @@ async function heat() {
   assert.equal(p.elapsed, 30);
   exp.toggleSwitch();
   exp.updatePhysics(100);
-  assert.deepEqual(
-    p.records.map((r) => r.seconds),
-    [0, 30, 60, 90, 120, 150, 180, 210],
-  );
+  assert.equal(p.records, undefined, 'heating must not fill any table');
   assert.equal(p.oil, 83);
   exp.triggerAction('comparison');
-  assert.equal(p.records, history);
   exp.reset();
   exp.triggerSingleStep();
-  assert.equal(history.length, 9);
   exp.dispose();
 }
 
@@ -256,7 +244,7 @@ try {
   await ink();
   await generator();
   console.log(
-    'PASS E01 timed heating and sampling, E02 equal-dose diffusion, E10 generator loads and polarity',
+    'PASS E01 timed heating without sampling, E02 equal-dose diffusion, E10 generator loads and polarity',
   );
 } finally {
   await vite.close();

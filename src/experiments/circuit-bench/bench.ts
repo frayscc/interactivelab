@@ -32,6 +32,9 @@ function engraving(title: string) {
   );
   sign.position.copy(s2t(-83, -72, 14.25));
   sign.rotation.x = -Math.PI / 2;
+  // Blend lettering onto its solid plaque before resolving multisample
+  // depth. Testing a second pass against the resolved depth clips strokes.
+  sign.userData.classroomDecal = true;
   sign.renderOrder = 2;
   return sign;
 }
@@ -195,7 +198,12 @@ export class Bench {
     }
     if (p.id !== 'resistance-factors')
       this.kit.add(...this.light.slice(0, p.dual ? 2 : 1), ...this.halo.slice(0, p.dual ? 2 : 1));
-    ctx.useClassroomStudio(model, [this.kit], [], 'circuit-bench');
+    // During a lesson only the instruments' moving parts, lamp filaments
+    // and active resistor spans animate. The rest can share the classroom
+    // snapshot until a new wiring layout moves or hides them.
+    const live = ctx.studioPilot ? this.kit.children.filter(part =>
+      !part.name.startsWith('realistic_') || part.name === 'realistic_rheostat') : [this.kit];
+    ctx.useClassroomStudio(model, live, [], 'circuit-bench');
     this.wiper.position.copy(s2t(18, -48, 38));
     if (p.regulator)
       ctx.setDragHandle({
@@ -218,7 +226,8 @@ export class Bench {
     const p = this.p,
       l = (this.l = layout(p));
     const key = p.load + String(p.graphite) + String(p.third) + JSON.stringify(p.wires);
-    if (this.key !== key) {
+    const layoutChanged = this.key !== key;
+    if (layoutChanged) {
       this.key = key;
       this.leads.rebuild(p, l);
       this.leads.group.traverse((m) => {
@@ -328,7 +337,7 @@ export class Bench {
       this.ctx.setLabels(labels);
       this.lastLabel = code;
     }
-    this.ctx.invalidateShadows();
+    if (layoutChanged || !this.ctx.studioPilot) this.ctx.invalidateShadows(layoutChanged);
   }
   setVisible(show: boolean) {
     this.hidden = !show;
@@ -381,7 +390,7 @@ export class Bench {
       this.node('moving_voltage').quaternion.setFromAxisAngle(axis, fullScale * p.voltmeter.deflection);
     this.node('moving_motor').rotation.y = p.motorRotation;
     const rotary = p.playing && p.load === 'motor' && p.energised;
-    if (moving || rotary) this.ctx.invalidateShadows();
+    if (!this.ctx.studioPilot && (moving || rotary)) this.ctx.invalidateShadows();
     return this.leads.flow(p, opts.showCurrent, m) || moving || rotary || changed;
   }
   dispose() {

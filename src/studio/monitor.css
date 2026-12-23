@@ -1,0 +1,95 @@
+#performance {
+  position: fixed;
+  top: clamp(82px, 10vh, 120px);
+  left: clamp(12px, 1.35vw, 28px);
+  z-index: 15;
+  padding: 0 .95em;
+  border-radius: 14px;
+  border: 1px solid #b6d3df;
+  background: #fffffff5;
+  color: #254b60;
+  box-shadow: 0 5px 18px #24486114;
+  font-size: clamp(13px, .84vw, 16px);
+  font-variant-numeric: tabular-nums;
+}
+#performance[open] { width: 18.8em; padding-bottom: .7em; max-height: calc(100dvh - 150px); overflow: auto; }
+#performance summary, #performance div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .7em;
+  min-height: 1.85em;
+}
+#performance summary { cursor: pointer; padding: .75em 0; color: #006f6c; gap: .35em; white-space: nowrap; }
+#performance.recording summary b::before { content: '● '; color: #be4229; }
+#performance summary::after { content: '＋'; }
+#performance[open] summary::after { content: '−'; }
+#performance[open] summary { border-bottom: 1px solid #d8e6eb; margin-bottom: .45em; }
+#performance strong { margin-left: auto; }
+#performance .scenario { margin-top: .35em; }
+#performance select {
+  font: inherit;
+  border: 1px solid #b6d3df;
+  color: inherit;
+  border-radius: .4em;
+  padding: .15em .3em;
+  background: white;
+}
+#performance #machine-label {
+  font-size: .86em;
+  color: #536a78;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#performance #duration { white-space: nowrap; }
+#performance small { font-size: .81em; color: #536a78; }
+#performance :is(a,button) {
+  flex: 1;
+  border: none;
+  background: none;
+  color: #006965;
+  font: inherit;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  padding: .48em 0;
+}
+#performance button { margin: .55em 0 .15em; background: #e3f3f4; border-radius: 7px; }
+#performance #start-log { background: #00736e; color: white; }
+#performance button:disabled { color: #637f86; cursor: default; }
+#performance :is(a,button:enabled):hover { text-decoration: underline; }
+.clean #performance { visibility: hidden; }
+@media (max-width: 1140px) { #performance { top: 132px; } }
+#auto-guard { position: fixed; inset: 0; z-index: 99; cursor: progress; }
+#performance.auto { z-index: 100; }
+#performance.auto summary { pointer-events: none; }
+#performance.auto summary::after,
+#performance.auto :is(#start-log,#compare-switch),
+#performance.auto:not(.complete) :is(#export-log,#compare-home),
+#performance.auto.complete #export-log:disabled { display: none; }
+#performance.auto #scenario { pointer-events: none; }
+#performance.auto #auto-status { margin: .65em 0 .2em; color: #006965; font-weight: 600; }
+#performance.auto #auto-stop { background: #fdeee7; color: #a13a20; }
+#performance.auto #export-log { background: #00736e; color: white; }
+#ab-summary {
+  margin: auto; width: min(96vw, 1120px); max-height: 95dvh; padding: 1.15em;
+  background: white; color: #17394a; border: none; border-radius: 18px;
+  font-size: clamp(14px, 1.5vh, 17px); box-shadow: 0 14px 40px #18344338;
+}
+#ab-summary[open] { display: flex; flex-direction: column; }
+#ab-summary .results { overflow: auto; margin: .65em 0; min-height: min(8em,25vh); }
+#ab-summary .sizes { display: flex; flex-wrap: wrap; gap: .5em; margin-top: .8em; }
+#ab-summary .sizes button { padding: .55em .85em; }
+#ab-summary .sizes button[aria-pressed=true] { background: #006f6c; color: white; }
+#ab-summary .results [hidden] { display: none; }
+#ab-summary::backdrop { background: #0d2b4375; }
+#ab-summary p { margin-top: .5em; color: #3c6271; }
+#ab-summary table { width: 100%; margin: 0 0 .8em; table-layout: auto; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+#ab-summary :is(th,td) { white-space: nowrap; text-align: center; padding: .24em .38em; border-bottom: 1px solid #dce8ed; }
+#ab-summary thead { background: #eaf3f9; }
+#ab-summary thead tr:first-child th:last-child,
+#ab-summary :is(td,th):nth-last-child(-n+4):not([colspan]) { background: #e6f6f4; color: #00615e; }
+#ab-summary form { display: flex; justify-content: flex-end; gap: 1em; margin-top: 1em; }
+#ab-summary button { background: #eef5f8; border: none; padding: .65em 1.2em; font: inherit; color: inherit; border-radius: 9px; cursor: pointer; }
+#ab-summary #export-log { color: white; background: #006f6c; }
