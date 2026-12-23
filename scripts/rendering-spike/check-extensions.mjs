@@ -187,10 +187,15 @@ export async function checkKit(id, { p, report, click, action, stats, snap, wait
     }
     case 'specific-heat': {
       await click('#btn-notebook');
-      await click('#record-reading');
-      for (let i = 0; i < 7; i++) {
-        await step();
+      for (let i = 0; i <= 7; i++) {
+        if (i) await step();
         await click('#record-reading');
+        const fields = p.locator('#notebook tbody tr:last-child input');
+        const row = [30*i,[20,24,29,33,37,41,46,50][i],20+9*i];
+        for (const [j,n] of row.entries()) {
+          assert.equal(await fields.nth(j).inputValue(),'');
+          await fields.nth(j).fill(String(n));
+        }
       }
       assert.equal((await state()).water, 50);
       assert.equal((await state()).oil, 83);

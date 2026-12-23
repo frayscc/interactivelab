@@ -1,4 +1,4 @@
-// Build and serve dist locally. Run with node scripts/benchmark-studio.mjs [baseline|studio|reference]...
+// Build and serve dist locally. Run with node scripts/benchmark-studio.mjs [baseline|studio|optimized|adaptive|efficient|reference]...
 // LAB_URL / BASELINE_URL point to the two builds. REF_URL is optional and must point
 // to the user's separately served collection. No reference code or media is saved.
 // LAB_EXP limits the run to one id. LAB_SECONDS controls each sampling window.
@@ -15,7 +15,7 @@ import { chromium } from 'playwright';
 const env = process.env;
 const out = env.LAB_OUTPUT || join(tmpdir(), 'interactivelab-studio');
 const base = env.LAB_URL || 'http://127.0.0.1:4173/';
-const builds = { baseline: env.BASELINE_URL || base, studio: base, reference: env.REF_URL };
+const builds = { baseline: env.BASELINE_URL || base, studio: base, optimized: base, adaptive: base, efficient: base, reference: env.REF_URL };
 const ids = { 'current-voltage': 'iu', 'coil-in-magnetic-field': 'coil', 'electric-bell': null };
 const groups = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(builds).filter(k => builds[k]);
 const seconds = Number(env.LAB_SECONDS || 5);
@@ -89,7 +89,7 @@ async function sample({ mode, seconds, reference }) {
     meanMs: dt.length ? round(avg(dt)) : null,
     p95Ms: dt.length ? round(dt[Math.ceil(dt.length * .95) - 1]) : null,
     calls: round(avg(rows.map(r => r[1]))), triangles: Math.round(avg(rows.map(r => r[2]))),
-    targetFps: host?.targetFps,
+    targetFps: host?.targetFps, lastCache: frames ? host?.cache : undefined,
   };
 }
 
@@ -99,10 +99,11 @@ async function run(group, id) {
   if (reference) url.hash = ids[id];
   else {
     url.searchParams.set('exp', id);
-    if (group === 'studio') url.searchParams.set('lab', 'studio');
-    else url.searchParams.delete('lab');
+    if (group === 'studio' || group === 'optimized' || group === 'adaptive' || group === 'efficient') url.searchParams.set('lab', 'studio');
+    else url.searchParams.set('lab', 'legacy');
+    if (group === 'optimized' || group === 'adaptive' || group === 'efficient') url.searchParams.set('perf', group);
   }
-  const viewport = { width: 1920, height: 1080 };
+  const viewport = env.LAB_UHD ? {width:3758, height:2015} : env.LAB_HD ? { width: 2505, height: 1343 } : { width: 1920, height: 1080 };
   const p = await browser.newPage({ viewport, deviceScaleFactor: 1 });
   const report = { group, id, url: url.href, viewport, browser: browser.version(), errors: [] };
   p.on('console', msg => { if (msg.type() === 'error') report.errors.push(msg.text().slice(0, 300)); });
@@ -120,7 +121,7 @@ async function run(group, id) {
       if (id === 'current-voltage') await p.evaluate(() => window.lab.act({ type: 'demo' }));
     } else {
       await p.waitForFunction(id => window.__INTERACTIVE_LAB?.experimentId === id, id);
-      assert.equal(await p.evaluate(() => document.body.classList.contains('studio')), group === 'studio',
+      assert.equal(await p.evaluate(() => document.body.classList.contains('studio')), group === 'studio' || group === 'optimized' || group === 'adaptive' || group === 'efficient',
         'Unexpected interface. Check which build is running.');
       if (id === 'electric-bell') {
         await p.waitForFunction(() => window.__INTERACTIVE_LAB.getBellQuality() === 'ready');

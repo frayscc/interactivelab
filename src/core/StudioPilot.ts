@@ -1,22 +1,24 @@
+import { studioPresentation } from './StudioPresentation';
 import { fixedView } from './FixedView';
 import * as T from 'three';
 import type { StudioProfile } from './types';
 
-export type StudioQuality = 'classroom' | 'detail';
-
-// At 1920×1080, motion and rest have the same pixel grid. On a Retina display
-// the default uses spare pixels up to the classroom budget. The detail preset
-// also allows supersampling on 1× displays, up to a 1440p budget.
-export function studioPixelRatio(width: number, height: number, device: number, quality: StudioQuality) {
-  const detail = quality === 'detail';
-  const lines = detail ? 1440 : 1080;
-  const ceiling = Math.sqrt(lines * lines * 16 / 9 / (width * height));
-  return Math.min(detail ? Math.max(device, 4 / 3) : device, Math.max(1, ceiling));
+// Motion, rest and both test arms use the same pixel grid.
+export function studioPixelRatio(width: number, height: number, device: number) {
+  const ceiling = Math.sqrt(1920 * 1080 / (width * height));
+  return Math.min(device, Math.max(1, ceiling));
 }
 
 // A single unlit background draw. Intersect the view ray with the actual
 // tabletop so the baked contact mask stays registered through orbit and PIP.
-function backdrop(ground: T.Texture) {
+function backdrop(ground: T.Texture, efficient: boolean) {
+  // Outside the 380 mm baked footprint a grazing ray can select the
+  // coarsest (non-white) mip level, painting a dark band above the horizon.
+  const contact = `
+        vec2 p = cameraPosition.xz + ray.xz * ((-.0036 - cameraPosition.y) / min(-.0001,ray.y));
+        float ao = 1. - texture2D(ground, vec2(p.x,-p.y) / .38 + .5).r;
+        ao *= step(ray.y, -.0001) * (1. - smoothstep(.185,.19,max(abs(p.x),abs(p.y))));
+      `;
   const material = new T.ShaderMaterial({
     depthWrite: false,
     toneMapped: false,
@@ -39,12 +41,34 @@ function backdrop(ground: T.Texture) {
       void main() {
         vec3 sky = mix(vec3(.91,.966,.986), vec3(.966,.991,1.), smoothstep(0.,.4,height));
         sky = mix(sky, vec3(.741,.887,.977), smoothstep(.27,1.,height));
-        vec2 p = cameraPosition.xz + ray.xz * ((-.0036 - cameraPosition.y) / min(-.0001,ray.y));
-        float ao = 1. - texture2D(ground, vec2(p.x,-p.y) / .38 + .5).r;
+        ${contact}
         gl_FragColor = vec4(sky - vec3(.42,.36,.32)*strength*ao, 1.);
       }`,
   });
-  const mesh = new T.Mesh(new T.PlaneGeometry(2, 2), material);
+  // Interpolate the vertical gradient per strip. Keep the original
+  // ray clamp and derivatives at grazing angles for ground mask LOD.
+  if (efficient) {
+    material.vertexShader = `
+      varying vec3 tint;
+      varying vec3 ray;
+      void main() {
+        tint = mix(vec3(.91,.966,.986), vec3(.966,.991,1.), smoothstep(0.,.4,uv.y));
+        tint = mix(tint, vec3(.741,.887,.977), smoothstep(.27,1.,uv.y));
+        vec2 xy = position.xy + projectionMatrix[2].xy;
+        ray = vec3(xy.x / projectionMatrix[0][0], xy.y / projectionMatrix[1][1], -1.) * mat3(viewMatrix);
+        gl_Position = vec4(position.xy,1.,1.);
+      }`;
+    material.fragmentShader = `
+      varying vec3 tint;
+      varying vec3 ray;
+      uniform sampler2D ground;
+      uniform float strength;
+      void main() {
+        ${contact}
+        gl_FragColor = vec4(tint - vec3(.42,.36,.32)*strength*ao, 1.);
+      }`;
+  }
+  const mesh = new T.Mesh(new T.PlaneGeometry(2, 2, 1, efficient ? 64 : 1), material);
   mesh.frustumCulled = false;
   mesh.renderOrder = 10;
   return mesh;
@@ -73,7 +97,49 @@ function finish(m: T.MeshStandardMaterial, environment: T.Texture) {
   if (m.name.startsWith('machined_brass')) m.metalness *= .84;
   if (m.name.startsWith('polished_brass')) m.envMapIntensity = 1.45;
   if (m.name.startsWith('enameled_copper')) m.color.multiplyScalar(1.5);
+  // A low-opacity glass wall disappears against the light sky in the
+  // absence of studio reflections. Keep the normal view transparent for
+  // reading liquid levels and give the curved rims a grazing-angle tint.
+  if (/^clear_polycarbonate_(jars|tubes)$|^clear_windows$/.test(m.name)) {
+    m.onBeforeCompile = shader => {
+      shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
+        float rim = pow(1. - saturate(abs(dot(normal, normalize(vViewPosition)))), 2.);
+        outgoingLight = mix(outgoingLight, vec3(.075,.21,.31), .32 + .58 * rim);
+        diffuseColor.a = min(.74, diffuseColor.a * (1. + rim * 8.));
+        #include <opaque_fragment>
+      `);
+    };
+  }
   m.forceSinglePass = true;
+}
+
+// The GLBs pack occlusion, roughness and metalness into one linear RGB
+// image. GLTFLoader can clone a Texture for each KHR_texture_transform.
+// Only share a lookup when the source, sampler and UV transforms agree.
+function sharePackedSample(m: T.MeshStandardMaterial) {
+  const t = m.roughnessMap;
+  if (!t || !m.metalnessMap || !m.aoMap) return;
+  t.updateMatrix();
+  for (const other of [m.metalnessMap, m.aoMap]) {
+    other.updateMatrix();
+    if (t.source !== other.source || t.channel !== other.channel || !t.matrix.equals(other.matrix) ||
+        t.wrapS !== other.wrapS || t.wrapT !== other.wrapT || t.colorSpace !== other.colorSpace ||
+        t.magFilter !== other.magFilter || t.minFilter !== other.minFilter || t.anisotropy !== other.anisotropy) return;
+  }
+  const chunks = T.ShaderChunk;
+  const metal = 'texture2D( metalnessMap, vMetalnessMapUv )';
+  const ao = 'texture2D( aoMap, vAoMapUv )';
+  if (!chunks.metalnessmap_fragment.includes(metal) || !chunks.aomap_fragment.includes(ao) ||
+      !chunks.roughnessmap_fragment.includes('vec4 texelRoughness')) return;
+  const previous = m.onBeforeCompile;
+  const key = m.customProgramCacheKey();
+  m.customProgramCacheKey = () => key + '-studio-orm';
+  m.onBeforeCompile = function (shader, renderer) {
+    previous.call(this, shader, renderer);
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <metalnessmap_fragment>', chunks.metalnessmap_fragment.replace(metal, 'texelRoughness'))
+      .replace('#include <aomap_fragment>', chunks.aomap_fragment.replace(ao, 'texelRoughness'));
+  };
 }
 
 export function createStudioPilot(
@@ -83,7 +149,10 @@ export function createStudioPilot(
   dynamicRoots: (T.Object3D | null)[],
   environment: T.Texture,
   refresh: () => void,
+  mode: 'standard' | 'optimized' | 'adaptive' | 'efficient' = 'standard',
 ): StudioProfile {
+  const optimized = mode !== 'standard';
+  const efficient = mode === 'efficient';
   const lights = new T.Group();
   const key = new T.DirectionalLight(0xfffcf9, 2.45);
   key.position.set(-.14, .68, .12);
@@ -113,11 +182,20 @@ export function createStudioPilot(
   model.traverse(o => {
     if (!(o instanceof T.Mesh)) return;
     o.receiveShadow = o.name === 'base_board';
+    // Rasterize the large wooden board behind the apparatus last.
+    if (optimized && o.receiveShadow) o.renderOrder = 5;
     o.castShadow = o.castShadow && !excluded.has(o) && !o.receiveShadow;
     for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
       if (seen.has(m) || !(m instanceof T.MeshStandardMaterial)) continue;
       seen.add(m);
       finish(m, environment);
+      if (optimized) sharePackedSample(m);
+      // Only closed, opaque CAD surfaces. Preserve
+      // both sides for thin panes, symbols and the original VSM depth pass.
+      if (optimized && m.side === T.DoubleSide && !m.transparent && !m.name.startsWith('schematic')) {
+        m.shadowSide = T.DoubleSide;
+        m.side = T.FrontSide;
+      }
     }
   });
 
@@ -128,24 +206,45 @@ export function createStudioPilot(
     ready = true;
     refresh();
   });
-  const sky = backdrop(ground);
+  const sky = backdrop(ground, efficient);
   lights.add(sky);
-  const cache = id === 'electric-bell' ? fixedView(renderer, model, excluded, lights, sky) : null;
-  let physical = false;
+  // Rigid switches and the contact screw can be stationary for thousands of
+  // frames. Keep them out of baked shadows, but track their pose in the cache.
+  if (optimized) for (const root of dynamicRoots) {
+    if (root && (root.name === 'contact_screw' || root.name === 'switch_lever')) {
+      root.traverse(o => excluded.delete(o));
+    }
+  }
+  const presentation = efficient ? studioPresentation(renderer, model, lights, key) : null;
+  const cache = optimized || id === 'electric-bell'
+    ? fixedView(renderer, model, excluded, lights, sky, optimized, mode === 'adaptive' || efficient, presentation) : null;
+  let physical = false, moving = false;
   return {
+    invalidateLayout() {
+      shadow.needsUpdate = true;
+      cache?.invalidate();
+    },
+    get cacheState() { return cache?.state ?? 'off'; },
     lights,
     background: new T.Color(0xe5f5ff),
     environmentIntensity: 0,
     toneMapping: T.LinearToneMapping,
     exposure: .88,
     shadowMapType: T.VSMShadowMap,
-    renderFull: cache ? (scene, camera, inset) => cache.draw(scene, camera, inset, physical) : undefined,
-    beforeDraw(morph) {
-      physical = ready && morph === 0;
-      sky.material.uniforms.strength.value = ready ? 1 - T.MathUtils.smoothstep(morph, .08, .68) : 0;
+    // A single redraw on load, hover or pause should not allocate or rebuild
+    // an MSAA snapshot. The final resting frame uses the full render path.
+    applyQuality(isMoving) { moving = isMoving; },
+    renderFull: cache ? (scene, camera, inset) => cache.draw(scene, camera, inset, physical && (!optimized || moving)) : undefined,
+    beforeDraw(morph, _invalidate, boardVisibility = 1) {
+      // Internal meter cutaways and the engine tour replace the bench.
+      // A pending layout shadow must see all the new leads (layer 0)
+      // before the renderer switches to the fixed-only capture layer.
+      physical = ready && morph === 0 && boardVisibility === 1 && model.visible && !shadow.needsUpdate;
+      sky.material.uniforms.strength.value = ready ? boardVisibility * (1 - T.MathUtils.smoothstep(morph, .08, .68)) : 0;
     },
     dispose() {
       disposed = true;
+      presentation?.dispose();
       cache?.dispose();
       ground.dispose();
       sky.geometry.dispose();

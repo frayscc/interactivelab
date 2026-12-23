@@ -54,19 +54,19 @@ export function symbols(p: Circuit, l: Layout) {
   text(56, 46, '−', blue);
   text(100, 46, '+', red);
   text(78, 19, p.supply + ' V');
-  function meter(m: 'A' | 'V', x: number, value: number) {
+  function meter(m: 'A' | 'V', x: number) {
     const high = m === 'A' ? p.aRange === 3 : p.vRange === 15;
     const [xx, yy] = term(m + (high ? 'H' : 'L'));
     line(term(m + '0'), [x - 24, 38], [x - 13, 38]);
     line([xx, yy], [xx, 16], [x + 24, 16], [x + 24, 38], [x + 13, 38]);
     circle(x, 38, 13);
     text(x, 38, m, blue);
-    text(x, 62, Math.abs(value) < 0.0001 ? '0 ' + m : value.toFixed(m === 'A' ? 3 : 2) + ' ' + m, blue);
+    text(x, 62, '量程 ' + (m === 'A' ? p.aRange : p.vRange) + ' ' + m, blue);
     text(x - 24, 12, '−', blue);
     text(xx, 10, '+', red);
   }
-  if (p.hasA) meter('A', l.ax, p.a);
-  if (p.hasV) meter('V', l.vx, p.v);
+  if (p.hasA) meter('A', l.ax);
+  if (p.hasV) meter('V', l.vx);
   function load(i: number, x: number, y: number) {
     const name = i === 1 ? p.load : 'lamp';
     const lit = Math.abs(p.result.current[i === 1 ? 'load' : 'lamp2']) > 1e-4;

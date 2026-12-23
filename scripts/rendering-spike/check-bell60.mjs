@@ -108,7 +108,7 @@ try {
     console.log(name, m);
     report[name] = m;
   };
-  await p.goto(base + '/?exp=electric-bell');
+  await p.goto(base + '/?lab=legacy&exp=electric-bell');
   await ready();
   report.renderer = await p.evaluate(() => {
     const gl = [...document.querySelectorAll('canvas')].map(c => c.getContext('webgl2')).find(Boolean);

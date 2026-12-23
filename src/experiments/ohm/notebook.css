@@ -23,7 +23,7 @@
   cursor: pointer;
 }
 #notebook .table-wrap {
-  max-height: 192px;
+  max-height: 225px;
   overflow-y: auto;
   margin: 10px 12px 0;
 }
@@ -60,7 +60,7 @@
 }
 #notebook .empty-row {
   height: 62px;
-  color: var(--ink-tertiary);
+  color: var(--ink-secondary);
   font-size: 12px;
 }
 #notebook tr.matched {
@@ -126,7 +126,7 @@
   }
   #notebook .table-wrap {
     margin-top: 4px;
-    max-height: 146px;
+    max-height: 141px;
   }
   #reading-hint {
     padding: 6px 8px 5px;
@@ -151,4 +151,61 @@
   #reading-chart svg {
     max-height: clamp(142px, 100dvh - 568px, 156px);
   }
+}
+
+#notebook .table-wrap input {
+  width: 100%;
+  min-width: 44px;
+  scroll-margin-top: 34px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid #c2d8e0;
+  color: #193746;
+  font: inherit;
+  text-align: center;
+  background: #fff;
+  box-sizing: border-box;
+}
+#notebook .table-wrap input:focus {
+  outline: 2px solid #087e7c;
+  outline-offset: -1px;
+}
+#notebook tr.incomplete td:first-child { color: #a1570d; }
+#notebook td { padding: 3px; }
+#notebook th { white-space: nowrap; padding: 0 2px; }
+#notebook .reading-tools {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 14px 9px;
+  border-top: 1px solid #dfebef;
+  padding-top: 4px;
+}
+#notebook .reading-tools button, #notebook #fit-readings {
+  background: transparent;
+  color: var(--accent-blue-ink);
+  font: inherit;
+  border: none;
+  padding: 6px 3px;
+  min-height: 32px;
+}
+#notebook .reading-tools button:disabled, #notebook #fit-readings:disabled {
+  opacity: .45;
+  cursor: default;
+}
+#notebook .reading-reference:not([hidden]) {
+  display: block;
+  margin: 0 12px 8px;
+  color: #076e6a;
+  text-align: center;
+}
+#notebook .reading-tools [aria-pressed=true] { text-decoration: underline; }
+#notebook [hidden] { display: none !important; }
+
+/* The historical shell reserves a taller dock on 720p projectors. Keep
+   charts and the edit tools visible together in the remaining space. */
+@media (max-height: 760px) {
+  body:not(.studio) #notebook .table-wrap { max-height: 102px; }
+  body:not(.studio) #notebook .reading-tools { margin-bottom: 2px; padding-top: 0; }
+  body:not(.studio) #notebook #reading-chart { padding-block: 0; }
+  body:not(.studio) #notebook #reading-chart svg { max-height: 130px; }
 }

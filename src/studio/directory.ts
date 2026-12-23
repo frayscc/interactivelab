@@ -1,16 +1,18 @@
 /// <reference types="vite/client" />
-import { pilots, icon } from './catalog';
+import { lessons, pilots, icon } from './catalog';
+import { startAutoTest, readResolution, resolutionLabel, resolutions, total, variants } from './autoTest';
 import './directory.css';
 
 const images = import.meta.glob<string>('./previews/*.webp', { eager: true, query: '?url', import: 'default' });
 const url = new URL(location.href);
 const params = url.searchParams;
 const testing = params.get('bench') === '1';
-const unique = (key: 'chapter' | 'subject') => [...new Set(pilots.map(item => item[key]))];
+const catalog = testing ? pilots : lessons;
+const unique = (key: 'chapter' | 'subject') => [...new Set(catalog.map(item => item[key]))];
 document.title = '三维物理实验室 · InteractiveLab';
 document.body.className = 'directory';
 document.body.innerHTML = `
-  <main>
+  <main class="${testing ? 'benchmark' : 'classroom'}">
     <header>
       <h1>
         <svg class="flask" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -26,37 +28,42 @@ document.body.innerHTML = `
       </label>
       <div class="actions">
         <button id="guide">${icon('M12 6q-5-4-10-2v15q5-2 10 2 5-4 10-2V4q-5-2-10 2v15')}操作指南</button>
-        ${testing ? '<a href="?lab=studio">退出对照</a>' :
-          '<a href="?lab=studio&bench=1">性能对照</a><a href="?exp=electric-bell">原版实验室</a>'}
+        ${testing ? '<a href="?lab=studio">退出对照</a>' : ''}
       </div>
     </header>
     ${testing ? `<div class="compare">
-      <strong>性能对照</strong>
-      <button data-version="studio">课堂版</button><button data-version="original">原版</button>
-      <span>选择版本后打开实验，可切换同一实验并导出性能记录。</span>
+      <strong>手动对照</strong>
+      <div role="group" aria-label="手动测试版本">${variants.map(v => `<button data-version="${v.perf}">${v.label}</button>`).join('')}</div>
+      <div role="group" aria-label="手动绘制尺寸">${resolutions.map(res => `<button data-res="${res}">${resolutionLabel(res)}</button>`).join('')}</div>
+      <label>设备代号<input id="machine" maxlength="16" autocomplete="off" placeholder="例如 教室01"></label>
+      <div class="auto-launch">
+        <button id="auto-start">自动对照</button>
+        <span>依次测试 1080p、1440p 和原生尺寸下的 C、D 两版，共 ${total} 轮，约 9 分钟。请保持页面在前台。</span>
+      </div>
     </div>` : ''}
     <div class="filters">
       <nav aria-label="实验分类">
         ${['全部实验', ...unique('subject')].map((s, i) => `<button data-subject="${i ? s : ''}">${s}</button>`).join('')}
       </nav>
+      <span role="status"></span>
       <select aria-label="教材章节">
         <option value="">全部章节</option>
-        ${unique('chapter').map(c => `<option value="${c}">第${pilots.find(p => p.chapter === c)!.section.split('.')[0]}章　${c}</option>`).join('')}
+        ${unique('chapter').map(c => `<option value="${c}">第${catalog.find(p => p.chapter === c)!.section.split('.')[0]}章　${c}</option>`).join('')}
       </select>
     </div>
     <section aria-label="实验目录">
-      ${pilots.map(p => `
+      ${catalog.map((p, i) => `
         <a class="lesson" data-id="${p.id}">
-          <img src="${images['./previews/' + p.id + '.webp']}" alt="" width="1080" height="720">
+          <img src="${images['./previews/' + p.id + '.webp']}" alt="" width="1080" height="720" decoding="async" loading="${i < 8 ? 'eager' : 'lazy'}">
           <div class="copy">
-            <div class="route"><b>${p.number}</b>九全 · ${p.section}<span>${p.type}</span>${icon('M3 12h18m-7-7 7 7-7 7')}</div>
+            <div class="route"><b>${p.number}</b>${p.section} · ${p.chapter}<span>${p.type}</span>${icon('M3 12h18m-7-7 7 7-7 7')}</div>
             <h2>${p.title}</h2>
             <p>${p.question}</p>
           </div>
         </a>`).join('')}
     </section>
     <div class="empty" hidden>没有匹配的实验 <button>清除筛选</button></div>
-    <footer><span role="status"></span><span>InteractiveLab　·　人教版初中物理 九年级</span></footer>
+    <footer><button id="top">回到顶部</button><span>InteractiveLab　·　人教版初中物理 九年级</span></footer>
   </main>
   <dialog aria-labelledby="guide-title">
     <h2 id="guide-title">操作指南</h2>
@@ -65,27 +72,44 @@ document.body.innerHTML = `
       <dt>操作实验</dt><dd>点击实物闸刀通断电路。按空格开始或暂停，按 S 单步，按 R 复位。</dd>
       <dt>课堂演示</dt><dd>按 P 切换全屏。选择「净览」隐藏控件和标注，按 Esc 返回。</dd>
     </dl>
-    <form method="dialog"><button autofocus>知道了</button></form>
+    <form method="dialog">
+      ${testing ? '' : '<a href="?lab=legacy&exp=electric-bell">原版实验室</a><a href="?lab=studio&bench=1">性能对照</a>'}
+      <button autofocus>知道了</button>
+    </form>
   </dialog>`;
 
-const input = document.querySelector('input')!;
+const input = document.querySelector<HTMLInputElement>('.search input')!;
 const chapter = document.querySelector('select')!;
 const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-subject]')];
 const cards = [...document.querySelectorAll<HTMLAnchorElement>('.lesson')];
 const dialog = document.querySelector('dialog')!;
 const versions = [...document.querySelectorAll<HTMLButtonElement>('[data-version]')];
-for (const btn of versions) btn.onclick = () => {
-  params.set('version', btn.dataset.version!);
-  filter();
-};
+const sizes = [...document.querySelectorAll<HTMLButtonElement>('[data-res]')];
+if (testing) {
+  if (!variants.some(v => v.perf === params.get('perf'))) params.set('perf', variants[0].perf);
+  params.set('res', readResolution(params));
+  document.querySelector<HTMLButtonElement>('#auto-start')!.onclick = startAutoTest;
+}
+for (const btn of versions) btn.onclick = () => { params.set('perf', btn.dataset.version!); filter(); };
+for (const btn of sizes) btn.onclick = () => { params.set('res', btn.dataset.res!); filter(); };
+const machine = document.querySelector<HTMLInputElement>('#machine');
+if (machine) {
+  // The label is local to this tab. Never read or transmit the PC hostname.
+  try { machine.value = sessionStorage.getItem('il.perf.machine') ?? ''; } catch { /* storage disabled */ }
+  machine.oninput = () => {
+    try { sessionStorage.setItem('il.perf.machine', machine.value); } catch { /* storage disabled */ }
+  };
+}
 const normalize = (s: string) => s.normalize('NFKC').toLowerCase();
 input.value = params.get('q') ?? '';
 chapter.value = params.get('chapter') ?? '';
 let subject = tabs.find(b => b.dataset.subject === params.get('subject'))?.dataset.subject ?? '';
 
 function filter() {
-  const original = testing && params.get('version') === 'original';
-  for (const btn of versions) btn.setAttribute('aria-pressed', String((btn.dataset.version === 'original') === original));
+  document.body.scrollTop = 0;
+  params.delete('version');
+  for (const btn of versions) btn.setAttribute('aria-pressed', String(btn.dataset.version === params.get('perf')));
+  for (const btn of sizes) btn.setAttribute('aria-pressed', String(btn.dataset.res === params.get('res')));
   const query = input.value.trim();
   for (const [key, val] of Object.entries({q: query, subject, chapter: chapter.value})) {
     if (val) params.set(key, val);
@@ -95,12 +119,13 @@ function filter() {
   const terms = normalize(query).split(/\s+/);
   let count = 0;
   tabs.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.subject === subject)));
-  pilots.forEach((p, i) => {
-    const termsText = normalize(Object.values(p).join(' ') + ' 九全 九年级 第' + p.section.split('.')[0] + '章');
+  catalog.forEach((p, i) => {
+    const [part, unit] = p.section.split('.');
+    const termsText = normalize([p.id, p.title, p.chapter, p.question, p.keywords, p.type, p.subject, p.section,
+      p.number, `九全 九年级 第${part}章 第${unit}节`].join(' '));
     const match = (!subject || p.subject === subject) && (!chapter.value || p.chapter === chapter.value)
       && terms.every(t => termsText.includes(t));
     const link = new URL(url);
-    if (original) link.searchParams.delete('lab');
     link.searchParams.set('exp', p.id);
     cards[i].href = link.href;
     cards[i].hidden = !match;
@@ -117,11 +142,30 @@ document.querySelector<HTMLButtonElement>('.empty button')!.onclick = () => {
   input.focus();
 };
 document.querySelector<HTMLButtonElement>('#guide')!.onclick = () => dialog.showModal();
+document.querySelector<HTMLButtonElement>('#top')!.onclick = () => {
+  document.body.scrollTop = 0;
+  input.focus({preventScroll: true});
+};
 document.addEventListener('keydown', e => {
-  if (e.key === '/' && !dialog.open && e.target !== input) {
+  if (e.key === '/' && !dialog.open && !(e.target instanceof HTMLInputElement)) {
     e.preventDefault();
     input.focus();
   }
-  if (e.key === 'Enter' && e.target === input) cards.find(c => !c.hidden)?.click();
+  if (!e.isComposing && e.key === 'Enter' && e.target === input) cards.find(c => !c.hidden)?.click();
 });
 filter();
+
+// Navigating via 目录 creates a new document. Keep the selected experiment
+// in sight even when the teacher returns from the last chapter.
+if (!testing) {
+  const key = 'il.directory.return';
+  for (const card of cards) card.addEventListener('click', () => {
+    try { sessionStorage.setItem(key, card.href); } catch { /* private browsing */ }
+  });
+  try {
+    const last = sessionStorage.getItem(key);
+    sessionStorage.removeItem(key);
+    const selected = cards.find(card => !card.hidden && card.href === last);
+    selected?.scrollIntoView({block: 'nearest'});
+  } catch { /* private browsing */ }
+}

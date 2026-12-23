@@ -9,7 +9,6 @@ export interface HeatReading {
 }
 const ticksPerSecond = 1600;
 const trip = (c: number) => (heat.rise * heat.kg * c) / heat.power;
-const sampleTimes = [0, 30, 60, 90, trip(heat.oil), 120, 150, 180, 210];
 
 export class Heating {
   private ticks = 0;
@@ -19,11 +18,6 @@ export class Heating {
   speed = 1;
   accelerated = true;
   equalRise = false;
-  automatic = false;
-  readonly rows: [HeatReading[], HeatReading[]] = [[], []];
-  get records() {
-    return this.rows[+this.equalRise];
-  }
   get elapsed() {
     return this.ticks / ticksPerSecond;
   }
@@ -64,34 +58,10 @@ export class Heating {
     else this.setPlaying(true);
   }
   setMode(equalRise: boolean) {
-    this.automatic = false;
     this.equalRise = equalRise;
     this.reset();
-    this.setAutomatic(equalRise);
-  }
-  setAutomatic(on: boolean) {
-    this.automatic = on;
-    if (on) this.sample();
-  }
-  private sample() {
-    const seconds = +this.elapsed.toFixed(1);
-    if (this.records.some((row) => row.seconds === seconds)) return;
-    this.records.push({ seconds, water: +this.water.toFixed(1), oil: +this.oil.toFixed(1) });
-    this.records.sort((a, b) => a.seconds - b.seconds);
   }
   private advance(ticks: number) {
-    // Sample on exact event ticks, including an independent oil cutoff.
-    // Integrating across several samples in one frame must not skip any.
-    const before = this.elapsed;
-    if (this.automatic) {
-      for (const time of sampleTimes) {
-        if (time === trip(heat.oil) && !this.equalRise) continue;
-        if (before < time && ticks >= time * ticksPerSecond) {
-          this.ticks = time * ticksPerSecond;
-          this.sample();
-        }
-      }
-    }
     this.ticks = Math.min(ticks, heat.end * ticksPerSecond);
     if (this.done) this.enabled = this.playing = false;
   }
@@ -116,6 +86,5 @@ export class Heating {
   reset() {
     this.ticks = this.fraction = 0;
     this.playing = this.enabled = false;
-    if (this.automatic) this.sample();
   }
 }

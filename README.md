@@ -1,8 +1,8 @@
 # InteractiveLab — 中学物理 3D 虚拟演示实验室
 
-[第一阶段离线对照测试](docs/classroom/uhd770.md)提供 Windows 启动方法、课堂版与原版切换、性能读数及 CSV 导出说明。
+运行 `npm run dev` 打开 [C 版课堂目录](docs/classroom/classroom-c.md)，可搜索 38 项实验，按学科主题和教材章节筛选。Windows 离线版完整解压后双击 `InteractiveLab.exe`。
 
-运行 `npm run dev`，从左上角按教材章节切换 38 个实验。
+[C/D 性能对照](docs/classroom/performance-cd.md)保留三个试点实验的三档自动测试、性能读数和 CSV 导出说明。
 
 - [九年级首批电路实验](docs/grade-9-circuits.md)包含 10 个新实验、两种电表的内部结构与读数练习，还有比热容、冷热水扩散和手摇发电机的补充演示。
 

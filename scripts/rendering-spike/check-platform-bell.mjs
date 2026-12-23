@@ -9,7 +9,7 @@ import sharp from 'sharp';
 const lab = process.env.LAB_URL || 'http://localhost:5181';
 const reference = process.argv.includes('--reference');
 const prior = process.env.REFERENCE_URL || 'http://localhost:5180';
-const url = lab + '/?exp=electric-bell';
+const url = lab + '/?lab=legacy&exp=electric-bell';
 const out = process.env.LAB_OUTPUT || 'docs/classroom/';
 const browser = await chromium.launch({
   channel: 'chrome',
@@ -66,7 +66,7 @@ async function visual(old) {
   try {
     if (old) {
       await p.goto(
-        prior + '/?exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=compact&classroom=E',
+        prior + '/?lab=legacy&exp=electric-bell&wear=D&hybrid=D&optics=1&oldSun&delivery=compact&classroom=E',
       );
       await p.waitForFunction(() => window.deliveryAudit?.hdMs);
     } else {

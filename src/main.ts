@@ -25,9 +25,19 @@ async function bootstrap(): Promise<void> {
 
   const labels = new LabelProjector(labelsLayer, hudPanels);
   const params = new URLSearchParams(location.search);
-  const isPilot = params.get('lab') === 'studio' && params.get('exp') === initialExperiment &&
-    pilots.some(p => p.id === initialExperiment);
-  const host = new StageHost(canvas, pipFrame, defs => labels.setItems(defs), initialExperiment, isPilot);
+  // Classroom C is shared by every registered lesson. Keep old graphics
+  // and experimental variants behind explicit diagnostic links only.
+  const classroom = params.get('lab') !== 'legacy';
+  const pilot = pilots.some(p => p.id === initialExperiment);
+  const testing = pilot && params.get('bench') === '1';
+  const bench = classroom && testing;
+  const perf = params.get('perf');
+  const diagnostic = bench || (pilot && params.get('lab') === 'studio');
+  const variant = diagnostic && perf === 'efficient' ? 'efficient'
+    : diagnostic && !bench && perf === 'optimized' ? 'optimized' : 'adaptive';
+  const size = params.get('res');
+  const host = new StageHost(canvas, pipFrame, defs => labels.setItems(defs), initialExperiment, classroom,
+    classroom ? variant : 'standard', bench ? (size === '1080p' || size === '1440p' ? size : 'native') : 'default');
 
   let activeExp: ExperimentModule | null = null;
   let shell!: LabShell;
@@ -102,9 +112,8 @@ async function bootstrap(): Promise<void> {
     };
   }
 
-  const testing = params.get('bench') === '1' && pilots.some(p => p.id === initialExperiment);
   shell = new LabShell(host, rig, labels, expId => {
-    if (testing) {
+    if (classroom || testing) {
       const url = new URL(location.href);
       url.searchParams.set('exp', expId);
       location.assign(url);
@@ -115,7 +124,7 @@ async function bootstrap(): Promise<void> {
 
   await loadExperiment(initialExperiment);
   const monitor = testing
-    ? (await import('./studio/monitor')).monitorPerformance(host, initialExperiment, isPilot)
+    ? (await import('./studio/monitor')).monitorPerformance(host, initialExperiment, classroom)
     : undefined;
 
   window.addEventListener('resize', () => {

@@ -4,7 +4,8 @@ if (import.meta.env.VITE_CLASSROOM_TEST === '1' && location.pathname === '/' && 
   history.replaceState(null, '', '?lab=studio&bench=1');
 }
 const params = new URLSearchParams(location.search);
-if (params.get('lab') === 'studio' && !params.get('exp')) {
+const direct = params.get('exp') || /^\/exp\/[a-z0-9-]+/i.test(location.pathname);
+if (params.get('lab') !== 'legacy' && !direct) {
   void import('./studio/directory');
 } else {
   void import('./main');

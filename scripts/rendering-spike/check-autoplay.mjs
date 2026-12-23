@@ -81,7 +81,7 @@ async function test(browser, id, gesture) {
     await waitFor((s) => s.id === target, 'switch experiment');
   };
   try {
-    await page.goto(base + '/?exp=' + id);
+    await page.goto(base + '/?lab=legacy&exp=' + id);
     const before = await waitFor(
       (s) => s.id === id && s.states.includes(gesture ? 'suspended' : 'running'),
       'startup audio state',

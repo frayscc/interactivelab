@@ -75,9 +75,14 @@ async function slide(percent) {
   assert.ok(Math.abs(s.slide - percent / 100) < 0.08);
   return s;
 }
-async function record(count) {
+async function record(count, entries) {
   await steady();
   await click('#record-reading');
+  const fields = page.locator('#notebook tbody tr:last-child input');
+  for (const [index, value] of entries.entries()) {
+    assert.equal(await fields.nth(index).inputValue(),'');
+    await fields.nth(index).fill(String(value));
+  }
   await page.waitForFunction((n) => document.querySelectorAll('#notebook [data-delete]').length === n, count);
 }
 async function frameSample() {
@@ -127,7 +132,7 @@ try {
     'lamp-power',
     'rheostat',
   ];
-  await page.goto(new URL('?exp=' + tests[0], base).href);
+  await page.goto(new URL('?lab=legacy&exp=' + tests[0], base).href);
   for (id of tests) {
     console.log('Testing', id);
     if (id !== tests[0]) {
@@ -220,7 +225,7 @@ try {
       await click('#btn-notebook');
       for (let i = 0; i < 3; i++) {
         if (i) await action('point');
-        await record(i + 1);
+        await record(i + 1, id === 'current-law' ? ['ABC'[i],[.4,.25,.15][i]] : [['L1','L2','电源'][i],3]);
       }
       await click('#plot-readings');
       await snap(id + '-table');
@@ -241,11 +246,11 @@ try {
       await snap('heated');
     } else if (id === 'resistance-measurement') {
       await click('#btn-notebook');
-      await record(1);
+      await record(1, [.5,.05,10]);
       for (const [i, t] of [48, 85].entries()) {
         s = await slide(t);
         near(s.voltage / s.current, 10);
-        await record(i + 2);
+        await record(i + 2, i ? [1.7,.17,10] : [.8,.08,10]);
       }
       await click('#plot-readings');
       await snap('ohms-table');
@@ -265,7 +270,7 @@ try {
       near(s.voltage, 3.8);
       near(s.current * s.voltage, 1.2);
       await click('#btn-notebook');
-      await record(1);
+      await record(1, [3.8,.32,'正常',1.22]);
       await snap('rated-38');
       await click('#btn-notebook');
     } else if (id === 'rheostat') {

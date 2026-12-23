@@ -3,8 +3,13 @@ import * as T from 'three';
 // The gong deforms by at most 0.7%. Reuse its expensive view-dependent brass
 // shading on the live mesh, never its silhouette, position, or depth. Capture
 // the gong alone so neither the screw nor a passing hammer can leave a mark.
-export function gongSurface(renderer: T.WebGLRenderer, gong: T.Mesh) {
+export function gongSurface(renderer: T.WebGLRenderer, gong: T.Mesh, display = false) {
   const map = new T.WebGLRenderTarget(1, 1);
+  if (display) {
+    map.texture.colorSpace = T.SRGBColorSpace;
+    map.texture.internalFormat = 'RGBA8';
+    Object.assign(map, {isXRRenderTarget:true});
+  }
   const reference = new T.Matrix4();
   const uv = new T.Vector4();
   const material = new T.ShaderMaterial({

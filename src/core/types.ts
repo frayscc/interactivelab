@@ -96,12 +96,17 @@ export interface VisualSyncOptions {
   showMagnet: boolean;
 }
 
+export type CacheState = 'hit' | 'build' | 'motion' | 'inactive' | 'limit' | 'unsupported' | 'off';
+
 export interface StudioProfile {
+  readonly cacheState?: CacheState;
+  /** Rebuild fixed lighting and color/depth when a kit is rewired. */
+  invalidateLayout?(): void;
   /** Sampling can vary with motion. Geometry and the simulation never change here. */
   applyQuality?(moving: boolean, level: number, smooth: boolean): void;
   renderFull?(scene: THREE.Scene, camera: THREE.Camera, inset: boolean): void;
   renderSmooth?(scene: THREE.Scene, camera: THREE.Camera, desk: THREE.Mesh, inset: boolean): void;
-  beforeDraw?(morph: number, invalidate: boolean): void;
+  beforeDraw?(morph: number, invalidate: boolean, boardVisibility?: number): void;
   dispose?(): void;
   environment?: THREE.WebGLRenderTarget;
   lights: THREE.Group;
@@ -144,7 +149,7 @@ export interface StageHostContext {
   /** Call after registerFadeBuckets. All moving or luminous objects go in dynamicRoots. */
   useClassroomStudio(model: THREE.Group, dynamicRoots: (THREE.Object3D | null)[], receivers: string[], assetId?: string): void;
   requestRender(frames?: number): void;
-  invalidateShadows(): void;
+  invalidateShadows(layoutChanged?: boolean): void;
   registerFadeBuckets(realisticRoots: THREE.Object3D[], schematicRoots: Array<THREE.Object3D | null>, dropMeters?: number): void;
   setSwitchHitbox(hitbox: THREE.Mesh | null): void;
   setDragHandle(spec: DragHandleSpec | null): void;
@@ -169,13 +174,18 @@ export interface ExperimentIntroduction {
   goTo(index: number): void;
 }
 
+/** Table metadata only. Measurements are entered and owned by the notebook. */
 export interface ClassroomTable {
-  record(): void;
-  remove(index: number): void;
-  snapshot(): { columns:string[]; hint:string; allowed:boolean; rows:string[][]; group:string; summary:string; chart:string };
+  readonly group: string;
+  readonly columns: { name: string; text?: boolean; max?: number; positive?: boolean }[];
+  readonly comparison: number;
+  readonly warning: string;
+  reference(): string;
 }
 
 export interface ExperimentModule {
+  /** Shown only when an action requires attention, e.g. an unsafe circuit. */
+  readonly controlWarning?: string;
   readonly observations?: ClassroomTable;
   readonly separateView?: boolean;
   readonly practiceMode?: boolean;

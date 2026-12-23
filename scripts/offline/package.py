@@ -12,7 +12,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 DIST = ROOT / "dist"
 GO = os.environ.get("GO", "go")
-ARCHIVE = "InteractiveLab-phase1-win-x64.zip"
+CLASSROOM = "InteractiveLab-classroom-c-win-x64.zip"
+DIAGNOSTIC = "InteractiveLab-performance-cd-win-x64.zip"
 
 
 def site_files():
@@ -42,7 +43,11 @@ def add(archive, name, data):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="Output directory outside dist")
-    output = parser.parse_args().output.resolve()
+    parser.add_argument("--classroom", action="store_true", help="Launch directly into the full classroom catalogue")
+    options = parser.parse_args()
+    output = options.output.resolve()
+    filename = CLASSROOM if options.classroom else DIAGNOSTIC
+    flags = "-s -w" + (" -X main.startPath=/" if options.classroom else "")
     if output == DIST or DIST in output.parents:
         raise SystemExit("Choose an output directory outside dist.")
     files = list(site_files())
@@ -54,13 +59,15 @@ def main():
     with tempfile.TemporaryDirectory(dir=output) as tmp:
         exe = Path(tmp) / "InteractiveLab.exe"
         subprocess.run(
-            [GO, "build", "-trimpath", "-buildvcs=false", "-ldflags=-s -w", "-o", exe, "."],
+            [GO, "build", "-trimpath", "-buildvcs=false", "-ldflags=" + flags, "-o", exe, "."],
             env=env, cwd=HERE, check=True,
         )
-        path = Path(tmp) / ARCHIVE
+        path = Path(tmp) / filename
         with zipfile.ZipFile(path, "w") as archive:
             add(archive, exe.name, exe.read_bytes())
             text = (HERE / "README.txt").read_text(encoding="utf-8")
+            if options.classroom:
+                text = (HERE / "classroom.txt").read_text(encoding="utf-8") + "\n" + text
             add(archive, "README.txt", text.replace("\n", "\r\n").encode("utf-8-sig"))
             add(archive, "licenses/go.txt", (goroot / "LICENSE").read_bytes())
             add(archive, "licenses/three.txt", (ROOT / "node_modules/three/LICENSE").read_bytes())
@@ -71,8 +78,8 @@ def main():
             bad_file = archive.testzip()
             if bad_file:
                 raise SystemExit(f"Corrupt archive member: {bad_file}")
-        path.replace(output / ARCHIVE)
-    result = output / ARCHIVE
+        path.replace(output / filename)
+    result = output / filename
     digest = hashlib.sha256(result.read_bytes()).hexdigest()
     print(f"{len(files)} static files + Windows x64 launcher -> {result}")
     print(f"SHA256 {digest}")

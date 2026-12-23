@@ -12,11 +12,13 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+	"sync"
 	"sync/atomic"
 	"time"
 )
 
-const startPath = "/?lab=studio&bench=1"
+// The classroom package sets this to the full catalogue at link time.
+var startPath = "/?lab=studio&bench=1"
 
 type gpuReading struct {
 	BusyPct *float64 `json:"busyPct"`
@@ -24,6 +26,11 @@ type gpuReading struct {
 }
 
 var latest atomic.Pointer[float64]
+var gpuOnce sync.Once
+
+func startGPU() {
+	gpuOnce.Do(func() { go monitorGPU() })
+}
 
 func handler(root *os.Root, host string) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -39,6 +46,7 @@ func handler(root *os.Root, host string) http.Handler {
 			return
 		}
 		if r.URL.Path == "/__il/gpu" {
+			startGPU()
 			w.Header().Set("Cache-Control", "no-store")
 			w.Header().Set("Content-Type", "application/json")
 			_ = json.NewEncoder(w).Encode(gpuReading{latest.Load(), source})
@@ -99,8 +107,10 @@ func run() error {
 	}
 	host := listener.Addr().String()
 	url := "http://" + host + startPath
-	fmt.Printf("InteractiveLab  |  Phase 1\nOpen this address in Edge or Chrome:\n%s\n\nKeep this window open. Press Ctrl+C to stop.\n", url)
-	go monitorGPU()
+	fmt.Printf("InteractiveLab  |  Offline classroom\nOpen this address in Edge or Chrome:\n%s\n\nKeep this window open. Press Ctrl+C to stop.\n", url)
+	if startPath != "/" {
+		startGPU()
+	}
 	if !slices.Contains(os.Args[1:], "--no-browser") {
 		go openBrowser(url)
 	}

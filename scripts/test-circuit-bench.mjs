@@ -171,22 +171,18 @@ try {
   assert(amp.overload);
   const obs = new Observations(ohms);
   ohms.reset();
-  obs.record();
-  assert.equal(obs.snapshot().rows.length, 0);
+  assert.equal(obs.record, undefined, 'no one-click recording');
+  assert.deepEqual(obs.columns.map(c => c.name), ['U / V','I / A','R / Ω']);
+  assert.equal(obs.group, '定值电阻');
   ohms.setSwitch(true);
   for (const t of [0, 0.25, 0.75]) {
     ohms.setSlide(t);
     advance(ohms);
-    obs.record();
-    obs.record();
+    assert.match(obs.reference(), / V · .* A/);
   }
-  assert.equal(obs.snapshot().rows.length, 3);
-  assert.match(obs.snapshot().summary, /平均值约为 10.00/);
-  obs.remove(2);
-  assert.equal(obs.snapshot().rows.length, 2);
   ohms.action('variant');
   advance(ohms);
-  assert.match(obs.snapshot().summary, /不能/);
+  assert.equal(obs.group, '小灯泡');
   r.action('graphite');
   assert(r.graphite);
   near(r.effective, 50);
@@ -203,13 +199,12 @@ try {
     p.action('variant');
     for (let i = 0; i < 3; i++) {
       advance(p);
-      log.record();
+      assert.equal(log.group, '并联 · 异规格');
+      assert.equal(log.columns[1].name, p.hasA ? 'I / A' : 'U / V');
       p.action('point');
     }
-    assert.match(log.snapshot().summary, /支路/);
-    assert.equal(log.snapshot().rows.length, 3);
     p.action('mode');
-    assert.doesNotMatch(log.snapshot().summary, /支路/);
+    assert.equal(log.group, '串联 · 异规格');
   }
   const trials = [20, 30, 60, 120].map((hz) => {
     const lamp = preset('lamp-power');

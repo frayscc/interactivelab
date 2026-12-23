@@ -41,6 +41,7 @@ async function atRest(id) {
 }
 async function go(id) {
   const url = new URL(base);
+  url.searchParams.set('lab', 'legacy');
   url.searchParams.set('exp', id);
   await page.goto(url.href);
   await page.waitForFunction((id) => {
@@ -86,12 +87,21 @@ async function heat() {
   await action('comparison');
   await click('#btn-notebook');
   await jump(4);
-  await rows(5);
-  await click('#plot-readings');
+  await rows(0);
+  const input = async (values) => {
+    await click('#record-reading');
+    const fields = page.locator('#notebook tbody tr:last-child input');
+    for(const [j,value] of values.entries()){
+      assert.equal(await fields.nth(j).inputValue(),'');
+      await fields.nth(j).fill(String(value));
+    }
+  };
   const oil = await shot('oil-stop');
   assert.ok(oil.seconds === 100 && oil.oil === 50 && oil.water < 50 && oil.oilEnergy === 6000);
   await jump(4);
-  await rows(9);
+  await rows(0);
+  await input([209.9,100.1]);
+  await click('#plot-readings');
   const water = await shot('water-stop');
   assert.ok(
     water.oilTime === 100 &&
@@ -100,22 +110,25 @@ async function heat() {
       water.water === 50 &&
       water.done,
   );
-  assert.equal(await page.locator('#reading-chart circle').count(), 18);
+  assert.equal(await page.locator('#reading-chart rect').count(), 2);
   await click('#btn-diagram');
   await shot('heat-diagram');
   await action('comparison');
-  await action('sensor');
   await jump(3);
   await click('#btn-notebook');
+  await rows(0);
+  for (const row of [[0,20,20],[30,24,29],[60,29,38],[90,33,47]]) await input(row);
   await rows(4);
-  await shot('heat-auto');
+  await click('#plot-readings');
+  assert.equal(await page.locator('#reading-chart circle').count(), 8);
+  await shot('heat-manual');
   // The other trial must keep its readings, even while the notebook is closed.
   await click('#btn-notebook');
   await action('comparison');
   await click('#btn-notebook');
-  await rows(9);
+  await rows(1);
   await click('#notebook tbody tr:last-child button');
-  await rows(8);
+  await rows(0);
   await action('comparison');
   await rows(4);
   await shot('heat-back');

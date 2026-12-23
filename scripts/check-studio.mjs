@@ -31,7 +31,7 @@ try {
       let reference;
       for (const original of [true, false]) {
         const url = new URL(original ? process.env.BASELINE_URL : base);
-        if (!original) url.searchParams.set('lab','studio');
+        url.searchParams.set('lab', original ? 'legacy' : 'studio');
         url.searchParams.set('exp', id);
         await p.goto(url.href);
         await p.waitForFunction(() => window.__INTERACTIVE_LAB);
@@ -63,23 +63,23 @@ try {
     }
     assert.deepEqual(errors, []);
   } else if (!previews) {
-    await p.goto(base + '?lab=studio');
-    await p.waitForSelector('.lesson');
-    assert.equal(await p.locator('.lesson:visible').count(), 3);
-    await p.waitForFunction(() => [...document.images].every(img => img.naturalWidth > 0));
+    await p.goto(base);
+    await p.waitForSelector('.lesson:visible');
+    assert.equal(await p.locator('.lesson:visible').count(), 38);
+    await p.waitForFunction(() => [...document.images].filter(img => img.loading !== 'lazy').every(img => img.naturalWidth > 0));
     assert.equal(await p.locator('canvas').count(), 0);
     await shot('menu');
     await click('[data-subject="电与磁"]');
-    assert.equal(await p.locator('.lesson:visible').count(), 2);
+    assert.equal(await p.locator('.lesson:visible').count(), 12);
     await p.selectOption('select', '欧姆定律');
     assert(await p.isVisible('.empty'));
     await click('.empty button');
-    await p.fill('input','电流表 17.1');
+    await p.fill('input','电压加倍 17.1');
     assert.equal(await p.locator('.lesson:visible').count(), 1);
     await click('.lesson:visible');
     await click('.back');
-    await p.waitForSelector('.lesson');
-    assert.equal(await p.inputValue('input'), '电流表 17.1');
+    await p.waitForSelector('.lesson:visible');
+    assert.equal(await p.inputValue('input'), '电压加倍 17.1');
   }
   const inside = () => p.evaluate(() => {
     const visible = [...document.querySelectorAll('#top-bar button, #bottom-dock button, summary, .bar-left, .bar-right, .controls-row')];
@@ -90,7 +90,7 @@ try {
   });
   if (!process.argv.includes('--compare')) for (const id of ids) {
     if (process.env.LAB_EXP && process.env.LAB_EXP !== id) continue;
-    await p.goto(base + '?lab=studio&exp=' + id);
+    await p.goto(base + '?lab=studio&exp=' + id + (process.env.LAB_EFFICIENT ? '&perf=efficient' : process.env.LAB_ADAPTIVE ? '&perf=adaptive' : process.env.LAB_OPTIMIZED ? '&perf=optimized' : ''));
     await p.waitForFunction(() => window.__INTERACTIVE_LAB && document.body.classList.contains('studio'));
     await p.waitForTimeout(1200);
     console.log(id, await p.evaluate(() => window.__INTERACTIVE_LAB.getDiagnostics()));
@@ -112,9 +112,6 @@ try {
     await p.setViewportSize({width:1920, height:1080});
     await click('#toggle-audio');
     assert.equal(await p.getAttribute('#toggle-audio','aria-pressed'), 'false');
-    await p.selectOption('.quality select', 'detail');
-    await p.waitForFunction(() => document.querySelector('canvas').width === 2560);
-    await p.selectOption('.quality select', 'classroom');
     await p.waitForFunction(() => document.querySelector('canvas').width === 1920);
     await click('#top-bar summary');
     await click('[data-cam="overview"]');
@@ -130,11 +127,15 @@ try {
     await click('#clean');
     await p.keyboard.press('Escape');
     assert.equal(await p.locator('#mode-cutaway').count(), 0);
-    await click('#mode-schem');
-    await p.waitForTimeout(1120);
-    await shot(id+'-schematic');
-    await click('#mode-real');
-    await p.waitForTimeout(1100);
+    assert.equal(await p.locator('.process-strip,#live-status-pill').count(), 0);
+    assert.equal(await p.isVisible('#mode-schem'), id !== ids[0]);
+    if (id !== ids[0]) {
+      await click('#mode-schem');
+      await p.waitForTimeout(1120);
+      await shot(id+'-schematic');
+      await click('#mode-real');
+      await p.waitForTimeout(1100);
+    }
     await click('#btn-tray');
     if (id === ids[2]) await p.waitForTimeout(1150);
     await shot(id+'-settings');
@@ -163,10 +164,17 @@ try {
     await shot(id+'-switch');
     if (id === ids[0]) {
       await click('#btn-notebook');
-      for (const value of [50,20,5]) {
+      for (const [value, voltage, current] of [[50,'0.52','0.051'],[20,'1.01','0.104'],[5,'2.00','0.190']]) {
         await p.locator('[data-slider=rheostat]').fill(String(value));
         await p.waitForSelector('#record-reading:enabled');
         await click('#record-reading');
+        const inputs = p.locator('#notebook tbody tr:last-child input');
+        assert.equal(await inputs.count(), 2);
+        assert.equal(await inputs.first().inputValue(),'');
+        assert.equal(await inputs.last().inputValue(),'');
+        await inputs.first().fill(voltage);
+        await inputs.last().fill(current);
+        assert.equal(await inputs.last().inputValue(), current);
       }
       await click('#plot-readings');
       assert.equal(await p.locator('#reading-chart circle').count(),3);
@@ -197,7 +205,7 @@ try {
     }
   }
   if (!previews && !process.argv.includes('--compare')) {
-    for (const query of ['?lab=studio&exp=ammeter', '?exp=electric-bell']) {
+    for (const query of ['?lab=legacy&exp=ammeter', '?lab=legacy&exp=electric-bell']) {
       await p.goto(base + query);
       await p.waitForFunction(() => window.__INTERACTIVE_LAB);
       assert(!await p.isVisible('.studio'));

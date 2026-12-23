@@ -26,8 +26,6 @@ export function makeDiagram(svg: SVGSVGElement) {
       <text x="151" y="64">3 V</text><text x="249" y="55">S</text>
       <text data-part="load" x="145" y="207"/>
       <text data-part="rheostat" x="262" y="207"/>
-      <text data-part="voltage" x="145" y="81" fill="#1265b6"/>
-      <text data-part="current" x="258" y="108" fill="#1265b6"/>
       <path data-part="flow" d="M192 26L199 32L192 38M320 60L326 67L332 60M54 168L47 174L54 180M24 91L30 84L36 91"
         stroke="#cb7400" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
       <path data-part="fault" stroke="#d74d3f" stroke-width="3" stroke-linecap="round"/>
@@ -37,8 +35,6 @@ export function makeDiagram(svg: SVGSVGElement) {
     part('blade').setAttribute('transform', 'rotate(' + p.switchAngle * 29 + ' 268 32)');
     part('load').textContent = 'R = ' + p.resistance + ' Ω';
     part('rheostat').textContent = '滑变 ' + p.rheostat.toFixed(1) + ' Ω';
-    part('current').textContent = (p.ammeter.deflection * 0.6).toFixed(3) + ' A';
-    part('voltage').textContent = (p.voltmeter.deflection * 3).toFixed(2) + ' V';
     part('flow').style.display = p.closed ? '' : 'none';
     part('fault').setAttribute(
       'd',
