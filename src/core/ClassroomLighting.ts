@@ -87,7 +87,7 @@ export function matchColor(m: T.Material, lut: T.Data3DTexture) {
 }
 // Sample the two finite suns with a deterministic equal-area spiral on the
 // spherical cap. This changes the lighting integral, never the material maps.
-export function diskLights(shader: string, samples: 16 | 96 = 16, motion?: number) {
+export function diskLights(shader: string, samples: 16 | 96 = 16, motion?: number, single = false) {
   const physical = T.ShaderChunk.lights_physical_pars_fragment;
   const start = physical.indexOf('float dotNL =', physical.indexOf('void RE_Direct_Physical('));
   const end = physical.indexOf('\n}', start);
@@ -117,6 +117,7 @@ export function diskLights(shader: string, samples: 16 | 96 = 16, motion?: numbe
       ? integral(samples)
       : 'if(bellSunSteps==16){' +
         integral(16) +
+        (single ? '}else if(bellSunSteps==1){' + physical.slice(start, end) : '') +
         '}else if(bellSunSteps==3){' +
         (motion === 1 ? physical.slice(start, end) : integral(3)) +
         '}else{' +
@@ -129,7 +130,9 @@ export function diskLights(shader: string, samples: 16 | 96 = 16, motion?: numbe
 // Only the broad, nearly horizontal receivers use the contact-hardening filter.
 // Three r170 stores orthographic shadow depth in packed RGBA. Compute the depth
 // gradient on the receiver to avoid self-shadowing from the wide sample footprint.
-const filter = /* glsl */ `
+const filter = (adaptive: boolean) => /* glsl */ `
+  ${adaptive ? 'int searchCount = bellShadowSteps;' : 'const int searchCount = 16;'}
+  ${adaptive ? 'int' : 'const int'} filterCount = 3 * searchCount;
   vec2 dx = dFdx(shadowCoord.xy), dy = dFdy(shadowCoord.xy);
   float det = dx.x * dy.y - dx.y * dy.x;
   vec2 grad = vec2(0.);
@@ -146,8 +149,8 @@ const filter = /* glsl */ `
   const mat2 turn = mat2(-.7373689, .6754903, -.6754903, -.7373689);
   float blockerSum = 0.;
   float blockers = 0.;
-  for (int i = 0; i < 16; i++) {
-    vec2 offset = invSpan * .006 * sqrt(float(i) / 16.) * ray;
+  for (int i = 0; i < searchCount; i++) {
+    vec2 offset = invSpan * .006 * sqrt(float(i) / float(searchCount)) * ray;
     float z = unpackRGBAToDepth(texture2D(shadowMap, shadowCoord.xy + offset));
     float dz = (shadowCoord.z + dot(grad, offset) - z) * depthRange;
     if (dz > .00005) { blockerSum += dz; blockers += 1.; }
@@ -156,31 +159,35 @@ const filter = /* glsl */ `
   if (blockers > 0.) {
     float radius = clamp(.19 * blockerSum / blockers, .00032, .008);
     float lit = 0.;
-    for (int j = 0; j < 48; j++) {
-      vec2 offset = invSpan * radius * sqrt((float(j) + .5) / 48.) * ray;
+    for (int j = 0; j < filterCount; j++) {
+      vec2 offset = invSpan * radius * sqrt((float(j) + .5) / float(filterCount)) * ray;
       lit += texture2DCompare(shadowMap, shadowCoord.xy + offset,
                               shadowCoord.z + dot(grad, offset));
       ray = turn * ray;
     }
-    shadow = lit / 48.;
+    shadow = lit / float(filterCount);
   }
 `;
 
-export function softenReceiver(material: T.Material) {
+export function softenReceiver(material: T.Material, steps?: T.IUniform<number>) {
   const chunk = T.ShaderChunk.shadowmap_pars_fragment;
   const a = chunk.indexOf('#if defined( SHADOWMAP_TYPE_PCF )', chunk.indexOf('float getShadow('));
   const b = chunk.indexOf('#elif defined( SHADOWMAP_TYPE_PCF_SOFT )', a);
   if (a < 0 || b < 0) throw new Error('Unsupported directional shadow shader');
-  const soft = chunk.slice(0, a) + '#if defined( SHADOWMAP_TYPE_PCF )\n' + filter + chunk.slice(b);
+  const soft = chunk.slice(0, a) + '#if defined( SHADOWMAP_TYPE_PCF )\n' + filter(!!steps) + chunk.slice(b);
   // A kit may already have installed a surface effect (e.g. the beaker rim).
   // Compose the shadow filter with it and keep that shader variant distinct.
   const previous = material.onBeforeCompile;
   const key = material.customProgramCacheKey();
   material.onBeforeCompile = (shader, renderer) => {
     previous.call(material, shader, renderer);
+    if (steps) {
+      shader.uniforms.bellShadowSteps = steps;
+      shader.fragmentShader = 'uniform int bellShadowSteps;\n' + shader.fragmentShader;
+    }
     shader.fragmentShader = shader.fragmentShader.replace('#include <shadowmap_pars_fragment>', soft);
   };
-  material.customProgramCacheKey = () => key + '-classroom-orthographic-pcss-r170';
+  material.customProgramCacheKey = () => key + '-classroom-orthographic-pcss-r170' + (steps ? '-adaptive' : '');
   material.needsUpdate = true;
 }
 

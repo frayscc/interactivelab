@@ -98,7 +98,7 @@ export interface VisualSyncOptions {
 
 export interface StudioProfile {
   /** Sampling can vary with motion. Geometry and the simulation never change here. */
-  applyQuality?(moving: boolean, level: number): void;
+  applyQuality?(moving: boolean, level: number, smooth: boolean): void;
   beforeDraw?(morph: number, invalidate: boolean): void;
   dispose?(): void;
   environment: THREE.WebGLRenderTarget;

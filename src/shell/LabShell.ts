@@ -1,3 +1,4 @@
+import { BellQuality } from './BellQuality';
 import type { StageHost } from '../core/StageHost';
 import type { CameraRig } from '../core/CameraRig';
 import type { LabelProjector } from '../core/LabelProjector';
@@ -68,6 +69,7 @@ export class LabShell {
   private elSliderSpeed = document.getElementById('slider-speed') as HTMLInputElement;
   private elValSpeed = document.getElementById('val-speed')!;
   private elPitchReadout = document.getElementById('pitch-readout')!;
+  private readonly bellQuality: BellQuality;
   private elTray = document.getElementById('secondary-tray')!;
   private elBtnTray = document.getElementById('btn-tray')!;
   private elPipFrame = document.getElementById('pip-frame')!;
@@ -96,6 +98,7 @@ export class LabShell {
     onSelectExperiment: (expId: string) => void
   ) {
     this.host = host;
+    this.bellQuality = new BellQuality(host);
     this.rig = rig;
     this.labels = labels;
     this.onSelectExperiment = onSelectExperiment;
@@ -148,6 +151,7 @@ export class LabShell {
 
   public bindExperiment(exp: ExperimentModule): void {
     this.activeExperiment = exp;
+    this.bellQuality.bind(exp.meta.id === 'electric-bell');
     this.stepNotice = null;
     this.lastPillTexts = ['', '', ''];
     this.lastStage = -99;
@@ -475,6 +479,7 @@ export class LabShell {
       const willOpen = this.elTray.classList.contains('hidden');
       this.elTray.classList.toggle('hidden', !willOpen);
       this.elBtnTray.classList.toggle('active', willOpen);
+      if (willOpen) this.bellQuality.resetMeter();
       this.elBtnTray.setAttribute('aria-expanded', String(willOpen));
       requestAnimationFrame(() => this.labels.invalidateLayoutCache());
     });
@@ -720,6 +725,9 @@ export class LabShell {
   }
 
   public syncTelemetry(nowMs: number, tel: ExperimentTelemetry, rendered: boolean): void {
+    if (this.activeExperiment?.meta.id === 'electric-bell' && !this.elTray.classList.contains('hidden')) {
+      this.bellQuality.update(nowMs);
+    }
     if(this.activeExperiment && this.practiceMode !== !!this.activeExperiment.practiceMode){
       this.practiceMode=!!this.activeExperiment.practiceMode;
       document.body.classList.toggle('reading-mode',this.practiceMode);

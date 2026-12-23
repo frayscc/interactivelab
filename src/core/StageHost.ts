@@ -18,6 +18,7 @@ interface FadeMaterialEntry {
 export interface RenderDiagnostics {
   frames: number;
   lastFrameTime: number;
+  targetFps: number;
   moving: boolean;
   level: number;
   studio: boolean;
@@ -468,6 +469,14 @@ export class StageHost {
     this.requestRender(4);
   }
 
+  public setSmoothMotion(enabled: boolean): void {
+    if (this.pacing.smooth === enabled) return;
+    this.pacing.smooth = enabled;
+    // Let opaque apparatus depth reject hidden desk fragments before shading.
+    this.studioTableMesh.renderOrder = enabled ? 2 : 0;
+    this.resetPacing();
+  }
+
   public resetPacing(): void {
     this.pacing.reset();
     this.requestRender(2);
@@ -494,15 +503,18 @@ export class StageHost {
     if (this.dirtyFrames > 0) this.dirtyFrames--;
     this.lastFrameTime = now;
     this.frames++;
-    if (this.currentDpr !== this.pacing.dpr) {
-      this.currentDpr = this.pacing.dpr;
-      this.renderer.setPixelRatio(this.currentDpr);
-    }
-    this.studioProfile?.applyQuality?.(this.pacing.moving, this.pacing.level);
-    this.studioProfile?.beforeDraw?.(this.morphValue, this.renderer.shadowMap.needsUpdate);
-
     const w = window.innerWidth;
     const h = window.innerHeight;
+    const scale = this.pacing.smooth && this.pacing.moving
+      ? Math.min(1, Math.sqrt((1920 * 1080) / (w * h))) : 1;
+    const dpr = scale * this.pacing.dpr;
+    if (this.currentDpr !== dpr) {
+      this.currentDpr = dpr;
+      this.renderer.setPixelRatio(this.currentDpr);
+    }
+    this.studioProfile?.applyQuality?.(this.pacing.moving, this.pacing.level, this.pacing.smooth);
+    this.studioProfile?.beforeDraw?.(this.morphValue, this.renderer.shadowMap.needsUpdate);
+
     this.renderer.setScissorTest(false);
     this.renderer.setViewport(0, 0, w, h);
     this.renderer.clear();
@@ -543,6 +555,7 @@ export class StageHost {
     return {
       frames: this.frames,
       lastFrameTime: this.lastFrameTime,
+      targetFps: this.pacing.targetFps,
       moving: this.pacing.moving,
       level: this.pacing.level,
       studio: !!this.studioProfile,

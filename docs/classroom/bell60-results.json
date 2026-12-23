@@ -1,0 +1,54 @@
+{
+  "browser": "159.0.8154.110",
+  "errors": [],
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+  "smooth": {
+    "fps": 60,
+    "slowFrames": 0,
+    "p95": 16.8,
+    "callsPerFrame": 147.3,
+    "dpr": [
+      0.87,
+      1
+    ],
+    "frames": 1201,
+    "systemGPU": {
+      "utilization": 72.69311594485077,
+      "watts": 3.1043247213586156
+    }
+  },
+  "smooth-camera": {
+    "fps": 60,
+    "slowFrames": 0,
+    "p95": 16.8,
+    "callsPerFrame": 139.9,
+    "dpr": [
+      1
+    ],
+    "frames": 361
+  },
+  "high": {
+    "fps": 30,
+    "slowFrames": 0,
+    "p95": 33.4,
+    "callsPerFrame": 238.3,
+    "dpr": [
+      1
+    ],
+    "frames": 601,
+    "systemGPU": {
+      "utilization": 80.10250925597207,
+      "watts": 11.178205710904152
+    }
+  },
+  "high-camera": {
+    "fps": 29.25,
+    "slowFrames": 18,
+    "p95": 50,
+    "callsPerFrame": 230.7,
+    "dpr": [
+      1
+    ],
+    "frames": 176
+  }
+}

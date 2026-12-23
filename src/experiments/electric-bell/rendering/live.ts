@@ -1,6 +1,9 @@
 import * as T from 'three';
 import { staticShadows } from './shadows';
 const cubeSize = 128;
+// Only the switch and battery cubes follow the blade. During smooth motion
+// skip arm-driven captures AND their shader reads, never reuse an old pose.
+const followsArm = (id: string) => id !== 'switch' && id !== 'battery';
 
 type Mesh = T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>;
 type Patch = (u: Record<string, T.IUniform>) => {
@@ -18,6 +21,7 @@ export function liveReflections(
   probes: { id: string; position: T.Vector3Tuple; receivers: string[] }[],
   dynamicNames: string[],
   fade: { value: number },
+  fastMotion: T.IUniform<boolean>,
 ): LiveSet {
   const refreshShadows = staticShadows(
     lights.children.filter((o) => o instanceof T.DirectionalLight && o.castShadow) as T.DirectionalLight[],
@@ -110,10 +114,12 @@ export function liveReflections(
           code += 'if(point.x>-.004) moving=textureLod(movingRight,movingRay,level);\n';
         }
         code += 'localColor=localColor*(1.-moving.a)+moving.rgb;\n';
+        if (followsArm(z.id)) code = 'if(!bellFastMotion){' + code + '}\n';
         return { uniforms, code };
       });
   }
   let force = true;
+  let skippedArm = false;
 
   const saved = new T.Color(),
     transparent = new WeakMap<T.Material, boolean>();
@@ -151,9 +157,10 @@ export function liveReflections(
         r.autoClear = true;
         r.setClearColor(0, 0);
         for (const { id, camera, pairs, scene: source } of zones) {
+          if (fastMotion.value && followsArm(id)) continue;
           const follow = id === 'hammer';
           if (
-            !force &&
+            !force && !(skippedArm && followsArm(id)) &&
             (!follow || camera.position.equals(current)) &&
             pairs.every(({ src, copy }) => copy.matrix.equals(src.matrixWorld))
           )
@@ -165,6 +172,7 @@ export function liveReflections(
           }
           camera.update(r, source);
         }
+        skippedArm = fastMotion.value;
         force = false;
       } finally {
         r.setRenderTarget(old);

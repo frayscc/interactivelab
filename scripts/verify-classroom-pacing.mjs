@@ -19,6 +19,33 @@ try {
       assert.ok(Math.max(...gaps) < 34 && Math.min(...gaps) > 33);
     }
   }
+  for (const hz of [59.94, 60, 75, 90, 120, 144, 165]) {
+    const controller = new ClassroomPacer();
+    controller.smooth = true;
+    const samples = [];
+    for (let n = 0; n < 60 * hz; n++) {
+      const now = 20 + Math.round(n / hz * 10000) / 10;
+      if (controller.shouldDraw(now, true, true)) samples.push(now);
+    }
+    const fps = (samples.length - 1) * 1000 / (samples.at(-1) - samples[0]);
+    assert.ok(Math.abs(fps - 60) < 0.1, hz + ' Hz produced ' + fps);
+    assert.equal(controller.level, 0);
+  }
+  const hitch = new ClassroomPacer();
+  hitch.smooth = true;
+  for (let n = 0; n < 300; n++) {
+    hitch.shouldDraw(n * 1000 / 60 + (n >= 66 ? 400 : 0), true, true);
+  }
+  assert.equal(hitch.dpr, 1, 'one shader stall should not lower sustained quality');
+  const smooth = new ClassroomPacer();
+  smooth.smooth = true;
+  for (let t = 0; t < 5000; t += 35) smooth.shouldDraw(t, true, true);
+  assert.equal(smooth.dpr, 0.5);
+  for (let t = 5000; t < 16000; t += 1000 / 60) smooth.shouldDraw(t, true, true);
+  assert.ok(smooth.dpr > 0.5);
+  assert.equal(smooth.shouldDraw(16200, false, false), true);
+  assert.equal(smooth.dpr, 1);
+  assert.equal(smooth.shouldDraw(16220, false, false), false);
   const p = new ClassroomPacer();
   for (let n = 0; n < 170; n++) p.shouldDraw(n * 50, true, true);
   assert.equal(p.dpr, 0.72);
@@ -31,7 +58,7 @@ try {
   assert.equal(p.level, 0);
   assert.equal(p.shouldDraw(8900, true, true), true);
   assert.equal(p.shouldDraw(8916, true, true), false);
-  console.log('30 FPS scheduling, low-throughput fallback, full resolution recovery and wake passed');
+  console.log('30/60 FPS scheduling, low-throughput fallback, full resolution recovery and wake passed');
 } finally {
   await vite.close();
 }

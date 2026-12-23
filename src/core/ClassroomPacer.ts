@@ -1,7 +1,7 @@
 // This gate controls WebGL submission only. Physics, UI and input keep their
 // own clocks. A skipped draw must never consume the last dirty frame.
-const period = 1000 / 30;
-export function nextDraw(now: number, due: number): number {
+const motionScale = [1, 0.87, 0.76, 0.66, 0.57, 0.5];
+export function nextDraw(now: number, due: number, period = 1000 / 30): number {
   const delta = now - due;
   if (delta < -1) return due;
   // Re-anchor small refresh-clock errors before they produce 50/16 ms pairs.
@@ -9,21 +9,30 @@ export function nextDraw(now: number, due: number): number {
 }
 
 export class ClassroomPacer {
+  public smooth = false;
+  get targetFps(): number { return this.smooth ? 60 : 30; }
   public moving = false;
   public level = 0;
   private due = 0;
   private lastMotion = -Infinity;
   private windowStart = 0;
   private samples = 0;
+  private lastTick = 0;
+  private longestPause = 0;
   private lastChange = 0;
+  private retryDelay = 8000;
+  private lastUpgrade = -Infinity;
 
   get dpr(): number {
+    if (this.smooth) return this.moving ? motionScale[this.level] : 1;
     if (!this.moving || this.level < 3) return 1;
     return this.level === 3 ? 0.85 : 0.72;
   }
 
   reset(): void {
     this.moving = false;
+    this.lastUpgrade = -Infinity;
+    this.retryDelay = 8000;
     this.lastMotion = -Infinity;
     this.due = this.samples = this.windowStart = this.level = this.lastChange = 0;
   }
@@ -34,21 +43,42 @@ export class ClassroomPacer {
     if (moving !== this.moving) {
       this.moving = moving;
       this.windowStart = t + 600; // Skip first-frame shader compilation.
-      this.samples = this.due = 0;
+      this.samples = this.due = this.longestPause = 0;
+      this.lastTick = this.windowStart;
       dirty = true; // Always restore the full-quality frame before idle.
     }
     if (!dirty || !moving) return dirty;
-    if (motion && t - this.windowStart >= 1200) {
-      const fps = (1000 * this.samples) / (t - this.windowStart);
+    // Ignore at most one isolated stall per window, e.g. compiling a
+    // newly visible shader. Sustained missed frames still reduce resolution.
+    if (this.smooth && t >= this.windowStart) {
+      this.longestPause = Math.max(this.longestPause, t - this.lastTick - 1000 / 60);
+      this.lastTick = t;
+    }
+    const elapsed = t - this.windowStart - this.longestPause;
+    if (motion && elapsed >= (this.smooth ? 800 : 1200)) {
+      const fps = (1000 * this.samples) / elapsed;
       const prev = this.level;
-      if (fps < 27.5) this.level = Math.min(4, prev + 1);
+      if (this.smooth) {
+        // Back off if a higher resolution immediately causes missed frames.
+        if (fps < 57) {
+          const drop = fps < 40 ? 2 : 1;
+          this.level = Math.min(motionScale.length - 1, prev + drop);
+          if (t - this.lastUpgrade < 2200) {
+            this.retryDelay = Math.min(60000, this.retryDelay * 2);
+            this.lastUpgrade = -Infinity;
+          }
+        } else if (prev && fps > 59 && t - this.lastChange > this.retryDelay) {
+          this.level--;
+          this.lastUpgrade = t;
+        }
+      } else if (fps < 27.5) this.level = Math.min(4, prev + 1);
       else if (fps > 29.5 && t - this.lastChange > 8000) this.level = Math.max(0, prev - 1);
       if (prev !== this.level) this.lastChange = t;
-      this.samples = 0;
+      this.samples = this.longestPause = 0;
       this.windowStart = t;
     }
 
-    const next = nextDraw(t, this.due);
+    const next = nextDraw(t, this.due, 1000 / this.targetFps);
     if (next === this.due) return false;
     this.due = next;
     if (t >= this.windowStart) this.samples++;

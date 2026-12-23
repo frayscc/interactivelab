@@ -9,6 +9,7 @@ type Mesh = T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>;
 type Parameters = {
   sky: T.DataTexture;
   lut: T.Data3DTexture;
+  fastMotion: T.IUniform<boolean>;
   directSteps: T.IUniform<number>;
   reflectionSteps: T.IUniform<number>;
 };
@@ -39,7 +40,11 @@ export function installLighting(
 ) {
   const { source, layout, fields, lut } = assets;
   const sky = fields.get('sky')!;
-  const opts: Parameters = { sky, lut, directSteps: { value: 16 }, reflectionSteps: { value: 96 } };
+  const shadowSteps = { value: 16 };
+  const opts: Parameters = {
+    sky, lut, fastMotion: { value: false },
+    directSteps: { value: 16 }, reflectionSteps: { value: 96 },
+  };
   const names = Object.keys(source);
   const allFields = [
     ...layout.extra.probes,
@@ -110,15 +115,15 @@ export function installLighting(
         final.aoMapIntensity = 1;
         orientBrass(mesh);
       } else {
-        softenReceiver(final);
+        softenReceiver(final, shadowSteps);
         if (name === 'base_board') diskOcclusion(mesh, byName.get('bell_dome')!, 0.16);
       }
       patch(final, name, id, environment, probes, fade, overlays, model, opts);
     };
   }
-  softenReceiver(table);
+  softenReceiver(table, shadowSteps);
   matchColor(table, lut);
-  const overlays = liveReflections(model, lights, byName, layout.prior.probes, dynamicNames, fade);
+  const overlays = liveReflections(model, lights, byName, layout.prior.probes, dynamicNames, fade, opts.fastMotion);
   void upgrade(renderer, model, probes, atlas, sky, signal, layout.revision)
     .then(() => {
       if (signal.aborted) return;
@@ -133,7 +138,17 @@ export function installLighting(
       }
     });
   return {
-    applyQuality(moving: boolean, level: number) {
+    applyQuality(moving: boolean, level: number, smooth: boolean) {
+      const fast = smooth && moving;
+      opts.fastMotion.value = fast;
+      const board = byName.get('base_board')!;
+      board.renderOrder = fast && !board.material.transparent ? 1 : 0;
+      shadowSteps.value = fast ? (level >= 2 ? 2 : 4) : 16;
+      if (fast) {
+        opts.directSteps.value = level >= 3 ? 1 : 3;
+        opts.reflectionSteps.value = level >= 2 ? 2 : 4;
+        return;
+      }
       opts.directSteps.value = moving ? (level >= 2 ? 3 : 5) : 16;
       opts.reflectionSteps.value = moving ? (level >= 2 ? 8 : 16) : 96;
     },
@@ -169,7 +184,7 @@ function patch(
   fade: { value: number },
   overlays: LiveSet,
   model: T.Group,
-  { sky, lut, directSteps, reflectionSteps }: Parameters,
+  { sky, lut, directSteps, reflectionSteps, fastMotion }: Parameters,
 ) {
   const prev = m.onBeforeCompile;
   const key = m.customProgramCacheKey();
@@ -182,6 +197,8 @@ function patch(
     prev.call(m, s, r);
     let declarations = 'uniform float roomMix;\n';
     s.uniforms.roomMix = fade;
+    declarations += 'uniform bool bellFastMotion;\n';
+    s.uniforms.bellFastMotion = fastMotion;
     let code = s.fragmentShader;
     if (m.lightMap) {
       // Diffuse/Indirect (no albedo) is outgoing diffuse per unit reflectance.
@@ -325,7 +342,7 @@ function patch(
 
     declarations += 'uniform int bellSunSteps;\n';
     s.uniforms.bellSunSteps = directSteps;
-    s.fragmentShader = declarations + diskLights(code, 16, 5);
+    s.fragmentShader = declarations + diskLights(code, 16, 5, true);
   };
   matchColor(m, lut);
   m.needsUpdate = true;

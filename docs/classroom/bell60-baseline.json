@@ -1,0 +1,29 @@
+{
+  "browser": "159.0.8154.110",
+  "errors": [],
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
+  "before": {
+    "fps": 30,
+    "slowFrames": 0,
+    "p95": 33.4,
+    "callsPerFrame": 238.4,
+    "dpr": [
+      1
+    ],
+    "frames": 601,
+    "systemGPU": {
+      "utilization": 72.4147626225251,
+      "watts": 0.9437453611037625
+    }
+  },
+  "before-camera": {
+    "fps": 30,
+    "slowFrames": 0,
+    "p95": 33.4,
+    "callsPerFrame": 230.6,
+    "dpr": [
+      1
+    ],
+    "frames": 181
+  }
+}

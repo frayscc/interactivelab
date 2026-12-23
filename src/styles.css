@@ -458,6 +458,13 @@ input:focus-visible {
   font-variant-numeric: tabular-nums;
   color: var(--ink-secondary);
 }
+#bell-quality .tray-header {
+  margin-bottom: 8px;
+}
+#bell-quality button {
+  justify-content: center;
+  white-space: nowrap;
+}
 .tray-toggles {
   display: grid;
   grid-template-columns: 1fr 1fr;
